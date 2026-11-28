@@ -8,6 +8,14 @@ class BlockStyles:
 bs = BlockStyles
 
 
+_NOTES = [
+    ("Trainer action", "Read and comment — nothing to type. A concept slide closing the qualities cycle; in E13 learners "
+     "add at least one measurable non-functional requirement themselves."),
+    ("Why insist", "Not asked, the agent optimises for « it works on my screen »: the quality checklist at the end of "
+     "/gse-reqs is where a missing quality shows up."),
+]
+
+
 def build():
     gse_solution(
         cycle="CCSET11 · Non-functional requirements",
@@ -20,4 +28,5 @@ def build():
             "The review checks them again: performance, security, accessibility.",
         ],
         foot="This afternoon: exercise E13.",
+        notes=_NOTES,
     )

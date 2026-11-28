@@ -3,6 +3,7 @@
 from streamtex import *
 from streamtex.enums import Tags as t, ListTypes as lt
 from custom.styles import Styles as s
+from shared_widgets import st_hover_tooltip
 
 
 class BlockStyles:
@@ -16,10 +17,22 @@ class BlockStyles:
 bs = BlockStyles
 
 
+_NOTES = [
+    ("Trainer action", "Read and comment — hand out the printed page now (one per learner, front and back). Walk "
+     "through the front in one minute; the back is for this afternoon, when the agent drifts."),
+    ("Where it lives", "The same text is in the kit: ~/ai4se/ai4se-kit/syllabus/orientation.md."),
+]
+
+
 def build():
     with st_block(s.project.containers.page_fill_top):
         with st_zoom(62):
-            st_write(bs.heading, "Your Orientation Page", tag=t.div, toc_lvl="+1", label="Orientation page")
+            with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
+                with h.cell():
+                    st_write(bs.heading, "Your Orientation Page", tag=t.div, toc_lvl="+1", label="Orientation page")
+                with h.cell():
+                    st_hover_tooltip(title="Trainer notes — Your Orientation Page", entries=_NOTES,
+                                     position="left", width="50vw")
             with st_grid(cols="repeat(auto-fit, minmax(460px, 1fr))", gap="24px", cell_styles=bs.card) as g:
                 with g.cell():
                     st_write(bs.label, "Front — where am I?", tag=t.div)

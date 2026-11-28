@@ -8,6 +8,13 @@ class BlockStyles:
 bs = BlockStyles
 
 
+_NOTES = [
+    ("Trainer action", "Read and comment — nothing to type. A concept slide closing the elicitation cycle; learners run "
+     "/gse-reqs this afternoon in E13."),
+    ("Traceability", "REQ- identifiers link each requirement to its tasks and tests; /gse-status shows the chain in E13."),
+]
+
+
 def build():
     gse_solution(
         cycle="CCSET10 · Requirements elicitation",
@@ -20,4 +27,5 @@ def build():
             "The requirements are validated at a Gate before design starts.",
         ],
         foot="This afternoon: exercise E13.",
+        notes=_NOTES,
     )

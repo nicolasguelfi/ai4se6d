@@ -4,6 +4,7 @@ from streamtex import *
 from streamtex.bib import cite
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from shared_widgets import st_hover_tooltip
 
 
 class BlockStyles:
@@ -24,10 +25,23 @@ _SCENARIO = (
 )
 
 
+_NOTES = [
+    ("Trainer action", "Read and comment — nothing to type. Read the scenario aloud and ask: which test would you "
+     "write from it? Learners write criteria in this form in E13 (/gse-reqs)."),
+    ("Given / When / Then", "Given = the starting situation, When = the action, Then = the observable result. "
+     "Each Then line becomes one assertion of an acceptance test."),
+]
+
+
 def build():
     with st_block(s.project.containers.page_fill_top):
         with st_zoom(80):
-            st_write(bs.heading, "Acceptance Criteria", tag=t.div, toc_lvl="+1", label="Given / When / Then")
+            with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
+                with h.cell():
+                    st_write(bs.heading, "Acceptance Criteria", tag=t.div, toc_lvl="+1", label="Given / When / Then")
+                with h.cell():
+                    st_hover_tooltip(title="Trainer notes — Acceptance Criteria", entries=_NOTES,
+                                     position="left", width="50vw")
             st_write(bs.body, "Each criterion is an example you could turn into a test.", tag=t.div)
             with st_zoom(130):
                 st_code(s.none, code=_SCENARIO, language="gherkin", line_numbers=False)

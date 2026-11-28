@@ -8,6 +8,14 @@ class BlockStyles:
 bs = BlockStyles
 
 
+_NOTES = [
+    ("Trainer action", "Read and comment — nothing to type. A concept slide closing the morning; learners apply it "
+     "tomorrow morning in E14 (/gse-tests, /gse-produce, /gse-review)."),
+    ("The oracle", "The acceptance test is written from the requirement and run red before the code: the agent cannot "
+     "copy its own bug into the expected result."),
+]
+
+
 def build():
     gse_solution(
         cycle="CCSET12 · Verification and validation",
@@ -23,4 +31,5 @@ def build():
             ((CMD, "/gse-review"), " is the static side: several reviewers, findings ranked HIGH / MEDIUM / LOW."),
         ],
         foot="Tomorrow morning: exercise E14.",
+        notes=_NOTES,
     )

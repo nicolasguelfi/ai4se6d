@@ -39,6 +39,7 @@ def build():
                 st_hover_tooltip(
                     title="/gse:plan \u2014 Cross-Cutting Planning",
                     entries=[
+                        ("Trainer action", "Read and comment — nothing to type yet. Read the 4 levels and the advisor tickets; learners run /gse-plan (or let /gse-go chain to it) in E12, right after this slide."),
                         ("Purpose", "Select items from the backlog pool and promote them to the current sprint. Create new items if needed. Creates the sprint branch at strategic level; assigns branch names to each task at tactical level."),
                         ("4 levels", "Project (roadmap) \u2192 Sprint (budget) \u2192 Task (how) \u2192 Micro (ordering). Each has its own approval tier."),
                         ("Cross-cutting", "Planning is not bound to a single lifecycle phase \u2014 it can be invoked at any abstraction level, at any time (P5)."),

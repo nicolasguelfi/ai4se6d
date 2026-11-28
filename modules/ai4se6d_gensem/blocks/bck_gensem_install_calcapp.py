@@ -3,6 +3,7 @@
 from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from shared_widgets import st_hover_tooltip
 
 
 class BlockStyles:
@@ -24,10 +25,31 @@ _GSE = (
 )
 
 
+_NOTES = [
+    ("Trainer action", "Learners do it — on their machine, at the start of E11 (13:30). Everyone runs the commands; "
+     "wait until all see .opencode printed by cat .gse/registry before /gse-go."),
+    ("Command — ~/ai4se/ai4se-kit/tutor update",
+     "Updates the tutor; if it prints a line starting with fix: for the GSE-One clone, run that line first."),
+    ("Command — git switch -c chore/gse-one main",
+     "Creates the branch chore/gse-one from main and switches to it: the install is a change like any other."),
+    ("Command — curl … install.sh | GSE_PLATFORM=opencode GSE_VERSION=v0.93.5 sh",
+     "Downloads the GSE-One installer of version v0.93.5 and runs it for opencode, in the current folder."),
+    ("Command — git add . && git commit",
+     "Stages every new file of the install (.opencode/, .gse/, AGENTS.md changes) and commits them on the branch."),
+    ("Command — git switch main && git merge --no-ff --no-edit chore/gse-one",
+     "Back on main, merge the branch with a merge commit (--no-ff) and its default message (--no-edit): main only receives merges."),
+]
+
+
 def build():
     with st_block(s.project.containers.page_fill_top):
         with st_zoom(75):
-            st_write(bs.heading, "GSE-One in Your CalcApp", tag=t.div, toc_lvl="+1", label="Install GSE-One in CalcApp")
+            with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
+                with h.cell():
+                    st_write(bs.heading, "GSE-One in Your CalcApp", tag=t.div, toc_lvl="+1", label="Install GSE-One in CalcApp")
+                with h.cell():
+                    st_hover_tooltip(title="Trainer notes — GSE-One in Your CalcApp", entries=_NOTES,
+                                     position="left", width="50vw")
             st_write(bs.body, "First update the tutor (and run the fix: line if it prints one). Then the same install "
                      "as on day 1, in your project folder this time.", tag=t.div)
             with st_zoom(165):  # readable in the room; longest line still on one line (NG, 2026-11-27)

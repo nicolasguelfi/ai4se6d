@@ -3,6 +3,7 @@
 from streamtex import *
 from streamtex.enums import Tags as t, ListTypes as lt
 from custom.styles import Styles as s
+from shared_widgets import st_hover_tooltip
 
 
 class BlockStyles:
@@ -12,10 +13,21 @@ class BlockStyles:
 bs = BlockStyles
 
 
+_NOTES = [
+    ("Trainer action", "Read and comment — one line per answer; link each one to this morning's cycle "
+     "(CCSET11, CCSET10, CCSET12, CCSET12, E11)."),
+]
+
+
 def build():
     with st_block(s.project.containers.page_fill_top):
         with st_zoom(70):
-            st_write(bs.heading, "Quiz — Answers", tag=t.div, toc_lvl="+1", label="Day 3 quiz answers")
+            with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
+                with h.cell():
+                    st_write(bs.heading, "Quiz — Answers", tag=t.div, toc_lvl="+1", label="Day 3 quiz answers")
+                with h.cell():
+                    st_hover_tooltip(title="Trainer notes — Quiz — Answers", entries=_NOTES,
+                                     position="left", width="50vw")
             with st_list(l_style=bs.body, li_style=bs.body, list_type=lt.ordered) as l:
                 with l.item(): st_write(bs.body, "A wish, until it has a scale, a meter and a goal.")
                 with l.item(): st_write(bs.body, "Interview for goals and the \"why\"; observation for the real work; "

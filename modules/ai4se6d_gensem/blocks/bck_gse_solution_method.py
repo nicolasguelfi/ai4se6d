@@ -8,6 +8,13 @@ class BlockStyles:
 bs = BlockStyles
 
 
+_NOTES = [
+    ("Trainer action", "Read and comment — nothing to type. A concept slide: name the four ideas, then go to the Gate grid; "
+     "learners use GSE-One for the first time this afternoon (E11)."),
+    ("Where to read more", "~/ai4se/gensem/gse-one-spec.md § 1.4 (design philosophy), § 2 (principles), § 3.10 (commands by phase)."),
+]
+
+
 def build():
     gse_solution(
         cycle="CCSET09 · Software engineering concepts, defining your GenSEM",
@@ -24,4 +31,5 @@ def build():
             "Gates where you decide, with a 3-question grid — next slide.",
         ],
         foot="This afternoon you use it on your CalcApp.",
+        notes=_NOTES,
     )

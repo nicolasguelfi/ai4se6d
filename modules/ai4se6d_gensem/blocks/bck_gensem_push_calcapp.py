@@ -3,6 +3,7 @@
 from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from shared_widgets import st_hover_tooltip
 
 
 class BlockStyles:
@@ -20,10 +21,32 @@ _CMD = (
 )
 
 
+_NOTES = [
+    ("Trainer action", "Learners do it — on their machine, now. Everyone creates their own public repository and "
+     "pushes; collect the addresses (Teams direct message or e-mail) before 09:15."),
+    ("Watch for", "gh not logged in → gh auth login (day 1, installation). A repository called calcapp already "
+     "exists → gh repo create calcapp-ai4se --public --source=. --remote=mine, and the same push."),
+    ("Command — cd ~/ai4se/calcapp && git switch main",
+     "Go into the project and onto main, which holds the delivered v0.1 since the end of day 2."),
+    ("Command — gh repo create calcapp --public --source=. --remote=mine",
+     "Creates the repository calcapp on the learner's GitHub account. --public = anyone can read it; "
+     "--source=. = from the current folder; --remote=mine = the name of the new remote (origin stays the course starter)."),
+    ("Command — git push mine --all && git push mine --tags",
+     "Sends every branch, then every tag (v0.1 included) to the learner's own repository."),
+    ("Command — gh repo view --web",
+     "Opens the repository page in the browser: the address to send to the trainer."),
+]
+
+
 def build():
     with st_block(s.project.containers.page_fill_top):
         with st_zoom(75):
-            st_write(bs.heading, "Your CalcApp on GitHub", tag=t.div, toc_lvl="+1", label="Push CalcApp to GitHub")
+            with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
+                with h.cell():
+                    st_write(bs.heading, "Your CalcApp on GitHub", tag=t.div, toc_lvl="+1", label="Push CalcApp to GitHub")
+                with h.cell():
+                    st_hover_tooltip(title="Trainer notes — Your CalcApp on GitHub", entries=_NOTES,
+                                     position="left", width="50vw")
             st_write(bs.body, "Your work goes to your own repository, pushed before each break and every evening.", tag=t.div)
             with st_zoom(140):
                 st_code(s.none, code=_CMD, language="bash", line_numbers=False)

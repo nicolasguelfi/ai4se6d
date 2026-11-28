@@ -56,6 +56,7 @@ def build():
                     st_hover_tooltip(
                         title="Implementer to Orchestrator",
                         entries=[
+                            ("Trainer action", "Read and comment — nothing to type. A concept slide: the developer's work moves from writing code to specifying, orchestrating and validating."),
                             ("What changed", "Developers used to spend 80% of their time writing code. With GenAI agents, the ratio inverts: 80% is now specifying intent, orchestrating agents, and validating results."),
                             ("Evidence", "Gartner predicts 80% of the developer workforce will need to reskill by 2027 to adapt to AI-augmented workflows."),
                             ("GSE-One link", "GSE-One structures this transition by providing a lifecycle that covers all 3 new roles: Specify (/gse:reqs), Orchestrate (/gse:produce), Validate (/gse:review)."),
