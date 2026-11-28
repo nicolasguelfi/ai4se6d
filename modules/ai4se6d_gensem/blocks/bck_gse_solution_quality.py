@@ -8,6 +8,14 @@ class BlockStyles:
 bs = BlockStyles
 
 
+_NOTES = [
+    ('Trainer action',
+     'Read and comment — concept only, nothing to type. Learners run /gse-health in E15, step 4, right after this slide.'),
+    ('Command form',
+     'The slide writes /gse-health, the opencode form; the GSE-One documentation writes /gse:health.'),
+]
+
+
 def build():
     gse_solution(
         cycle="CCSET13 · Measuring quality",
@@ -20,4 +28,5 @@ def build():
             "Tests leave evidence; the review reads the results of your tools, not the agent's word.",
         ],
         foot="Now: exercise E15.",
+        notes=_NOTES,
     )

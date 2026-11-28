@@ -3,6 +3,7 @@
 from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from shared_widgets import st_hover_tooltip
 
 
 class BlockStyles:
@@ -13,8 +14,20 @@ class BlockStyles:
 bs = BlockStyles
 
 
+_NOTES = [
+    ('Trainer action',
+     "Read and comment — section title, nothing to type. Recall yesterday's CCSET12 in one sentence (verification vs validation), then announce E14: the strategy on paper first, then GSE-One."),
+]
+
+
 def build():
     with st_block(s.project.containers.page_fill_center):
         st_write(bs.cycle, "CCSET12 in practice", tag=t.div)
-        st_write(bs.title, "Your Strategy, Then GSE-One", tag=t.div, toc_lvl="1", label="CCSET12 in practice — Your Strategy, Then GSE-One")
+        # title and « i » on the same line, Trainer action first (NG, planche j34a, 2026-11-28)
+        with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
+            with h.cell():
+                st_write(bs.title, "Your Strategy, Then GSE-One", tag=t.div, toc_lvl="1", label="CCSET12 in practice — Your Strategy, Then GSE-One")
+            with h.cell():
+                st_hover_tooltip(title='Trainer notes — Your Strategy, Then GSE-One', entries=_NOTES,
+                                 position="left", width="50vw")
         st_write(bs.sub, "Exercise E14: test strategy, production, review", tag=t.div)

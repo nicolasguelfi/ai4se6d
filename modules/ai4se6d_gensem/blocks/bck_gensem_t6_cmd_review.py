@@ -41,6 +41,7 @@ def build():
                 st_hover_tooltip(
                     title="/gse:review \u2014 7 Perspectives",
                     entries=[
+                        ('Trainer action', 'Read and comment — nothing to type yet. Learners run /gse-review in E14 part 2, at 11:00 after the break, then refuse at least one finding with a reason.'),
                         ("Branch diff", "Review operates on git diff sprint-branch...feature-branch, not just file state. This ensures only sprint changes are reviewed."),
                         ("All artefact types", "Requirements, design, code, tests, docs \u2014 complete review of the current sprint."),
                         ("Devil\u2019s advocate (P16)", "The agent challenges its own productions: hunts hallucinations, verifies libraries/APIs exist, questions assumptions."),

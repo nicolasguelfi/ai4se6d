@@ -8,6 +8,14 @@ class BlockStyles:
 bs = BlockStyles
 
 
+_NOTES = [
+    ('Trainer action',
+     'Read and comment — concept only, nothing to type. Learners run these commands in E16, which starts right after (13:30).'),
+    ('Delivery stops on purpose',
+     "/gse-deliver waits for the learner's decision on an open HIGH finding or an untested requirement: expected, not a bug."),
+]
+
+
 def build():
     gse_solution(
         cycle="CCSET14 · Delivery, maintenance, capitalisation",
@@ -22,4 +30,5 @@ def build():
              (CMD, "/gse-backlog"), " keeps ideas for later."),
         ],
         foot="Now: exercise E16.",
+        notes=_NOTES,
     )

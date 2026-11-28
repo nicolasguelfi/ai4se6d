@@ -29,6 +29,7 @@ def build():
                 st_hover_tooltip(
                     title="/gse:produce \u2014 Isolated Production",
                     entries=[
+                        ('Trainer action', 'Read and comment — nothing to type yet. Learners run /gse-produce in E14, step 3: point at the acceptance test committed red (gse(…/test)) before the code.'),
                         ("Step 2", "Git Setup — create a feature branch + worktree for the task. All work is isolated from main and other tasks."),
                         ("Step 3", "Execute the task in the isolated worktree. For a code task with acceptance criteria (testing.strategy auto/atdd): the acceptance test first, run and seen failing, committed gse(…/test); then the code until it passes, committed gse(…/feat). Unit tests come with the code."),
                         ("Step 4", "Run the test suite after production (canonical test run). Results attached as evidence (screenshots, coverage) + campaign report in docs/sprints/sprint-NN/test-reports/."),

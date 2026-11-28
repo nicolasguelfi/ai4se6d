@@ -29,6 +29,8 @@ def build():
                 st_hover_tooltip(
                     title="Session Continuity \u2014 Never Lose Work",
                     entries=[
+                        ('Trainer action', 'Learners do it — on their machine, at 09:00. In ~/ai4se/calcapp they start opencode and type /gse-resume (they ran /gse-pause yesterday evening); they use both again in E16, step 5.'),
+                        ('Command — /gse-resume', "The opencode form of /gse:resume (one command form, see the earlier slide). It reloads yesterday's checkpoint and says where the work stopped and what comes next."),
                         ("/gse:pause", "Auto-commits all uncommitted work (WIP), saves a comprehensive checkpoint: context, sprint state, pending tasks, review findings, decision log, worktree map."),
                         ("/gse:resume", "Reloads the checkpoint, verifies worktree integrity, briefs you on where work stopped, and proposes next actions."),
                         ("Checkpoint contents", "Context state, sprint artifacts, pending task list, review findings, decision log snapshot, worktree map \u2014 everything needed to continue seamlessly."),

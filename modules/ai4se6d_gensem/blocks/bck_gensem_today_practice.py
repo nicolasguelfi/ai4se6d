@@ -3,6 +3,7 @@
 from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from shared_widgets import st_hover_tooltip
 
 
 class BlockStyles:
@@ -21,10 +22,24 @@ ROWS = [
 ]
 
 
+_NOTES = [
+    ('Trainer action',
+     "Read and comment — nothing to type. One minute on the day's plan, then the welcome: tutor update, /gse-resume, the quality kit."),
+    ('Start of the day',
+     'Learners run ~/ai4se/ai4se-kit/tutor update (and any fix: line it prints), open the tutor window in a second terminal, then cd ~/ai4se/calcapp && opencode and /gse-resume.'),
+]
+
+
 def build():
     with st_block(s.project.containers.page_fill_top):
         with st_zoom(72):
-            st_write(bs.heading, "Day 4 — Close the Loop", tag=t.div, toc_lvl="1", label="Day 4 agenda")
+            # title and « i » on the same line, Trainer action first (NG, planche j34a, 2026-11-28)
+            with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
+                with h.cell():
+                    st_write(bs.heading, "Day 4 — Close the Loop", tag=t.div, toc_lvl="1", label="Day 4 agenda")
+                with h.cell():
+                    st_hover_tooltip(title='Trainer notes — Day 4 — Close the Loop', entries=_NOTES,
+                                     position="left", width="50vw")
             with st_grid(cols="14% 20% 62%", gap="6px", cell_styles=s.project.containers.table_header_cell) as g:
                 with g.cell(): st_write(bs.hdr, "Time")
                 with g.cell(): st_write(bs.hdr, "Cycle")

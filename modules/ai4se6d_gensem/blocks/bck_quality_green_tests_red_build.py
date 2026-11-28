@@ -8,6 +8,7 @@ build step (tsc type error in a test file) while `npm run test:run` and the 7-re
 from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from shared_widgets import st_hover_tooltip
 
 
 class BlockStyles:
@@ -34,11 +35,25 @@ ROWS = [
 ]
 
 
+_NOTES = [
+    ('Trainer action',
+     'Read and comment — a real case from our rehearsal, nothing to type. Ask the room which check would have caught it before the push: npm run build.'),
+    ('Command — tsc -b',
+     'The first half of npm run build: the TypeScript compiler checks the types of every file, test files included. Vitest runs tests without this check.'),
+]
+
+
 def build():
     with st_block(s.project.containers.page_fill_top):
         with st_zoom(64):
-            st_write(bs.heading, "Green Tests, Red Build", tag=t.div, toc_lvl="+1",
-                     label="Real case — green tests, red build")
+            # title and « i » on the same line, Trainer action first (NG, planche j34a, 2026-11-28)
+            with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
+                with h.cell():
+                    st_write(bs.heading, "Green Tests, Red Build", tag=t.div, toc_lvl="+1",
+                             label="Real case — green tests, red build")
+                with h.cell():
+                    st_hover_tooltip(title='Trainer notes — Green Tests, Red Build', entries=_NOTES,
+                                     position="left", width="50vw")
             st_write(bs.caption, "Real case — our rehearsal of this exercise, with the course model", tag=t.div)
             for check, what, result, ok in ROWS:
                 with st_grid(cols="16% 64% 16%", gap="6px", cell_styles=s.project.containers.table_normal_cell) as g:

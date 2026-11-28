@@ -3,6 +3,7 @@
 from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from shared_widgets import st_hover_tooltip
 
 
 class BlockStyles:
@@ -22,10 +23,34 @@ _KIT = (
 )
 
 
+_NOTES = [
+    ('Trainer action',
+     'Learners do it — on their machine, at 09:00, in ~/ai4se/calcapp. Everyone runs the lines now; check that the push reaches their own repository (mine), then the CI starts on GitHub.'),
+    ('Known issue (2026-11-28)',
+     'Learners who merged origin/main on day 2 already have ci.yml and test:coverage: git commit may print « nothing to commit » and the push is skipped. Then run git push mine --all alone.'),
+    ('Command — git fetch origin --tags',
+     "Downloads the starter's tags (origin = the course starter cloned on day 2), among them quality-kit."),
+    ('Command — git checkout quality-kit -- .github/workflows/ci.yml',
+     'Copies one file from the tag quality-kit into your project, without changing branch: the CI workflow (install, lint, tests with coverage, build). -- separates the tag from the file path.'),
+    ('Command — npm install -D @vitest/coverage-v8@4.0.18',
+     "Installs the coverage tool as a development dependency (-D), at the exact version that matches the project's Vitest."),
+    ('Command — npm pkg set scripts.test:coverage=…',
+     'Adds the script test:coverage to package.json, so npm run test:coverage runs the tests and measures coverage.'),
+    ('Command — git add … && git commit … && git push mine --all',
+     'Stages the three changes, commits them as « ci: lint, tests with coverage, build », then pushes every branch to your own repository (mine), which starts the CI.'),
+]
+
+
 def build():
     with st_block(s.project.containers.page_fill_top):
         with st_zoom(72):
-            st_write(bs.heading, "First: the Quality Kit", tag=t.div, toc_lvl="+1", label="Quality kit")
+            # title and « i » on the same line, Trainer action first (NG, planche j34a, 2026-11-28)
+            with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
+                with h.cell():
+                    st_write(bs.heading, "First: the Quality Kit", tag=t.div, toc_lvl="+1", label="Quality kit")
+                with h.cell():
+                    st_hover_tooltip(title='Trainer notes — First: the Quality Kit', entries=_NOTES,
+                                     position="left", width="50vw")
             st_write(bs.body, "From now on, every push runs lint, tests with coverage and the build on GitHub.", tag=t.div)
             with st_zoom(130):
                 st_code(s.none, code=_KIT, language="bash", line_numbers=False)

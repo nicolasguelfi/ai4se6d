@@ -8,6 +8,14 @@ class BlockStyles:
 bs = BlockStyles
 
 
+_NOTES = [
+    ('Trainer action',
+     'Read and comment — concept only, nothing to type. Say it explicitly: the mini-project runs in Lightweight mode, with no review, fix or capitalisation step, so nobody waits for them.'),
+    ('Command — /gse-go --adopt',
+     'Starts GSE-One on a project that already exists: it collects what is there (code, documents, git history) instead of starting from an empty folder.'),
+]
+
+
 def build():
     gse_solution(
         cycle="CCSET15 · Framing a project",
@@ -22,4 +30,5 @@ def build():
             ((CMD, "/gse-go --adopt"), " brings an existing project under GSE-One without starting again."),
         ],
         foot="Now: exercises E17 and E18.",
+        notes=_NOTES,
     )

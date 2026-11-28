@@ -43,6 +43,7 @@ def build():
                 st_hover_tooltip(
                     title="/gse:tests \u2014 Full Testing Lifecycle",
                     entries=[
+                        ('Trainer action', 'Read and comment — nothing to type yet. Learners first write their 5-line test strategy on paper (E14, step 1), then run /gse-tests in the exercise and compare.'),
                         ("Strategy", "Define test types, distribution (pyramid calibrated by domain), and risk-based prioritization."),
                         ("Kind column", "verification = 'build the thing right' (traces to DES-). validation = 'build the right thing' (traces to REQ-). Regression = both."),
                         ("Environment", "Auto-detect framework from package manifest, install as dev dependency (pytest, vitest, etc.), configure runner."),
