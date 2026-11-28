@@ -20,7 +20,7 @@ ROWS = [
     ("11:00", "E20 · E19", "The sprint goes on; deployment waves 1 and 2 (CalcApp)"),
     ("13:15", "E20 · E19", "The sprint goes on; waves 3 and 4"),
     ("15:15", "Milestone", "The trainer validates your plan and requirements, one by one"),
-    ("16:30", "Debrief", "The milestone and the deployment; push, /gse-pause"),
+    ("16:30", "Debrief", "The milestone and the deployment; /gse-pause, push"),
 ]
 
 

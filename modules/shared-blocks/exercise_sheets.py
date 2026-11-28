@@ -144,6 +144,8 @@ SHEETS = {
         "cycle": "CCSET15 · Exercise E18",
         "time": "15:45 · 45 min",
         "title": "Start Your Mini-Project in Lightweight Mode",
+        "title2": "Your Backlog and Your Card",  # title of the second slide (slides only)
+        "split": 2,  # slides only: steps 1-2, then 3-5 on a second slide (NG, planche j34c « e18=couper »)
         "goal": "Your mini-project started under GSE-One and validated by the trainer.",
         "steps": [
             "Create the project folder, `git init`, and its GitHub repository. Private? Invite the trainer to read it: "
@@ -374,8 +376,8 @@ NOTES = {
             ("Behind at 16:00?", "Restart from p5-start (plan validated) so that design and preview are still done."),
         ],
         "check": [
-            ("Trainer action", "Read and comment — at 16:35, 10-minute debrief, then the day close (push, "
-             "/gse-pause, quiz)."),
+            ("Trainer action", "Read and comment — at 16:35, 10-minute debrief, then the day close (/gse-pause, "
+             "then push, then quiz)."),
             ("Debrief — expected answers", "Elicitation: mostly interview and scenarios; the missing quality is "
              "usually performance, persistence or accessibility."),
         ],
@@ -437,7 +439,12 @@ NOTES = {
         "steps": [
             ("Trainer action", "Learners do it — on their machine, 45 min. Collect every repository address (Teams "
              "direct message or e-mail); check private repositories invite nicolasguelfi."),
-            ("Watch for", ".gse/ listed in .gitignore (it must be committed); a folder outside ~/ai4se without "
+            ("Watch for", ".gse/ listed in .gitignore (it must be committed)."),
+        ],
+        "steps2": [
+            ("Trainer action", "Learners do it — same 45 min, second half of the sheet: backlog, tutor add if needed, "
+             "then each learner shows the card. Say « green » or « reduce »."),
+            ("Watch for", "Extra ideas written into the plan instead of the backlog; a folder outside ~/ai4se without "
              "tutor add; a card still « reduce »."),
         ],
         "check": [

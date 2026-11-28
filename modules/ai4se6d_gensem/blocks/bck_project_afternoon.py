@@ -18,7 +18,7 @@ ROWS = [
     ("15:00", "Break"),
     ("15:15", "Sprint · the trainer validates plans and requirements, one by one"),
     ("16:30", "Milestone and debrief: the day, the deployment"),
-    ("16:45", "Push, /gse-pause, buffer"),
+    ("16:45", "/gse-pause, push, buffer"),
 ]
 
 

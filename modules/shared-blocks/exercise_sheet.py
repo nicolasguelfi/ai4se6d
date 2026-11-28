@@ -39,13 +39,16 @@ def _parts(text):
     return out
 
 
-def _row(label, content):
+def _row(label, content, first=1):
     with st_grid(cols=_COLS, gap="6px") as g:
         with g.cell(), st_block(_LABEL_CELL):
             st_write(_LABEL, label)
         with g.cell(), st_block(_TEXT_CELL):
             if isinstance(content, list):
-                with st_list(l_style=_TEXT, li_style=_TEXT, list_type=lt.ordered) as l:
+                # numbering goes on across a split sheet (steps2): the list counter starts at ``first``
+                l_style = _TEXT if first == 1 else _TEXT + Style(f"counter-reset: streamtex-counter {first - 1} !important;",
+                                                                  f"sheet_list_from_{first}")
+                with st_list(l_style=l_style, li_style=_TEXT, list_type=lt.ordered) as l:
                     for step in content:
                         with l.item():
                             st_write(_TEXT, *_parts(step))
@@ -54,10 +57,17 @@ def _row(label, content):
 
 
 def exercise_sheet(key, part="steps", zoom=58):
-    """Render one part of the sheet ``key`` of SHEETS: "steps" or "check"."""
+    """Render one part of the sheet ``key`` of SHEETS: "steps", "steps2" or "check".
+
+    A dense sheet sets ``"split": n`` in SHEETS: "steps" then shows the goal and steps 1..n, and "steps2"
+    the steps n+1.. on a second slide, numbering continued (NG, planche j34c « e18=couper »). The syllabus
+    keeps one sheet: sheets_markdown.py ignores ``split``.
+    """
     sh = SHEETS[key]
-    title = sh["title"] if part == "steps" else sh["title"] + " — Check"
-    label = f"Exercise sheet — {sh['title']}" + ("" if part == "steps" else " (check)")
+    split = sh.get("split")
+    title = {"steps": sh["title"], "steps2": sh.get("title2", sh["title"] + " (continued)")}.get(
+        part, sh["title"] + " — Check")
+    label = f"Exercise sheet — {sh['title']}" + {"steps": "", "steps2": " (continued)"}.get(part, " (check)")
     with st_block(s.project.containers.page_fill_top):
         with st_zoom(zoom):
             st_write(_CYCLE, f"{sh['cycle']} · {sh['time']}", tag=t.div)
@@ -75,7 +85,9 @@ def exercise_sheet(key, part="steps", zoom=58):
                 st_write(_HEADING, title, tag=t.div, toc_lvl="+1", label=label)
             if part == "steps":
                 _row("Goal", sh["goal"])
-                _row("Steps", sh["steps"])
+                _row("Steps", sh["steps"][:split] if split else sh["steps"])
+            elif part == "steps2":
+                _row("Steps", sh["steps"][split:], first=split + 1)
             else:
                 _row("Done when", sh["done_when"])
                 if sh.get("midpoint"):

@@ -17,7 +17,7 @@ BLOCKS_DISCOVERY = [
     # 15:30 — E13 Requirements and design (65 min) + debrief (10 min)
     blocks.bck_gensem_sheet_requirements_steps,
     blocks.bck_gensem_sheet_requirements_check,
-    # 16:45 — Day close: push, /gse-pause, quiz
+    # 16:45 — Day close: /gse-pause, push, quiz (NG, planche j34c « pause=inverser »)
     blocks.bck_gensem_concepts_quiz,
     blocks.bck_gensem_concepts_quiz_answers,
 ]
