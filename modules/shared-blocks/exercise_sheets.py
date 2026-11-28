@@ -14,7 +14,8 @@ SHEETS = {
         "goal": "Bring your CalcApp under GSE-One and pass your first Gate.",
         "steps": [
             "`cd ~/ai4se/calcapp` (since yesterday `main` holds your v0.1); install GSE-One on a branch "
-            "merged into `main` (commands just before this sheet; same install command as day 1, installation step 5).",
+            "merged into `main` (commands just before this sheet; same install command as day 1, installation step 5); "
+            "the same commands copy your [tracking sheet](tracking-sheet.md) to `docs/tracking.md`.",
             "Start `opencode`, type `/gse-go`, answer the profile questions in plain language.",
             "At the mode Gate choose Full; apply the 3-question grid and write your answers in the tracking sheet.",
             "Open `.gse/profile.yaml` (do you recognise yourself?) and `.gse/status.yaml`, then run `/gse-status`.",

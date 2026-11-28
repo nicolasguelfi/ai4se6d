@@ -20,6 +20,7 @@ _GSE = (
     "cd ~/ai4se/calcapp && git switch -c chore/gse-one main\n"
     "curl -fsSL https://raw.githubusercontent.com/nicolasguelfi/gensem/v0.93.5/install.sh \\\n"
     "  | GSE_PLATFORM=opencode GSE_VERSION=v0.93.5 sh\n"
+    "cp ~/ai4se/ai4se-kit/syllabus/tracking-sheet.md docs/tracking.md   # your tracking sheet, days 3-4\n"
     "git add . && git commit -m \"chore: install GSE-One v0.93.5\"\n"
     "git switch main && git merge --no-ff --no-edit chore/gse-one"
 )
@@ -34,6 +35,8 @@ _NOTES = [
      "Creates the branch chore/gse-one from main and switches to it: the install is a change like any other."),
     ("Command — curl … install.sh | GSE_PLATFORM=opencode GSE_VERSION=v0.93.5 sh",
      "Downloads the GSE-One installer of version v0.93.5 and runs it for opencode, in the current folder."),
+    ("Command — cp … tracking-sheet.md docs/tracking.md",
+     "Copies the course tracking sheet into your project as docs/tracking.md (cp source destination). You fill it in at each Gate and exercise of days 3-4; it goes into the install commit, and the trainer reads it on GitHub."),
     ("Command — git add . && git commit",
      "Stages every new file of the install (.opencode/, .gse/, AGENTS.md changes) and commits them on the branch."),
     ("Command — git switch main && git merge --no-ff --no-edit chore/gse-one",
@@ -43,7 +46,7 @@ _NOTES = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(92):
+        with st_zoom(89):
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
                     st_write(bs.heading, "GSE-One in Your CalcApp", tag=t.div, toc_lvl="+1", label="Install GSE-One in CalcApp")
@@ -52,7 +55,7 @@ def build():
                                      position="left", width="50vw")
             st_write(bs.body, "First update the tutor (and run the fix: line if it prints one). Then the same install "
                      "as on day 1, in your project folder this time.", tag=t.div)
-            with st_zoom(202):  # readable in the room; longest line still on one line (NG, 2026-11-27)
+            with st_zoom(196):  # readable in the room; longest line still on one line (NG, 2026-11-27)
                 st_code(s.none, code=_GSE, language="bash", line_numbers=False)
             st_write(bs.body, "Done when ", (bs.cmd, "cat .gse/registry"), " prints ", (bs.cmd, ".opencode"), tag=t.div)
             st_write(bs.foot, "The new files are part of your project: committed on a branch, merged into main (main only receives merges).", tag=t.div)

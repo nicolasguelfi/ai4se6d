@@ -8,6 +8,8 @@ A sheet takes two slides, each in its own block:
     exercise_sheet("discover", part="steps")   # goal, time, steps
     exercise_sheet("discover", part="check")   # done when, mid-point, if stuck, debrief
 """
+import re
+
 from streamtex import *
 from streamtex.enums import Tags as t, ListTypes as lt
 
@@ -28,6 +30,8 @@ _TEXT_CELL = Style.create(
 
 def _parts(text):
     """Split a sheet string on backticks: `x` becomes monospace accent, the rest plain."""
+    # A Markdown link [label](file.md) is for the syllabus: the slide shows only its label.
+    text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
     out = []
     for i, chunk in enumerate(text.split("`")):
         if chunk:
