@@ -227,6 +227,7 @@ from . import bck_gensem_sheet_sprint_steps as bck_gensem_sheet_sprint_steps
 from . import bck_gensem_sheet_testing_check as bck_gensem_sheet_testing_check
 from . import bck_gensem_sheet_testing_steps as bck_gensem_sheet_testing_steps
 from . import bck_gensem_sota_takeaway as bck_gensem_sota_takeaway
+from . import bck_gensem_starter_update as bck_gensem_starter_update
 from . import bck_gensem_t2_agile_bridge as bck_gensem_t2_agile_bridge
 from . import bck_gensem_t2_cmd_backlog as bck_gensem_t2_cmd_backlog
 from . import bck_gensem_t2_cmd_go as bck_gensem_t2_cmd_go

@@ -11,6 +11,7 @@ BLOCKS_CONCEPTS = [
     blocks.bck_gensem_today_concepts,
     blocks.bck_gensem_recall_by_hand,
     blocks.bck_gensem_restart_v01,  # no v0.1 on main yet? restart from p3-start (NG, planche j34a, 2026-11-28)
+    blocks.bck_gensem_starter_update,  # merge the starter fix: Node 26, .worktrees (NG, QCM « Merge J3 », 2026-11-28)
     blocks.bck_gensem_push_calcapp,
     # 09:15 — CCSET09 Software engineering concepts, defining your GenSEM (theory 50 min)
     blocks.bck_gensem_concepts_section,

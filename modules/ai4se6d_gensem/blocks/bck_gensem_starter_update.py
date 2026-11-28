@@ -1,0 +1,77 @@
+"""Slide — Take the starter's last fix into your CalcApp (day 3 welcome, edition 2).
+
+calcapp-starter 98afd68 (ss2-ul-gse): the tests pass on Node 25+ (Node's own Web Storage turned off) and Vitest
+ignores the GSE-One worktrees (.worktrees/**), so the E15 coverage counts each test once. The fix reaches a
+learner's CalcApp only through a merge of origin/main, done before GSE-One is installed (NG, QCM « Merge J3 »,
+2026-11-28). Learners who restarted from p3-start on the previous slide already merged origin/main.
+"""
+# @guideline: minimalist-visual + maximize-viewport
+from streamtex import *
+from streamtex.enums import Tags as t
+from custom.styles import Styles as s
+from shared_widgets import st_ask_opencode, st_hover_tooltip
+
+
+class BlockStyles:
+    """Starter update styles."""
+    heading = s.project.titles.heading
+    body = Style.create(s.project.titles.body + s.center_txt, "starter_update_body")
+    cmd = Style.create(s.text.fonts.font_monospace + s.project.colors.accent, "starter_update_cmd")
+    foot = Style.create(s.project.titles.caption + s.italic + s.center_txt, "starter_update_foot")
+bs = BlockStyles
+
+_CMD = (
+    "cd ~/ai4se/calcapp && git switch main\n"
+    "git fetch origin\n"
+    "git merge --no-edit origin/main ||       # conflict on README.md? the next line keeps yours\n"
+    "  { git checkout --ours README.md && git add README.md && git commit --no-edit; }\n"
+    "npm ci && npm run test:run"
+)
+
+_ASK = ("Merge origin/main into main; if README.md conflicts, keep my version. Then run npm ci and npm run test:run "
+        "and show me the result.")
+
+_NOTES = [
+    ("Trainer action",
+     "Learners do it — on their machine, at 09:05, before the push of the next slide. Everyone except those who "
+     "just restarted from p3-start (their restart already merged origin/main). Wait until all tests are green."),
+    ("Why now",
+     "The starter was fixed after day 2: the tests failed on Node 26 (Node's own localStorage), and Vitest also "
+     "counted the copies of the tests that GSE-One keeps in .worktrees/, so the coverage of E15 was wrong. The "
+     "merge brings the fix (vite.config.ts) before GSE-One is installed at 13:30."),
+    ("Watch for",
+     "« not something we can merge » → the remote origin is missing: git remote -v must list the course starter "
+     "as origin. A conflict on a file other than README.md → raise your hand. « Already up to date » → nothing to "
+     "do, go on."),
+    ("Command — cd ~/ai4se/calcapp && git switch main",
+     "Goes into the project and onto main, where the merge must land (GSE-One starts from main)."),
+    ("Command — git fetch origin",
+     "Downloads the new commits of the course starter (the remote origin) without changing your files."),
+    ("Command — git merge --no-edit origin/main || { … }",
+     "Merges the starter into your main with the default message (--no-edit). If git stops on a conflict (README.md: "
+     "you wrote your own on day 2), the part after || runs: keep your README (--ours = the branch you are on), "
+     "stage it, and end the merge with git commit --no-edit."),
+    ("Command — npm ci && npm run test:run",
+     "Installs the libraries exactly at the versions of package-lock.json (ci = clean install), then runs the "
+     "tests once (test:run, not the watch mode of npm test). Every test must pass."),
+]
+
+
+def build():
+    with st_block(s.project.containers.page_fill_top):
+        with st_zoom(97):
+            with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
+                with h.cell():
+                    st_write(bs.heading, "Take the Starter's Last Fix", tag=t.div, toc_lvl="+1",
+                             label="Merge the starter fix")
+                with h.cell():
+                    st_hover_tooltip(title="Trainer notes — Take the Starter's Last Fix", entries=_NOTES,
+                                     position="left", width="50vw")
+            st_write(bs.body, "The course starter was fixed after day 2: tests on Node 26, and a coverage that counts "
+                     "each test once. Merge it into your main:", tag=t.div)
+            with st_zoom(150):
+                st_code(s.none, code=_CMD, language="bash", line_numbers=False)
+            st_ask_opencode(_ASK, zoom=87)
+            st_write(bs.body, "Done when every test passes. Restarted from ", (bs.cmd, "p3-start"),
+                     "? Nothing to do: your restart already merged it.", tag=t.div)
+            st_write(bs.foot, "Then push everything to your own repository (next slide).", tag=t.div)

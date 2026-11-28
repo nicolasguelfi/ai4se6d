@@ -72,15 +72,16 @@ SHEETS = {
         "cycle": "CCSET12 · Exercise E14 (P6)",
         "time": "09:25 · 80 min + 11:00 · 30 min",
         "title": "Test Strategy, Production, Review",
-        "goal": "The next feature, tested according to your strategy, then reviewed.",
+        "goal": "The tasks of your sprint, tested according to your strategy, then reviewed.",
         "steps": [
             "On paper, 5 lines: your test strategy for the next requirement — which levels, which edge cases.",
             "`/gse-tests`: compare with your strategy; accept or refuse at least one point.",
-            "`/gse-produce`: read the failing acceptance test it shows you before the code (commit `gse(…/test)`) — is it your requirement? Then: how many tests pass?",
+            "`/gse-produce` for each task of the sprint (2 or 3): read the failing acceptance test it shows you before the code "
+            "(commit `gse(…/test)`) — is it your requirement? Then: how many tests pass?",
             "Part 2 (11:00): `/gse-review`; read the 3 most severe findings in `review.md`.",
             "Do you agree with the triage? Refuse at least one finding, with a written reason.",
         ],
-        "done_when": "The feature is produced, its tests are green, `review.md` exists, and your triage is noted "
+        "done_when": "Every task of the sprint is produced, the tests are green, `review.md` exists, and your triage is noted "
                      "with at least one reasoned refusal.",
         "midpoint": "10:05 — your test strategy is validated.",
         "if_stuck": "Your tutor window → restart from the tag `p6-start` → raise your hand.",
@@ -381,7 +382,8 @@ NOTES = {
             ("Trainer action", "Learners do it — on their machine, 80 min, then 30 min after the break. Step 1 on "
              "paper first: check a few strategies before anyone types /gse-tests. Mid-point 10:05."),
             ("Watch for", "Step 3: the failing acceptance test is committed (gse(…/test)) before the code. Ask: is it "
-             "your requirement? Red tests left for later block the delivery."),
+             "your requirement? Red tests left for later block the delivery. Every task of the sprint must be produced: "
+             "/gse-deliver (E16) refuses while one is not."),
             ("Behind?", "Restart from p6-start (requirements, design and preview validated, quality kit in)."),
         ],
         "check": [
