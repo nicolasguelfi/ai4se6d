@@ -37,7 +37,7 @@ def build():
     with st_block(_pf):
         with st_grid(cols="95% 5%", gap="0px", cell_styles=s.project.containers.grid_cell_centered) as h:
             with h.cell():
-                with st_zoom(90):
+                with st_zoom(97):
                     st_write(bs.heading, "/gse:tests \u2014 How Do We Verify?", tag=t.div, toc_lvl="+1")
             with h.cell():
                 st_hover_tooltip(
@@ -55,7 +55,7 @@ def build():
                     position="left", width="50vw",
                 )
 
-        with st_zoom(85):
+        with st_zoom(91):
             with st_grid(cols="18% 15% 40% 27%", gap="8px", cell_styles=_hdr_cell) as g:
                 with g.cell():
                     st_write(bs.table_hdr, "Type")

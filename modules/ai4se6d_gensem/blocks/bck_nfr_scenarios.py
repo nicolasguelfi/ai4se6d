@@ -27,7 +27,7 @@ ROWS = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(65):
+        with st_zoom(118):
             st_write(bs.heading, "A Quality Scenario", tag=t.div, toc_lvl="+1", label="Quality attribute scenario")
             for name, value in ROWS:
                 with st_grid(cols="22% 74%", gap="6px", cell_styles=s.project.containers.table_normal_cell) as g:

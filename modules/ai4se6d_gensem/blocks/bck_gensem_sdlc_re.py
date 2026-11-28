@@ -22,7 +22,7 @@ bs = BlockStyles
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(90):
+        with st_zoom(122):
             st_write(bs.heading, "Requirements Engineering Transformed", tag=t.div, toc_lvl="1")
         st_space("v", "2vh")
 

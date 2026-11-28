@@ -19,7 +19,7 @@ bs = BlockStyles
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(72):
+        with st_zoom(124):
             st_write(bs.heading, "Two Different Questions", tag=t.div, toc_lvl="+1", label="Verification versus validation")
             with st_grid(cols="repeat(auto-fit, minmax(420px, 1fr))", gap="24px",
                          cell_styles=s.project.containers.table_normal_cell) as g:

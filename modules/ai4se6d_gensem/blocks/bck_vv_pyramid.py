@@ -24,7 +24,7 @@ LEVELS = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(70):
+        with st_zoom(115):
             st_write(bs.heading, "The Test Pyramid", tag=t.div, toc_lvl="+1", label="Test pyramid")
             for width, name, note in LEVELS:
                 with st_grid(cols=f"{(100 - int(width[:-1])) // 2}% {width} 1fr", gap="0px") as g:

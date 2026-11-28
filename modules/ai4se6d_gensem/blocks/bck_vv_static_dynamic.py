@@ -16,7 +16,7 @@ bs = BlockStyles
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(70):
+        with st_zoom(122):
             st_write(bs.heading, "Without and With Running the Code", tag=t.div, toc_lvl="+1",
                      label="Static and dynamic verification")
             with st_grid(cols="repeat(auto-fit, minmax(420px, 1fr))", gap="32px") as g:

@@ -29,7 +29,7 @@ CHARACTERISTICS = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(62):
+        with st_zoom(114):
             st_write(bs.heading, "A Checklist of Qualities", tag=t.div, toc_lvl="+1", label="ISO/IEC 25010 quality model")
             with st_grid(cols="repeat(auto-fit, minmax(330px, 1fr))", gap="12px",
                          cell_styles=s.project.containers.table_normal_cell) as g:

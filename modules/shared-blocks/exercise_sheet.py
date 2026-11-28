@@ -12,7 +12,7 @@ from streamtex import *
 from streamtex.enums import Tags as t, ListTypes as lt
 
 from shared_styles import Styles as s
-from exercise_sheets import SHEETS
+from exercise_sheets import NOTES, SHEETS
 
 _CYCLE = Style.create(s.project.titles.caption + s.center_txt, "sheet_cycle")
 _HEADING = s.project.titles.heading
@@ -57,7 +57,18 @@ def exercise_sheet(key, part="steps", zoom=58):
     with st_block(s.project.containers.page_fill_top):
         with st_zoom(zoom):
             st_write(_CYCLE, f"{sh['cycle']} · {sh['time']}", tag=t.div)
-            st_write(_HEADING, title, tag=t.div, toc_lvl="+1", label=label)
+            notes = NOTES.get(key, {}).get(part)
+            if notes:
+                # « i » on the title line, Trainer action first (same recipe as days 1-2; NG, planche j34a)
+                from shared_widgets import st_hover_tooltip
+                with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
+                    with h.cell():
+                        st_write(_HEADING, title, tag=t.div, toc_lvl="+1", label=label)
+                    with h.cell():
+                        st_hover_tooltip(title=f"Trainer notes — {title}", entries=notes,
+                                         position="left", width="50vw")
+            else:
+                st_write(_HEADING, title, tag=t.div, toc_lvl="+1", label=label)
             if part == "steps":
                 _row("Goal", sh["goal"])
                 _row("Steps", sh["steps"])

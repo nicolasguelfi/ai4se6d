@@ -21,7 +21,7 @@ INVEST = [("I", "Independent"), ("N", "Negotiable"), ("V", "Valuable"),
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(75):
+        with st_zoom(137):
             st_write(bs.heading, "User Stories", tag=t.div, toc_lvl="+1", label="User stories and INVEST")
             with st_block(s.project.containers.callout):
                 st_write(bs.story, "As a person on a budget, I want to see my monthly total by category, "

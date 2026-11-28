@@ -26,7 +26,7 @@ ROWS = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(70):
+        with st_zoom(113):
             st_write(bs.heading, "Which Cases to Test?", tag=t.div, toc_lvl="+1", label="Test case design")
             st_write(bs.body, "Requirement: \"the amount of an expense is a positive number\".", tag=t.div)
             with st_grid(cols="32% 30% 34%", gap="6px", cell_styles=s.project.containers.table_header_cell) as g:

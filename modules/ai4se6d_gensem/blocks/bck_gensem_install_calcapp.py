@@ -43,7 +43,7 @@ _NOTES = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(75):
+        with st_zoom(92):
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
                     st_write(bs.heading, "GSE-One in Your CalcApp", tag=t.div, toc_lvl="+1", label="Install GSE-One in CalcApp")
@@ -52,7 +52,7 @@ def build():
                                      position="left", width="50vw")
             st_write(bs.body, "First update the tutor (and run the fix: line if it prints one). Then the same install "
                      "as on day 1, in your project folder this time.", tag=t.div)
-            with st_zoom(165):  # readable in the room; longest line still on one line (NG, 2026-11-27)
+            with st_zoom(202):  # readable in the room; longest line still on one line (NG, 2026-11-27)
                 st_code(s.none, code=_GSE, language="bash", line_numbers=False)
             st_write(bs.body, "Done when ", (bs.cmd, "cat .gse/registry"), " prints ", (bs.cmd, ".opencode"), tag=t.div)
             st_write(bs.foot, "The new files are part of your project: committed on a branch, merged into main (main only receives merges).", tag=t.div)

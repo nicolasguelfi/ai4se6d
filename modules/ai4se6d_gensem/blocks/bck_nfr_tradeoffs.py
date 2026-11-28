@@ -23,7 +23,7 @@ ROWS = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(70):
+        with st_zoom(117):
             st_write(bs.heading, "Qualities Conflict", tag=t.div, toc_lvl="+1", label="Quality trade-offs")
             with st_grid(cols="36% 60%", gap="6px", cell_styles=s.project.containers.table_header_cell) as g:
                 with g.cell(): st_write(bs.hdr, "Tension")

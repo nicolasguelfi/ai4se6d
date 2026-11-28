@@ -25,7 +25,7 @@ ROWS = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(68):
+        with st_zoom(118):
             st_write(bs.heading, "Delivered Is Not Finished", tag=t.div, toc_lvl="+1", label="Kinds of maintenance")
             for name, what in ROWS:
                 with st_grid(cols="24% 72%", gap="6px", cell_styles=s.project.containers.table_normal_cell) as g:

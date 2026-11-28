@@ -26,7 +26,7 @@ ROWS = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(64):
+        with st_zoom(112):
             st_write(bs.heading, "Small Enough to Finish", tag=t.div, toc_lvl="+1", label="Framing the scope")
             for name, what in ROWS:
                 with st_grid(cols="26% 70%", gap="6px", cell_styles=s.project.containers.table_normal_cell) as g:

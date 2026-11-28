@@ -18,6 +18,7 @@ _NOTES = [
 
 def build():
     gse_solution(
+        zoom=99,  # tuned by measure: bottom <= 1000 px at 1920x1080
         cycle="CCSET13 · Measuring quality",
         label="GSE-One solution — health",
         problem="The agent says \"done\"; nothing says how healthy the project is.",

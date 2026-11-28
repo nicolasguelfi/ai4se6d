@@ -38,7 +38,7 @@ ROWS = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(62):
+        with st_zoom(79):
             st_write(bs.heading, "When the Coach Says “Discuss Once”", tag=t.div, toc_lvl="+1",
                      label="Real case — the coach and the Gates")
             st_write(bs.caption, "Real case — our rehearsal of this afternoon. The coach is a GSE-One sub-agent "

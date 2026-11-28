@@ -23,7 +23,7 @@ _NOTES = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(70):
+        with st_zoom(126):
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
                     st_write(bs.heading, "Hands-Up Quiz", tag=t.div, toc_lvl="1", label="Day 3 quiz")

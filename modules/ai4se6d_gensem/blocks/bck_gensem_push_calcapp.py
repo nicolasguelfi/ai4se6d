@@ -40,7 +40,7 @@ _NOTES = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(75):
+        with st_zoom(105):
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
                     st_write(bs.heading, "Your CalcApp on GitHub", tag=t.div, toc_lvl="+1", label="Push CalcApp to GitHub")
@@ -48,7 +48,7 @@ def build():
                     st_hover_tooltip(title="Trainer notes — Your CalcApp on GitHub", entries=_NOTES,
                                      position="left", width="50vw")
             st_write(bs.body, "Your work goes to your own repository, pushed before each break and every evening.", tag=t.div)
-            with st_zoom(140):
+            with st_zoom(196):
                 st_code(s.none, code=_CMD, language="bash", line_numbers=False)
             st_write(bs.body, "Send the repository address to the trainer by a Teams direct message to the trainer or an e-mail to "
                      "nicolas.guelfi@ros.lu (with your GitHub account name).", tag=t.div)

@@ -35,7 +35,7 @@ def build():
                     position="left", width="50vw",
                 )
 
-        with st_zoom(120):
+        with st_zoom(108):  # tuned by measure (bottom <= 1000 px)
             st_space("v", 2)
             with st_list(l_style=bs.body, li_style=bs.body, list_type=lt.ordered) as l:
                 with l.item():

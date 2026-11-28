@@ -27,7 +27,7 @@ ROWS = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(62):
+        with st_zoom(99):
             st_write(bs.heading, "Elicitation Techniques", tag=t.div, toc_lvl="+1", label="Elicitation techniques")
             with st_grid(cols="20% 38% 38%", gap="6px", cell_styles=s.project.containers.table_header_cell) as g:
                 with g.cell(): st_write(bs.hdr, "Technique")

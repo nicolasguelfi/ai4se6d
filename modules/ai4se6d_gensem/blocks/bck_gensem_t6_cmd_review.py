@@ -54,7 +54,7 @@ def build():
                 )
 
         with st_zoom(85):
-            with st_grid(cols="repeat(auto-fit, minmax(200px, 1fr))", gap="12px") as g:
+            with st_grid(cols="repeat(4, 1fr)", gap="12px") as g:  # 4 + 3 cards: seven in one row wrapped every word (2026-11-28)
                 for i, (icon, agent, focus) in enumerate(_AGENTS):
                     cell_style = _cell_act if agent == "devil-advocate" else (_cell_acc if i % 2 == 0 else _cell)
                     with g.cell():

@@ -25,7 +25,7 @@ _NOTES = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(64):
+        with st_zoom(114):
             # title and « i » on the same line, Trainer action first (NG, planche j34a, 2026-11-28)
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():

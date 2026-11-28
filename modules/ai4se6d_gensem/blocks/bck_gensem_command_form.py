@@ -26,7 +26,7 @@ _NOTES = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(72):
+        with st_zoom(122):
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
                     st_write(bs.heading, "One Command Form", tag=t.div, toc_lvl="+1", label="Command form in opencode")

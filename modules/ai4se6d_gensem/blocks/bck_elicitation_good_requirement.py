@@ -26,7 +26,7 @@ ROWS = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(65):
+        with st_zoom(103):
             st_write(bs.heading, "A Good Requirement", tag=t.div, toc_lvl="+1", label="Characteristics of a good requirement")
             with st_grid(cols="22% 36% 38%", gap="6px", cell_styles=s.project.containers.table_header_cell) as g:
                 with g.cell(): st_write(bs.hdr, "Characteristic")

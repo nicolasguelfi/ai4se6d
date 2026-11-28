@@ -20,7 +20,7 @@ STEPS = ["push", "install", "lint", "tests + coverage", "build", "green / red"]
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(68):
+        with st_zoom(135):
             st_write(bs.heading, "Continuous Integration", tag=t.div, toc_lvl="+1", label="Continuous integration")
             with st_grid(cols="repeat(auto-fit, minmax(170px, 1fr))", gap="10px",
                          cell_styles=s.project.containers.table_normal_cell) as g:

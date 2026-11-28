@@ -35,7 +35,7 @@ def build():
     st_marker("GSE-One — Generative SE Methods")
     with st_block(s.project.containers.page_fill_center):
         with st_block(s.center_txt):
-            with st_zoom(90):
+            with st_zoom(90):  # whole slide in one zoom (NG 2026-11-28); tuned by measure (bottom <= 1000 px)
                 with st_grid(
                     cols="95% 5%",
                     gap="0px",
@@ -53,15 +53,15 @@ def build():
                             ],
                             scale="2vw", width="70vw", position="left",
                         )
-            st_image(
-                s.none,
-                width="80%",
-                editable=IS_EDITABLE,
-                name="hero_gensem_title",
-                prompt=HERO_PROMPT,
-                provider="openai",
-                ai_size="1536x1024",
-            )
-            st_space("v", "2vh")
-            st_write(bs.subtitle, "GSE-One \u2014 From VibeCoding to Disciplined Generative Engineering", tag=t.div)
-            st_write(bs.info, "AI for Software Engineering \u2014 4 Sessions \u00d7 3h", tag=t.div)
+                st_image(
+                    s.none,
+                    width="80%",
+                    editable=IS_EDITABLE,
+                    name="hero_gensem_title",
+                    prompt=HERO_PROMPT,
+                    provider="openai",
+                    ai_size="1536x1024",
+                )
+                st_space("v", "2vh")
+                st_write(bs.subtitle, "GSE-One \u2014 From VibeCoding to Disciplined Generative Engineering", tag=t.div)
+                st_write(bs.info, "AI for Software Engineering \u2014 4 Sessions \u00d7 3h", tag=t.div)

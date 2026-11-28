@@ -18,6 +18,7 @@ _NOTES = [
 
 def build():
     gse_solution(
+        zoom=84,  # tuned by measure: bottom <= 1000 px at 1920x1080
         cycle="CCSET15 · Framing a project",
         label="GSE-One solution — sizing the method",
         problem="A full method on a one-day project costs more than it gives; no method lets the scope explode.",

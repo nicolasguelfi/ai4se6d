@@ -17,7 +17,7 @@ bs = BlockStyles
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(70):
+        with st_zoom(119):
             st_write(bs.heading, "Coverage Is Not Quality", tag=t.div, toc_lvl="+1", label="Limits of coverage")
             with st_block(s.project.containers.callout):
                 st_write(bs.callout, "Coverage counts the lines a test executed — not what it checked.", tag=t.div)

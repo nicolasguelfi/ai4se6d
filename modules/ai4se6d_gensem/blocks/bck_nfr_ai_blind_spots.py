@@ -18,7 +18,7 @@ bs = BlockStyles
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(68):
+        with st_zoom(106):
             st_write(bs.heading, "What the Agent Forgets", tag=t.div, toc_lvl="+1", label="AI blind spots on qualities")
             st_write(bs.stat, "45%", tag=t.div)
             st_write(bs.caption, "of AI-generated code samples failed security tests.", tag=t.div)

@@ -17,7 +17,7 @@ bs = BlockStyles
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(70):
+        with st_zoom(121):
             st_write(bs.heading, "Who Says What Is Correct?", tag=t.div, toc_lvl="+1", label="The oracle problem")
             with st_block(s.project.containers.callout):
                 st_write(bs.callout, "A test needs an oracle: the expected result. "

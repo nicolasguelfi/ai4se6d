@@ -320,3 +320,117 @@ SHEETS = {
         "debrief": "The trainer collects the table lists: they feed the next edition, like your issues labelled `ai4se-ed2`.",
     },
 }
+
+
+# ── Trainer notes (the « i » on the title line of each sheet slide) ─────────
+# Slides only: scripts/sheets_markdown.py does not read them, so the syllabus does not change.
+# First entry = « Trainer action » (ticket docs/maintenance/ticket-trainer-action-days3-6.md;
+# NG, planche j34a « action=j34 », 2026-11-28). A sheet without notes keeps its plain title.
+NOTES = {
+    "discover": {
+        "steps": [
+            ("Trainer action", "Learners do it — on their machine, 50 min. The install commands are on the previous "
+             "slide: everyone runs them first. Walk around; at 14:00 check that the profile questions are done."),
+            ("Watch for", "/gse-go not recognised = opencode was started before the install, or in another folder: "
+             "quit, cd ~/ai4se/calcapp, restart opencode."),
+            ("Step 5 — the guardrail", "The agent refuses by itself at a Gate and offers safe paths (a branch…). "
+             "The hook blocks the commit only if the agent tries anyway: do not expect a visible error."),
+            ("Tracking sheet", "Each learner writes the mode Gate (3 questions) and the guardrail Gate."),
+        ],
+        "check": [
+            ("Trainer action", "Read and comment — at 14:20, read « Done when » aloud, then the 10-minute debrief "
+             "question. Learners still on the profile: restart from p3-start after the session."),
+            ("Debrief — expected answers", "A Gate (mode, guardrail), a guardrail (protect main), the memory in files "
+             "(.gse/profile.yaml, status.yaml)."),
+        ],
+    },
+    "plan": {
+        "steps": [
+            ("Trainer action", "Learners do it — on their machine, 35 min, after a 5-minute recall of day 2's plan. "
+             "Insist on step 3: at least one change of their own at the plan Gate."),
+            ("Watch for", "Learners who accept the plan as proposed: ask them which task they would split or remove, "
+             "and why. The coach speaks after 3 accepted recommendations in a row (next slide)."),
+        ],
+        "check": [
+            ("Trainer action", "Read and comment — at 15:10, 5-minute debrief: one plan from GSE-One against one "
+             "docs/plan.md written by hand on day 2."),
+            ("Debrief — expected answers", "GSE-One sizes tasks in complexity points and orders them; the hand-written "
+             "plan often has tasks GSE-One merged or skipped. Count the Gates accepted as proposed."),
+        ],
+    },
+    "requirements": {
+        "steps": [
+            ("Trainer action", "Learners do it — on their machine, 65 min. At 16:00 the requirements must be "
+             "validated; then design and preview."),
+            ("Watch for", "Vague words (fast, easy) → ask the agent for a scale, a meter and a goal (CCSET11). "
+             "No non-functional requirement → the learner adds one: the agent rarely insists."),
+            ("Behind at 16:00?", "Restart from p5-start (plan validated) so that design and preview are still done."),
+        ],
+        "check": [
+            ("Trainer action", "Read and comment — at 16:35, 10-minute debrief, then the day close (push, "
+             "/gse-pause, quiz)."),
+            ("Debrief — expected answers", "Elicitation: mostly interview and scenarios; the missing quality is "
+             "usually performance, persistence or accessibility."),
+        ],
+    },
+    "testing": {
+        "steps": [
+            ("Trainer action", "Learners do it — on their machine, 80 min, then 30 min after the break. Step 1 on "
+             "paper first: check a few strategies before anyone types /gse-tests. Mid-point 10:05."),
+            ("Watch for", "Step 3: the failing acceptance test is committed (gse(…/test)) before the code. Ask: is it "
+             "your requirement? Red tests left for later block the delivery."),
+            ("Behind?", "Restart from p6-start (requirements, design and preview validated, quality kit in)."),
+        ],
+        "check": [
+            ("Trainer action", "Read and comment — at 11:30, 15-minute debrief of the review triage: two learners read "
+             "one refused finding and its reason."),
+            ("Debrief — expected answers", "The review finds what day 2's review by hand missed (edge cases, "
+             "security, types); some findings are false: refusing with a reason is part of the job."),
+        ],
+    },
+    "quality": {
+        "steps": [
+            ("Trainer action", "Learners do it — on their machine and on GitHub, 12 min. Open one learner's Actions "
+             "tab on the projector if a CI run is red."),
+            ("Watch for", "No CI run = nothing pushed to their own repository: git push mine --all."),
+        ],
+        "check": [
+            ("Trainer action", "Read and comment — 5-minute debrief: coverage counts executed lines, not checks; "
+             "green tests are not a green build (real case of the previous slides)."),
+        ],
+    },
+    "delivery": {
+        "steps": [
+            ("Trainer action", "Learners do it — on their machine, 60 min. Mid-point 14:00: the delivery is done. "
+             "Step 2: the merge strategy is a Gate — ask for the reason, not only the choice."),
+            ("Watch for", "/gse-deliver stops on an open HIGH finding or an untested requirement until the learner "
+             "decides: that is expected, not a bug."),
+            ("Behind?", "Restart from p7-start (sprint produced and reviewed)."),
+        ],
+        "check": [
+            ("Trainer action", "Read and comment — at 14:30, 15-minute debrief: one lesson kept by the agent against "
+             "one written by the learner; health this morning against now."),
+        ],
+    },
+    "project_card": {
+        "steps": [
+            ("Trainer action", "Learners do it — on paper or in docs/project.md, 25 min. Walk around and push for "
+             "one user, one problem, 2-4 requirements."),
+        ],
+        "check": [
+            ("Trainer action", "Read and comment — you read each card in one minute and say « green » or « reduce »."),
+        ],
+    },
+    "project_start": {
+        "steps": [
+            ("Trainer action", "Learners do it — on their machine, 45 min. Collect every repository address (Teams "
+             "direct message or e-mail); check private repositories invite nicolasguelfi."),
+            ("Watch for", ".gse/ listed in .gitignore (it must be committed); a folder outside ~/ai4se without "
+             "tutor add; a card still « reduce »."),
+        ],
+        "check": [
+            ("Trainer action", "Read and comment — end of day: everyone pushes both repositories, then the hands-up "
+             "quiz."),
+        ],
+    },
+}

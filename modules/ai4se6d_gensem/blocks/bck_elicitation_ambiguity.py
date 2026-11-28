@@ -24,7 +24,7 @@ ROWS = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(72):
+        with st_zoom(123):
             st_write(bs.heading, "Ambiguity Hides Decisions", tag=t.div, toc_lvl="+1", label="Ambiguity")
             with st_grid(cols="26% 70%", gap="6px", cell_styles=s.project.containers.table_header_cell) as g:
                 with g.cell(): st_write(bs.hdr, "The word")

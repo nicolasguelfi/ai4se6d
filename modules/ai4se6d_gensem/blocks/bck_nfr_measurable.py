@@ -25,7 +25,7 @@ ROWS = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(68):
+        with st_zoom(126):
             st_write(bs.heading, "Make It Measurable", tag=t.div, toc_lvl="+1", label="Measurable NFR")
             st_write(bs.bad, "✗ \"The summary is fast.\"", tag=t.div)
             for name, value in ROWS:

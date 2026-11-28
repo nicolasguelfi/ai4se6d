@@ -18,6 +18,7 @@ _NOTES = [
 
 def build():
     gse_solution(
+        zoom=84,  # tuned by measure: bottom <= 1000 px at 1920x1080
         cycle="CCSET14 · Delivery, maintenance, capitalisation",
         label="GSE-One solution — delivery and learning",
         problem="Delivery is rushed, nobody knows what was shipped, and the lessons vanish with the session.",

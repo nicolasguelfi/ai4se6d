@@ -17,7 +17,7 @@ bs = BlockStyles
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(75):
+        with st_zoom(119):
             st_write(bs.heading, "At Every Gate: 3 Questions", tag=t.div, toc_lvl="+1", label="The Gate grid")
             with st_block(s.project.containers.callout):
                 with st_list(l_style=bs.question, li_style=bs.question, list_type=lt.ordered) as l:

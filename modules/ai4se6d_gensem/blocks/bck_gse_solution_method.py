@@ -17,6 +17,7 @@ _NOTES = [
 
 def build():
     gse_solution(
+        zoom=84,  # tuned by measure: bottom <= 1000 px at 1920x1080
         cycle="CCSET09 · Software engineering concepts, defining your GenSEM",
         label="GSE-One solution — the method",
         problem="Without an explicit method, every session reinvents the lifecycle, "

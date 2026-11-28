@@ -18,7 +18,7 @@ bs = BlockStyles
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(80):
+        with st_zoom(92):
             st_write(bs.heading, "The Problem: Building the Wrong Thing", tag=t.div, toc_lvl="+1",
                      label="Why requirements matter")
             st_write(bs.stat, "×100", tag=t.div)

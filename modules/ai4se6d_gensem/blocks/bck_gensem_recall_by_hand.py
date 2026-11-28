@@ -16,7 +16,7 @@ bs = BlockStyles
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(70):
+        with st_zoom(104):
             st_write(bs.heading, "Days 1-2, by Hand", tag=t.div, toc_lvl="+1", label="Recall of days 1-2")
             with st_grid(cols="repeat(auto-fit, minmax(420px, 1fr))", gap="32px") as g:
                 with g.cell():

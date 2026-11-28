@@ -17,7 +17,7 @@ bs = BlockStyles
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(70):
+        with st_zoom(121):
             st_write(bs.heading, "Learn Before the Next Cycle", tag=t.div, toc_lvl="+1", label="Retrospective")
             with st_block(s.project.containers.callout):
                 with st_list(l_style=bs.question, li_style=bs.question, list_type=lt.ordered) as l:

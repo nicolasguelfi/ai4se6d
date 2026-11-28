@@ -26,7 +26,7 @@ ROWS = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(68):
+        with st_zoom(104):
             st_write(bs.heading, "Functional vs Non-Functional", tag=t.div, toc_lvl="+1", label="FR versus NFR")
             with st_grid(cols="20% 38% 38%", gap="6px", cell_styles=s.project.containers.table_header_cell) as g:
                 with g.cell(): st_write(bs.hdr, "")

@@ -23,7 +23,7 @@ ROWS = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(72):
+        with st_zoom(133):
             st_write(bs.heading, "Each Level Has Its Tests", tag=t.div, toc_lvl="+1", label="Test levels")
             with st_grid(cols="30% 32% 34%", gap="6px", cell_styles=s.project.containers.table_header_cell) as g:
                 with g.cell(): st_write(bs.hdr, "What you wrote")

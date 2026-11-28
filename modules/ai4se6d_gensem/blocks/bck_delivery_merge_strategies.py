@@ -23,7 +23,7 @@ ROWS = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(68):
+        with st_zoom(117):
             st_write(bs.heading, "Bringing Work to Main", tag=t.div, toc_lvl="+1", label="Merge strategies")
             with st_grid(cols="22% 40% 34%", gap="6px", cell_styles=s.project.containers.table_header_cell) as g:
                 with g.cell(): st_write(bs.hdr, "Strategy")

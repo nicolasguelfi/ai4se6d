@@ -18,7 +18,7 @@ bs = BlockStyles
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(68):
+        with st_zoom(129):
             st_write(bs.heading, "Eliciting with an AI", tag=t.div, toc_lvl="+1", label="Elicitation with an AI")
             with st_grid(cols="repeat(auto-fit, minmax(420px, 1fr))", gap="32px") as g:
                 with g.cell():

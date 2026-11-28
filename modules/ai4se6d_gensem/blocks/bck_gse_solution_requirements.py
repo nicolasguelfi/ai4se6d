@@ -17,6 +17,7 @@ _NOTES = [
 
 def build():
     gse_solution(
+        zoom=90,  # tuned by measure: bottom <= 1000 px at 1920x1080
         cycle="CCSET10 · Requirements elicitation",
         label="GSE-One solution — requirements",
         problem="Requirements left implicit are decided by the agent, and nobody can check them later.",

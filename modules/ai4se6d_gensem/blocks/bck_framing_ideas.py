@@ -25,7 +25,7 @@ ROWS = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(66):
+        with st_zoom(116):
             st_write(bs.heading, "Need Inspiration?", tag=t.div, toc_lvl="+1", label="Project ideas")
             with st_grid(cols="30% 66%", gap="6px", cell_styles=s.project.containers.table_header_cell) as g:
                 with g.cell(): st_write(bs.hdr, "Idea")

@@ -9,4 +9,4 @@ bs = BlockStyles
 
 
 def build():
-    exercise_sheet("project_start", part="check")
+    exercise_sheet("project_start", part="check", zoom=110)  # zoom tuned by measure: bottom <= 1000 px at 1920x1080

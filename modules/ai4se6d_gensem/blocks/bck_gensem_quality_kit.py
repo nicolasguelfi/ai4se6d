@@ -43,7 +43,7 @@ _NOTES = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(72):
+        with st_zoom(108):
             # title and « i » on the same line, Trainer action first (NG, planche j34a, 2026-11-28)
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
@@ -52,6 +52,6 @@ def build():
                     st_hover_tooltip(title='Trainer notes — First: the Quality Kit', entries=_NOTES,
                                      position="left", width="50vw")
             st_write(bs.body, "From now on, every push runs lint, tests with coverage and the build on GitHub.", tag=t.div)
-            with st_zoom(130):
+            with st_zoom(195):
                 st_code(s.none, code=_KIT, language="bash", line_numbers=False)
             st_write(bs.foot, "You read the results at 11:45 (exercise E15).", tag=t.div)
