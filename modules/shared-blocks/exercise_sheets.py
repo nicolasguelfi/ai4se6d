@@ -111,12 +111,15 @@ SHEETS = {
         "goal": "Close the sprint loop, and know how to pick your work up again.",
         "steps": [
             "`/gse-fix` on 2 findings, regression test first.",
+            "Every finding still open needs a decision: fix it, refuse it, or accept it as a known limit (GSE-One "
+            "records each decision). `/gse-deliver` refuses a task that still has open findings with no decision.",
             "`/gse-deliver`: choose the merge strategy at the Gate and justify it.",
             "`/gse-compound`: read the lessons captured, add your own.",
             "`/gse-health`: compare with this morning.",
             "Continuity: note an idea with `/gse-backlog`; `/gse-pause`, close opencode, reopen it, `/gse-resume`.",
         ],
-        "done_when": "The feature is on `main`; your lesson is in the capitalisation file; `/gse-resume` tells you where you were.",
+        "done_when": "`/gse-deliver` has tagged v0.2; your lesson is in the capitalisation file; `/gse-resume` tells you "
+                     "where you were.",
         "midpoint": "14:00 — the delivery is done.",
         "if_stuck": "Your tutor window → restart from the tag `p7-start` → raise your hand.",
         "debrief": "What did the agent keep as a lesson, and what would you have written? Did the health improve since this morning?",
@@ -408,9 +411,13 @@ NOTES = {
         "steps": [
             ("Trainer action", "Learners do it — on their machine, 60 min. Mid-point 14:00: the delivery is done. "
              "Step 2: the merge strategy is a Gate — ask for the reason, not only the choice."),
-            ("Watch for", "/gse-deliver stops on an open HIGH finding or an untested requirement until the learner "
-             "decides: that is expected, not a bug."),
-            ("Behind?", "Restart from p7-start (sprint produced and reviewed)."),
+            ("Watch for", "/gse-deliver stops on any finding still open with no decision (Gate « Wait / Deliver partial / "
+             "Override / Discuss »): that is expected, not a bug. Answer Wait, then decide each finding (fix, refuse, "
+             "known limit). Deliver partial does not help here: the tasks are already merged into integration. "
+             "Rehearsal 2026-11-28: decisions 3 min, then the delivery 3 min, v0.2 tagged."),
+            ("Behind?", "Restart from p7-start (sprint produced and reviewed): recovery.md recipe — main on the tag, the "
+             "sprint branches from the p7-branch/* tags, your .gse/profile.yaml copied back, then /gse-go "
+             "(/gse-resume finds no checkpoint in a tag)."),
         ],
         "check": [
             ("Trainer action", "Read and comment — at 14:30, 15-minute debrief: one lesson kept by the agent against "
