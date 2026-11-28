@@ -42,9 +42,9 @@ class BlockStyles:
 bs = BlockStyles
 
 _RISKS = [
-    ("\u26a0\ufe0f", "Security", "12-65% vulnerability rate",
-     "Generated code inherits training-data weaknesses across all languages and models."),
-    ("\U0001f47b", "Hallucinations", "5.2-21.7% package hallucinations",
+    ("\u26a0\ufe0f", "Security", "45% failed security tests",
+     "45% of AI-generated code samples failed security tests; generated code inherits training-data weaknesses."),
+    ("\U0001f47b", "Hallucinations", "5.2% to 21.7% invented packages",
      "LLMs invent plausible but nonexistent dependencies — supply chain attack vectors."),
     ("\U0001f4c9", "Technical Debt", "Homogenization reduces diversity",
      "AI-generated code converges toward similar patterns, creating uniform fragile codebases."),
@@ -70,8 +70,8 @@ def build():
     st_slide_break(marker_label="Risks & Methodological Gap")
 
     _tt_entries = [
-        ("Security", "Studies show 12-65% of AI-generated code contains vulnerabilities (Basic et al., 2025). The rate varies by language and model."),
-        ("Hallucinations", "Spracklen et al. found 5.2-21.7% of AI-suggested packages don't exist \u2014 creating supply chain attack vectors."),
+        ("Security", "Veracode (2025): 45% of AI-generated code samples failed security tests. Rates vary widely with language, model and task: about 40% of Copilot programs (Pearce et al., 2022), at least 62% of LLM-written C programs (Tihanyi et al., 2024)."),
+        ("Hallucinations", "Spracklen et al. (2025): 5.2% (commercial models) to 21.7% (open-source models) of suggested packages don't exist \u2014 creating supply chain attack vectors."),
         ("Why it matters", "These risks don't disappear with better models. They require structured processes: review, testing, and verification at every step."),
         ("GSE-One link", "Principles P15 (Agent Fallibility) and P16 (Devil's Advocate) directly address these risks."),
     ]
@@ -108,7 +108,7 @@ def build():
                 st_space("v", "2vh")
                 st_write(
                     bs.source,
-                    cite("basic-codesecurity-slr2025"), " | ",
+                    cite("veracode-genai2025"), " | ",
                     cite("spracklen-packages2025"),
                 )
 
@@ -194,8 +194,8 @@ def build():
                     st_hover_tooltip(
                         title="The Gap Between Tools and Methods",
                         entries=[
-                            ("The situation", "AI coding tools are adopted at 84-85% rates. But a structured engineering discipline for AI-assisted development barely exists."),
-                            ("VibeCoding", "Fast prototyping, but 12-65% vulnerabilities, no requirements, no review \u2014 a house of cards."),
+                            ("The situation", "84-85% of developers use or plan to use AI tools (Stack Overflow 2025; JetBrains 2025). But a structured engineering discipline for AI-assisted development barely exists."),
+                            ("VibeCoding", "Fast prototyping, but 45% of generated samples fail security tests, no requirements, no review \u2014 a house of cards."),
                             ("VibeEngineering", "Reintroduces RE + TDD + CI/CD, but lacks lifecycle management, risk governance, and knowledge capitalization."),
                             ("The answer", "Methodologies are emerging (GSE-One, AgileGen, SE 3.0\u2026), but the discipline that unifies them is not \u2014 yet. This training contributes to building it."),
                         ],

@@ -14,7 +14,7 @@ bs = BlockStyles
 
 _PHASES = [
     ("Requirements Engineering", "GPT-dominated generation of user stories, acceptance criteria, and Gherkin specs", "67.3% GPT"),
-    ("Architecture & Design", "AI-assisted design decisions, pattern selection, and trade-off analysis", "Is the focus of 38% of GenAI studies"),
+    ("Architecture & Design", "AI-assisted design decisions, pattern selection, and trade-off analysis", "Decision support: focus of 38% of GenAI-for-architecture studies"),
     ("Code Generation", "Three paradigms: completion, chat-based, agentic autonomous coding", "3 paradigms"),
     ("Testing", "Automated test generation, mutation testing, property-based testing with LLMs", "102 studies"),
     ("Maintenance", "Bug localization, refactoring suggestions, documentation generation", "less mature"),

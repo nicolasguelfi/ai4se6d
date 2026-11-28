@@ -18,7 +18,7 @@ CHARACTERISTICS = [
     ("Functional suitability", "complete, correct"),
     ("Performance efficiency", "time, resources"),
     ("Compatibility", "coexists, exchanges"),
-    ("Interaction capability", "learnable, accessible"),
+    ("Interaction capability", "learnable, inclusive"),
     ("Reliability", "available, recovers"),
     ("Security", "confidential, accountable"),
     ("Maintainability", "modular, testable"),

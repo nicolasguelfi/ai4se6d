@@ -123,11 +123,12 @@
 }
 
 @article{basic-codesecurity-slr2025,
-    author  = {Basic, Nina and Giaretta, Alberto},
-    title   = {Code Security in the Age of {AI}: A Systematic Literature Review},
-    journal = {arXiv preprint},
+    author  = {Basic, Enna and Giaretta, Alberto},
+    title   = {From Vulnerabilities to Remediation: A Systematic Literature Review of {LLMs} in Code Security},
+    journal = {arXiv preprint arXiv:2412.15004},
     year    = {2025},
-    note    = {12-65\% vulnerability rates in AI-generated code},
+    url     = {https://arxiv.org/abs/2412.15004},
+    note    = {v1 (19/12/2024) titled « Large Language Models and Code Security: A Systematic Literature Review ». Gives NO overall vulnerability range (« We do not compare vulnerability rates across studies »): the former « 12-65\% » note was wrong. Verified 2026-11-28.},
 }
 
 @book{fowler1999refactoring,
@@ -164,8 +165,12 @@
 @article{cui-fieldexperiments2024,
     title        = {The Effects of Generative {AI} on High-Skilled Work: Evidence from Three Field Experiments with Software Developers},
     author       = {Cui, Zheyuan Kevin and Demirer, Mert and Jaffe, Sonia and Musolff, Leon and Peng, Sida and Salz, Tobias},
-    year         = {2024},
-    journal      = {SSRN Working Paper 4945566},
+    year         = {2026},
+    journal      = {Management Science},
+    volume       = {72},
+    number       = {11},
+    pages        = {9408--9420},
+    doi          = {10.1287/mnsc.2025.00535},
     url          = {https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4945566},
     abstract     = {Three field experiments (Microsoft, Accenture, Fortune 100) with 4,867 developers; +26.08\% completed tasks (SE 10.3\%). Short-tenure devs +27--39\%, long-tenure +8--13\%; junior +21--40\%, senior +7--16\% (subgroup estimates noisy, not significant at conventional levels). Feb 2025 version. Verified 2026-11-09.},
 }
@@ -278,7 +283,7 @@
     title     = {SOEN-101: Code Generation by Emulating Software Process Models Using Large Language Model Agents},
     author    = {Lin, Feng and Kim, Dong Jae and Chen, Tse-Hsun (Peter)},
     year      = {2024},
-    journal   = {arXiv preprint arXiv:2403.15852},
+    journal   = {Proceedings of the 47th International Conference on Software Engineering (ICSE 2025); arXiv:2403.15852},
     url       = {https://arxiv.org/abs/2403.15852},
     abstract  = {FlowGen (GPT-3.5 agents emulating Waterfall, TDD, Scrum). FlowGenScrum: Pass@1 75.2 on HumanEval, average 15\% improvement over raw GPT-3.5 (the 15\% is Pass@1, NOT code smells). Design and code review reduce code smells; vs raw GPT, error smell density -82 to -96\%, warning -15 to -58\%. v2 31 Oct 2024. Verified 2026-11-09.},
 }
@@ -349,35 +354,51 @@
 % ── RE, Architecture, Testing, Maintenance ──────────────────────────────
 
 @article{cheng-genai-re2025,
-    author  = {Cheng, Betty and others},
-    title   = {Generative {AI} in Requirements Engineering: A Systematic Mapping Study},
-    journal = {arXiv preprint},
-    year    = {2025},
+    author  = {Cheng, Haowei and Husen, Jati H. and Lu, Yijun and Racharak, Teeradaj and Yoshioka, Nobukazu and Ubayashi, Naoyasu and Washizaki, Hironori},
+    title   = {Generative {AI} for Requirements Engineering: A Systematic Literature Review},
+    journal = {Software: Practice and Experience},
+    volume  = {56},
+    number  = {2},
+    pages   = {141--170},
+    year    = {2026},
+    doi     = {10.1002/spe.70029},
+    url     = {https://arxiv.org/abs/2409.06741},
     note    = {238 articles analyzed; GPT models dominate (67.3\%); 90\%+ early-stage},
 }
 
 @article{esposito-architecture2025,
-    author  = {Esposito, Marco and others},
-    title   = {{GenAI} for Software Architecture: A Multivocal Literature Review},
-    journal = {arXiv preprint},
+    author  = {Esposito, Matteo and others},
+    title   = {Generative {AI} for Software Architecture. Applications, Challenges, and Future Directions},
+    journal = {Journal of Systems and Software},
+    volume  = {231},
+    pages   = {112607},
     year    = {2025},
-    note    = {38\% of studies on architectural decision support},
+    url     = {https://arxiv.org/abs/2503.13310},
+    note    = {Decision support is the focus of 38\% (18) of the 46 GenAI-for-architecture studies.},
 }
 
 @article{wang-llm-testing2025,
-    author  = {Wang, Junjie and others},
-    title   = {Large Language Models for Software Testing: A Survey},
-    journal = {arXiv preprint},
-    year    = {2025},
+    author  = {Wang, Junjie and Huang, Yuchao and Chen, Chunyang and Liu, Zhe and Wang, Song and Wang, Qing},
+    title   = {Software Testing With Large Language Models: Survey, Landscape, and Vision},
+    journal = {IEEE Transactions on Software Engineering},
+    volume  = {50},
+    number  = {4},
+    pages   = {911--936},
+    year    = {2024},
+    doi     = {10.1109/TSE.2024.3368208},
     note    = {102 studies on LLMs for test generation, bug detection, repair},
 }
 
 @article{gao-maintenance2025,
-    author  = {Gao, Cuiyun and others},
-    title   = {Challenges in {AI}-Assisted Software Maintenance},
-    journal = {arXiv preprint},
+    author  = {Gao, Cuiyun and Hu, Xing and Gao, Shan and Xia, Xin and Jin, Zhi},
+    title   = {The Current Challenges of Software Engineering in the Era of Large Language Models},
+    journal = {ACM Transactions on Software Engineering and Methodology},
+    volume  = {34},
+    number  = {5},
+    articleno = {127},
     year    = {2025},
-    note    = {26 key challenges across 7 SE areas from 20+ participants},
+    url     = {https://arxiv.org/abs/2412.14554},
+    note    = {26 key challenges from seven aspects, 24 participants. Verified 2026-11-28.},
 }
 
 
@@ -1791,8 +1812,8 @@
 % ── Requirements Engineering AI tools & ISO 25010 pipelines ─────────────
 
 @article{lima-nfr-iso25010-2025,
-    author  = {Lima and others},
-    title   = {Automated {NFR} Generation with {LLMs}: A Comparative Study Aligned with {ISO/IEC} 25010:2023},
+    author  = {Almonte, Jomar Thomas and Boominathan, Santhosh Anitha and Nascimento, Nathalia},
+    title   = {Automated Non-Functional Requirements Generation in Software Engineering with Large Language Models: A Comparative Study},
     journal = {arXiv preprint arXiv:2503.15248},
     year    = {2025},
     url     = {https://arxiv.org/html/2503.15248v1},
@@ -2090,7 +2111,7 @@
     pages   = {135--137},
     year    = {2001},
     doi     = {10.1109/2.962984},
-    note    = {Item 1: finding and fixing a severe software problem after delivery is often 100 times more expensive than during requirements and design.},
+    note    = {Item 1: finding and fixing a software problem after delivery is often 100 times more expensive than during requirements and design; for small, noncritical systems more like 5:1 than 100:1.},
 }
 
 @article{boehm-vv1984,
@@ -2357,4 +2378,23 @@
   year      = {2025},
   note      = {arXiv:2502.05167. Consulted 2026-10-11},
   url       = {https://arxiv.org/abs/2502.05167},
+}
+
+@article{alomari-codequality2026,
+    author  = {Alomari, Ahmad and Redah, Ali and Ashraf, Mohamed and Alshayeb, Mohammad},
+    title   = {Using {LLMs} to Enhance Code Quality: A Systematic Literature Review},
+    journal = {Information and Software Technology},
+    volume  = {190},
+    pages   = {107960},
+    year    = {2026},
+    doi     = {10.1016/j.infsof.2025.107960},
+    note    = {Abstract: « Refactored code by LLMs is not reliable ». Verified 2026-11-28 (Crossref).},
+}
+
+@misc{gartner-upskill2024,
+    title   = {Gartner Says Generative {AI} will Require 80\% of Engineering Workforce to Upskill Through 2027},
+    author  = {{Gartner}},
+    year    = {2024},
+    howpublished = {Gartner press release, 3 October 2024},
+    url     = {https://www.gartner.com/en/newsroom/press-releases/2024-10-03-gartner-says-generative-ai-will-require-80-percent-of-engineering-workforce-to-upskill-through-2027},
 }

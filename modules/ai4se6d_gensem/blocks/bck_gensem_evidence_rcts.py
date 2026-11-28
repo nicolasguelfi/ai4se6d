@@ -51,7 +51,7 @@ def build():
         with st_block(s.center_txt):
             with st_grid(cols="95% 5%", gap="0px", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
-                    with st_zoom(90):
+                    with st_zoom(99):
                         st_write(
                         bs.heading, "The Productivity Paradox",
                         tag=t.div, toc_lvl="1",
@@ -61,8 +61,8 @@ def build():
                         title="3 Randomized Controlled Trials (RCTs)",
                         entries=[
                             ("Peng +55.8%", "Developers with GitHub Copilot completed an HTTP server task 55.8% faster. But this was a single simple task — 95% CI is 21-89%, very wide."),
-                            ("Cui +26%", "4,867 developers at Microsoft/Accenture over 2-8 months: AI group completed 26% more tasks. Juniors gained +27-39%, seniors only +8-13%."),
-                            ("METR -19%", "16 experienced OSS developers on familiar code were 19% SLOWER with AI. They predicted +24% — prompt overhead and context-switching ate the gains."),
+                            ("Cui +26%", "4,867 developers at Microsoft, Accenture and a Fortune 100 firm, over 2-8 months: 26% more completed tasks. Recent hires gained 27-39%, long-tenured developers 8-13% (noisy estimates)."),
+                            ("METR -19%", "16 experienced OSS developers on familiar code were 19% SLOWER with AI (early-2025 tools; METR's February 2026 follow-up says it can no longer measure the effect reliably). They predicted +24% — prompt overhead and context-switching ate the gains."),
                             ("Resolution", "The gains depend on task complexity, developer experience, and codebase familiarity. Without structured process, AI creates as many problems as it solves."),
                         ],
                         position="left", width="50vw",
@@ -79,13 +79,13 @@ def build():
                         ai_size="1024x1536",
                     )
                 with g.cell():
-                    with st_zoom(120):
+                    with st_zoom(132):
                         st_write(
                             bs.body,
                             (bs.success, "+55%"),
                             (bs.body, " on simple tasks  vs  "),
                             (bs.critical, "-19%"),
-                            (bs.body, " on familiar code"),
+                            (bs.body, " on familiar code (early-2025 tools)"),
                         )
                         st_space("v", "2vh")
                         st_write(

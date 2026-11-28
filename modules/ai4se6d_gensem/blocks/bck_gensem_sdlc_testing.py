@@ -37,17 +37,18 @@ def build():
             with l.item():
                 st_write(
                     bs.body,
-                    "LLM-refactored code is ",
-                    (bs.stat, "\"not always reliable\""),
-                    " (Haque)",
+                    "LLM refactorings are ",
+                    (bs.stat, "not yet reliable"),
+                    " \u2014 ",
+                    cite("alomari-codequality2026"),
                 )
             with l.item():
                 st_write(
                     bs.body,
                     (bs.keyword, "FlowGen"),
-                    ": GPT-3.5 agents that emulate Scrum pass ",
+                    ": GPT-3.5 agents that emulate a process improve Pass@1 by ",
                     (bs.stat, "15%"),
-                    " more benchmark tests (Pass@1); design + code review also cut code smells",
+                    " on average over plain GPT-3.5; design + code review also cut code smells",
                 )
 
         st_space("v", 2)

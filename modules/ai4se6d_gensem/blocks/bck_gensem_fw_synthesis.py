@@ -46,8 +46,8 @@ def build():
                 cell_styles=s.project.containers.grid_cell_centered,
             ) as g:
                 with g.cell():
-                    with st_zoom(75):
-                        with st_zoom(90):
+                    with st_zoom(70):
+                        with st_zoom(84):
                             st_write(bs.heading, "Generative SE Methodologies: A Panorama", tag=t.div, toc_lvl="+1")
                 with g.cell():
                     st_hover_tooltip(
@@ -60,7 +60,7 @@ def build():
                         ],
                         scale="2vw", width="70vw", position="left",
                     )
-            with st_zoom(95):
+            with st_zoom(89):
                 st_space("v", "2vh")
 
                 # Header row
@@ -90,4 +90,5 @@ def build():
                                 st_write(_st, val)
 
                 st_space("v", 2)
+                st_write(bs.discussion, "Ratings: trainer's assessment (pre-release), not a published benchmark.")
                 st_write(bs.discussion, "Discussion: Which methodology best fits your context? What principles are shared across all of them?")

@@ -46,7 +46,7 @@ def build():
         with st_block(s.center_txt):
             with st_grid(cols="95% 5%", gap="0px", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
-                    with st_zoom(90):
+                    with st_zoom(99):
                         st_write(
                             bs.heading,
                             "The Shifting Center of Gravity",
@@ -56,8 +56,8 @@ def build():
                     st_hover_tooltip(
                         title="The Shifting Center of Gravity",
                         entries=[
-                            ("What changed", "A comprehensive analysis of 15 core SE tasks shows that 5 are either entirely new or radically elevated by generative AI (SOTA AI-4-SE, Section 9.1)."),
-                            ("The shift", "Before GenAI, developers spent ~80% of their time writing code. Now, the dominant activities are specifying intent, engineering context, and validating AI output."),
+                            ("What changed", "The trainer's state-of-the-art synthesis lists 15 core SE tasks; 5 are new or dramatically elevated by generative AI (SOTA AI-4-SE, Section 9.1; not yet externally validated)."),
+                            ("The shift", "Writing and testing code is only about 25-35% of the time from idea to launch (Bain, 2025). GenAI moves effort further to specifying intent, engineering context and validating AI output."),
                             ("Why it matters", "This means the skills that make a great developer are changing — orchestration and judgment replace typing speed and syntax knowledge."),
                         ],
                         position="left", width="50vw",
@@ -73,7 +73,7 @@ def build():
                         ai_size="1024x1536",
                     )
                 with g.cell():
-                    with st_zoom(120):
+                    with st_zoom(132):
                         st_write(
                             bs.body,
                             (bs.keyword, "Yesterday"),
