@@ -41,8 +41,11 @@ _NOTES = [
      "merge brings the fix (vite.config.ts) before GSE-One is installed at 13:30."),
     ("Watch for",
      "« not something we can merge » → the remote origin is missing: git remote -v must list the course starter "
-     "as origin. A conflict on a file other than README.md → raise your hand. « Already up to date » → nothing to "
-     "do, go on."),
+     "as origin. git switch main refuses (uncommitted work, or opencode still busy on another branch) → quit "
+     "opencode, git stash, run the lines again, then git stash pop. A second conflict (often vite.config.ts, if the "
+     "agent edited it on day 2): git commit stops on « unmerged paths » → git checkout --theirs vite.config.ts && "
+     "git add vite.config.ts && git commit --no-edit (the starter's version carries the fix), or raise your hand. "
+     "« Already up to date » → nothing to do, go on. Tested 2026-11-28 (ss2-ul-gse): zsh and bash, Node 26, 41/41."),
     ("Command — cd ~/ai4se/calcapp && git switch main",
      "Goes into the project and onto main, where the merge must land (GSE-One starts from main)."),
     ("Command — git fetch origin",
