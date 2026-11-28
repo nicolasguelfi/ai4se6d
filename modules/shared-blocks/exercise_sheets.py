@@ -37,10 +37,11 @@ SHEETS = {
         "steps": [
             "Let `/gse-go` chain collect → assess → plan (or run `/gse-plan`).",
             "Open `.gse/plan.yaml`: count the tasks and the complexity points.",
-            "At the plan Gate, apply the grid and change at least one thing: split, reorder or remove a task.",
+            "At the plan Gate, apply the grid and change at least one thing: split, reorder or remove a task. "
+            "Keep only 2 or 3 tasks in this sprint (you deliver it tomorrow, E16) and move the rest to the backlog.",
             "Compare with the `docs/plan.md` you wrote by hand on day 2.",
         ],
-        "done_when": "`/gse-status` shows a validated plan, and your change is noted in the tracking sheet.",
+        "done_when": "`/gse-status` shows a validated plan of 2 or 3 tasks, and your change is noted in the tracking sheet.",
         "midpoint": None,
         "if_stuck": "Your tutor window → restart from the tag `p3-start` → raise your hand.",
         "debrief": "What did GSE-One's plan see that your `docs/plan.md` missed — and the other way round? "
@@ -348,7 +349,8 @@ NOTES = {
     "plan": {
         "steps": [
             ("Trainer action", "Learners do it — on their machine, 35 min, after a 5-minute recall of day 2's plan. "
-             "Insist on step 3: at least one change of their own at the plan Gate."),
+             "Insist on step 3: at least one change of their own at the plan Gate, and only 2 or 3 tasks in the "
+             "sprint (rehearsal 2026-11-28: 8 tasks planned, 1 or 2 done by E16)."),
             ("Watch for", "Learners who accept the plan as proposed: ask them which task they would split or remove, "
              "and why. The coach speaks after 3 accepted recommendations in a row (next slide)."),
         ],
