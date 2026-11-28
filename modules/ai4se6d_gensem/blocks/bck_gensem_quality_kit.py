@@ -1,9 +1,15 @@
-"""Slide — Bring the quality kit (CI + coverage) into your CalcApp, at the start of day 4 (edition 2)."""
+"""Slide — The quality kit (CI + coverage) is already in your CalcApp: check it at the start of day 4 (edition 2).
+
+The kit (tag quality-kit of the starter) is an ancestor of origin/main: every learner merged origin/main on
+day 2 (bck_git_exercise), so ci.yml and test:coverage are already there and the CI runs since the first push
+of day 3. Installing it again made git commit print « nothing to commit » and skipped the push
+(NG, planche j34b « kit=verifier », 2026-11-28).
+"""
 # @guideline: maximize-viewport
 from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
-from shared_widgets import st_hover_tooltip
+from shared_widgets import st_ask_opencode, st_hover_tooltip
 
 
 class BlockStyles:
@@ -13,45 +19,53 @@ class BlockStyles:
     foot = Style.create(s.project.titles.caption + s.italic + s.center_txt, "quality_kit_foot")
 bs = BlockStyles
 
-_KIT = (
-    "git fetch origin --tags\n"
-    "git checkout quality-kit -- .github/workflows/ci.yml\n"
-    "npm install -D @vitest/coverage-v8@4.0.18\n"
-    "npm pkg set scripts.test:coverage=\"vitest run --coverage\"\n"
-    "git add .github package.json package-lock.json\n"
-    "git commit -m \"ci: lint, tests with coverage, build\" && git push mine --all"
+_CHECK = (
+    "cd ~/ai4se/calcapp           # stay on your branch: ci.yml is on every branch since day 2\n"
+    "ls .github/workflows        # ci.yml: the CI, merged from the starter on day 2\n"
+    "npm run test:coverage       # the tests, then the coverage table"
 )
 
+_ASK = ("Check that this project has a CI workflow in .github/workflows and a test:coverage script, run the "
+        "tests with coverage, and show me the result.")
 
 _NOTES = [
     ('Trainer action',
-     'Learners do it — on their machine, at 09:00, in ~/ai4se/calcapp. Everyone runs the lines now; check that the push reaches their own repository (mine), then the CI starts on GitHub.'),
-    ('Known issue (2026-11-28)',
-     'Learners who merged origin/main on day 2 already have ci.yml and test:coverage: git commit may print « nothing to commit » and the push is skipped. Then run git push mine --all alone.'),
-    ('Command — git fetch origin --tags',
-     "Downloads the starter's tags (origin = the course starter cloned on day 2), among them quality-kit."),
-    ('Command — git checkout quality-kit -- .github/workflows/ci.yml',
-     'Copies one file from the tag quality-kit into your project, without changing branch: the CI workflow (install, lint, tests with coverage, build). -- separates the tag from the file path.'),
-    ('Command — npm install -D @vitest/coverage-v8@4.0.18',
-     "Installs the coverage tool as a development dependency (-D), at the exact version that matches the project's Vitest."),
-    ('Command — npm pkg set scripts.test:coverage=…',
-     'Adds the script test:coverage to package.json, so npm run test:coverage runs the tests and measures coverage.'),
-    ('Command — git add … && git commit … && git push mine --all',
-     'Stages the three changes, commits them as « ci: lint, tests with coverage, build », then pushes every branch to your own repository (mine), which starts the CI.'),
+     'Learners do it — on their machine, at 09:00, in ~/ai4se/calcapp. Everyone checks now: ci.yml is listed and '
+     'the coverage table prints. Then they open the Actions tab of their own repository on GitHub: one CI run '
+     'per push since day 3.'),
+    ('Why « check », not « install »',
+     'The kit (starter tag quality-kit) is part of the starter\'s main, which everyone merged on day 2 '
+     '(git merge origin/main). Installing it again would end with « nothing to commit » and skip the push.'),
+    ('No ci.yml?',
+     'Only for whoever never merged origin/main: git fetch origin && git merge --no-edit origin/main && npm ci, '
+     'then git push mine --all. Restarted from p6-start or p7-start? The kit is already in the tag.'),
+    ('Command — cd ~/ai4se/calcapp',
+     'Goes into the project. No git switch: GSE-One may be on its sprint branch since yesterday, and ci.yml is on '
+     'every branch made from main.'),
+    ('Command — ls .github/workflows',
+     'Lists the CI workflows of the project: ci.yml runs install, lint, tests with coverage and the build on '
+     'GitHub at every push.'),
+    ('Command — npm run test:coverage',
+     'Runs the tests and measures which lines they executed (Vitest + coverage-v8): a percentage per file. You '
+     'read it again at 11:45 (exercise E15).'),
 ]
 
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(108):
+        with st_zoom(105):
             # title and « i » on the same line, Trainer action first (NG, planche j34a, 2026-11-28)
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
-                    st_write(bs.heading, "First: the Quality Kit", tag=t.div, toc_lvl="+1", label="Quality kit")
+                    st_write(bs.heading, "The Quality Kit: Already There", tag=t.div, toc_lvl="+1", label="Quality kit")
                 with h.cell():
-                    st_hover_tooltip(title='Trainer notes — First: the Quality Kit', entries=_NOTES,
+                    st_hover_tooltip(title='Trainer notes — The Quality Kit: Already There', entries=_NOTES,
                                      position="left", width="50vw")
-            st_write(bs.body, "From now on, every push runs lint, tests with coverage and the build on GitHub.", tag=t.div)
-            with st_zoom(195):
-                st_code(s.none, code=_KIT, language="bash", line_numbers=False)
+            st_write(bs.body, "You merged it on day 2: every push already runs lint, tests with coverage and the "
+                     "build on GitHub. Check it:", tag=t.div)
+            with st_zoom(165):
+                st_code(s.none, code=_CHECK, language="bash", line_numbers=False)
+            st_ask_opencode(_ASK, zoom=87)
+            st_write(bs.body, "Then open the Actions tab of your repository on GitHub: one CI run per push since day 3.",
+                     tag=t.div)
             st_write(bs.foot, "You read the results at 11:45 (exercise E15).", tag=t.div)

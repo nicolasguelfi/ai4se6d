@@ -89,7 +89,7 @@ SHEETS = {
         "cycle": "CCSET13 · Exercise E15",
         "time": "11:58 · 12 min",
         "title": "Measure Your CalcApp",
-        "goal": "Three measures of the quality of your code (the quality kit was added at 09:00).",
+        "goal": "Three measures of the quality of your code (the quality kit was checked at 09:00).",
         "steps": [
             "`npm run lint`: how many problems?",
             "`npm run test:coverage`: which percentage? Which source files are missing from the table, and why?",
@@ -98,7 +98,7 @@ SHEETS = {
         ],
         "done_when": "The three numbers and the CI colour are written in the tracking sheet.",
         "midpoint": None,
-        "if_stuck": "No CI run? The kit is not pushed: `git push mine --all`. Then your tutor window → raise your hand.",
+        "if_stuck": "No CI run? Your work is not pushed: `git push mine --all`. Then your tutor window → raise your hand.",
         "debrief": "What does coverage not tell you? Hint: a file no test loads is not even listed. "
                    "And are green tests a green build? (Each check sees a different thing.)",
     },

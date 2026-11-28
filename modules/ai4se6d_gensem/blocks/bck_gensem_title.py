@@ -49,7 +49,7 @@ def build():
                             entries=[
                                 ("Generative SE", "Generative Software Engineering is the emerging discipline where AI agents generate artifacts while humans specify, orchestrate, validate, and capitalize."),
                                 ("GSE-One", "GSE-One is one methodology for this discipline \u2014 16 principles, 4 lifecycle stages, 24 commands, 10 agents + 1 Orchestrator. It illustrates the discipline and equips you to adapt to others."),
-                                ("4 Sessions", "This training teaches the discipline through GSE-One across 4 sessions of 3 hours each."),
+                                ("Days 3 to 6", "Days 3 to 6 of the training: GSE-One on CalcApp, then on your own mini-project (NG, planche j34b, 2026-11-28)."),
                             ],
                             scale="2vw", width="70vw", position="left",
                         )
@@ -64,4 +64,4 @@ def build():
                 )
                 st_space("v", "2vh")
                 st_write(bs.subtitle, "GSE-One \u2014 From VibeCoding to Disciplined Generative Engineering", tag=t.div)
-                st_write(bs.info, "AI for Software Engineering \u2014 4 Sessions \u00d7 3h", tag=t.div)
+                st_write(bs.info, "AI for Software Engineering \u2014 Days 3 to 6", tag=t.div)
