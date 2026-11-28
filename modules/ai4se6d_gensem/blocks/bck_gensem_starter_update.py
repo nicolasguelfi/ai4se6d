@@ -43,9 +43,12 @@ _NOTES = [
      "« not something we can merge » → the remote origin is missing: git remote -v must list the course starter "
      "as origin. git switch main refuses (uncommitted work, or opencode still busy on another branch) → quit "
      "opencode, git stash, run the lines again, then git stash pop. A second conflict (often vite.config.ts, if the "
-     "agent edited it on day 2): git commit stops on « unmerged paths » → git checkout --theirs vite.config.ts && "
-     "git add vite.config.ts && git commit --no-edit (the starter's version carries the fix), or raise your hand. "
-     "« Already up to date » → nothing to do, go on. Tested 2026-11-28 (ss2-ul-gse): zsh and bash, Node 26, 41/41."),
+     "agent edited it on day 2): the learner first sees « Committing is not possible because you have unmerged "
+     "files », then npm run test:run fails with « Build failed » (conflict markers) → git checkout --theirs "
+     "vite.config.ts && git add vite.config.ts && git commit --no-edit, then npm run test:run again. The learner's "
+     "own changes to vite.config.ts are replaced by the starter's (which carries the fix): re-add them if needed. "
+     "« Already up to date » → nothing to do, go on. Tested 2026-11-28 (ss2-ul-gse): zsh and bash, Node 26, 41/41, "
+     "second conflict and its recovery included."),
     ("Command — cd ~/ai4se/calcapp && git switch main",
      "Goes into the project and onto main, where the merge must land (GSE-One starts from main)."),
     ("Command — git fetch origin",
