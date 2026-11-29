@@ -1,6 +1,6 @@
 """Slide — GSE-One in git (S7): cleanup after delivery, and how to undo (NG « OK série GSE », 2026-11-27).
 
-/gse:deliver Step 0 (backup tag class 2, before each task branch is deleted), Step 5 (cleanup), Step 8 (backup tags
+/gse-deliver Step 0 (backup tag class 2, before each task branch is deleted), Step 5 (cleanup), Step 8 (backup tags
 older than backup_retention_days = 30 removed at the next delivery). Order as fixed in GSE-One v0.93.5 (gensem commit
 1c026fe, 2026-11-27): git worktree remove first (git branch -d refuses a branch still open in a worktree), then -D for
 a squashed task branch (-d refuses it: « not fully merged »).
@@ -54,7 +54,7 @@ _NOTES = [
      "the main merge, on msg1), tag4-tag5 (on the last commit of each deleted task branch — those 4 + 2 commits are "
      "not drawn), and tag1-tag2 of the previous slide (before each task merge)."),
     ("Order of the cleanup, per task",
-     "1. git tag gse-backup/sprint-01-feat-edit-expense-deleted (taken at the start of /gse:deliver, Step 0). "
+     "1. git tag gse-backup/sprint-01-feat-edit-expense-deleted (taken at the start of /gse-deliver, Step 0). "
      "2. git worktree remove .worktrees/sprint-01-feat-edit-expense — FIRST, because git refuses to delete a branch "
      "still open in a folder. 3. git branch -D gse/sprint-01/feat/edit-expense — -D (forced) because a squashed task "
      "branch is not « merged » for git; the tag keeps its commits. Then git branch -d gse/sprint-01/integration "
@@ -70,7 +70,7 @@ _NOTES = [
      "git checkout -b gse/sprint-01/feat/edit-expense gse-backup/sprint-01-feat-edit-expense-deleted recreates the "
      "branch exactly as it was, with its 4 commits."),
     ("30 days",
-     "git.backup_retention_days: 30 in .gse/config.yaml. The next /gse:deliver deletes the backup tags older than "
+     "git.backup_retention_days: 30 in .gse/config.yaml. The next /gse-deliver deletes the backup tags older than "
      "that (git tag -l \"gse-backup/*\", then git tag -d)."),
     ("Source",
      "gse-one/src/activities/deliver.md — Step 0 (tag classes 2 and 3), Step 5 (Cleanup), Step 8 (Cleanup Backup "

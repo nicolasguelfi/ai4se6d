@@ -1,7 +1,7 @@
 """Slide — GSE-One in git (S3): several tasks, several worktrees, and a spike (NG « OK série GSE », 2026-11-27).
 
 Two task branches produced as on the previous slide (produce.md Step 2 / 3.1), each in its own folder, and one spike
-created by /gse:task --spike (task.md: branch gse/sprint-NN/task/{slug}, Step 4; spike rules 1-5: max 3 points, a DEC-,
+created by /gse-task --spike (task.md: branch gse/sprint-NN/task/{slug}, Step 4; spike rules 1-5: max 3 points, a DEC-,
 worktree removed, backup tag, git branch -D — never merged). Example: CalcApp sprint 01.
 """
 # @guideline: minimalist-visual + maximize-viewport
@@ -62,7 +62,7 @@ _NOTES = [
      "On day 2, git switch changed the files of your one folder, so you had to commit or stash first. With one "
      "folder per task, nothing has to be put aside: each folder keeps its branch. The agent can even give each task "
      "to a separate sub-agent (produce.md: « Agent tool with isolation: worktree »)."),
-    ("The spike (/gse:task --spike)",
+    ("The spike (/gse-task --spike)",
      "A question to answer before building, e.g. « which chart library for the monthly summary? ». Rules: at most 3 "
      "complexity points; no REQ and no test first (the question is the requirement, the experiment is the test); it "
      "must end with a DEC- (question, approach, answer, next step). If useful code comes out, a NEW normal task "
@@ -72,7 +72,7 @@ _NOTES = [
      "gse-backup/sprint-01-task-chart-library-deleted gse/sprint-01/task/chart-library (keeps the experiment), then "
      "git branch -D gse/sprint-01/task/chart-library (-D: forced, because it is never merged)."),
     ("Name of the spike branch",
-     "Every /gse:task branch (spike included, except --quick) is gse/sprint-NN/task/{slug}, in the folder "
+     "Every /gse-task branch (spike included, except --quick) is gse/sprint-NN/task/{slug}, in the folder "
      ".worktrees/sprint-NN-task-{slug}; its commits use the task scope: gse(sprint-01/task): …"),
     # Command recap: every command of the slide, in plain words (NG, 2026-11-24)
     ("Command — git worktree list",
@@ -88,7 +88,7 @@ def _steps(kw):
     return [
         ("1", ("Each task of the plan: its branch from the sprint branch, its folder under .worktrees/, its test "
                "then its code. See them with ", (kw, "git worktree list"), ".")),
-        ("2", ("A question before building? ", (kw, "/gse:task --spike"), ": a small experiment (max 3 points) "
+        ("2", ("A question before building? ", (kw, "/gse-task --spike"), ": a small experiment (max 3 points) "
                "that ends with a decision DEC-.")),
         ("3", ("Then its folder and its branch are deleted, a backup tag keeps the experiment: the spike is never "
                "merged.",)),

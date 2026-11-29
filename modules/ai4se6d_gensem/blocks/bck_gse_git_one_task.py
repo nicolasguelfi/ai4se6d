@@ -1,6 +1,6 @@
 """Slide — GSE-One in git (S2): one task, acceptance test first (NG « OK série GSE », 2026-11-27).
 
-What /gse:produce does in git for ONE code task, as written in gse-one/src/activities/produce.md (Step 2 — worktree
+What /gse-produce does in git for ONE code task, as written in gse-one/src/activities/produce.md (Step 2 — worktree
 strategy, Step 3.1 — Acceptance Test First, Step 4 — canonical test run, Finalize — status: review). Example: CalcApp
 TASK-001 traces REQ-001 « Edit existing expense ». Same drawing as the day-2 graphs (shared-blocks/git_graph.py).
 """
@@ -41,13 +41,13 @@ _MSGS = [
 
 _NOTES = [
     ("Trainer action",
-     "Read and comment — nothing to type: the agent runs every git command of this slide during /gse:produce."),
+     "Read and comment — nothing to type: the agent runs every git command of this slide during /gse-produce."),
     ("The message",
      "Same habit as day 2 — one branch per task, the test before the code — with three changes: the branch starts "
      "from the sprint branch, it lives in its own folder (a worktree), and the first test is the ACCEPTANCE test of "
      "the requirement, not a unit test."),
     ("Read the graph",
-     "Amber = gse/sprint-01/integration, the main line of the sprint; it was created by /gse:plan on main's last "
+     "Amber = gse/sprint-01/integration, the main line of the sprint; it was created by /gse-plan on main's last "
      "commit (v0.1) and gets no commit while tasks are produced. Green = the task branch of TASK-001 (REQ-001, edit "
      "an existing expense). msg1 = the acceptance test, seen failing; msg2 = the code and its unit tests, the "
      "acceptance test now passes. Then the canonical test run (the whole suite, a TCP report, test_evidence) — not "
@@ -62,8 +62,8 @@ _NOTES = [
      "test / Keep it / Discuss)."),
     ("Differences with day 2",
      "No unit-level red/green micro-steps and no refactor commit: unit and integration tests are written with the "
-     "code, in msg2. No merge after the task: the task waits for /gse:review, and merges happen only at "
-     "/gse:deliver."),
+     "code, in msg2. No merge after the task: the task waits for /gse-review, and merges happen only at "
+     "/gse-deliver."),
     ("Worktree",
      "A worktree is a second working folder of the same repository, on another branch: "
      ".worktrees/sprint-01-feat-edit-expense holds feat/edit-expense while your main folder stays where it was. "
@@ -75,7 +75,7 @@ _NOTES = [
     # Command recap: every command of the slide, in plain words (NG, 2026-11-24)
     ("Command — git branch gse/sprint-01/feat/edit-expense gse/sprint-01/integration",
      "Creates the task branch on the sprint branch's last commit, without switching to it. The name comes from the "
-     "plan (plan.yaml, decided by /gse:plan)."),
+     "plan (plan.yaml, decided by /gse-plan)."),
     ("Command — git worktree add .worktrees/sprint-01-feat-edit-expense gse/sprint-01/feat/edit-expense",
      "Creates the folder .worktrees/sprint-01-feat-edit-expense with that branch checked out in it. All the task's "
      "files are written there."),

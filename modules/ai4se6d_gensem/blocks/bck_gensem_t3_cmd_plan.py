@@ -1,4 +1,4 @@
-"""Slide — /gse:plan: sprint planning at any level, any time."""
+"""Slide — /gse-plan: sprint planning at any level, any time."""
 # @guideline: minimalist-visual + maximize-viewport
 from streamtex import *
 from streamtex.enums import Tags as t
@@ -29,15 +29,15 @@ _LEVELS = [
 
 
 def build():
-    st_marker("/gse:plan")
+    st_marker("/gse-plan")
     with st_block(_pf):
         with st_grid(cols="95% 5%", gap="0px", cell_styles=s.project.containers.grid_cell_centered) as h:
             with h.cell():
                 with st_zoom(90):
-                    st_write(bs.heading, "/gse:plan \u2014 Plan at Every Level", tag=t.div, toc_lvl="+1")
+                    st_write(bs.heading, "/gse-plan \u2014 Plan at Every Level", tag=t.div, toc_lvl="+1")
             with h.cell():
                 st_hover_tooltip(
-                    title="/gse:plan \u2014 Cross-Cutting Planning",
+                    title="/gse-plan \u2014 Cross-Cutting Planning",
                     entries=[
                         ("Trainer action", "Read and comment — nothing to type yet. Read the 4 levels and the advisor tickets; learners run /gse-plan (or let /gse-go chain to it) in E12, right after this slide."),
                         ("Purpose", "Select items from the backlog pool and promote them to the current sprint. Create new items if needed. Creates the sprint branch at strategic level; assigns branch names to each task at tactical level."),
@@ -46,8 +46,8 @@ def build():
                         ("Living document", "The orchestrator updates .gse/plan.yaml after every activity transition: workflow state, budget consumption, coherence checks. No Markdown parsing \u2014 YAML only."),
                         ("Coherence alerts", "Non-blocking alerts surface when the plan drifts: budget_pressure (>80% consumed), significant_scope_drift (>50% tasks changed), velocity_risk. Inform-tier, never Hard guardrail."),
                         ("Re-planning", "Auto-triggered when: task exceeds 2x estimate, new dependency found, assumption invalidated, budget at risk (>80%), or user changes priorities."),
-                        ("Advisor tickets", "The trainer, as an external advisor, leaves advice as GitHub issues labelled gse-advisor on the learner's repository and never writes in it. Once per sprint, /gse:plan --strategic (step 0.4) groups them in one question: accept into the sprint, keep in the pool, or decline with a reason. The decision is recorded (DEC-) and posted back on the issue; declined ones are closed."),
-                        ("Planning debt", "If planning is skipped ('just do it'), the agent records planning debt \u2014 reviewed during /gse:compound."),
+                        ("Advisor tickets", "The trainer, as an external advisor, leaves advice as GitHub issues labelled gse-advisor on the learner's repository and never writes in it. Once per sprint, /gse-plan --strategic (step 0.4) groups them in one question: accept into the sprint, keep in the pool, or decline with a reason. The decision is recorded (DEC-) and posted back on the issue; declined ones are closed."),
+                        ("Planning debt", "If planning is skipped ('just do it'), the agent records planning debt \u2014 reviewed during /gse-compound."),
                     ],
                     position="left", width="50vw",
                 )

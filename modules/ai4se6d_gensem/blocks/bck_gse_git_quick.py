@@ -1,4 +1,4 @@
-"""Slide — GSE-One in git (S8): the quick path, /gse:task --quick (NG « OK série GSE », 2026-11-27).
+"""Slide — GSE-One in git (S8): the quick path, /gse-task --quick (NG « OK série GSE », 2026-11-27).
 
 task.md, Quick path Q1-Q6: eligibility (≤ 1 point, one concern, nothing security-sensitive, no migration, no new
 dependency), branch gse/quick/{short-name} from main without worktree, change + test + backlog entry in ONE commit
@@ -69,8 +69,8 @@ _NOTES = [
      "task.md gives the command git merge --no-ff without -m: git writes its default message, « Merge branch "
      "'gse/quick/total-decimals' » (msg3)."),
     # Command recap: every command of the slide, in plain words (NG, 2026-11-24)
-    ("Command — /gse:task --quick",
-     "Starts the quick path with your description, e.g. /gse:task --quick the total shows too many decimals."),
+    ("Command — /gse-task --quick",
+     "Starts the quick path with your description, e.g. /gse-task --quick the total shows too many decimals."),
     ("Command — git checkout main && git merge --no-ff gse/quick/total-decimals",
      "The one merge question, option 1 (recommended): a merge commit on main, then git branch -d "
      "gse/quick/total-decimals."),
@@ -81,7 +81,7 @@ _NOTES = [
 
 def _steps(kw):
     return [
-        ("1", ((kw, "/gse:task --quick"), " checks the change is small: 1 point, one concern, nothing "
+        ("1", ((kw, "/gse-task --quick"), " checks the change is small: 1 point, one concern, nothing "
                "security-sensitive, no new library.")),
         ("2", ("A branch from main, no folder: the change, its test and the backlog entry in one commit (msg2). "
                "All tests re-run green.",)),

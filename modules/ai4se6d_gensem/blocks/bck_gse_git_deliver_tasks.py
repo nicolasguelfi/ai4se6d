@@ -1,6 +1,6 @@
 """Slide — GSE-One in git (S5): delivery 1, the tasks into the sprint branch (NG « OK série GSE », 2026-11-27).
 
-/gse:deliver Step 0 (backup tag class 1 before each merge into the sprint branch) and Step 2 (Gate per branch:
+/gse-deliver Step 0 (backup tag class 1 before each merge into the sprint branch) and Step 2 (Gate per branch:
 squash = merge_strategy_default in config.yaml, or merge --no-ff, or rebase). Example: CalcApp sprint 01, two tasks.
 """
 # @guideline: minimalist-visual + maximize-viewport
@@ -46,7 +46,7 @@ _NOTES = [
      "Read and comment. At the Gate, the learners choose the merge strategy for each task: say why squash is "
      "proposed, and that the other two are fine too."),
     ("The message",
-     "On day 2 each task was merged as soon as it was finished. With GSE-One, finished tasks wait; /gse:deliver "
+     "On day 2 each task was merged as soon as it was finished. With GSE-One, finished tasks wait; /gse-deliver "
      "brings them all into the sprint branch, one by one, with a backup tag before each merge."),
     ("Read the graph",
      "Amber = the sprint branch, which started on v0.1 (msg1, the last commit of main). Green = the two task branches "
@@ -82,7 +82,7 @@ _NOTES = [
 
 def _steps(kw):
     return [
-        ("1", ((kw, "/gse:deliver"), " checks each task: reviewed, tests green, no conflict predicted.")),
+        ("1", ((kw, "/gse-deliver"), " checks each task: reviewed, tests green, no conflict predicted.")),
         ("2", ("Before each merge, a backup tag on the sprint branch (tag1, tag2). Gate: ", (kw, "squash"),
                " (proposed), merge or rebase.")),
         ("3", ("Squash: each task becomes one commit on the sprint branch (msg2, msg3). main has not moved.",)),

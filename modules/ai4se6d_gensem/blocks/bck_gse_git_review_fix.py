@@ -1,7 +1,7 @@
 """Slide — GSE-One in git (S4): review and fix (NG « OK série GSE », 2026-11-27).
 
-/gse:review reads the diff of a task against the sprint branch (review.md Step 1: git diff integration...task);
-/gse:fix works in a fix branch and folder from the task branch, regression test first, then merges back with
+/gse-review reads the diff of a task against the sprint branch (review.md Step 1: git diff integration...task);
+/gse-fix works in a fix branch and folder from the task branch, regression test first, then merges back with
 --ff-only (fix.md Step 2 worktree strategy, Step 3.3 regression test, Step 3 item 8 trailers, Step 4 Merge Fix Back).
 Example: CalcApp TASK-001, finding RVW-001.
 """
@@ -45,12 +45,12 @@ _MSGS = [
 
 _NOTES = [
     ("Trainer action",
-     "Read and comment — nothing to type: /gse:review and /gse:fix run these commands; you triage the findings."),
+     "Read and comment — nothing to type: /gse-review and /gse-fix run these commands; you triage the findings."),
     ("The message",
      "Same idea as fix/review on day 2, but per task: the review reads only what the task changed, and each fix gets "
      "its own branch, its own folder and a test that reproduces the defect before the fix."),
     ("Read the graph",
-     "Green = the task branch, produced (msg1, msg2). /gse:review finds RVW-001: editing an expense accepts an "
+     "Green = the task branch, produced (msg1, msg2). /gse-review finds RVW-001: editing an expense accepts an "
      "amount of 0. Red = the fix branch, started on the task's last commit: msg3 = a regression test that fails "
      "(it reproduces the defect), msg4 = the fix, the test now passes. git merge --ff-only moves the task branch "
      "name to msg4 (↑): same commits, no merge commit. Then the fix folder and branch are deleted."),
@@ -86,9 +86,9 @@ _NOTES = [
 
 def _steps(kw):
     return [
-        ("1", ((kw, "/gse:review"), " reads what the task changed: ",
+        ("1", ((kw, "/gse-review"), " reads what the task changed: ",
                (kw, "git diff gse/sprint-01/integration...gse/sprint-01/feat/edit-expense"), ". Finding RVW-001.")),
-        ("2", ((kw, "/gse:fix"), ": a fix branch and folder from the task branch; msg3 reproduces the defect "
+        ("2", ((kw, "/gse-fix"), ": a fix branch and folder from the task branch; msg3 reproduces the defect "
                "(red), msg4 fixes it (green).")),
         ("3", ((kw, "git merge --ff-only"), " into the task branch; the fix folder and branch are deleted. The task "
                "is ready to be delivered.")),

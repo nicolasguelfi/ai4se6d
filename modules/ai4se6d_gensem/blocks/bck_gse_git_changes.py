@@ -31,7 +31,7 @@ _ROWS = [
     ("Test first", ("Unit test (red), code (green), maybe a refactor commit.",),
      ("The acceptance test of the REQ (red), then the code with its unit tests (green).",)),
     ("When tasks are merged", ("Right after each task, by fast-forward.",),
-     ("Only at /gse:deliver, after review and fix.",)),
+     ("Only at /gse-deliver, after review and fix.",)),
     ("How they are merged", ("Fast-forward: git only moves the name.",),
      ("Squash proposed (one commit per task) into the sprint; ", (bs.cmd, "merge --no-ff"), " into main.")),
     ("Safety net", ("None: you undo by hand.",),
@@ -46,17 +46,17 @@ _NOTES = [
      "The habits of day 2 stay — one branch per task, the test before the code, review before keeping — but GSE-One "
      "runs them, adds a sprint branch between the tasks and main, one folder per task, and backup tags."),
     ("Row by row",
-     "Main line: the sprint branch is created by /gse:plan. Where a task lives: git.strategy: worktree (default). "
-     "Test first: testing.strategy: auto = atdd for code tasks with Given/When/Then. When merged: /gse:deliver. How: "
+     "Main line: the sprint branch is created by /gse-plan. Where a task lives: git.strategy: worktree (default). "
+     "Test first: testing.strategy: auto = atdd for code tasks with Given/When/Then. When merged: /gse-deliver. How: "
      "merge_strategy_default: squash, then merge --no-ff into main. Safety net: backup_before_destructive: true, "
      "backup_retention_days: 30, tag_on_deliver: true. Who types: every merge is a Gate."),
     ("All in .gse/config.yaml",
      "git.strategy (worktree | branch-only | none), git.merge_strategy_default (squash | merge | rebase), "
      "git.tag_on_deliver, git.cleanup_on_deliver, git.backup_retention_days, testing.strategy (auto | atdd | "
-     "test-after). Change them with /gse:hug --update."),
+     "test-after). Change them with /gse-hug --update."),
     ("The next slides",
-     "Opening the sprint (/gse:plan), One task (/gse:produce), Tasks in parallel (worktrees, spike), Review and fix, "
-     "Tasks into the sprint, Sprint into main, Cleanup and undo (/gse:deliver), The quick path (/gse:task --quick)."),
+     "Opening the sprint (/gse-plan), One task (/gse-produce), Tasks in parallel (worktrees, spike), Review and fix, "
+     "Tasks into the sprint, Sprint into main, Cleanup and undo (/gse-deliver), The quick path (/gse-task --quick)."),
     ("Source",
      "gse-one/src/activities/plan.md Step 6, produce.md Steps 2 and 3.1, review.md Step 1, fix.md Steps 2-4, "
      "deliver.md Steps 0-8, task.md (--quick, --spike); templates/config.yaml."),

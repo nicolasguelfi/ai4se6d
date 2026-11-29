@@ -48,7 +48,7 @@ _ENTRIES = [
     ("HHH", "Helpful, Harmless, Honest \u2014 alignment criteria for LLMs"),
     ("Homogenization", "LLM-assisted solutions converging toward similar patterns, reducing diversity"),
     ("Hooks", "Event-triggered commands in AI tools for process enforcement (pre-commit checks, quality gates)"),
-    ("HUG", "Human User Grounding \u2014 /gse:hug captures developer profile across 13 dimensions"),
+    ("HUG", "Human User Grounding \u2014 /gse-hug captures developer profile across 13 dimensions"),
     ("LLM", "Large Language Model \u2014 neural network trained on text to generate human-like language"),
     ("MAS", "Multi-Agent System \u2014 multiple AI agents collaborating on SE tasks"),
     ("MCP", "Model Context Protocol \u2014 open protocol connecting AI agents to external tools and data sources"),

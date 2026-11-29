@@ -1,6 +1,6 @@
 """Slide — GSE-One in git (S6): delivery 2, the sprint into main and the version tag (NG « OK série GSE », 2026-11-27).
 
-/gse:deliver Step 0 (backup tag class 3 on main), Step 3 (Gate: merge --no-ff = default, squash, defer; the exact
+/gse-deliver Step 0 (backup tag class 3 on main), Step 3 (Gate: merge --no-ff = default, squash, defer; the exact
 merge message) and Step 4 (annotated tag v{version}, major / minor / patch from the sprint content, tag_on_deliver:
 true). Example: CalcApp sprint 01 → v0.2.
 """

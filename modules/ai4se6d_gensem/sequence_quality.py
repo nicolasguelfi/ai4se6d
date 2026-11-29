@@ -11,7 +11,7 @@ BLOCKS_QUALITY = [
     blocks.bck_gensem_quality_kit,
     # 09:15 — CCSET12 in practice: recall + commands (10 min), E14 (80 min, break, 30 min), debrief (15 min)
     blocks.bck_vv_practice_title,
-    blocks.bck_gensem_command_form,
+    # bck_gensem_command_form removed: the slides now write /gse-… only (NG, j34d « forme=A », 2026-11-29)
     blocks.bck_gensem_t6_cmd_tests,
     blocks.bck_gensem_t6_cmd_produce,
     # GSE-One in git, commit graphs like day 2 (NG « OK série GSE », 2026-11-27): S0-S3 with /gse:produce

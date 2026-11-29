@@ -1,8 +1,8 @@
 """Slide — GSE-One in git (S1): opening the sprint (NG « OK série GSE », 2026-11-27).
 
-What /gse:plan does in git (gse-one/src/activities/plan.md, Step 6 — Git Integration): it creates the sprint branch
+What /gse-plan does in git (gse-one/src/activities/plan.md, Step 6 — Git Integration): it creates the sprint branch
 gse/sprint-NN/integration from main (no commit) and writes a branch name into each task (branch_status: planned).
-The task branches themselves are created later, by /gse:produce. Example: CalcApp sprint 01, from v0.1 (day 2).
+The task branches themselves are created later, by /gse-produce. Example: CalcApp sprint 01, from v0.1 (day 2).
 """
 # @guideline: minimalist-visual + maximize-viewport
 from streamtex import *
@@ -31,7 +31,7 @@ _ROWS = [
     [("k", "gse/sprint-01/integration", INTEG), ("p", "same commit", INTEG), _E,
      ("c", "the main line of the sprint: tasks branch from here, deliveries come back here"), _E, _E],
 ]
-# The last commit of day 2, then the branch names /gse:plan writes into each task (examples of CalcApp sprint 01)
+# The last commit of day 2, then the branch names /gse-plan writes into each task (examples of CalcApp sprint 01)
 _MSGS = [
     ("msg1", "docs: README"),
 ]
@@ -42,7 +42,7 @@ _PLAN = [
 
 _NOTES = [
     ("Trainer action",
-     "Read and comment — nothing to type: /gse:plan runs these git commands; you validate the plan at its Gate."),
+     "Read and comment — nothing to type: /gse-plan runs these git commands; you validate the plan at its Gate."),
     ("The message",
      "On day 2 your main line was mywork. With GSE-One, each sprint gets its own main line, "
      "gse/sprint-01/integration, created from main. main itself only moves at delivery."),
@@ -53,13 +53,13 @@ _NOTES = [
     ("Branch names",
      "From the type of artefact the task produces: code → gse/sprint-01/feat/…, test → …/test/…, fix → …/fix/…, "
      "design or doc → …/docs/…, config → …/chore/…. Written in backlog.yaml (git.branch) with branch_status: "
-     "planned; /gse:produce reads the name and does not re-derive it."),
+     "planned; /gse-produce reads the name and does not re-derive it."),
     ("Full and Lightweight",
-     "The sprint branch exists in both modes (produce.md, branch-only strategy: « created by /gse:plan Step 6 — Git "
+     "The sprint branch exists in both modes (produce.md, branch-only strategy: « created by /gse-plan Step 6 — Git "
      "Integration, in Full and Lightweight modes alike »). Only Micro mode has no plan and no sprint branch."),
     ("Never on main",
      "Sprint work is never committed on main: the protect-main hook refuses it. main receives the sprint once, at "
-     "/gse:deliver."),
+     "/gse-deliver."),
     # Command recap: every command of the slide, in plain words (NG, 2026-11-24)
     ("Command — git branch gse/sprint-01/integration main",
      "Creates the sprint branch on main's last commit, without switching to it. No file changes, no commit."),
@@ -71,10 +71,10 @@ _NOTES = [
 
 def _steps(kw):
     return [
-        ("1", ("/gse:plan creates the sprint branch on main's last commit: ",
+        ("1", ("/gse-plan creates the sprint branch on main's last commit: ",
                (kw, "git branch gse/sprint-01/integration main"), ". No commit.")),
         ("2", ("It writes one branch name into each task of the plan (table above). The branches are created "
-               "later, one by one, by /gse:produce.",)),
+               "later, one by one, by /gse-produce.",)),
     ]
 
 

@@ -1,4 +1,4 @@
-"""Slide — /gse:produce: create code in isolated worktrees."""
+"""Slide — /gse-produce: create code in isolated worktrees."""
 # @guideline: minimalist-visual + maximize-viewport
 from streamtex import *
 from streamtex.enums import Tags as t
@@ -19,15 +19,15 @@ bs = BlockStyles
 
 
 def build():
-    st_marker("/gse:produce")
+    st_marker("/gse-produce")
     with st_block(_pf):
         with st_grid(cols="95% 5%", gap="0px", cell_styles=s.project.containers.grid_cell_centered) as h:
             with h.cell():
                 with st_zoom(106):
-                    st_write(bs.heading, "/gse:produce \u2014 Build It Right", tag=t.div, toc_lvl="+1")
+                    st_write(bs.heading, "/gse-produce \u2014 Build It Right", tag=t.div, toc_lvl="+1")
             with h.cell():
                 st_hover_tooltip(
-                    title="/gse:produce \u2014 Isolated Production",
+                    title="/gse-produce \u2014 Isolated Production",
                     entries=[
                         ('Trainer action', 'Read and comment — nothing to type yet. Learners run /gse-produce in E14, step 3: point at the acceptance test committed red (gse(…/test)) before the code.'),
                         ("Step 2", "Git Setup — create a feature branch + worktree for the task. All work is isolated from main and other tasks."),

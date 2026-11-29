@@ -1,4 +1,4 @@
-"""Slide — /gse:review: multi-perspective review with devil's advocate."""
+"""Slide — /gse-review: multi-perspective review with devil's advocate."""
 # @guideline: minimalist-visual + maximize-viewport
 from streamtex import *
 from streamtex.enums import Tags as t
@@ -31,21 +31,21 @@ _AGENTS = [
 
 
 def build():
-    st_marker("/gse:review")
+    st_marker("/gse-review")
     with st_block(_pf):
         with st_grid(cols="95% 5%", gap="0px", cell_styles=s.project.containers.grid_cell_centered) as h:
             with h.cell():
                 with st_zoom(90):
-                    st_write(bs.heading, "/gse:review \u2014 Challenge Everything", tag=t.div, toc_lvl="+1")
+                    st_write(bs.heading, "/gse-review \u2014 Challenge Everything", tag=t.div, toc_lvl="+1")
             with h.cell():
                 st_hover_tooltip(
-                    title="/gse:review \u2014 7 Perspectives",
+                    title="/gse-review \u2014 7 Perspectives",
                     entries=[
                         ('Trainer action', 'Read and comment — nothing to type yet. Learners run /gse-review in E14 part 2, at 11:00 after the break, then refuse at least one finding with a reason.'),
                         ("Branch diff", "Review operates on git diff sprint-branch...feature-branch, not just file state. This ensures only sprint changes are reviewed."),
                         ("All artefact types", "Requirements, design, code, tests, docs \u2014 complete review of the current sprint."),
                         ("Devil\u2019s advocate (P16)", "The agent challenges its own productions: hunts hallucinations, verifies libraries/APIs exist, questions assumptions."),
-                        ("RVW- findings", "Each finding gets a RVW- ID with severity. Findings are persisted in docs/sprints/sprint-NN/review.md — /gse:fix reads them there (the TASK just flips to status: fixing)."),
+                        ("RVW- findings", "Each finding gets a RVW- ID with severity. Findings are persisted in docs/sprints/sprint-NN/review.md — /gse-fix reads them there (the TASK just flips to status: fixing)."),
                         ("Independent, read-only reviewers", "Each perspective is a separate sub-agent, launched together when the tool allows it (opencode 2.3+: in the background). Reviewers change no file \u2014 on opencode their permissions forbid edits. GSE-One waits for every report; only the orchestrator writes review.md."),
                         ("Cross-sprint regression", "Full test suite runs; tests that passed last sprint but fail now are flagged [REGRESSION] HIGH."),
                         ("Health update", "Health score is recalculated after review."),
