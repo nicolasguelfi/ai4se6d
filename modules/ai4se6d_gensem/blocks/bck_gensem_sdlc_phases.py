@@ -57,7 +57,6 @@ def build():
                 ("GSE-One link", "Understanding phase-specific impact helps design process that leverages AI where it actually helps most."),
             ]
 
-    st_slide_break(marker_label="GenAI Impact Across SDLC (1/2)")
 
     # ── Slide 1: Requirements, Architecture, Code Generation ───────
     with st_block(s.project.containers.page_fill_top):
@@ -69,7 +68,7 @@ def build():
             ) as g:
                 with g.cell():
                     with st_zoom(90):
-                        st_write(bs.heading, "GenAI Impact Across SDLC (1/2)", tag=t.div, toc_lvl="+1", marker="attach")
+                        st_write(bs.heading, "GenAI Impact Across SDLC (1/2)", tag=t.div, toc_lvl="+1")
                 with g.cell():
                     st_hover_tooltip(
                         title="GenAI Impact Across SDLC Phases",
@@ -82,30 +81,3 @@ def build():
             _render_table(_PHASES[:3])
             st_space("v", "2vh")
             st_write(bs.source, cite("soen101-2024"), "  ", cite("esposito-architecture2025"))
-
-    st_slide_break(marker_label="GenAI Impact Across SDLC (2/2)")
-
-    # ── Slide 2: Testing, Maintenance, Deployment ──────────────────
-    with st_block(s.project.containers.page_fill_top):
-        with st_block(s.center_txt):
-            with st_grid(
-                cols="95% 5%",
-                gap="0px",
-                cell_styles=s.project.containers.grid_cell_centered,
-            ) as g:
-                with g.cell():
-                    with st_zoom(90):
-                        st_write(bs.heading, "GenAI Impact Across SDLC (2/2)", tag=t.div, toc_lvl="+1", marker="attach")
-                with g.cell():
-                    st_hover_tooltip(
-                        title="GenAI Impact Across SDLC Phases",
-                        entries=tt_entries,
-                        scale="2vw", width="70vw", position="left",
-                    )
-            st_space("v", "2vh")
-        with st_zoom(90):
-            _render_table(_PHASES[3:])
-            st_space("v", "2vh")
-            st_write(bs.source, cite("wang-llm-testing2025"), "  ", cite("gao-maintenance2025"), "  ", cite("esposito-architecture2025"))
-
-    st_space("v", "30vh")

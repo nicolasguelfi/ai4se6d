@@ -20,11 +20,16 @@ BLOCKS_CONCEPTS = [
     blocks.bck_gensem_sdlc_gravity,
     blocks.bck_gensem_tasks_three_fates,  # April 15 tasks on one slide (NG, j34e, 2026-11-29)
     blocks.bck_gensem_sdlc_orchestrator,
+    blocks.bck_gensem_sdlc_orchestrator_changes,  # split: one slide per block, strict separation (NG, 2026-11-29)
     blocks.bck_gensem_sdlc_phases,
+    blocks.bck_gensem_sdlc_phases_testing_deploy,  # split (NG, 2026-11-29)
     blocks.bck_gensem_sdlc_evidence,
     blocks.bck_gensem_evidence_rcts,
     blocks.bck_gensem_evidence_perception,
     blocks.bck_gensem_risks,
+    blocks.bck_gensem_risks_more,  # split (NG, 2026-11-29)
+    blocks.bck_gensem_risks_more_ai,
+    blocks.bck_gensem_risks_gap,
     blocks.bck_gensem_fw_landscape,
     blocks.bck_gensem_fw_synthesis,
     blocks.bck_gensem_fw_missing,  # April « What's missing everywhere » (NG, j34e, 2026-11-29)

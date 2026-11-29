@@ -39,7 +39,6 @@ _PROMPT = (
 
 def build():
     # Anti-scroll: invisible marker before first content
-    st_slide_break(marker_label="Implementer to Orchestrator")
 
     # ── Slide 11: Implementer → Orchestrator ────────────────────────
     with st_block(_page_fill_center):
@@ -50,7 +49,7 @@ def build():
                         st_write(
                         bs.heading,
                         "Implementer  →  Orchestrator",
-                        tag=t.div, toc_lvl="+1", marker="attach",
+                        tag=t.div, toc_lvl="+1",
                         )
                 with h.cell():
                     st_hover_tooltip(
@@ -71,38 +70,3 @@ def build():
                 provider="openai",
                 ai_size="1536x1024",
             )
-
-    st_slide_break(marker_label="What This Changes For You")
-
-    # ── Slide 12: 3 Pillars ─────────────────────────────────────────
-    with st_block(_page_fill_top):
-        with st_block(s.center_txt):
-            with st_zoom(90):
-                st_write(
-                bs.slide_title,
-                "What This Changes For You",
-                tag=t.div, toc_lvl="+1", marker="attach",
-                )
-            st_space("v", 2)
-
-            with st_grid(
-                cols="repeat(auto-fit, minmax(280px, 1fr))",
-                gap="24px",
-            ) as g:
-                with g.cell():
-                    with st_block(s.project.containers.callout):
-                        st_write(bs.keyword, "Specify")
-                        st_space("v", 0.5)
-                        st_write(bs.body, "Formulate intent with precision")
-
-                with g.cell():
-                    with st_block(s.project.containers.callout):
-                        st_write(bs.highlight, "Orchestrate")
-                        st_space("v", 0.5)
-                        st_write(bs.body, "Coordinate agents, tools and processes")
-
-                with g.cell():
-                    with st_block(s.project.containers.callout):
-                        st_write(bs.keyword, "Validate")
-                        st_space("v", 0.5)
-                        st_write(bs.body, "Verify, review, capitalize")

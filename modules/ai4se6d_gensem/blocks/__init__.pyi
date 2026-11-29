@@ -194,6 +194,9 @@ from . import bck_gensem_requirement_example as bck_gensem_requirement_example
 from . import bck_gensem_restart_v01 as bck_gensem_restart_v01
 from . import bck_gensem_resume_project as bck_gensem_resume_project
 from . import bck_gensem_risks as bck_gensem_risks
+from . import bck_gensem_risks_gap as bck_gensem_risks_gap
+from . import bck_gensem_risks_more as bck_gensem_risks_more
+from . import bck_gensem_risks_more_ai as bck_gensem_risks_more_ai
 from . import bck_gensem_risks_overview as bck_gensem_risks_overview
 from . import bck_gensem_roadmap as bck_gensem_roadmap
 from . import bck_gensem_sdlc_15tasks as bck_gensem_sdlc_15tasks
@@ -202,8 +205,10 @@ from . import bck_gensem_sdlc_evidence as bck_gensem_sdlc_evidence
 from . import bck_gensem_sdlc_gravity as bck_gensem_sdlc_gravity
 from . import bck_gensem_sdlc_human as bck_gensem_sdlc_human
 from . import bck_gensem_sdlc_orchestrator as bck_gensem_sdlc_orchestrator
+from . import bck_gensem_sdlc_orchestrator_changes as bck_gensem_sdlc_orchestrator_changes
 from . import bck_gensem_sdlc_paradigms as bck_gensem_sdlc_paradigms
 from . import bck_gensem_sdlc_phases as bck_gensem_sdlc_phases
+from . import bck_gensem_sdlc_phases_testing_deploy as bck_gensem_sdlc_phases_testing_deploy
 from . import bck_gensem_sdlc_re as bck_gensem_sdlc_re
 from . import bck_gensem_sdlc_spectrum as bck_gensem_sdlc_spectrum
 from . import bck_gensem_sdlc_testing as bck_gensem_sdlc_testing
