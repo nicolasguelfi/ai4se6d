@@ -41,9 +41,9 @@ _NOTES = [
 
 ROWS = [
     ("09:15", "Theory", "Software engineering concepts — defining your GenSEM"),
-    ("10:15", "Theory", "Requirements elicitation"),
-    ("11:15", "Theory", "Non-functional requirements"),
-    ("12:00", "Theory", "Verification and validation"),
+    ("10:30", "Theory", "Requirements elicitation"),
+    ("11:25", "Theory", "Non-functional requirements"),
+    ("12:05", "Theory", "Verification and validation"),
     ("13:30", "Exercises", "With GSE-One on your CalcApp: discover, plan, requirements and design"),
 ]
 

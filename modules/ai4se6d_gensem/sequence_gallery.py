@@ -17,5 +17,6 @@ BLOCKS_GALLERY = [
     blocks.bck_closing_monday_plan,
     # 16:35 — Final questionnaire (15 min) · 16:50 — Certificates, resources (10 min)
     blocks.bck_closing_questionnaire,
+    blocks.bck_closing_beyond,  # April « GSE-One everywhere », /gse-learn (NG, j34e « beyond=A »)
     blocks.bck_closing_resources,
 ]

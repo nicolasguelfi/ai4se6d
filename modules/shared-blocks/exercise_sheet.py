@@ -93,4 +93,6 @@ def exercise_sheet(key, part="steps", zoom=58):
                 if sh.get("midpoint"):
                     _row("Mid-point", sh["midpoint"])
                 _row("If stuck", sh["if_stuck"])
+                if sh.get("further"):  # the fast learners' extra, from the April advanced level (j34e « levels=A »)
+                    _row("Going further", sh["further"])
                 _row("Debrief", sh["debrief"])

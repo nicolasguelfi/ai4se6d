@@ -9,13 +9,16 @@ BLOCKS_CONCEPTS = [
     # 09:00 — Welcome (15 min)
     blocks.bck_gensem_title,
     blocks.bck_gensem_today_concepts,
+    blocks.bck_gensem_objectives_days36,  # April objectives, rewritten (NG, j34e, 2026-11-29)
     blocks.bck_gensem_recall_by_hand,
+    blocks.bck_gensem_spectrum_ladder,  # April « The Spectrum » (NG, j34e, 2026-11-29)
     blocks.bck_gensem_restart_v01,  # no v0.1 on main yet? restart from p3-start (NG, planche j34a, 2026-11-28)
     blocks.bck_gensem_starter_update,  # merge the starter fix: Node 26, .worktrees (NG, QCM « Merge J3 », 2026-11-28)
     blocks.bck_gensem_push_calcapp,
-    # 09:15 — CCSET09 Software engineering concepts, defining your GenSEM (theory 50 min)
+    # 09:15 — CCSET09 Software engineering concepts, defining your GenSEM (theory 61 min, j34f « m3=A »)
     blocks.bck_gensem_concepts_section,
     blocks.bck_gensem_sdlc_gravity,
+    blocks.bck_gensem_tasks_three_fates,  # April 15 tasks on one slide (NG, j34e, 2026-11-29)
     blocks.bck_gensem_sdlc_orchestrator,
     blocks.bck_gensem_sdlc_phases,
     blocks.bck_gensem_sdlc_evidence,
@@ -24,14 +27,17 @@ BLOCKS_CONCEPTS = [
     blocks.bck_gensem_risks,
     blocks.bck_gensem_fw_landscape,
     blocks.bck_gensem_fw_synthesis,
+    blocks.bck_gensem_fw_missing,  # April « What's missing everywhere » (NG, j34e, 2026-11-29)
+    blocks.bck_gensem_analysts_view,  # April roadmaps, figures checked again (NG, j34e, 2026-11-29)
     blocks.bck_gensem_sota_takeaway,
     blocks.bck_gensem_method_ingredients,
-    # 10:05 — CCSET09 How GSE-One solves it (10 min, concept only)
+    # 10:16 — CCSET09 How GSE-One solves it (14 min, concept only, with Auto/Inform/Gate)
     blocks.bck_gensem_sdlc_title,  # GSE-One promo video
     blocks.bck_gse_solution_method,
+    blocks.bck_gensem_decision_tiers,  # April « Decisions » (NG, j34e, 2026-11-29)
     blocks.bck_gensem_gate_grid,
     blocks.bck_gensem_orientation_page,
-    # 10:15 — CCSET10 Requirements elicitation (theory 40 min + solution 5 min)
+    # 10:30 — CCSET10 Requirements elicitation (theory 35 min + solution 5 min, j34f « m3=A »)
     blocks.bck_elicitation_title,
     blocks.bck_elicitation_cost,
     blocks.bck_elicitation_good_requirement,
@@ -43,8 +49,8 @@ BLOCKS_CONCEPTS = [
     blocks.bck_elicitation_with_ai,
     blocks.bck_gensem_sdlc_re,
     blocks.bck_gse_solution_requirements,
-    # 11:00 — Break (15 min)
-    # 11:15 — CCSET11 Non-functional requirements (theory 40 min + solution 5 min)
+    # 11:10 — Break (15 min)
+    # 11:25 — CCSET11 Non-functional requirements (theory 35 min + solution 5 min, j34f « m3=A »)
     blocks.bck_nfr_title,
     blocks.bck_nfr_versus_functional,
     blocks.bck_nfr_quality_model,
@@ -53,7 +59,7 @@ BLOCKS_CONCEPTS = [
     blocks.bck_nfr_tradeoffs,
     blocks.bck_nfr_ai_blind_spots,
     blocks.bck_gse_solution_nfr,
-    # 12:00 — CCSET12 Verification and validation (theory 25 min + solution 5 min)
+    # 12:05 — CCSET12 Verification and validation (theory 20 min + solution 5 min, j34f « m3=A »)
     blocks.bck_vv_title,
     blocks.bck_vv_definitions,
     blocks.bck_vv_levels,

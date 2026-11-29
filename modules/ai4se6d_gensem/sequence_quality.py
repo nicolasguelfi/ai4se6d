@@ -10,7 +10,7 @@ BLOCKS_QUALITY = [
     blocks.bck_gensem_t2_cmd_pause_resume,
     blocks.bck_gensem_quality_kit,
     # 09:15 — CCSET12 in practice: recall + commands (10 min), E14 (80 min, break, 30 min), debrief (15 min)
-    blocks.bck_vv_practice_title,
+    blocks.bck_gensem_tryit_testing,  # session opener, replaces bck_vv_practice_title (NG, j34f « openers=A »)
     # bck_gensem_command_form removed: the slides now write /gse-… only (NG, j34d « forme=A », 2026-11-29)
     blocks.bck_gensem_t6_cmd_tests,
     blocks.bck_gensem_t6_cmd_produce,
@@ -30,6 +30,7 @@ BLOCKS_QUALITY = [
     blocks.bck_quality_continuous_integration,
     blocks.bck_quality_green_tests_red_build,  # real case: CI red at build, tests and review green (finding 6)
     blocks.bck_gse_solution_quality,
+    blocks.bck_gensem_tryit_quality,  # session opener (NG, j34d « pratique=A »)
     blocks.bck_gensem_sheet_quality_steps,
     blocks.bck_gensem_sheet_quality_check,
 ]

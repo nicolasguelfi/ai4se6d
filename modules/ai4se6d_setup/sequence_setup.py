@@ -8,6 +8,7 @@ import blocks
 BLOCKS = [
     blocks.bck_setup_title,
     blocks.bck_setup_agenda,
+    blocks.bck_setup_written_for_opencode,  # course written for opencode; other agents (NG, j34f « kitgse=B »)
     # ── Installation in the room (13:15, 75 min) ──
     blocks.bck_setup_install_sheet,
     blocks.bck_setup_step_terminal,

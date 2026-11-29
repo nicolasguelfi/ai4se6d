@@ -9,7 +9,7 @@ SHEETS = {
     # ── Day 3 afternoon ─────────────────────────────────────────────────────
     "discover": {
         "cycle": "Defining your GenSEM, now with GSE-One",
-        "time": "13:30 · 50 min",
+        "time": "13:40 · 50 min",
         "title": "Discover GSE-One on Your CalcApp",
         "goal": "Bring your CalcApp under GSE-One and pass your first Gate.",
         "steps": [
@@ -25,13 +25,14 @@ SHEETS = {
         ],
         "done_when": "`/gse-status` shows the project in Full mode, and the guardrail Gate (refusal + safe options) "
                      "is noted in the tracking sheet.",
-        "midpoint": "14:00 — the profile questions are done.",
+        "midpoint": "14:10 — the profile questions are done.",
         "if_stuck": "Your tutor window → restart from the tag `p3-start` → raise your hand.",
+        "further": "Open `.gse/config.yaml`: which lifecycle mode and which git strategy did your choices set? Then run `/gse-health` and name its two weakest dimensions.",
         "debrief": "Which principles from this morning did you see: a Gate, a guardrail, the memory in files?",
     },
     "plan": {
         "cycle": "Technical planning, now with GSE-One",
-        "time": "14:35 · 35 min",
+        "time": "14:47 · 35 min",
         "title": "Plan the Sprint with GSE-One",
         "goal": "A sprint plan you validated, with at least one change of your own.",
         "steps": [
@@ -44,12 +45,13 @@ SHEETS = {
         "done_when": "`/gse-status` shows a validated plan of 2 or 3 tasks, and your change is noted in the tracking sheet.",
         "midpoint": None,
         "if_stuck": "Your tutor window → restart from the tag `p3-start` → raise your hand.",
+        "further": "Ask `/gse-plan` to fit the sprint in half the budget and see which task the agent defers; or evaluate a library first with `/gse-task --spike` (at most 3 points, not delivered) and compare its decision (DEC-) with the plan.",
         "debrief": "What did GSE-One's plan see that your `docs/plan.md` missed — and the other way round? "
                    "How many Gates did you accept as proposed? (After a run of them, the coach asks you to pick Discuss once.)",
     },
     "requirements": {
         "cycle": "Requirements elicitation and non-functional requirements",
-        "time": "15:30 · 65 min",
+        "time": "15:45 · 55 min",
         "title": "Requirements and Design",
         "goal": "The functional and non-functional requirements of CalcApp's next version, then a validated design.",
         "steps": [
@@ -63,8 +65,9 @@ SHEETS = {
         ],
         "done_when": "`reqs.md` holds at least 3 functional requirements and 1 measurable non-functional one; "
                      "the design is validated; the links show in `/gse-status`.",
-        "midpoint": "16:00 — the requirements are validated.",
+        "midpoint": "16:15 — the requirements are validated.",
         "if_stuck": "Your tutor window → restart from the tag `p5-start` → raise your hand.",
+        "further": "Before `/gse-reqs`, write one requirement yourself with Given / When / Then, then compare it with the agent's; at the design Gate, ask for the consequences of one choice now, in 3 months and in 1 year.",
         "debrief": "Which elicitation technique did the agent use? Which non-functional requirement was missing?",
     },
     # ── Day 4 ───────────────────────────────────────────────────────────────
@@ -85,6 +88,7 @@ SHEETS = {
                      "with at least one reasoned refusal.",
         "midpoint": "10:05 — your test strategy is validated.",
         "if_stuck": "Your tutor window → restart from the tag `p6-start` → raise your hand.",
+        "further": "During `/gse-review`, classify the findings HIGH / MEDIUM / LOW and say which one you would fix first and why; ask the devil's advocate to challenge one assumption of the agent's own code.",
         "debrief": "What did the review find that you missed by hand on day 2? What do you fix first, what do you refuse?",
     },
     "quality": {
@@ -101,6 +105,7 @@ SHEETS = {
         "done_when": "The three numbers and the CI colour are written in the tracking sheet.",
         "midpoint": None,
         "if_stuck": "No CI run? Your work is not pushed: `git push mine --all`. Then your tutor window → raise your hand.",
+        "further": "In `/gse-health`, compare the test pass rate with the requirements coverage: which requirement has no test yet? Add it to the backlog with `/gse-backlog`.",
         "debrief": "What does coverage not tell you? Hint: a file no test loads is not even listed. "
                    "And are green tests a green build? (Each check sees a different thing.)",
     },
@@ -122,6 +127,7 @@ SHEETS = {
                      "where you were.",
         "midpoint": "14:00 — the delivery is done.",
         "if_stuck": "Your tutor window → restart from the tag `p7-start` → raise your hand.",
+        "further": "Run `/gse-compound` and write one methodology feedback (axis 2: what GSE-One could do better), then `/gse-integrate --dry-run` to see where each lesson would be routed.",
         "debrief": "What did the agent keep as a lesson, and what would you have written? Did the health improve since this morning?",
     },
     "project_card": {
@@ -138,6 +144,7 @@ SHEETS = {
         "done_when": "The card is written in the project repository (`docs/project.md`).",
         "midpoint": None,
         "if_stuck": "Your tutor window → ask your neighbour to read your card → raise your hand.",
+        "further": "Write the card of a smaller variant of your project (one user, one problem) and keep the one you can deliver by day 6, 11:30.",
         "debrief": "The trainer reads each card in one minute: \"green\" or \"reduce\".",
     },
     "project_start": {
@@ -162,6 +169,7 @@ SHEETS = {
         "done_when": "`/gse-status` shows Lightweight mode, the card is \"green\", the repository is pushed.",
         "midpoint": None,
         "if_stuck": "Your tutor window → raise your hand.",
+        "further": "Ask the agent what Full mode would add to your project compared with Lightweight mode, and note in your card why Lightweight is enough.",
         "debrief": "Push both repositories (CalcApp and your project) — from now on, before each break; hands-up quiz.",
     },
     # ── Day 5 ───────────────────────────────────────────────────────────────
@@ -369,11 +377,11 @@ NOTES = {
     },
     "requirements": {
         "steps": [
-            ("Trainer action", "Learners do it — on their machine, 65 min. At 16:00 the requirements must be "
+            ("Trainer action", "Learners do it — on their machine, 55 min. At 16:15 the requirements must be "
              "validated; then design and preview."),
             ("Watch for", "Vague words (fast, easy) → ask the agent for a scale, a meter and a goal (non-functional requirements course). "
              "No non-functional requirement → the learner adds one: the agent rarely insists."),
-            ("Behind at 16:00?", "Restart from p5-start (plan validated) so that design and preview are still done."),
+            ("Behind at 16:15?", "Restart from p5-start (plan validated) so that design and preview are still done."),
         ],
         "check": [
             ("Trainer action", "Read and comment — at 16:35, 10-minute debrief, then the day close (/gse-pause, "

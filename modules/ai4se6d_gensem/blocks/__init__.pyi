@@ -8,6 +8,7 @@ from streamtex import BlockImportError as BlockImportError
 from streamtex import BlockNotFoundError as BlockNotFoundError
 from streamtex import ProjectBlockRegistry
 
+from . import bck_closing_beyond as bck_closing_beyond
 from . import bck_closing_monday_plan as bck_closing_monday_plan
 from . import bck_closing_questionnaire as bck_closing_questionnaire
 from . import bck_closing_resources as bck_closing_resources
@@ -43,6 +44,8 @@ from . import bck_framing_title as bck_framing_title
 from . import bck_gallery_how as bck_gallery_how
 from . import bck_gallery_visitor_grid as bck_gallery_visitor_grid
 from . import bck_gensem_afternoon_title as bck_gensem_afternoon_title
+from . import bck_gensem_agile_to_gse as bck_gensem_agile_to_gse
+from . import bck_gensem_analysts_view as bck_gensem_analysts_view
 from . import bck_gensem_calcapp_discussion as bck_gensem_calcapp_discussion
 from . import bck_gensem_calcapp_fr_example as bck_gensem_calcapp_fr_example
 from . import bck_gensem_calcapp_nfr_example as bck_gensem_calcapp_nfr_example
@@ -53,6 +56,7 @@ from . import bck_gensem_calcapp_v03_handover as bck_gensem_calcapp_v03_handover
 from . import bck_gensem_calcapp_v03_overview as bck_gensem_calcapp_v03_overview
 from . import bck_gensem_calcapp_v03_prompts as bck_gensem_calcapp_v03_prompts
 from . import bck_gensem_calcapp_v03_traceability as bck_gensem_calcapp_v03_traceability
+from . import bck_gensem_capitalise as bck_gensem_capitalise
 from . import bck_gensem_ce_8020_example as bck_gensem_ce_8020_example
 from . import bck_gensem_ce_brainstorm_antipattern as bck_gensem_ce_brainstorm_antipattern
 from . import bck_gensem_ce_brainstorm_artifact as bck_gensem_ce_brainstorm_artifact
@@ -62,7 +66,6 @@ from . import bck_gensem_ce_compound_flywheel as bck_gensem_ce_compound_flywheel
 from . import bck_gensem_ce_demo_preview as bck_gensem_ce_demo_preview
 from . import bck_gensem_ce_exercise_compound as bck_gensem_ce_exercise_compound
 from . import bck_gensem_ce_five_phases as bck_gensem_ce_five_phases
-from . import bck_gensem_ce_git_mapping as bck_gensem_ce_git_mapping
 from . import bck_gensem_ce_git_profiles as bck_gensem_ce_git_profiles
 from . import bck_gensem_ce_philosophy as bck_gensem_ce_philosophy
 from . import bck_gensem_ce_plan_antipattern as bck_gensem_ce_plan_antipattern
@@ -92,6 +95,7 @@ from . import bck_gensem_concepts_section as bck_gensem_concepts_section
 from . import bck_gensem_concepts_title as bck_gensem_concepts_title
 from . import bck_gensem_day1_recall as bck_gensem_day1_recall
 from . import bck_gensem_day5_bridge as bck_gensem_day5_bridge
+from . import bck_gensem_decision_tiers as bck_gensem_decision_tiers
 from . import bck_gensem_evidence_daniotti as bck_gensem_evidence_daniotti
 from . import bck_gensem_evidence_discussion as bck_gensem_evidence_discussion
 from . import bck_gensem_evidence_enterprise as bck_gensem_evidence_enterprise
@@ -112,6 +116,7 @@ from . import bck_gensem_fw_agilegen as bck_gensem_fw_agilegen
 from . import bck_gensem_fw_agilegen_memory as bck_gensem_fw_agilegen_memory
 from . import bck_gensem_fw_agilegen_roadmap as bck_gensem_fw_agilegen_roadmap
 from . import bck_gensem_fw_landscape as bck_gensem_fw_landscape
+from . import bck_gensem_fw_missing as bck_gensem_fw_missing
 from . import bck_gensem_fw_multiagent_conv as bck_gensem_fw_multiagent_conv
 from . import bck_gensem_fw_multiagent_ide as bck_gensem_fw_multiagent_ide
 from . import bck_gensem_fw_multiagent_title as bck_gensem_fw_multiagent_title
@@ -128,6 +133,7 @@ from . import bck_gensem_fw_vbounce_diagram as bck_gensem_fw_vbounce_diagram
 from . import bck_gensem_gate_coach as bck_gensem_gate_coach
 from . import bck_gensem_gate_grid as bck_gensem_gate_grid
 from . import bck_gensem_glossary as bck_gensem_glossary
+from . import bck_gensem_gse_state as bck_gensem_gse_state
 from . import bck_gensem_human_11types as bck_gensem_human_11types
 from . import bck_gensem_human_creativity as bck_gensem_human_creativity
 from . import bck_gensem_human_discussion as bck_gensem_human_discussion
@@ -135,6 +141,7 @@ from . import bck_gensem_human_fowler as bck_gensem_human_fowler
 from . import bck_gensem_human_junior_senior as bck_gensem_human_junior_senior
 from . import bck_gensem_human_title as bck_gensem_human_title
 from . import bck_gensem_install_calcapp as bck_gensem_install_calcapp
+from . import bck_gensem_lifecycle_map as bck_gensem_lifecycle_map
 from . import bck_gensem_method_adapt as bck_gensem_method_adapt
 from . import bck_gensem_method_checklist as bck_gensem_method_checklist
 from . import bck_gensem_method_fallback as bck_gensem_method_fallback
@@ -151,8 +158,11 @@ from . import bck_gensem_method_timeline as bck_gensem_method_timeline
 from . import bck_gensem_method_title as bck_gensem_method_title
 from . import bck_gensem_method_vs_vibecoding as bck_gensem_method_vs_vibecoding
 from . import bck_gensem_method_why as bck_gensem_method_why
+from . import bck_gensem_modes_gps as bck_gensem_modes_gps
 from . import bck_gensem_objectives as bck_gensem_objectives
+from . import bck_gensem_objectives_days36 as bck_gensem_objectives_days36
 from . import bck_gensem_orientation_page as bck_gensem_orientation_page
+from . import bck_gensem_plan_contract as bck_gensem_plan_contract
 from . import bck_gensem_plugin_architecture as bck_gensem_plugin_architecture
 from . import bck_gensem_plugin_cursor as bck_gensem_plugin_cursor
 from . import bck_gensem_plugin_demo_brainstorm as bck_gensem_plugin_demo_brainstorm
@@ -179,6 +189,9 @@ from . import bck_gensem_push_calcapp as bck_gensem_push_calcapp
 from . import bck_gensem_quality_kit as bck_gensem_quality_kit
 from . import bck_gensem_recall_by_hand as bck_gensem_recall_by_hand
 from . import bck_gensem_references as bck_gensem_references
+from . import bck_gensem_reqs_design_preview as bck_gensem_reqs_design_preview
+from . import bck_gensem_requirement_example as bck_gensem_requirement_example
+from . import bck_gensem_restart_v01 as bck_gensem_restart_v01
 from . import bck_gensem_resume_project as bck_gensem_resume_project
 from . import bck_gensem_risks as bck_gensem_risks
 from . import bck_gensem_risks_overview as bck_gensem_risks_overview
@@ -228,6 +241,7 @@ from . import bck_gensem_sheet_sprint_steps as bck_gensem_sheet_sprint_steps
 from . import bck_gensem_sheet_testing_check as bck_gensem_sheet_testing_check
 from . import bck_gensem_sheet_testing_steps as bck_gensem_sheet_testing_steps
 from . import bck_gensem_sota_takeaway as bck_gensem_sota_takeaway
+from . import bck_gensem_spectrum_ladder as bck_gensem_spectrum_ladder
 from . import bck_gensem_starter_update as bck_gensem_starter_update
 from . import bck_gensem_t2_agile_bridge as bck_gensem_t2_agile_bridge
 from . import bck_gensem_t2_cmd_backlog as bck_gensem_t2_cmd_backlog
@@ -266,11 +280,30 @@ from . import bck_gensem_t7_delivery as bck_gensem_t7_delivery
 from . import bck_gensem_t8_advanced as bck_gensem_t8_advanced
 from . import bck_gensem_t8_cmd_learn as bck_gensem_t8_cmd_learn
 from . import bck_gensem_t8_modes as bck_gensem_t8_modes
+from . import bck_gensem_tasks_three_fates as bck_gensem_tasks_three_fates
+from . import bck_gensem_three_ways as bck_gensem_three_ways
 from . import bck_gensem_title as bck_gensem_title
 from . import bck_gensem_today_concepts as bck_gensem_today_concepts
 from . import bck_gensem_today_finish as bck_gensem_today_finish
 from . import bck_gensem_today_practice as bck_gensem_today_practice
 from . import bck_gensem_today_project as bck_gensem_today_project
+from . import bck_gensem_tryit_delivery as bck_gensem_tryit_delivery
+from . import bck_gensem_tryit_discover as bck_gensem_tryit_discover
+from . import bck_gensem_tryit_plan as bck_gensem_tryit_plan
+from . import bck_gensem_tryit_project_card as bck_gensem_tryit_project_card
+from . import bck_gensem_tryit_project_start as bck_gensem_tryit_project_start
+from . import bck_gensem_tryit_quality as bck_gensem_tryit_quality
+from . import bck_gensem_tryit_requirements as bck_gensem_tryit_requirements
+from . import bck_gensem_tryit_testing as bck_gensem_tryit_testing
+from . import bck_gse_git_changes as bck_gse_git_changes
+from . import bck_gse_git_cleanup as bck_gse_git_cleanup
+from . import bck_gse_git_deliver_main as bck_gse_git_deliver_main
+from . import bck_gse_git_deliver_tasks as bck_gse_git_deliver_tasks
+from . import bck_gse_git_one_task as bck_gse_git_one_task
+from . import bck_gse_git_parallel as bck_gse_git_parallel
+from . import bck_gse_git_quick as bck_gse_git_quick
+from . import bck_gse_git_review_fix as bck_gse_git_review_fix
+from . import bck_gse_git_sprint_open as bck_gse_git_sprint_open
 from . import bck_gse_solution_delivery as bck_gse_solution_delivery
 from . import bck_gse_solution_deployment as bck_gse_solution_deployment
 from . import bck_gse_solution_framing as bck_gse_solution_framing

@@ -2,7 +2,7 @@
 import blocks
 
 BLOCKS_DELIVERY = [
-    # 13:15 — CCSET14 (theory 12 + solution 3), E16 (60 min), debrief (15 min)
+    # 13:15 — CCSET14 (theory 9 + solution 3 + capitalisation 3, j34f « d4=A »), E16 (60 min), debrief (15 min)
     blocks.bck_delivery_title,
     blocks.bck_delivery_merge_strategies,
     # GSE-One in git, S5-S8 — /gse:deliver and the quick path (NG « OK série GSE », 2026-11-27)
@@ -14,6 +14,8 @@ BLOCKS_DELIVERY = [
     blocks.bck_delivery_maintenance,
     blocks.bck_delivery_retrospective,
     blocks.bck_gse_solution_delivery,
+    blocks.bck_gensem_capitalise,  # April compound, integrate, health (NG, j34e « compound=A »)
+    blocks.bck_gensem_tryit_delivery,  # session opener (NG, j34d « pratique=A »)
     blocks.bck_gensem_sheet_delivery_steps,
     blocks.bck_gensem_sheet_delivery_check,
     # 14:45 — Break (15 min)
@@ -24,8 +26,10 @@ BLOCKS_DELIVERY = [
     blocks.bck_framing_rules,
     blocks.bck_framing_ideas,
     blocks.bck_gse_solution_framing,
+    blocks.bck_gensem_tryit_project_card,  # session opener
     blocks.bck_gensem_sheet_project_card_steps,
     blocks.bck_gensem_sheet_project_card_check,
+    blocks.bck_gensem_tryit_project_start,  # session opener
     blocks.bck_gensem_sheet_project_start_steps,
     blocks.bck_gensem_sheet_project_start_steps2,  # E18 split in two (NG, planche j34c « e18=couper »)
     blocks.bck_gensem_sheet_project_start_check,

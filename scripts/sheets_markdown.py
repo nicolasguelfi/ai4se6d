@@ -35,7 +35,10 @@ def to_markdown(key: str) -> str:
     lines += ["", f"**Done when:** {sh['done_when']}", ""]
     if sh.get("midpoint"):
         lines += [f"**Mid-point:** {sh['midpoint']}", ""]
-    lines += [f"**If stuck:** {sh['if_stuck']}", "", f"**Debrief:** {sh['debrief']}", ""]
+    lines += [f"**If stuck:** {sh['if_stuck']}", ""]
+    if sh.get("further"):
+        lines += [f"**Going further:** {sh['further']}", ""]
+    lines += [f"**Debrief:** {sh['debrief']}", ""]
     return "\n".join(lines)
 
 

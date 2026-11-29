@@ -37,12 +37,18 @@ from . import bck_git_checkpoint as bck_git_checkpoint
 from . import bck_git_commands as bck_git_commands
 from . import bck_git_concepts as bck_git_concepts
 from . import bck_git_conventions as bck_git_conventions
+from . import bck_git_day_morning as bck_git_day_morning
+from . import bck_git_day_ship as bck_git_day_ship
 from . import bck_git_debrief as bck_git_debrief
 from . import bck_git_exercise as bck_git_exercise
-from . import bck_git_starter as bck_git_starter
+from . import bck_git_main_moves as bck_git_main_moves
+from . import bck_git_restore_table as bck_git_restore_table
 from . import bck_git_review as bck_git_review
 from . import bck_git_review_scale as bck_git_review_scale
+from . import bck_git_review_scale_large as bck_git_review_scale_large
 from . import bck_git_sheet as bck_git_sheet
+from . import bck_git_starter as bck_git_starter
+from . import bck_git_three_versions as bck_git_three_versions
 from . import bck_git_title as bck_git_title
 from . import bck_git_why as bck_git_why
 from . import bck_gse_solution_context as bck_gse_solution_context
@@ -55,6 +61,7 @@ from . import bck_opencode_agents_md as bck_opencode_agents_md
 from . import bck_opencode_context as bck_opencode_context
 from . import bck_opencode_context_docs as bck_opencode_context_docs
 from . import bck_opencode_debrief as bck_opencode_debrief
+from . import bck_opencode_done as bck_opencode_done
 from . import bck_opencode_hygiene as bck_opencode_hygiene
 from . import bck_opencode_mcp as bck_opencode_mcp
 from . import bck_opencode_mentions as bck_opencode_mentions
@@ -65,7 +72,6 @@ from . import bck_opencode_structure as bck_opencode_structure
 from . import bck_opencode_structure_habits as bck_opencode_structure_habits
 from . import bck_opencode_takeaways as bck_opencode_takeaways
 from . import bck_opencode_title as bck_opencode_title
-from . import bck_opencode_todo as bck_opencode_todo
 from . import bck_opencode_try_context as bck_opencode_try_context
 from . import bck_opencode_try_plan as bck_opencode_try_plan
 from . import bck_opencode_try_rules as bck_opencode_try_rules
