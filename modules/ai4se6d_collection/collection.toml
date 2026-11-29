@@ -38,11 +38,10 @@ button_label = "Open"
 project_url = "https://ai4se6d-coding-agent.streamtex.org"
 order = 4
 
-# Days 3-6 card hidden until the GenSEM module is reviewed (NG, 2026-11-25). To restore it: uncomment the 7 lines below.
-# [projects.gensem]
-# title = "GenSEM — Generative SE Methods"
-# description = "Frameworks, evidence, and methodology for generative software engineering"
-# emoji = "\U0001F4DA"
-# button_label = "Open"
-# project_url = "https://ai4se6d-gensem.streamtex.org"
-# order = 5
+[projects.gensem]
+title = "GSE-One — Generative Software Engineering (Days 3 to 6)"
+description = "Driving a full sprint with the GSE-One method: plan, test, review, deliver, then your mini-project"
+emoji = "\U0001F4DA"
+button_label = "Open"
+project_url = "https://ai4se6d-gensem.streamtex.org"
+order = 5
