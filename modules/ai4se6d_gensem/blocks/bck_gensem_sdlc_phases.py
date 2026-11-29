@@ -69,7 +69,7 @@ def build():
             ) as g:
                 with g.cell():
                     with st_zoom(90):
-                        st_write(bs.heading, "GenAI Impact Across SDLC (1/2)", tag=t.div, toc_lvl="+1")
+                        st_write(bs.heading, "GenAI Impact Across SDLC (1/2)", tag=t.div, toc_lvl="+1", marker="attach")
                 with g.cell():
                     st_hover_tooltip(
                         title="GenAI Impact Across SDLC Phases",
@@ -95,7 +95,7 @@ def build():
             ) as g:
                 with g.cell():
                     with st_zoom(90):
-                        st_write(bs.heading, "GenAI Impact Across SDLC (2/2)", tag=t.div, toc_lvl="+1")
+                        st_write(bs.heading, "GenAI Impact Across SDLC (2/2)", tag=t.div, toc_lvl="+1", marker="attach")
                 with g.cell():
                     st_hover_tooltip(
                         title="GenAI Impact Across SDLC Phases",

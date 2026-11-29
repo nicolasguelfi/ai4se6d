@@ -73,7 +73,6 @@ _ENTRIES = [
 
 
 def build():
-    st_marker("Glossary")
     with st_block(s.project.containers.page_fill_top):
         with st_block(s.center_txt):
             with st_grid(

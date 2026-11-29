@@ -50,7 +50,7 @@ def build():
                         st_write(
                         bs.heading,
                         "Implementer  →  Orchestrator",
-                        tag=t.div, toc_lvl="+1",
+                        tag=t.div, toc_lvl="+1", marker="attach",
                         )
                 with h.cell():
                     st_hover_tooltip(
@@ -81,7 +81,7 @@ def build():
                 st_write(
                 bs.slide_title,
                 "What This Changes For You",
-                tag=t.div, toc_lvl="+1",
+                tag=t.div, toc_lvl="+1", marker="attach",
                 )
             st_space("v", 2)
 

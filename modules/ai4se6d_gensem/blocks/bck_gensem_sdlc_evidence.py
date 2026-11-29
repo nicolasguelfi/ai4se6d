@@ -28,7 +28,6 @@ class BlockStyles:
 bs = BlockStyles
 
 def build():
-    st_marker("Tool Alone vs Tool + Process")
     with st_block(s.project.containers.page_fill_top):
         with st_block(s.center_txt):
             with st_grid(

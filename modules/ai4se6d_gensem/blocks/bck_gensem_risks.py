@@ -84,7 +84,7 @@ def build():
                     with st_zoom(90):
                         st_write(
                         bs.heading, "The Risks Are Real (1/2)",
-                        tag=t.div, toc_lvl="+1",
+                        tag=t.div, toc_lvl="+1", marker="attach",
                         )
                 with h.cell():
                     st_hover_tooltip(
@@ -122,7 +122,7 @@ def build():
                     with st_zoom(90):
                         st_write(
                         bs.heading, "The Risks Are Real (2/2)",
-                        tag=t.div, toc_lvl="+1",
+                        tag=t.div, toc_lvl="+1", marker="attach",
                         )
                 with h.cell():
                     st_hover_tooltip(
@@ -153,7 +153,7 @@ def build():
                     with st_zoom(90):
                         st_write(
                         bs.heading, "More AI Does Not Fix These Risks",
-                        tag=t.div, toc_lvl="+1",
+                        tag=t.div, toc_lvl="+1", marker="attach",
                         )
                 with h.cell():
                     st_hover_tooltip(
@@ -188,7 +188,7 @@ def build():
                     with st_zoom(90):
                         st_write(
                         bs.heading, "The Methodological Gap",
-                        tag=t.div, toc_lvl="+1",
+                        tag=t.div, toc_lvl="+1", marker="attach",
                         )
                 with h.cell():
                     st_hover_tooltip(

@@ -31,7 +31,6 @@ bs = BlockStyles
 
 
 def build():
-    st_marker("Generative Software Engineering")
     with st_block(_page_fill):
         with st_block(s.center_txt):
             with st_zoom(90):

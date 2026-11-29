@@ -4,7 +4,7 @@ import tomllib
 import streamlit as st
 import streamtex as stx
 from streamtex import (
-    st_book, TOCConfig, NumberingMode, MarkerConfig, BannerConfig,
+    st_book, TOCConfig, NumberingMode, MarkerConfig, MarkerRoles, BannerConfig,
     PresentationConfig, set_presentation_config,
     PdfConfig, ExportConfig, ExportMode,
     set_ai_image_config, AIImageConfig,
@@ -68,7 +68,7 @@ set_presentation_config(PresentationConfig(
 
 # Slide breaks
 set_slide_break_config(SlideBreakConfig(
-    mode=SlideBreakMode.FULL,
+    mode=SlideBreakMode.MARKER_ONLY,  # a hidden stop per break, as days 1-2 (j34d « nav=A »)
     space="1vh",
     space_before="30vh",
     rule_margin_top="1vh",
@@ -87,8 +87,11 @@ toc = TOCConfig(
 )
 
 # Navigation
+# Same navigation as days 1-2 (NG, planche j34d « nav=A », 2026-11-29): every level-2 title is a stop (one per
+# slide), the listed sections stay the level-1 titles; slide breaks are hidden stops (MARKER_ONLY).
 marker_config = MarkerConfig(
-    auto_marker_on_toc=0,
+    auto_marker_on_toc=2,
+    toc_marker_roles={1: MarkerRoles.NAMED, 2: MarkerRoles.HIDDEN},
     next_keys=["PageDown", "ArrowRight"],
     prev_keys=["PageUp", "ArrowLeft"],
     draggable=True,

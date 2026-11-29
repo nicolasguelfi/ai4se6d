@@ -24,7 +24,6 @@ bs = BlockStyles
 
 
 def build():
-    st_marker("Framework Landscape: 3 Categories")
     with st_block(s.project.containers.page_fill_top):
         with st_grid(
             cols="95% 5%",

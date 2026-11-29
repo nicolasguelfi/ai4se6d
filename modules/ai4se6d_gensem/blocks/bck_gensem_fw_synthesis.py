@@ -37,7 +37,6 @@ _ROWS = [
 ]
 
 def build():
-    st_marker("Framework Comparison Table")
     with st_block(s.project.containers.page_fill_top):
         with st_block(s.center_txt):
             with st_grid(

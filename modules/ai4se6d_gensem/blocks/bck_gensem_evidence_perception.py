@@ -17,7 +17,6 @@ bs = BlockStyles
 
 
 def build():
-    st_marker("Perception vs Reality Gap")
     with st_block(s.project.containers.page_fill_top):
         with st_grid(cols="95% 5%", gap="0px", cell_styles=s.project.containers.grid_cell_centered) as h:
             with h.cell():

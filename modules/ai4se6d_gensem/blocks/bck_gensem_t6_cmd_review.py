@@ -31,7 +31,6 @@ _AGENTS = [
 
 
 def build():
-    st_marker("/gse-review")
     with st_block(_pf):
         with st_grid(cols="95% 5%", gap="0px", cell_styles=s.project.containers.grid_cell_centered) as h:
             with h.cell():

@@ -41,7 +41,6 @@ _PROMPT = (
 
 
 def build():
-    st_marker("The Shifting Center of Gravity")
     with st_block(_page_fill):
         with st_block(s.center_txt):
             with st_grid(cols="95% 5%", gap="0px", cell_styles=s.project.containers.grid_cell_centered) as h:

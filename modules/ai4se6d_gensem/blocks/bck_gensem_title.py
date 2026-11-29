@@ -32,7 +32,6 @@ HERO_PROMPT = (
 )
 
 def build():
-    st_marker("GSE-One — Generative SE Methods")
     with st_block(s.project.containers.page_fill_center):
         with st_block(s.center_txt):
             with st_zoom(90):  # whole slide in one zoom (NG 2026-11-28); tuned by measure (bottom <= 1000 px)
