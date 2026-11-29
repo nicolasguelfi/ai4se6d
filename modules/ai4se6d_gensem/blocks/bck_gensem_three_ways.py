@@ -4,6 +4,7 @@ extended to day 2; NG, j34e « vsvibe=A »)."""
 from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 from shared_widgets import st_hover_tooltip
 
 
@@ -45,16 +46,8 @@ def build():
                     st_hover_tooltip(title="Trainer notes — Day 1, Day 2, GSE-One", entries=_NOTES,
                                      position="left", width="50vw")
             st_space("v", "2vh")
-            with st_grid(cols=_COLS, gap="6px", cell_styles=s.project.containers.table_header_cell) as g:
-                for head in ("", "Day 1 — VibeCoding", "Day 2 — by hand", "Days 3-6 — GSE-One"):
-                    with g.cell():
-                        st_write(bs.hdr, head)
-            for label, d1, d2, gse in ROWS:
-                with st_grid(cols=_COLS, gap="6px", cell_styles=s.project.containers.table_normal_cell) as g:
-                    with g.cell(): st_write(bs.lbl, label)
-                    with g.cell(): st_write(bs.txt, d1)
-                    with g.cell(): st_write(bs.txt, d2)
-                    with g.cell(): st_write(bs.gse, gse)
+            row_grid(_COLS, header=[(bs.hdr, head) for head in ("", "Day 1 — VibeCoding", "Day 2 — by hand", "Days 3-6 — GSE-One")],
+                     rows=[[(bs.lbl, label), (bs.txt, d1), (bs.txt, d2), (bs.gse, gse)] for label, d1, d2, gse in ROWS])
             st_space("v", "2vh")
             st_write(bs.foot, "Yesterday's discipline, now the default — and you still decide at every Gate.",
                      tag=t.div)

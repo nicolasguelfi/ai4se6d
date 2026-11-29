@@ -4,6 +4,7 @@ from streamtex import *
 from streamtex.bib import cite
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 
 
 class BlockStyles:
@@ -29,13 +30,6 @@ def build():
         with st_zoom(113):
             st_write(bs.heading, "Which Cases to Test?", tag=t.div, toc_lvl="+1", label="Test case design")
             st_write(bs.body, "Requirement: \"the amount of an expense is a positive number\".", tag=t.div)
-            with st_grid(cols="32% 30% 34%", gap="6px", cell_styles=s.project.containers.table_header_cell) as g:
-                with g.cell(): st_write(bs.hdr, "Class")
-                with g.cell(): st_write(bs.hdr, "Input")
-                with g.cell(): st_write(bs.hdr, "Expected")
-            for cls, value, expected in ROWS:
-                with st_grid(cols="32% 30% 34%", gap="6px", cell_styles=s.project.containers.table_normal_cell) as g:
-                    with g.cell(): st_write(bs.lbl, cls)
-                    with g.cell(): st_write(bs.txt, value)
-                    with g.cell(): st_write(bs.txt, expected)
+            row_grid("32% 30% 34%", header=[(bs.hdr, "Class"), (bs.hdr, "Input"), (bs.hdr, "Expected")],
+                     rows=[[(bs.lbl, cls), (bs.txt, value), (bs.txt, expected)] for cls, value, expected in ROWS])
             st_write(bs.source, "One test per class, plus the boundaries — ", cite("myers-testing2011"), tag=t.div)

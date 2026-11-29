@@ -21,6 +21,8 @@ class BlockStyles:
 bs = BlockStyles
 
 _CMD = (
+    "~/ai4se/ai4se-kit/tutor update   # it prints a fix: line for GSE-One? run that line\n"
+    "~/ai4se/ai4se-kit/tutor          # in a second terminal: your tutor window\n"
     "cd ~/ai4se/calcapp && git switch main\n"
     "git fetch origin\n"
     "git merge --no-edit origin/main ||       # conflict on README.md? the next line keeps yours\n"
@@ -33,8 +35,22 @@ _ASK = ("Merge origin/main into main; if README.md conflicts, keep my version. T
 
 _NOTES = [
     ("Trainer action",
-     "Learners do it — on their machine, at 09:05, before the push of the next slide. Everyone except those who "
-     "just restarted from p3-start (their restart already merged origin/main). Wait until all tests are green."),
+     "Learners do it — on their machine, first step of the 13:30 session (NG, j34g « j3am=A »): the tutor update "
+     "and the tutor window for everyone, then the merge for everyone except those who just restarted from p3-start "
+     "(their restart already merged origin/main). Wait until all tests are green."),
+    ("Why a fix: line",
+     "On day 1 everyone cloned an older GSE-One into ~/ai4se/gensem. The course now uses v0.93.5 (it fixes the "
+     "cleanup at /gse-deliver). setup-learner.sh never moves an existing clone, so tutor update checks the version "
+     "and prints a fix: line (rm -rf …/gensem && sh …/setup-learner.sh) with the right path, even for a learner who "
+     "chose another course folder. Copy and run that line as printed."),
+    ("No fix: line?",
+     "GSE-One is already the course version: nothing to do, go on to the tutor window."),
+    ("Command — ~/ai4se/ai4se-kit/tutor update",
+     "Downloads the latest course kit (notes, sheets) with git pull, then checks GSE-One."),
+    ("Command — ~/ai4se/ai4se-kit/tutor",
+     "Opens the tutor window: opencode in read-only mode on the course kit. Keep it open in its own terminal all "
+     "day."),
+
     ("Why now",
      "The starter was fixed after day 2: the tests failed on Node 26 (Node's own localStorage), and Vitest also "
      "counted the copies of the tests that GSE-One keeps in .worktrees/, so the coverage of E15 was wrong. The "
@@ -65,7 +81,7 @@ _NOTES = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(97):
+        with st_zoom(93):
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
                     st_write(bs.heading, "Take the Starter's Last Fix", tag=t.div, toc_lvl="+1",
@@ -73,8 +89,8 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Take the Starter's Last Fix", entries=_NOTES,
                                      position="left", width="50vw")
-            st_write(bs.body, "The course starter was fixed after day 2: tests on Node 26, and a coverage that counts "
-                     "each test once. Merge it into your main:", tag=t.div)
+            st_write(bs.body, "First your tutor, then the starter's fix (tests on Node 26, coverage counted once) "
+                     "merged into your main:", tag=t.div)
             with st_zoom(150):
                 st_code(s.none, code=_CMD, language="bash", line_numbers=False)
             st_ask_opencode(_ASK, zoom=87)

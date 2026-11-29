@@ -14,9 +14,8 @@ class BlockStyles:
     foot = Style.create(s.project.titles.caption + s.italic + s.center_txt, "install_calcapp_foot")
 bs = BlockStyles
 
-# First line = the day-3 start command, repeated at the first GSE-One practical (NG, 2026-11-27)
+# The tutor update moved to the starter-fix slide, first step of this session (NG, j34g « j3am=A »)
 _GSE = (
-    "~/ai4se/ai4se-kit/tutor update   # it prints a fix: line for GSE-One? run that line first\n"
     "cd ~/ai4se/calcapp && git switch -c chore/gse-one main\n"
     "curl -fsSL https://raw.githubusercontent.com/nicolasguelfi/gensem/main/install.sh \\\n"
     "  | GSE_PLATFORM=opencode sh\n"
@@ -29,8 +28,6 @@ _GSE = (
 _NOTES = [
     ("Trainer action", "Learners do it — on their machine, at the start of E11 (13:30). Everyone runs the commands; "
      "wait until all see .opencode printed by cat .gse/registry before /gse-go."),
-    ("Command — ~/ai4se/ai4se-kit/tutor update",
-     "Updates the tutor; if it prints a line starting with fix: for the GSE-One clone, run that line first."),
     ("Command — git switch -c chore/gse-one main",
      "Creates the branch chore/gse-one from main and switches to it: the install is a change like any other."),
     ("Command — curl … install.sh | GSE_PLATFORM=opencode sh",
@@ -55,8 +52,8 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — GSE-One in Your CalcApp", entries=_NOTES,
                                      position="left", width="50vw")
-            st_write(bs.body, "First update the tutor (and run the fix: line if it prints one). Then the same install "
-                     "as on day 1, in your project folder this time.", tag=t.div)
+            st_write(bs.body, "The same install as on day 1, in your project folder this time (the tutor was "
+                     "updated two slides ago).", tag=t.div)
             with st_zoom(196):  # readable in the room; longest line still on one line (NG, 2026-11-27)
                 st_code(s.none, code=_GSE, language="bash", line_numbers=False)
             st_write(bs.body, "Done when ", (bs.cmd, "cat .gse/registry"), " prints ", (bs.cmd, ".opencode"), tag=t.div)

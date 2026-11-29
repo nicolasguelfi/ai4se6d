@@ -32,4 +32,3 @@ def build():
                         with l.item(): st_write(bs.item, "What got stuck?")
                         with l.item(): st_write(bs.item, "Build log or runtime log: where did you look first?")
                         with l.item(): st_write(bs.item, "Was the live version the one you pushed?")
-            st_write(bs.foot, "Before you leave: /gse-pause, then git push --all origin.", tag=t.div)

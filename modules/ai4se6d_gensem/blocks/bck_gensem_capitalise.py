@@ -4,6 +4,7 @@ checked against gse-one-spec.md §3.9 and §7.1; NG, j34e « compound=A »)."""
 from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 from shared_widgets import st_hover_tooltip
 
 
@@ -48,15 +49,8 @@ def build():
             st_space("v", "2vh")
             st_write(bs.body, (bs.cmd, "/gse-compound"), " collects the lessons on three axes:", tag=t.div)
             st_space("v", "1vh")
-            with st_grid(cols=_COLS, gap="6px", cell_styles=s.project.containers.table_header_cell) as g:
-                for head in ("Axis", "What", "Where it goes"):
-                    with g.cell():
-                        st_write(bs.hdr, head)
-            for axis, what, where in AXES:
-                with st_grid(cols=_COLS, gap="6px", cell_styles=s.project.containers.table_normal_cell) as g:
-                    with g.cell(): st_write(bs.lbl, axis)
-                    with g.cell(): st_write(bs.txt, what)
-                    with g.cell(): st_write(bs.txt, where)
+            row_grid(_COLS, header=[(bs.hdr, head) for head in ("Axis", "What", "Where it goes")],
+                     rows=[[(bs.lbl, axis), (bs.txt, what), (bs.txt, where)] for axis, what, where in AXES])
             st_space("v", "2vh")
             st_write(bs.body, (bs.cmd, "/gse-integrate"), " puts them where they act next time.   ",
                      (bs.cmd, "/gse-health"), " shows the effect: 8 dimensions, 0 to 10.", tag=t.div)

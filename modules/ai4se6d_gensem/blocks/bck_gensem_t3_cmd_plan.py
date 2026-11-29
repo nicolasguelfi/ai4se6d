@@ -3,6 +3,7 @@
 from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 from shared_widgets import st_hover_tooltip
 
 _pf = s.project.containers.page_fill_top
@@ -52,22 +53,9 @@ def build():
                 )
 
         with st_zoom(90):
-            with st_grid(cols="30% 40% 30%", gap="8px", cell_styles=_hdr_cell) as g:
-                with g.cell():
-                    st_write(bs.table_hdr, "Level")
-                with g.cell():
-                    st_write(bs.table_hdr, "Scope")
-                with g.cell():
-                    st_write(bs.table_hdr, "Approval")
-
-            for level, scope, approval in _LEVELS:
-                with st_grid(cols="30% 40% 30%", gap="8px", cell_styles=_normal_cell) as g:
-                    with g.cell():
-                        st_write(bs.table_lbl, level)
-                    with g.cell():
-                        st_write(bs.table_txt, scope)
-                    with g.cell():
-                        st_write(bs.table_txt, approval)
+            row_grid("30% 40% 30%", header=[(bs.table_hdr, h) for h in ("Level", "Scope", "Approval")],
+                     rows=[[(bs.table_lbl, level), (bs.table_txt, scope), (bs.table_txt, approval)]
+                           for level, scope, approval in _LEVELS])
 
             st_space("v", "2vh")
             st_write(bs.accent, "Sprint plan = filtered view of the backlog + live workflow state \u2014 not a separate document.")

@@ -4,6 +4,7 @@ from streamtex import *
 from streamtex.bib import cite
 from streamtex.enums import Tags as t, ListTypes as lt
 from custom.styles import Styles as s
+from row_grid import row_grid
 
 
 class BlockStyles:
@@ -27,15 +28,8 @@ def build():
     with st_block(s.project.containers.page_fill_top):
         with st_zoom(62):
             st_write(bs.heading, "Logs: What Really Happened", tag=t.div, toc_lvl="+1", label="Logs and health")
-            with st_grid(cols="18% 26% 52%", gap="6px", cell_styles=s.project.containers.table_header_cell) as g:
-                with g.cell(): st_write(bs.hdr, "Log")
-                with g.cell(): st_write(bs.hdr, "Written")
-                with g.cell(): st_write(bs.hdr, "Tells you")
-            for name, when, what in ROWS:
-                with st_grid(cols="18% 26% 52%", gap="6px", cell_styles=s.project.containers.table_normal_cell) as g:
-                    with g.cell(): st_write(bs.lbl, name)
-                    with g.cell(): st_write(bs.txt, when)
-                    with g.cell(): st_write(bs.txt, what)
+            row_grid("18% 26% 52%", header=[(bs.hdr, "Log"), (bs.hdr, "Written"), (bs.hdr, "Tells you")],
+                     rows=[[(bs.lbl, name), (bs.txt, when), (bs.txt, what)] for name, when, what in ROWS])
             with st_list(l_style=bs.body, li_style=bs.body, list_type=lt.unordered) as l:
                 with l.item(): st_write(bs.body, "The app writes to its standard output; the platform collects it")
                 with l.item(): st_write(bs.body, "Read for the first error, not the last line")

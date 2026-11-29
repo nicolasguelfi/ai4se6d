@@ -3,6 +3,7 @@
 from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 
 
 class BlockStyles:
@@ -28,11 +29,6 @@ def build():
     with st_block(s.project.containers.page_fill_top):
         with st_zoom(101):
             st_write(bs.heading, "What a GenSEM Must Define", tag=t.div, toc_lvl="+1", label="Ingredients of a GenSEM")
-            with st_grid(cols="26% 70%", gap="6px", cell_styles=s.project.containers.table_header_cell) as g:
-                with g.cell(): st_write(bs.hdr, "Ingredient")
-                with g.cell(): st_write(bs.hdr, "The question it answers")
-            for name, question in ROWS:
-                with st_grid(cols="26% 70%", gap="6px", cell_styles=s.project.containers.table_normal_cell) as g:
-                    with g.cell(): st_write(bs.lbl, name)
-                    with g.cell(): st_write(bs.txt, question)
+            row_grid("26% 70%", header=[(bs.hdr, "Ingredient"), (bs.hdr, "The question it answers")],
+                     rows=[[(bs.lbl, name), (bs.txt, question)] for name, question in ROWS])
             st_write(bs.foot, "Your own GenSEM can be small. It cannot be implicit.", tag=t.div)

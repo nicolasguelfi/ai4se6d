@@ -3,6 +3,7 @@
 from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 from shared_widgets import st_hover_tooltip
 
 
@@ -32,7 +33,7 @@ _NOTES = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(130):
+        with st_zoom(106):
             # title and « i » on the same line, Trainer action first (NG, planche j34a, 2026-11-28)
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
@@ -40,12 +41,5 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title='Trainer notes — Day 4 — Close the Loop', entries=_NOTES,
                                      position="left", width="50vw")
-            with st_grid(cols="12% 26% 62%", gap="6px", cell_styles=s.project.containers.table_header_cell) as g:
-                with g.cell(): st_write(bs.hdr, "Time")
-                with g.cell(): st_write(bs.hdr, "Part")
-                with g.cell(): st_write(bs.hdr, "Topic")
-            for time, cycle, topic in ROWS:
-                with st_grid(cols="12% 26% 62%", gap="6px", cell_styles=s.project.containers.table_normal_cell) as g:
-                    with g.cell(): st_write(bs.lbl, time)
-                    with g.cell(): st_write(bs.lbl, cycle)
-                    with g.cell(): st_write(bs.txt, topic)
+            row_grid("12% 26% 62%", header=[(bs.hdr, "Time"), (bs.hdr, "Part"), (bs.hdr, "Topic")],
+                     rows=[[(bs.lbl, time), (bs.lbl, cycle), (bs.txt, topic)] for time, cycle, topic in ROWS])

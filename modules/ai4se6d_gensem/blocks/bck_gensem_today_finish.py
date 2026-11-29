@@ -3,6 +3,7 @@
 from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 
 
 class BlockStyles:
@@ -28,13 +29,6 @@ def build():
     with st_block(s.project.containers.page_fill_top):
         with st_zoom(68):
             st_write(bs.heading, "Day 6 — Finish, Show, Look Back", tag=t.div, toc_lvl="1", label="Day 6 agenda")
-            with st_grid(cols="14% 16% 66%", gap="6px", cell_styles=s.project.containers.table_header_cell) as g:
-                with g.cell(): st_write(bs.hdr, "Time")
-                with g.cell(): st_write(bs.hdr, "Part")
-                with g.cell(): st_write(bs.hdr, "Topic")
-            for time, sheet, topic in ROWS:
-                with st_grid(cols="14% 16% 66%", gap="6px", cell_styles=s.project.containers.table_normal_cell) as g:
-                    with g.cell(): st_write(bs.lbl, time)
-                    with g.cell(): st_write(bs.lbl, sheet)
-                    with g.cell(): st_write(bs.txt, topic)
-            st_write(bs.foot, "First: tutor update in the tutor window, then /gse-resume in your project.", tag=t.div)
+            row_grid("14% 16% 66%", header=[(bs.hdr, "Time"), (bs.hdr, "Part"), (bs.hdr, "Topic")],
+                     rows=[[(bs.lbl, time), (bs.lbl, sheet), (bs.txt, topic)] for time, sheet, topic in ROWS])
+            st_write(bs.foot, "This morning: finish, deliver, audit. This afternoon: show, look back.", tag=t.div)

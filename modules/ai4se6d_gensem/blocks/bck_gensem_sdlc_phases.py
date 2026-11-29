@@ -4,6 +4,7 @@ from streamtex import *
 from streamtex.bib import cite
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 from shared_widgets import st_hover_tooltip
 
 class BlockStyles:
@@ -24,29 +25,10 @@ _PHASES = [
 _HEADERS = ("Phase", "GenAI Impact", "Keys")
 
 def _render_table(phases):
-    """Render a header row + data rows for a subset of phases."""
-    with st_grid(
-        cols="20% 55% 25%",
-        gap="8px",
-        cell_styles=s.project.containers.table_header_cell,
-    ) as g:
-        for header in _HEADERS:
-            with g.cell():
-                st_write(s.project.titles.table_header, header)
-
-    for name, description, stat in phases:
-        with st_grid(
-            cols="20% 55% 25%",
-            gap="8px",
-            cell_styles=s.project.containers.table_normal_cell,
-        ) as g:
-            with g.cell():
-                st_write(s.project.titles.table_label, name)
-            with g.cell():
-                st_write(s.project.titles.table_cell, description)
-            with g.cell():
-                st_write(s.project.titles.table_label_active, stat)
-
+    """Render a header row + data rows for a subset of phases (grid with margins, alternating rows)."""
+    row_grid("20% 55% 25%", header=[(s.project.titles.table_header, h) for h in _HEADERS],
+             rows=[[(s.project.titles.table_label, name), (s.project.titles.table_cell, description),
+                    (s.project.titles.table_label_active, stat)] for name, description, stat in phases])
 
 def build():
 

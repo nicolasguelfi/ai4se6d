@@ -7,11 +7,13 @@ import blocks
 BLOCKS_GALLERY = [
     # 13:45 — Prepare your demo (E24); the trainer checks the final repositories (open point 11)
     blocks.bck_gallery_how,
+    blocks.bck_gensem_tryit_gallery_demo,  # session opener (NG, j34g « d56=A »)
     blocks.bck_gensem_sheet_gallery_demo_steps,
     blocks.bck_gallery_visitor_grid,
     blocks.bck_gensem_sheet_gallery_demo_check,
     # 14:00 — Gallery, rotation 1 · 14:45 — rotation 2 · 15:30 — Break
     # 15:45 — E25 Lessons learned in group (30 min) · 16:15 — Monday-morning plan (20 min)
+    blocks.bck_gensem_tryit_lessons,  # session opener (NG, j34g « d56=A »)
     blocks.bck_gensem_sheet_lessons_steps,
     blocks.bck_gensem_sheet_lessons_check,
     blocks.bck_closing_monday_plan,

@@ -3,6 +3,7 @@
 from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 
 
 class BlockStyles:
@@ -23,15 +24,8 @@ ROWS = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(133):
+        with st_zoom(118):
             st_write(bs.heading, "Each Level Has Its Tests", tag=t.div, toc_lvl="+1", label="Test levels")
-            with st_grid(cols="30% 32% 34%", gap="6px", cell_styles=s.project.containers.table_header_cell) as g:
-                with g.cell(): st_write(bs.hdr, "What you wrote")
-                with g.cell(): st_write(bs.hdr, "What checks it")
-                with g.cell(): st_write(bs.hdr, "It shows that…")
-            for spec, test, shows in ROWS:
-                with st_grid(cols="30% 32% 34%", gap="6px", cell_styles=s.project.containers.table_normal_cell) as g:
-                    with g.cell(): st_write(bs.lbl, spec)
-                    with g.cell(): st_write(bs.txt, test)
-                    with g.cell(): st_write(bs.txt, shows)
+            row_grid("30% 32% 34%", header=[(bs.hdr, "What you wrote"), (bs.hdr, "What checks it"), (bs.hdr, "It shows that…")],
+                     rows=[[(bs.lbl, spec), (bs.txt, test), (bs.txt, shows)] for spec, test, shows in ROWS])
             st_write(bs.foot, "Design the test when you write the specification, not after the code.", tag=t.div)

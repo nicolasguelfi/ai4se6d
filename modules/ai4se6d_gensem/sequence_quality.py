@@ -5,12 +5,12 @@ Timetable: docs/plans/2026-11-10-012-six-days-cycles-plan.html (validated by NG,
 import blocks
 
 BLOCKS_QUALITY = [
-    # 09:00 — Welcome, /gse-resume, quality kit (15 min)
+    # 09:00 — Agenda, laptops closed (2 min); then the E14 session opens: /gse-resume and the quality kit (13 min)
     blocks.bck_gensem_today_practice,
-    blocks.bck_gensem_t2_cmd_pause_resume,
-    blocks.bck_gensem_quality_kit,
-    # 09:15 — CCSET12 in practice: recall + commands (10 min), E14 (80 min, break, 30 min), debrief (15 min)
-    blocks.bck_gensem_tryit_testing,  # session opener, replaces bck_vv_practice_title (NG, j34f « openers=A »)
+    # 09:15 — E14 session goes on: recall + commands (10 min), E14 (80 min, break, 30 min), debrief (15 min)
+    blocks.bck_gensem_tryit_testing,  # session opener, first slide after the agenda (NG, j34f « openers=A », j34g « j4am=A »)
+    blocks.bck_gensem_t2_cmd_pause_resume,  # /gse-resume, inside the session (NG, j34g « j4am=A »)
+    blocks.bck_gensem_quality_kit,  # inside the session (NG, j34g « j4am=A »)
     # bck_gensem_command_form removed: the slides now write /gse-… only (NG, j34d « forme=A », 2026-11-29)
     blocks.bck_gensem_t6_cmd_tests,
     blocks.bck_gensem_t6_cmd_produce,

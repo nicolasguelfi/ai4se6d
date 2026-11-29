@@ -4,6 +4,7 @@ from streamtex import *
 from streamtex.bib import cite
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 
 
 class BlockStyles:
@@ -28,14 +29,7 @@ def build():
     with st_block(s.project.containers.page_fill_top):
         with st_zoom(103):
             st_write(bs.heading, "A Good Requirement", tag=t.div, toc_lvl="+1", label="Characteristics of a good requirement")
-            with st_grid(cols="22% 36% 38%", gap="6px", cell_styles=s.project.containers.table_header_cell) as g:
-                with g.cell(): st_write(bs.hdr, "Characteristic")
-                with g.cell(): st_write(bs.hdr, "✗ Weak")
-                with g.cell(): st_write(bs.hdr, "✓ Better")
-            for name, weak, better in ROWS:
-                with st_grid(cols="22% 36% 38%", gap="6px", cell_styles=s.project.containers.table_normal_cell) as g:
-                    with g.cell(): st_write(bs.lbl, name)
-                    with g.cell(): st_write(bs.bad, weak)
-                    with g.cell(): st_write(bs.good, better)
+            row_grid("22% 36% 38%", header=[(bs.hdr, "Characteristic"), (bs.hdr, "✗ Weak"), (bs.hdr, "✓ Better")],
+                     rows=[[(bs.lbl, name), (bs.bad, weak), (bs.good, better)] for name, weak, better in ROWS])
             st_write(bs.source, "Also: appropriate, complete, feasible, correct, conforming — ",
                      cite("iso29148-2018"), tag=t.div)

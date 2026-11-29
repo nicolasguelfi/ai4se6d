@@ -3,6 +3,7 @@
 from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 
 
 class BlockStyles:
@@ -25,11 +26,6 @@ def build():
     with st_block(s.project.containers.page_fill_top):
         with st_zoom(117):
             st_write(bs.heading, "Qualities Conflict", tag=t.div, toc_lvl="+1", label="Quality trade-offs")
-            with st_grid(cols="36% 60%", gap="6px", cell_styles=s.project.containers.table_header_cell) as g:
-                with g.cell(): st_write(bs.hdr, "Tension")
-                with g.cell(): st_write(bs.hdr, "Example")
-            for tension, example in ROWS:
-                with st_grid(cols="36% 60%", gap="6px", cell_styles=s.project.containers.table_normal_cell) as g:
-                    with g.cell(): st_write(bs.lbl, tension)
-                    with g.cell(): st_write(bs.txt, example)
+            row_grid("36% 60%", header=[(bs.hdr, "Tension"), (bs.hdr, "Example")],
+                     rows=[[(bs.lbl, tension), (bs.txt, example)] for tension, example in ROWS])
             st_write(bs.foot, "A trade-off is a decision: write it down, with its reason.", tag=t.div)

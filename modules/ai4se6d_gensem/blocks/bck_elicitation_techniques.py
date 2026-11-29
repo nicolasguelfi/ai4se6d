@@ -4,6 +4,7 @@ from streamtex import *
 from streamtex.bib import cite
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 
 
 class BlockStyles:
@@ -27,15 +28,8 @@ ROWS = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(99):
+        with st_zoom(89):
             st_write(bs.heading, "Elicitation Techniques", tag=t.div, toc_lvl="+1", label="Elicitation techniques")
-            with st_grid(cols="20% 38% 38%", gap="6px", cell_styles=s.project.containers.table_header_cell) as g:
-                with g.cell(): st_write(bs.hdr, "Technique")
-                with g.cell(): st_write(bs.hdr, "Best for")
-                with g.cell(): st_write(bs.hdr, "Watch out")
-            for name, best, limit in ROWS:
-                with st_grid(cols="20% 38% 38%", gap="6px", cell_styles=s.project.containers.table_normal_cell) as g:
-                    with g.cell(): st_write(bs.lbl, name)
-                    with g.cell(): st_write(bs.txt, best)
-                    with g.cell(): st_write(bs.txt, limit)
+            row_grid("20% 38% 38%", header=[(bs.hdr, "Technique"), (bs.hdr, "Best for"), (bs.hdr, "Watch out")],
+                     rows=[[(bs.lbl, name), (bs.txt, best), (bs.txt, limit)] for name, best, limit in ROWS])
             st_write(bs.source, "Combine several techniques — ", cite("zowghi-coulin-elicitation2005"), tag=t.div)

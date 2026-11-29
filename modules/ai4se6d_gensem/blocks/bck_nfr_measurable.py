@@ -4,6 +4,7 @@ from streamtex import *
 from streamtex.bib import cite
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 
 
 class BlockStyles:
@@ -25,11 +26,8 @@ ROWS = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(126):
+        with st_zoom(119):
             st_write(bs.heading, "Make It Measurable", tag=t.div, toc_lvl="+1", label="Measurable NFR")
             st_write(bs.bad, "✗ \"The summary is fast.\"", tag=t.div)
-            for name, value in ROWS:
-                with st_grid(cols="22% 74%", gap="6px", cell_styles=s.project.containers.table_normal_cell) as g:
-                    with g.cell(): st_write(bs.lbl, name)
-                    with g.cell(): st_write(bs.txt, value)
+            row_grid("22% 74%", rows=[[(bs.lbl, name), (bs.txt, value)] for name, value in ROWS])
             st_write(bs.source, "Quantified qualities — ", cite("gilb-competitive2005"), tag=t.div)

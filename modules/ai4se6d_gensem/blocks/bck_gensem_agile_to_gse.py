@@ -4,6 +4,7 @@ bck_gensem_t2_agile_bridge; checked against gse-one-spec.md §1.2 adaptation tab
 from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 from shared_widgets import st_hover_tooltip
 
 
@@ -46,14 +47,7 @@ def build():
                     st_hover_tooltip(title="Trainer notes — From Agile to GSE-One", entries=_NOTES,
                                      position="left", width="50vw")
             st_space("v", "2vh")
-            with st_grid(cols=_COLS, gap="6px", cell_styles=s.project.containers.table_header_cell) as g:
-                for head in ("Notion", "In Scrum", "In GSE-One"):
-                    with g.cell():
-                        st_write(bs.hdr, head)
-            for notion, scrum, gse in ROWS:
-                with st_grid(cols=_COLS, gap="6px", cell_styles=s.project.containers.table_normal_cell) as g:
-                    with g.cell(): st_write(bs.lbl, notion)
-                    with g.cell(): st_write(bs.txt, scrum)
-                    with g.cell(): st_write(bs.txt, gse)
+            row_grid(_COLS, header=[(bs.hdr, head) for head in ("Notion", "In Scrum", "In GSE-One")],
+                     rows=[[(bs.lbl, notion), (bs.txt, scrum), (bs.txt, gse)] for notion, scrum, gse in ROWS])
             st_space("v", "2vh")
             st_write(bs.foot, "Same agile ideas, adapted to one person working with an agent.", tag=t.div)

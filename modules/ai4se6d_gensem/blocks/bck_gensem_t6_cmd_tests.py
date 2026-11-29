@@ -3,6 +3,7 @@
 from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 from shared_widgets import st_hover_tooltip
 
 _pf = s.project.containers.page_fill_top
@@ -55,26 +56,10 @@ def build():
                 )
 
         with st_zoom(91):
-            with st_grid(cols="18% 15% 40% 27%", gap="8px", cell_styles=_hdr_cell) as g:
-                with g.cell():
-                    st_write(bs.table_hdr, "Type")
-                with g.cell():
-                    st_write(bs.table_hdr, "Kind")
-                with g.cell():
-                    st_write(bs.table_hdr, "Purpose")
-                with g.cell():
-                    st_write(bs.table_hdr, "Traces To")
-
-            for test_type, kind, purpose, traces in _TEST_TYPES:
-                with st_grid(cols="18% 15% 40% 27%", gap="8px", cell_styles=_normal_cell) as g:
-                    with g.cell():
-                        st_write(bs.table_lbl, test_type)
-                    with g.cell():
-                        st_write(bs.table_txt, kind)
-                    with g.cell():
-                        st_write(bs.table_txt, purpose)
-                    with g.cell():
-                        st_write(bs.table_txt, traces)
+            row_grid("18% 15% 40% 27%",
+                     header=[(bs.table_hdr, h) for h in ("Type", "Kind", "Purpose", "Traces To")],
+                     rows=[[(bs.table_lbl, test_type), (bs.table_txt, kind), (bs.table_txt, purpose),
+                            (bs.table_txt, traces)] for test_type, kind, purpose, traces in _TEST_TYPES])
 
             st_space("v", "2vh")
             st_write(bs.accent, "Test pyramid calibrated by project domain \u2014 not one-size-fits-all.")

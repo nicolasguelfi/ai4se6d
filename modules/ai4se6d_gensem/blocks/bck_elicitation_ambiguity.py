@@ -3,6 +3,7 @@
 from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 
 
 class BlockStyles:
@@ -26,11 +27,6 @@ def build():
     with st_block(s.project.containers.page_fill_top):
         with st_zoom(123):
             st_write(bs.heading, "Ambiguity Hides Decisions", tag=t.div, toc_lvl="+1", label="Ambiguity")
-            with st_grid(cols="26% 70%", gap="6px", cell_styles=s.project.containers.table_header_cell) as g:
-                with g.cell(): st_write(bs.hdr, "The word")
-                with g.cell(): st_write(bs.hdr, "The decision it hides")
-            for word, decision in ROWS:
-                with st_grid(cols="26% 70%", gap="6px", cell_styles=s.project.containers.table_normal_cell) as g:
-                    with g.cell(): st_write(bs.word, word)
-                    with g.cell(): st_write(bs.txt, decision)
+            row_grid("26% 70%", header=[(bs.hdr, "The word"), (bs.hdr, "The decision it hides")],
+                     rows=[[(bs.word, word), (bs.txt, decision)] for word, decision in ROWS])
             st_write(bs.foot, "If you do not decide, the agent decides — silently.", tag=t.div)

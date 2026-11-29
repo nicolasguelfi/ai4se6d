@@ -10,6 +10,7 @@ BLOCKS_SPRINT = [
     # 15:00 — Break (15 min)
     # 15:15 — Sprint; the trainer validates plans and requirements on the fly (open point 14)
     blocks.bck_project_milestone,
-    # 16:30 — Debrief: milestone, deployment (cycle 16); 16:45 /gse-pause, push
+    # 16:30 — Save the day (/gse-pause, push), last step of the session; 16:40 debrief, laptops closed (NG, j34g « d56=A »)
+    blocks.bck_project_save_day,
     blocks.bck_project_day_debrief,
 ]

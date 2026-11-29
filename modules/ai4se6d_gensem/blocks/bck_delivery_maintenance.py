@@ -4,6 +4,7 @@ from streamtex import *
 from streamtex.bib import cite
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 
 
 class BlockStyles:
@@ -27,9 +28,6 @@ def build():
     with st_block(s.project.containers.page_fill_top):
         with st_zoom(124):
             st_write(bs.heading, "Delivered Is Not Finished", tag=t.div, toc_lvl="+1", label="Kinds of maintenance")
-            for name, what in ROWS:
-                with st_grid(cols="24% 72%", gap="6px", cell_styles=s.project.containers.table_normal_cell) as g:
-                    with g.cell(): st_write(bs.lbl, name)
-                    with g.cell(): st_write(bs.txt, what)
+            row_grid("24% 72%", rows=[[(bs.lbl, name), (bs.txt, what)] for name, what in ROWS])
             st_write(bs.source, cite("iso14764-2022"), tag=t.div)
             st_write(bs.foot, "A program is read and changed far longer than it is written: write it for the next reader.", tag=t.div)

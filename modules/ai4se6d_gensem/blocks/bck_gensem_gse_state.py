@@ -4,6 +4,7 @@
 from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 from shared_widgets import st_hover_tooltip
 
 
@@ -50,10 +51,7 @@ def build():
                     st_hover_tooltip(title="Trainer notes — GSE-One's Memory Is in Files", entries=_NOTES,
                                      position="left", width="50vw")
             st_space("v", "2vh")
-            for name, what in FILES:
-                with st_grid(cols=_COLS, gap="6px", cell_styles=s.project.containers.table_normal_cell) as g:
-                    with g.cell(): st_write(bs.file, name)
-                    with g.cell(): st_write(bs.txt, what)
+            row_grid(_COLS, rows=[[(bs.file, name), (bs.txt, what)] for name, what in FILES])
             st_space("v", "3vh")
             st_write(bs.body, (bs.cmd, "/gse-status"), " where am I? (it changes nothing)   ·   ",
                      (bs.cmd, "/gse-backlog"), " what is planned, what waits", tag=t.div)

@@ -6,6 +6,7 @@ found only in a secondary article, so it is not quoted (see the trainer notes)."
 from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 from shared_widgets import st_hover_tooltip
 
 
@@ -55,9 +56,6 @@ def build():
                     st_hover_tooltip(title="Trainer notes — What the Analysts Say", entries=_NOTES,
                                      position="left", width="50vw")
             st_space("v", "2vh")
-            for who, what in ROWS:
-                with st_grid(cols=_COLS, gap="6px", cell_styles=s.project.containers.table_normal_cell) as g:
-                    with g.cell(): st_write(bs.who, who)
-                    with g.cell(): st_write(bs.txt, what)
+            row_grid(_COLS, rows=[[(bs.who, who), (bs.txt, what)] for who, what in ROWS])
             st_space("v", "2vh")
             st_write(bs.foot, "Adoption is fast; the gains come from the method around the tool.", tag=t.div)

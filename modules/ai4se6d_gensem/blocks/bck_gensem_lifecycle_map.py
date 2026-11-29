@@ -4,6 +4,7 @@ gse-one-spec.md §3.10 « Commands by Lifecycle Phase »; NG, j34e « lifecycle=
 from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 from shared_widgets import st_hover_tooltip
 
 
@@ -29,6 +30,15 @@ ROWS = [
     ("Any time", "/gse-status · /gse-health · /gse-backlog · /gse-pause · /gse-resume …", "Where am I, and the rest"),
 ]
 
+
+def _commands(cmds: str):
+    """A row_grid cell: the commands joined by « · », each one unbroken."""
+    parts = []
+    for i, c in enumerate(cmds.split(" · ")):
+        parts += ([" · "] if i else []) + [(BlockStyles.cmd, c)]
+    return (BlockStyles.sep, *parts)
+
+
 _NOTES = [
     ("Trainer action", "Read and comment — nothing to type. Point at the row of each exercise: discover (onboarding, "
      "discovery), plan, requirements and design today; tests, production, review, delivery and capitalisation tomorrow."),
@@ -39,7 +49,7 @@ _NOTES = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(76):
+        with st_zoom(68):
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
                     st_write(bs.heading, "One Sprint, Phase by Phase", tag=t.div, toc_lvl="+1",
@@ -48,19 +58,8 @@ def build():
                     st_hover_tooltip(title="Trainer notes — One Sprint, Phase by Phase", entries=_NOTES,
                                      position="left", width="50vw")
             st_space("v", "2vh")
-            with st_grid(cols=_COLS, gap="6px", cell_styles=s.project.containers.table_header_cell) as g:
-                for head in ("Phase", "Commands", "What for"):
-                    with g.cell():
-                        st_write(bs.hdr, head)
-            for phase, cmds, what in ROWS:
-                with st_grid(cols=_COLS, gap="6px", cell_styles=s.project.containers.table_normal_cell) as g:
-                    with g.cell(): st_write(bs.phase, phase)
-                    with g.cell():
-                        parts = []
-                        for i, c in enumerate(cmds.split(" · ")):
-                            parts += ([" · "] if i else []) + [(bs.cmd, c)]
-                        st_write(bs.sep, *parts)
-                    with g.cell(): st_write(bs.txt, what)
+            row_grid(_COLS, header=[(bs.hdr, h) for h in ("Phase", "Commands", "What for")],
+                     rows=[[(bs.phase, phase), _commands(cmds), (bs.txt, what)] for phase, cmds, what in ROWS])
             st_space("v", "2vh")
             st_write(bs.foot, "You do not need to remember it: /gse-go finds where you are and proposes the next step.",
                      tag=t.div)

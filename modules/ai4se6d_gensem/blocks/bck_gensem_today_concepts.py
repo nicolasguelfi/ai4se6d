@@ -3,6 +3,7 @@
 from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 from shared_widgets import st_hover_tooltip
 
 
@@ -16,34 +17,17 @@ class BlockStyles:
     body = s.project.titles.body
 bs = BlockStyles
 
-# First thing of day 3 (kit hd05-day3-am.md, ss2-ul-gse 20e237e; NG « ok », 2026-11-27)
-_START = """\
-~/ai4se/ai4se-kit/tutor update   # it prints a fix: line for GSE-One? run that line
-~/ai4se/ai4se-kit/tutor          # in a second terminal: your tutor window"""
-
 _NOTES = [
     ("Trainer action",
-     "Learners type the two lines first, before the theory: the tutor gets today's notes and GSE-One moves to the "
-     "course version."),
-    ("Why a fix: line",
-     "On day 1 everyone cloned an older GSE-One into ~/ai4se/gensem. The course now uses v0.93.5 (it fixes the "
-     "cleanup at /gse-deliver). setup-learner.sh never moves an existing clone, so tutor update checks the version "
-     "and prints a fix: line (rm -rf …/gensem && sh …/setup-learner.sh) with the right path, even for a learner who "
-     "chose another course folder. Copy and run that line as printed."),
-    ("No fix: line?",
-     "GSE-One is already the course version: nothing to do, go on to the tutor window."),
-    ("Command — ~/ai4se/ai4se-kit/tutor update",
-     "Downloads the latest course kit (notes, sheets) with git pull, then checks GSE-One."),
-    ("Command — ~/ai4se/ai4se-kit/tutor",
-     "Opens the tutor window: opencode in read-only mode on the course kit. Keep it open in its own terminal all "
-     "day."),
+     "Read and comment — nothing to type: laptops stay closed this morning. Every manipulation of day 3 (tutor "
+     "update, starter fix, push, GSE-One) is grouped in the 13:30 session (NG, j34g « j3am=A »)."),
 ]
 
 ROWS = [
-    ("09:15", "Theory", "Software engineering concepts — defining your GenSEM"),
-    ("10:30", "Theory", "Requirements elicitation"),
-    ("11:25", "Theory", "Non-functional requirements"),
-    ("12:05", "Theory", "Verification and validation"),
+    ("09:05", "Theory", "Software engineering concepts — defining your GenSEM"),
+    ("10:20", "Theory", "Requirements elicitation"),
+    ("11:15", "Theory", "Non-functional requirements"),
+    ("12:00", "Theory", "Verification and validation"),
     ("13:30", "Exercises", "With GSE-One on your CalcApp: discover, plan, requirements and design"),
 ]
 
@@ -57,19 +41,8 @@ def build():
             with h.cell():
                 st_hover_tooltip(title="Trainer notes — Day 3", entries=_NOTES, position="left", width="50vw")
         with st_zoom(75):
-            st_write(bs.body, "First: update the tutor; if it prints a fix: line for GSE-One, run that line. Then "
-                     "open your tutor window in a second terminal.", tag=t.div)
-            with st_zoom(150):  # readable from the back of the room; tuned by measure
-                st_code(s.none, code=_START, language="bash", line_numbers=False, font_size="26pt")
-            st_space("v", "1vh")
-            with st_grid(cols="14% 20% 62%", gap="6px", cell_styles=s.project.containers.table_header_cell) as g:
-                with g.cell(): st_write(bs.hdr, "Time")
-                with g.cell(): st_write(bs.hdr, "Part")
-                with g.cell(): st_write(bs.hdr, "Topic")
-            for time, cycle, topic in ROWS:
-                with st_grid(cols="14% 20% 62%", gap="6px", cell_styles=s.project.containers.table_normal_cell) as g:
-                    with g.cell(): st_write(bs.lbl, time)
-                    with g.cell(): st_write(bs.lbl, cycle)
-                    with g.cell(): st_write(bs.txt, topic)
+            st_space("v", "2vh")
+            row_grid("14% 20% 62%", header=[(bs.hdr, "Time"), (bs.hdr, "Part"), (bs.hdr, "Topic")],
+                     rows=[[(bs.lbl, time), (bs.lbl, cycle), (bs.txt, topic)] for time, cycle, topic in ROWS])
             st_write(bs.foot, "This morning: theory, and how GSE-One solves each problem. "
                      "This afternoon: you use GSE-One for the first time.", tag=t.div)

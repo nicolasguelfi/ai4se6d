@@ -17,9 +17,8 @@ bs = BlockStyles
 _NOTES = [
     ("Trainer action", "Learners do it — hands up, no machine. Read each question, count the hands for each answer, "
      "then show the answers slide."),
-    ("Before they leave", "/gse-pause first (it commits the GSE-One state: plan, requirements, design), then push to "
-     "GitHub (git push mine --all && git push mine --tags). In the other order, the day's work stays on the laptop "
-     "(rehearsal 2026-11-28)."),
+    ("Before the quiz", "The save (/gse-pause, then push) was the last step of the sheet: check that everyone did it, "
+     "then laptops closed for the quiz (NG, j34g)."),
 ]
 
 
@@ -38,4 +37,3 @@ def build():
                 with l.item(): st_write(bs.body, "Verification or validation: a demo to the user?")
                 with l.item(): st_write(bs.body, "Why should the expected result not come from the code?")
                 with l.item(): st_write(bs.body, "Which GSE-One file says where your project is?")
-            st_write(bs.foot, "Before you leave: /gse-pause, then push to GitHub.", tag=t.div)

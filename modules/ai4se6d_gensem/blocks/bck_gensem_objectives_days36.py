@@ -1,8 +1,9 @@
 """Slide — What you will be able to do at the end of days 3 to 6 (from the April objectives, p. 3; NG, j34e « obj=A »)."""
 # @guideline: minimalist-visual + maximize-viewport
 from streamtex import *
-from streamtex.enums import Tags as t, ListTypes as lt
+from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 from shared_widgets import st_hover_tooltip
 
 
@@ -10,6 +11,7 @@ class BlockStyles:
     """Objectives styles."""
     heading = s.project.titles.heading
     verb = Style.create(s.project.titles.body + s.bold + s.project.colors.primary, "obj36_verb")
+    num = Style.create(s.project.titles.table_label + s.center_txt, "obj36_num")
     body = s.project.titles.body
     foot = Style.create(s.project.titles.caption + s.italic + s.center_txt, "obj36_foot")
 bs = BlockStyles
@@ -41,9 +43,8 @@ def build():
                     st_hover_tooltip(title="Trainer notes — What You Will Be Able to Do", entries=_NOTES,
                                      position="left", width="50vw")
             st_space("v", "3vh")
-            with st_block(s.project.containers.callout):
-                with st_list(l_style=bs.body, li_style=bs.body, list_type=lt.ordered) as l:
-                    for verb, rest in OBJECTIVES:
-                        with l.item():
-                            st_write(bs.body, (bs.verb, verb + " "), rest)
+            row_grid("6% 16% 78%",
+                     rows=[[(bs.num, str(i)), (bs.verb, verb), (bs.body, rest)]
+                           for i, (verb, rest) in enumerate(OBJECTIVES, 1)])
+            st_space("v", "2vh")
             st_write(bs.foot, "By the end of day 6 — we check them together at the lessons learned.", tag=t.div)

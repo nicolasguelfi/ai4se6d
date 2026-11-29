@@ -4,6 +4,7 @@
 from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 from shared_widgets import st_hover_tooltip
 
 class BlockStyles:
@@ -62,31 +63,12 @@ def build():
             with st_zoom(89):
                 st_space("v", "2vh")
 
-                # Header row
-                with st_grid(
-                    cols="20% 14% 14% 14% 14% 14%",
-                    gap="6px",
-                    cell_styles=s.project.containers.table_header_cell,
-                ) as g:
-                    for header in _HEADERS:
-                        with g.cell():
-                            st_write(bs.header_text, header)
-
-                # Data rows
-                for framework, practical, agile, tool, enterprise, learning, is_active in _ROWS:
-                    cell = s.project.containers.table_active_cell if is_active else s.project.containers.table_normal_cell
-                    name_style = bs.label_active if is_active else bs.label
-                    with st_grid(
-                        cols="20% 14% 14% 14% 14% 14%",
-                        gap="6px",
-                        cell_styles=cell,
-                    ) as g:
-                        with g.cell():
-                            st_write(name_style, framework)
-                        for val in (practical, agile, tool, enterprise, learning):
-                            with g.cell():
-                                _st = bs.weak if _WEAK in val else bs.cell_text
-                                st_write(_st, val)
+                # Grid with margins and alternating rows; GSE-One stands out by its label colour
+                row_grid("20% 14% 14% 14% 14% 14%", header=[(bs.header_text, h) for h in _HEADERS],
+                         rows=[[(bs.label_active if is_active else bs.label, framework)]
+                               + [(bs.weak if _WEAK in val else bs.cell_text, val)
+                                  for val in (practical, agile, tool, enterprise, learning)]
+                               for framework, practical, agile, tool, enterprise, learning, is_active in _ROWS])
 
                 st_space("v", 2)
                 st_write(bs.discussion, "Ratings: trainer's assessment (pre-release), not a published benchmark.")

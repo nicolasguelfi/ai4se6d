@@ -4,6 +4,7 @@
 from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 from shared_widgets import st_hover_tooltip
 
 
@@ -46,15 +47,8 @@ def build():
                     st_hover_tooltip(title="Trainer notes — Three Modes, a GPS and a Map", entries=_NOTES,
                                      position="left", width="50vw")
             st_space("v", "2vh")
-            with st_grid(cols=_COLS, gap="6px", cell_styles=s.project.containers.table_header_cell) as g:
-                for head in ("", "Micro", "Lightweight", "Full"):
-                    with g.cell():
-                        st_write(bs.hdr, head)
-            for row in ROWS:
-                with st_grid(cols=_COLS, gap="6px", cell_styles=s.project.containers.table_normal_cell) as g:
-                    with g.cell(): st_write(bs.lbl, row[0])
-                    for cell in row[1:]:
-                        with g.cell(): st_write(bs.txt, cell)
+            row_grid(_COLS, header=[(bs.hdr, h) for h in ("", "Micro", "Lightweight", "Full")],
+                     rows=[[(bs.lbl, row[0])] + [(bs.txt, cell) for cell in row[1:]] for row in ROWS])
             st_space("v", "3vh")
             st_write(bs.gps, (bs.key, "/gse-go"), " = the GPS: it proposes the next step.   ",
                      (bs.key, "The commands"), " = the map: you choose.", tag=t.div)

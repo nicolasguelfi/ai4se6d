@@ -3,11 +3,14 @@ import blocks
 
 BLOCKS_DISCOVERY = [
     blocks.bck_gensem_afternoon_title,
-    # 13:30 — E11 Discover GSE-One: opening 10 min, exercise 50 min (13:40), debrief 5 min (NG, j34f « a3=A »)
+    # 13:30 — E11 Discover GSE-One: opening 20 min (incl. tutor, starter fix, push), exercise 40 min (13:50), debrief 5 (NG, j34g)
     blocks.bck_gensem_lifecycle_map,  # April lifecycle (NG, j34e « lifecycle=A »)
     blocks.bck_gensem_modes_gps,  # April modes, GPS or map (NG, j34e « lifecycle=A »)
     blocks.bck_gensem_three_ways,  # April GSE-One vs VibeCoding, with day 2 (NG, j34e « vsvibe=A »)
     blocks.bck_gensem_tryit_discover,  # session opener (NG, j34d « pratique=A »)
+    blocks.bck_gensem_restart_v01,  # no v0.1 on main yet? restart from p3-start — moved from 09:00 (NG, j34g « j3am=A »)
+    blocks.bck_gensem_starter_update,  # tutor update + the starter fix — moved from 09:00 (NG, j34g « j3am=A »)
+    blocks.bck_gensem_push_calcapp,  # moved from 09:00 (NG, j34g « j3am=A »)
     blocks.bck_gensem_install_calcapp,
     blocks.bck_gensem_sheet_discover_steps,
     blocks.bck_gensem_sheet_discover_check,
@@ -27,7 +30,7 @@ BLOCKS_DISCOVERY = [
     blocks.bck_gensem_requirement_example,  # April FR/NFR examples, CalcApp (NG, j34e « reqs=A »)
     blocks.bck_gensem_sheet_requirements_steps,
     blocks.bck_gensem_sheet_requirements_check,
-    # 16:45 — Day close: /gse-pause, push, quiz (NG, planche j34c « pause=inverser »)
+    # 16:45 — Day close: quiz, laptops closed; the save is the last step of the E13 sheet (NG, j34g « j3pm=A »)
     blocks.bck_gensem_concepts_quiz,
     blocks.bck_gensem_concepts_quiz_answers,
 ]

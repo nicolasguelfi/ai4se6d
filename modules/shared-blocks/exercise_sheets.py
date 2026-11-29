@@ -9,7 +9,7 @@ SHEETS = {
     # ── Day 3 afternoon ─────────────────────────────────────────────────────
     "discover": {
         "cycle": "Defining your GenSEM, now with GSE-One",
-        "time": "13:40 · 50 min",
+        "time": "13:50 · 40 min",
         "title": "Discover GSE-One on Your CalcApp",
         "goal": "Bring your CalcApp under GSE-One and pass your first Gate.",
         "steps": [
@@ -25,7 +25,7 @@ SHEETS = {
         ],
         "done_when": "`/gse-status` shows the project in Full mode, and the guardrail Gate (refusal + safe options) "
                      "is noted in the tracking sheet.",
-        "midpoint": "14:10 — the profile questions are done.",
+        "midpoint": "14:15 — the profile questions are done.",
         "if_stuck": "Your tutor window → restart from the tag `p3-start` → raise your hand.",
         "further": "Open `.gse/config.yaml`: which lifecycle mode and which git strategy did your choices set? Then run `/gse-health` and name its two weakest dimensions.",
         "debrief": "Which principles from this morning did you see: a Gate, a guardrail, the memory in files?",
@@ -62,6 +62,7 @@ SHEETS = {
             "`/gse-design`: a Gate — apply the grid.",
             "`/gse-preview`: compare with what you had in mind.",
             "`/gse-status`: check the chain requirement → design → task.",
+            "Save the day: `/gse-pause` (it commits GSE-One's state), then `git push mine --all && git push mine --tags`.",
         ],
         "done_when": "`reqs.md` holds at least 3 functional requirements and 1 measurable non-functional one; "
                      "the design is validated; the links show in `/gse-status`.",
@@ -165,6 +166,7 @@ SHEETS = {
             "Put every extra idea in the backlog, not in the plan.",
             "Folder outside `~/ai4se`? Run `~/ai4se/ai4se-kit/tutor add ~/path/to/your-project`.",
             "Show your card to the trainer: \"green\" or \"reduce\".",
+            "Save the day: `/gse-pause` in each project, then push both — CalcApp: `git push mine --all && git push mine --tags`; your mini-project: `git push --all origin`.",
         ],
         "done_when": "`/gse-status` shows Lightweight mode, the card is \"green\", the repository is pushed.",
         "midpoint": None,
@@ -384,8 +386,8 @@ NOTES = {
             ("Behind at 16:15?", "Restart from p5-start (plan validated) so that design and preview are still done."),
         ],
         "check": [
-            ("Trainer action", "Read and comment — at 16:35, 10-minute debrief, then the day close (/gse-pause, "
-             "then push, then quiz)."),
+            ("Trainer action", "Read and comment — at 16:40, 5-minute debrief; the save (/gse-pause, then push) is the last step of "
+             "the sheet, then the quiz with laptops closed (NG, j34g « j3pm=A »)."),
             ("Debrief — expected answers", "Elicitation: mostly interview and scenarios; the missing quality is "
              "usually performance, persistence or accessibility."),
         ],
@@ -456,8 +458,8 @@ NOTES = {
              "tutor add; a card still « reduce »."),
         ],
         "check": [
-            ("Trainer action", "Read and comment — end of day: everyone pushes both repositories, then the hands-up "
-             "quiz."),
+            ("Trainer action", "Read and comment — the save of both projects is the last step of the sheet; then the hands-up quiz, "
+             "laptops closed (NG, j34g « j4pm=A »)."),
         ],
     },
 }

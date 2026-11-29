@@ -3,6 +3,7 @@
 from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 
 
 class BlockStyles:
@@ -15,12 +16,12 @@ class BlockStyles:
 bs = BlockStyles
 
 ROWS = [
-    ("09:15", "Theory", "Deployment: from code to a service"),
+    ("09:05", "Theory", "Deployment: from code to a service"),
     ("09:45", "Exercises", "Your sprint: the plan, then the requirements on two models"),
     ("11:00", "Exercises", "The sprint goes on; deployment waves 1 and 2 (CalcApp)"),
     ("13:15", "Exercises", "The sprint goes on; waves 3 and 4"),
     ("15:15", "Milestone", "The trainer validates your plan and requirements, one by one"),
-    ("16:30", "Debrief", "The milestone and the deployment; /gse-pause, push"),
+    ("16:30", "Exercise", "Save the day; then the debrief: the milestone and the deployment"),
 ]
 
 
@@ -28,13 +29,6 @@ def build():
     with st_block(s.project.containers.page_fill_top):
         with st_zoom(70):
             st_write(bs.heading, "Day 5 — Your Sprint Starts", tag=t.div, toc_lvl="1", label="Day 5 agenda")
-            with st_grid(cols="14% 20% 62%", gap="6px", cell_styles=s.project.containers.table_header_cell) as g:
-                with g.cell(): st_write(bs.hdr, "Time")
-                with g.cell(): st_write(bs.hdr, "Part")
-                with g.cell(): st_write(bs.hdr, "Topic")
-            for time, cycle, topic in ROWS:
-                with st_grid(cols="14% 20% 62%", gap="6px", cell_styles=s.project.containers.table_normal_cell) as g:
-                    with g.cell(): st_write(bs.lbl, time)
-                    with g.cell(): st_write(bs.lbl, cycle)
-                    with g.cell(): st_write(bs.txt, topic)
+            row_grid("14% 20% 62%", header=[(bs.hdr, "Time"), (bs.hdr, "Part"), (bs.hdr, "Topic")],
+                     rows=[[(bs.lbl, time), (bs.lbl, cycle), (bs.txt, topic)] for time, cycle, topic in ROWS])
             st_write(bs.foot, "One new topic today (deployment); the rest of the time is your project.", tag=t.div)

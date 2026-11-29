@@ -8,6 +8,7 @@ watches the collaboration) then wrote the message quoted below (verbatim from th
 from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 
 
 class BlockStyles:
@@ -45,10 +46,7 @@ def build():
                      "that watches how you and the agent work together.", tag=t.div)
             with st_block(s.project.containers.callout):
                 st_write(bs.quote, QUOTE, tag=t.div)
-            for name, what in ROWS:
-                with st_grid(cols="20% 76%", gap="6px", cell_styles=s.project.containers.table_normal_cell) as g:
-                    with g.cell(): st_write(bs.lbl, name)
-                    with g.cell(): st_write(bs.txt, what)
+            row_grid("20% 76%", rows=[[(bs.lbl, name), (bs.txt, what)] for name, what in ROWS])
             st_write(bs.foot, "A nudge, not a block. See the counter in ", (bs.cmd, ".gse/status.yaml"), ": ",
                      (bs.cmd, "consecutive_acceptances"), " (for a beginner the coach speaks from 3; "
                      "one real pushback resets it to 0).", tag=t.div)

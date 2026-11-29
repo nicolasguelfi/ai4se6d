@@ -4,6 +4,7 @@ from streamtex import *
 from streamtex.bib import cite
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 
 
 class BlockStyles:
@@ -28,14 +29,7 @@ def build():
     with st_block(s.project.containers.page_fill_top):
         with st_zoom(104):
             st_write(bs.heading, "Functional vs Non-Functional", tag=t.div, toc_lvl="+1", label="FR versus NFR")
-            with st_grid(cols="20% 38% 38%", gap="6px", cell_styles=s.project.containers.table_header_cell) as g:
-                with g.cell(): st_write(bs.hdr, "")
-                with g.cell(): st_write(bs.hdr, "Functional")
-                with g.cell(): st_write(bs.hdr, "Non-functional (quality)")
-            for name, fr, nfr in ROWS:
-                with st_grid(cols="20% 38% 38%", gap="6px", cell_styles=s.project.containers.table_normal_cell) as g:
-                    with g.cell(): st_write(bs.lbl, name)
-                    with g.cell(): st_write(bs.txt, fr)
-                    with g.cell(): st_write(bs.txt, nfr)
+            row_grid("20% 38% 38%", header=[(bs.hdr, ""), (bs.hdr, "Functional"), (bs.hdr, "Non-functional (quality)")],
+                     rows=[[(bs.lbl, name), (bs.txt, fr), (bs.txt, nfr)] for name, fr, nfr in ROWS])
             st_write(bs.source, "The line is not always sharp — ", cite("glinz-nfr2007"), tag=t.div)
             st_write(bs.foot, "Users rarely state qualities: you have to ask for them.", tag=t.div)

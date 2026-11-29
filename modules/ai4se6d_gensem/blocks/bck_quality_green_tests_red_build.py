@@ -8,6 +8,7 @@ build step (tsc type error in a test file) while `npm run test:run` and the 7-re
 from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 from shared_widgets import st_hover_tooltip
 
 
@@ -55,13 +56,7 @@ def build():
                     st_hover_tooltip(title='Trainer notes — Green Tests, Red Build', entries=_NOTES,
                                      position="left", width="50vw")
             st_write(bs.caption, "Real case — our rehearsal of this exercise, with the course model", tag=t.div)
-            for check, what, result, ok in ROWS:
-                with st_grid(cols="16% 64% 16%", gap="6px", cell_styles=s.project.containers.table_normal_cell) as g:
-                    with g.cell(): st_write(bs.check, check)
-                    with g.cell():
-                        cmd, rest = what.split(" — ", 1)
-                        st_write(bs.cell, (bs.cmd, cmd), " — " + rest)
-                    with g.cell(): st_write(bs.green if ok else bs.red, result)
+            row_grid("16% 64% 16%", rows=[[(bs.check, check), (bs.cell, (bs.cmd, what.split(" — ", 1)[0]), " — " + what.split(" — ", 1)[1]), (bs.green if ok else bs.red, result)] for check, what, result, ok in ROWS])
             st_write(bs.body, "The type error: ", (bs.cmd, "tests/policy/lint.test.ts"), " cannot find module ",
                      (bs.cmd, "node:child_process"), ". Coverage that evening: 99 % of statements.", tag=t.div)
             with st_block(s.project.containers.callout):

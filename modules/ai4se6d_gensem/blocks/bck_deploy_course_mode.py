@@ -7,6 +7,7 @@ No server name, domain or token here: the course file `.env.training` carries th
 from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 from exercise_sheet import _parts  # backticks → monospace, as in the sheets
 
 
@@ -35,13 +36,8 @@ def build():
         with st_zoom(62):
             st_write(bs.heading, "How We Deploy in This Course", tag=t.div, toc_lvl="+1",
                      label="Course deployment set-up")
-            with st_grid(cols="22% 74%", gap="6px", cell_styles=s.project.containers.table_header_cell) as g:
-                with g.cell(): st_write(bs.hdr, "Step")
-                with g.cell(): st_write(bs.hdr, "What you do")
-            for name, what in ROWS:
-                with st_grid(cols="22% 74%", gap="6px", cell_styles=s.project.containers.table_normal_cell) as g:
-                    with g.cell(): st_write(bs.lbl, name)
-                    with g.cell(): st_write(bs.txt, *_parts(what))
+            row_grid("22% 74%", header=[(bs.hdr, "Step"), (bs.hdr, "What you do")],
+                     rows=[[(bs.lbl, name), (bs.txt, *_parts(what))] for name, what in ROWS])
             with st_block(s.project.containers.callout):
                 st_write(bs.warn, "The course token reaches every app on the server: deploy only your own. "
                          "It is revoked, and every app removed, after the course.", tag=t.div)

@@ -5,6 +5,7 @@ from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
 from shared_widgets import st_hover_tooltip
+from row_grid import row_grid
 
 
 class BlockStyles:
@@ -44,16 +45,8 @@ def build():
                     st_hover_tooltip(title="Trainer notes — From VibeCoding to a Method", entries=_NOTES,
                                      position="left", width="50vw")
             st_space("v", "2vh")
-            with st_grid(cols=_COLS, gap="6px", cell_styles=s.project.containers.table_header_cell) as g:
-                for head in ("Level", "Name", "What it has", "In this course"):
-                    with g.cell():
-                        st_write(bs.hdr, head)
-            for lvl, name, what, where in ROWS:
-                last = lvl == "4"
-                with st_grid(cols=_COLS, gap="6px", cell_styles=s.project.containers.table_normal_cell) as g:
-                    with g.cell(): st_write(bs.lvl, lvl)
-                    with g.cell(): st_write(bs.here if last else bs.txt, name)
-                    with g.cell(): st_write(bs.txt, what)
-                    with g.cell(): st_write(bs.here if last else bs.txt, where)
+            row_grid(_COLS, header=[(bs.hdr, h) for h in ("Level", "Name", "What it has", "In this course")],
+                     rows=[[(bs.lvl, lvl), (bs.here if lvl == "4" else bs.txt, name), (bs.txt, what),
+                            (bs.here if lvl == "4" else bs.txt, where)] for lvl, name, what, where in ROWS])
             st_space("v", "2vh")
             st_write(bs.foot, "Days 3 to 6 climb to level 4: same CalcApp, now with a method.", tag=t.div)

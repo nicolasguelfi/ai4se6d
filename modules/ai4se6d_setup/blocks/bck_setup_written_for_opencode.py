@@ -5,6 +5,7 @@ confirmed by ss2-ul-gse from install.sh l.11 and l.86-92."""
 from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 from shared_widgets import st_hover_tooltip
 
 
@@ -55,16 +56,9 @@ def build():
             st_write(bs.body, "All the commands of this course are written for opencode. With another coding agent, "
                      "GSE-One works the same — only these details change:", tag=t.div)
             st_space("v", "2vh")
-            with st_grid(cols=_COLS, gap="6px", cell_styles=s.project.containers.table_header_cell) as g:
-                for head in ("Agent", "Install with", "Commands", "Files in the project"):
-                    with g.cell():
-                        st_write(bs.hdr, head)
-            for agent, plat, cmd, files in ROWS:
-                with st_grid(cols=_COLS, gap="6px", cell_styles=s.project.containers.table_normal_cell) as g:
-                    with g.cell(): st_write(bs.lbl, agent)
-                    with g.cell(): st_write(bs.cmd, plat)
-                    with g.cell(): st_write(bs.cmd, cmd)
-                    with g.cell(): st_write(bs.txt, files)
+            row_grid(_COLS, header=[(bs.hdr, h) for h in ("Agent", "Install with", "Commands", "Files in the project")],
+                     rows=[[(bs.lbl, agent), (bs.cmd, plat), (bs.cmd, cmd), (bs.txt, files)]
+                           for agent, plat, cmd, files in ROWS])
             st_space("v", "2vh")
             st_write(bs.foot, "The GSE-One documents write /gse:go (Claude Code's form): in opencode, type /gse-go.",
                      tag=t.div)

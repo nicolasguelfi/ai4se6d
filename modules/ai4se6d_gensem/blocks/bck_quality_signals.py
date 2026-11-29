@@ -3,6 +3,7 @@
 from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 from shared_widgets import st_hover_tooltip
 
 
@@ -47,13 +48,6 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title='Trainer notes — Signals, Not Opinions', entries=_NOTES,
                                      position="left", width="50vw")
-            with st_grid(cols="18% 50% 28%", gap="6px", cell_styles=s.project.containers.table_header_cell) as g:
-                with g.cell(): st_write(bs.hdr, "Signal")
-                with g.cell(): st_write(bs.hdr, "It tells you")
-                with g.cell(): st_write(bs.hdr, "CalcApp")
-            for name, tells, cmd in ROWS:
-                with st_grid(cols="18% 50% 28%", gap="6px", cell_styles=s.project.containers.table_normal_cell) as g:
-                    with g.cell(): st_write(bs.lbl, name)
-                    with g.cell(): st_write(bs.txt, tells)
-                    with g.cell(): st_write(bs.txt, (s.text.fonts.font_monospace, cmd))
+            row_grid("18% 50% 28%", header=[(bs.hdr, "Signal"), (bs.hdr, "It tells you"), (bs.hdr, "CalcApp")],
+                     rows=[[(bs.lbl, name), (bs.txt, tells), (bs.txt, (s.text.fonts.font_monospace, cmd))] for name, tells, cmd in ROWS])
             st_write(bs.foot, "\"All done, tests pass\" from the agent is a claim. A green signal is a fact.", tag=t.div)

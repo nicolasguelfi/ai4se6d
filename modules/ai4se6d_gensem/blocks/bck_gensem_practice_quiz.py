@@ -17,9 +17,8 @@ bs = BlockStyles
 _NOTES = [
     ('Trainer action',
      'Learners do it — hands up, no machine. Read each question, let a few people answer, then show the answers slide.'),
-    ('Before they leave',
-     '/gse-pause first (it commits the GSE-One state), then push both repositories (CalcApp and the mini-project): '
-     'git push mine --all && git push mine --tags in each.'),
+    ('Before the quiz', 'The save of both projects (/gse-pause, then push) was the last step of the sheet: check that everyone did it, '
+     'then laptops closed for the quiz (NG, j34g).'),
 ]
 
 
@@ -39,4 +38,3 @@ def build():
                 with l.item(): st_write(bs.body, "Squash or merge commit: which keeps every step?")
                 with l.item(): st_write(bs.body, "A new browser version breaks the app: which kind of maintenance?")
                 with l.item(): st_write(bs.body, "Your mini-project in one sentence?")
-            st_write(bs.foot, "Before you leave: /gse-pause, then push both repositories.", tag=t.div)
