@@ -19,10 +19,11 @@ BLOCKS_DEPLOYMENT = [
     # 09:25 — CCSET16 How GSE-One solves it + course set-up (10 min)
     blocks.bck_gse_solution_deployment,
     blocks.bck_deploy_course_mode,
-    # 09:35 — the sprint session opens: opener, resume (10 min); 09:45 the plan, then the requirements on two models (E21) (60 min)
+    # 09:35 — the sprint session opens: opener, resume (10 min)
     blocks.bck_project_lightweight_loop,
     blocks.bck_gensem_tryit_sprint,  # session opener (NG, j34g « d56=A »)
     blocks.bck_gensem_resume_project,  # moved from 09:00 into the session (NG, j34g « d56=A »)
+    # 09:45 — the plan, then the requirements on two models (E21) (60 min)
     blocks.bck_gensem_sheet_sprint_steps,
     blocks.bck_gensem_sheet_sprint_check,
     blocks.bck_gensem_tryit_model_comparison,  # session opener (NG, j34g « d56=A »)
