@@ -29,7 +29,7 @@ _NOTES = [
 
 def build():
     gse_solution(
-        cycle="CCSET02 · From VibeCoding to VibeEngineering",
+        cycle="From VibeCoding to VibeEngineering",
         label="GSE-One solution — human in the loop",
         problem="Vibe coding hands every decision to the agent: insecure code, "
                 "hallucinated packages, technical debt, found out too late.",

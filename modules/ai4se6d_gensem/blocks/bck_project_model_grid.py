@@ -27,7 +27,7 @@ CRITERIA = [
 def build():
     with st_block(s.project.containers.page_fill_top):
         with st_zoom(64):
-            st_write(bs.heading, "Two Models, One Grid", tag=t.div, toc_lvl="+1", label="E21 comparison grid")
+            st_write(bs.heading, "Two Models, One Grid", tag=t.div, toc_lvl="+1", label="Two-model comparison grid")
             with st_grid(cols="44% 26% 26%", gap="6px", cell_styles=s.project.containers.table_header_cell) as g:
                 with g.cell(): st_write(bs.hdr, "Criterion")
                 with g.cell(): st_write(bs.hdr, "Model A (course)")

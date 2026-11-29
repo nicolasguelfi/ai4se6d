@@ -18,7 +18,7 @@ _NOTES = [
 def build():
     gse_solution(
         zoom=90,  # tuned by measure: bottom <= 1000 px at 1920x1080
-        cycle="CCSET10 · Requirements elicitation",
+        cycle="Requirements elicitation",
         label="GSE-One solution — requirements",
         problem="Requirements left implicit are decided by the agent, and nobody can check them later.",
         solution=[
@@ -27,6 +27,6 @@ def build():
             "Every requirement is linked to the tasks and tests that cover it: that link is traceability.",
             "The requirements are validated at a Gate before design starts.",
         ],
-        foot="This afternoon: exercise E13.",
+        foot="This afternoon: exercise « Requirements and Design ».",
         notes=_NOTES,
     )

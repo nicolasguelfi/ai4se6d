@@ -19,7 +19,7 @@ _NOTES = [
 def build():
     gse_solution(
         zoom=78,  # tuned by measure: bottom <= 1000 px at 1920x1080
-        cycle="CCSET12 · Verification and validation",
+        cycle="Verification and validation",
         label="GSE-One solution — verification and validation",
         problem="Tests written after the code, by the same agent, check what was built — not what was asked.",
         solution=[
@@ -31,6 +31,6 @@ def build():
             "Test runs leave evidence; delivery is blocked while a requirement's tests have not passed.",
             ((CMD, "/gse-review"), " is the static side: several reviewers, findings ranked HIGH / MEDIUM / LOW."),
         ],
-        foot="Tomorrow morning: exercise E14.",
+        foot="Tomorrow morning: exercise « Test Strategy, Production, Review ».",
         notes=_NOTES,
     )

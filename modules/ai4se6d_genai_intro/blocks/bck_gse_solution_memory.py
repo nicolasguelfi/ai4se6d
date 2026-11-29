@@ -10,7 +10,7 @@ bs = BlockStyles
 
 def build():
     gse_solution(
-        cycle="CCSET01 · Generative AI: from LLM to agent",
+        cycle="Generative AI: from LLM to agent",
         label="GSE-One solution — project memory",
         problem="The model has no memory: every new session starts from zero, "
                 "and a long session overflows the context window.",

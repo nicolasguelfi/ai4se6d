@@ -10,7 +10,7 @@ bs = BlockStyles
 
 _NOTES = [
     ("Trainer action",
-     "Read and comment — nothing to type. Concept only (CCSET08): learners use /gse-review and /gse-fix "
+     "Read and comment — nothing to type. Concept only: learners use /gse-review and /gse-fix "
      "from day 3."),
     ("The message",
      "AI review is fast but uneven: it misses some problems, invents others, and nobody decides what to do with "
@@ -46,7 +46,7 @@ _NOTES = [
 
 def build():
     gse_solution(
-        cycle="CCSET08 · Code review, living documentation, delivery",
+        cycle="Code review, living documentation, delivery",
         label="GSE-One solution — review and delivery",
         problem="AI review is fast but uneven: it misses some problems, invents others, "
                 "and nobody decides what to do with its findings.",

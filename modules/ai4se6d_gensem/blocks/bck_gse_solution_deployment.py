@@ -15,7 +15,7 @@ bs = BlockStyles
 
 def build():
     gse_solution(
-        cycle="CCSET16 · Deployment",
+        cycle="Deployment",
         label="GSE-One solution — deployment",
         problem="Going live takes many steps a beginner does not know, and a half-done deployment is hard to resume.",
         solution=[
@@ -26,5 +26,5 @@ def build():
              "so an interrupted deployment resumes."),
             "After deploying, it checks that the app answers — and that the live version is the one you pushed.",
         ],
-        foot="Concept only — the course set-up for exercise E19 comes next.",
+        foot="Concept only — the course set-up for exercise « Deploy CalcApp » comes next.",
     )

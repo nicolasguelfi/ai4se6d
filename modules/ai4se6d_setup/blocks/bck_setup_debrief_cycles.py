@@ -17,24 +17,24 @@ class BlockStyles:
 bs = BlockStyles
 
 ROWS = [
-    ("It filled what you did not say with its own guesses", "An LLM predicts the most likely continuation", "CCSET01"),
-    ("The agent did more than you asked", "Autonomy needs a human in the loop", "CCSET02"),
-    ("It works — would you ship it?", "VibeCoding is not engineering", "CCSET02"),
-    ("Your key, its permissions, what you pasted", "Practical rules, the AI Act", "CCSET03"),
+    ("It filled what you did not say with its own guesses", "An LLM predicts the most likely continuation", "Generative AI"),
+    ("The agent did more than you asked", "Autonomy needs a human in the loop", "VibeEngineering"),
+    ("It works — would you ship it?", "VibeCoding is not engineering", "VibeEngineering"),
+    ("Your key, its permissions, what you pasted", "Practical rules, the AI Act", "AI Act"),
 ]
 
 _NOTES = [
     ("The message",
      "Each experience of the afternoon matches an idea of the morning: the debrief closes the loop between "
      "theory and practice."),
-    ("Prediction (CCSET01)",
+    ("Prediction (Generative AI)",
      "A stack, a layout or features nobody asked for = an LLM predicts the most likely continuation and fills the "
-     "gaps of the prompt. Tomorrow they meet the other face of CCSET01: a NEW session knows nothing of the project "
+     "gaps of the prompt. Tomorrow they meet the other face of the same idea: a NEW session knows nothing of the project "
      "(no memory) — hence AGENTS.md."),
-    ("Human in the loop (CCSET02)",
+    ("Human in the loop (VibeCoding → VibeEngineering)",
      "The agent did more than you asked = autonomy needs a human in the loop; « it works — would you ship it? » "
      "= VibeCoding is not engineering."),
-    ("Rules (CCSET03)",
+    ("Rules (tools, AI Act)",
      "Your key, its permissions, what you pasted = the practical rules and the AI Act seen this morning."),
     ("Link to tomorrow",
      "« Tomorrow: the same app idea, engineered — by hand, on CalcApp. »"),
@@ -66,7 +66,7 @@ def build():
                     pass
                 with g.cell(): st_write(bs.table_hdr, "This afternoon")
                 with g.cell(): st_write(bs.table_hdr, "This morning's idea")
-                with g.cell(): st_write(bs.table_hdr, "Cycle")
+                with g.cell(): st_write(bs.table_hdr, "Topic")
                 with g.cell():
                     pass
             st_space("v", "2vh")

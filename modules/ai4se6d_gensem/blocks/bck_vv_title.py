@@ -15,6 +15,6 @@ bs = BlockStyles
 
 def build():
     with st_block(s.project.containers.page_fill_center):
-        st_write(bs.cycle, "CCSET12", tag=t.div)
-        st_write(bs.title, "Verification and Validation", tag=t.div, toc_lvl="1", label="CCSET12 — Verification and Validation")
+        st_write(bs.cycle, "Day 3 · morning", tag=t.div)
+        st_write(bs.title, "Verification and Validation", tag=t.div, toc_lvl="1", label="Verification and Validation")
         st_write(bs.sub, "Building the product right, and building the right product", tag=t.div)

@@ -15,6 +15,6 @@ bs = BlockStyles
 
 def build():
     with st_block(s.project.containers.page_fill_center):
-        st_write(bs.cycle, "CCSET14", tag=t.div)
-        st_write(bs.title, "Delivery, Maintenance, Capitalisation", tag=t.div, toc_lvl="1", label="CCSET14 — Delivery, Maintenance, Capitalisation")
+        st_write(bs.cycle, "Day 4 · afternoon", tag=t.div)
+        st_write(bs.title, "Delivery, Maintenance, Capitalisation", tag=t.div, toc_lvl="1", label="Delivery, Maintenance, Capitalisation")
         st_write(bs.sub, "Ship it, keep it alive, learn from it", tag=t.div)

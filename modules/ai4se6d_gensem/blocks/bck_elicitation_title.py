@@ -15,6 +15,6 @@ bs = BlockStyles
 
 def build():
     with st_block(s.project.containers.page_fill_center):
-        st_write(bs.cycle, "CCSET10", tag=t.div)
-        st_write(bs.title, "Requirements Elicitation", tag=t.div, toc_lvl="1", label="CCSET10 — Requirements Elicitation")
+        st_write(bs.cycle, "Day 3 · morning", tag=t.div)
+        st_write(bs.title, "Requirements Elicitation", tag=t.div, toc_lvl="1", label="Requirements Elicitation")
         st_write(bs.sub, "Finding out what the user really needs — before anyone writes code", tag=t.div)

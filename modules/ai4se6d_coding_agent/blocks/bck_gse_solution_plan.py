@@ -44,7 +44,7 @@ _NOTES = [
 
 def build():
     gse_solution(
-        cycle="CCSET06 · Technical planning",
+        cycle="Technical planning",
         label="GSE-One solution — planning",
         problem="A vague request gives a vague result. Without a written plan of small, "
                 "testable tasks, the agent decides the scope for you.",

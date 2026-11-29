@@ -15,6 +15,6 @@ bs = BlockStyles
 
 def build():
     with st_block(s.project.containers.page_fill_center):
-        st_write(bs.cycle, "CCSET15", tag=t.div)
-        st_write(bs.title, "Framing a Project", tag=t.div, toc_lvl="1", label="CCSET15 — Framing a Project")
+        st_write(bs.cycle, "Day 4 · afternoon", tag=t.div)
+        st_write(bs.title, "Framing a Project", tag=t.div, toc_lvl="1", label="Framing a Project")
         st_write(bs.sub, "Your mini-project: small enough to finish, real enough to matter", tag=t.div)

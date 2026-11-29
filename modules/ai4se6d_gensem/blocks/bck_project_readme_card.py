@@ -26,7 +26,7 @@ _CARD = (
     "- <what does not work yet; each empty shell you kept>\n"
     "\n"
     "## Ethics and compliance\n"
-    "<written at 12:15, exercise E23>"
+    "<written at 12:15, in the project audit>"
 )
 
 

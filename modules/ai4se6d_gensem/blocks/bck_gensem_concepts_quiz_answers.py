@@ -14,8 +14,8 @@ bs = BlockStyles
 
 
 _NOTES = [
-    ("Trainer action", "Read and comment — one line per answer; link each one to this morning's cycle "
-     "(CCSET11, CCSET10, CCSET12, CCSET12, E11)."),
+    ("Trainer action", "Read and comment — one line per answer; link each one to this morning's course "
+     "(non-functional requirements, elicitation, V&V, V&V, then the afternoon's first exercise)."),
 ]
 
 

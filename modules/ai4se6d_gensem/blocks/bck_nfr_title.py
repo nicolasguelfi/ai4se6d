@@ -15,6 +15,6 @@ bs = BlockStyles
 
 def build():
     with st_block(s.project.containers.page_fill_center):
-        st_write(bs.cycle, "CCSET11", tag=t.div)
-        st_write(bs.title, "Non-Functional Requirements", tag=t.div, toc_lvl="1", label="CCSET11 — Non-Functional Requirements")
+        st_write(bs.cycle, "Day 3 · morning", tag=t.div)
+        st_write(bs.title, "Non-Functional Requirements", tag=t.div, toc_lvl="1", label="Non-Functional Requirements")
         st_write(bs.sub, "Not what the system does, but how well it must do it", tag=t.div)

@@ -238,7 +238,7 @@ SHEETS = {
         "if_stuck": "The build failed? Run `npm run test:run && npm run build` on your laptop: the server runs the same "
                     "steps. Fix, push, run `/gse-deploy` again (it reuses your app). A 503 page: the container is "
                     "starting, wait one minute. Then the trainer, at the deployment table.",
-        "debrief": "At 16:30, debrief of cycle 16: what got stuck, where you read your logs, and what the robots in "
+        "debrief": "At 16:30, debrief of the deployment: what got stuck, where you read your logs, and what the robots in "
                    "your log were looking for.",
     },
     # ── Day 6 ───────────────────────────────────────────────────────────────

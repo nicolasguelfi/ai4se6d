@@ -17,22 +17,21 @@ class BlockStyles:
 bs = BlockStyles
 
 DAYS = [
-    ("Day 1", "by hand", ["01 Generative AI", "02 VibeCoding → VibeEngineering", "03 Tools, AI Act"]),
-    ("Day 2", "by hand", ["04 Git", "05 Driving an agent", "06 Planning", "07 Tests", "08 Review, delivery"]),
-    ("Day 3", "with GSE-One", ["09 SE concepts, your GenSEM", "10 Requirements elicitation",
-                               "11 Non-functional requirements", "12 Verification & validation"]),
-    ("Day 4", "with GSE-One", ["13 Measuring quality", "14 Delivery, capitalisation", "15 Framing a project"]),
-    ("Day 5", "with GSE-One", ["16 Deployment"]),
+    ("Day 1", "by hand", ["Generative AI", "VibeCoding → VibeEngineering", "Tools, AI Act"]),
+    ("Day 2", "by hand", ["Git", "Driving an agent", "Planning", "Tests", "Review, delivery"]),
+    ("Day 3", "with GSE-One", ["SE concepts, your GenSEM", "Requirements elicitation",
+                               "Non-functional requirements", "Verification & validation"]),
+    ("Day 4", "with GSE-One", ["Measuring quality", "Delivery, capitalisation", "Framing a project"]),
+    ("Day 5", "with GSE-One", ["Deployment"]),
 ]
 
 
 def build():
     with st_block(s.project.containers.page_fill_top):
         with st_zoom(60):
-            st_write(bs.heading, "How Every Topic Works", tag=t.div, toc_lvl="+1", label="The 16 cycles")
+            st_write(bs.heading, "How Every Topic Works", tag=t.div, toc_lvl="+1", label="How every topic works")
             st_write(bs.steps, "Theory → How GSE-One solves it → Exercise → Debrief", tag=t.div)
-            # CCSET = Course Concept Set (NG, 2026-11-24; NG's proposal of 2026-11-10: « un ensemble de concepts »)
-            st_write(bs.tool, "Each cycle is a Course Concept Set: CCSET01 to CCSET16.", tag=t.div)
+            # no CCSET code on screen (NG, planche j34d « ccset=A », 2026-11-29)
             with st_grid(cols="repeat(auto-fit, minmax(260px, 1fr))", gap="16px", cell_styles=bs.card) as g:
                 for day, tool, items in DAYS:
                     with g.cell():
@@ -42,4 +41,4 @@ def build():
                             for item in items:
                                 with l.item():
                                     st_write(bs.item, item)
-            st_write(bs.foot, "Days 5-6: your mini-project uses all sixteen.", tag=t.div)
+            st_write(bs.foot, "Days 5-6: your mini-project uses all these topics.", tag=t.div)

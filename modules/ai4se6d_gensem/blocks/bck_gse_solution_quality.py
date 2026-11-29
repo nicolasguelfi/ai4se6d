@@ -19,7 +19,7 @@ _NOTES = [
 def build():
     gse_solution(
         zoom=99,  # tuned by measure: bottom <= 1000 px at 1920x1080
-        cycle="CCSET13 · Measuring quality",
+        cycle="Measuring quality",
         label="GSE-One solution — health",
         problem="The agent says \"done\"; nothing says how healthy the project is.",
         solution=[
@@ -28,6 +28,6 @@ def build():
             "In Lightweight mode it keeps 3 of them: tests, review findings, git hygiene.",
             "Tests leave evidence; the review reads the results of your tools, not the agent's word.",
         ],
-        foot="Now: exercise E15.",
+        foot="Now: exercise « Measure Your CalcApp ».",
         notes=_NOTES,
     )

@@ -36,7 +36,7 @@ _NOTES = [
 
 def build():
     gse_solution(
-        cycle="CCSET05 · Driving an agent: context engineering",
+        cycle="Driving an agent: context engineering",
         label="GSE-One solution — context",
         problem="The agent only knows what is in its context. Re-explaining "
                 "your project at every session wastes time and tokens.",

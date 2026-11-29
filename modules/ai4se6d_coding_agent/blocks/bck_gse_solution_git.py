@@ -34,7 +34,7 @@ _NOTES = [
 
 def build():
     gse_solution(
-        cycle="CCSET04 · Configuration management: git as a safety net",
+        cycle="Configuration management: git as a safety net",
         label="GSE-One solution — git",
         problem="An agent edits many files at once. Without git, a bad change "
                 "is hard to see and harder to undo.",

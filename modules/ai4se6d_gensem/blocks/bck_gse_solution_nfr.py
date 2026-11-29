@@ -19,7 +19,7 @@ _NOTES = [
 def build():
     gse_solution(
         zoom=96,  # tuned by measure: bottom <= 1000 px at 1920x1080
-        cycle="CCSET11 · Non-functional requirements",
+        cycle="Non-functional requirements",
         label="GSE-One solution — qualities",
         problem="Qualities nobody asked for are not built, and not tested.",
         solution=[
@@ -28,6 +28,6 @@ def build():
             ((CMD, "/gse-design"), " records each design decision with its reason and the qualities it serves."),
             "The review checks them again: performance, security, accessibility.",
         ],
-        foot="This afternoon: exercise E13.",
+        foot="This afternoon: exercise « Requirements and Design ».",
         notes=_NOTES,
     )

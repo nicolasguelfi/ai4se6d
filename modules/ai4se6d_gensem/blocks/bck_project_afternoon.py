@@ -14,7 +14,7 @@ class BlockStyles:
 bs = BlockStyles
 
 ROWS = [
-    ("13:15", "Sprint (E20) · deployment waves 3 (13:15) and 4 (14:00) (E19)"),
+    ("13:15", "Sprint · deployment waves 3 (13:15) and 4 (14:00)"),
     ("15:00", "Break"),
     ("15:15", "Sprint · the trainer validates plans and requirements, one by one"),
     ("16:30", "Milestone and debrief: the day, the deployment"),

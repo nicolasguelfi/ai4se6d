@@ -22,7 +22,7 @@ def build():
             with st_list(l_style=bs.body, li_style=bs.body, list_type=lt.unordered) as l:
                 with l.item(): st_write(bs.body, "Finish the task in progress; start a new one only if it fits")
                 with l.item(): st_write(bs.body, (bs.label, "From 11:00, the last task"), ": hunt the empty shells, "
-                                        "write the README project card (sheet E22)")
+                                        "write the README project card (sheet « Deliver, Then Freeze »)")
                 with l.item(): st_write(bs.body, (bs.cmd, "/gse-status"), ": what is left? Move what will not make it "
                                         "to the backlog")
                 with l.item(): st_write(bs.body, "Every task's tests green before the delivery")

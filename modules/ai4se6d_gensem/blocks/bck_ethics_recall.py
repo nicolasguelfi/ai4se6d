@@ -33,7 +33,7 @@ CARDS = [
 def build():
     with st_block(s.project.containers.page_fill_top):
         with st_zoom(64):
-            st_write(bs.cycle, "CCSET03 applied — day 1, now on your project", tag=t.div)
+            st_write(bs.cycle, "Day 1's AI Act and practical rules, now on your project", tag=t.div)
             st_write(bs.heading, "Audit Your Own Project", tag=t.div, toc_lvl="1", label="Ethics and compliance, applied")
             with st_grid(cols="repeat(2, 1fr)", gap="18px", cell_styles=bs.card) as g:
                 for title, text in CARDS:

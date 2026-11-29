@@ -19,7 +19,7 @@ _NOTES = [
 def build():
     gse_solution(
         zoom=84,  # tuned by measure: bottom <= 1000 px at 1920x1080
-        cycle="CCSET14 · Delivery, maintenance, capitalisation",
+        cycle="Delivery, maintenance, capitalisation",
         label="GSE-One solution — delivery and learning",
         problem="Delivery is rushed, nobody knows what was shipped, and the lessons vanish with the session.",
         solution=[
@@ -30,6 +30,6 @@ def build():
             ((CMD, "/gse-pause"), " and ", (CMD, "/gse-resume"), " keep the thread between sessions; ",
              (CMD, "/gse-backlog"), " keeps ideas for later."),
         ],
-        foot="Now: exercise E16.",
+        foot="Now: exercise « Full Cycle and Continuity ».",
         notes=_NOTES,
     )

@@ -15,6 +15,6 @@ bs = BlockStyles
 
 def build():
     with st_block(s.project.containers.page_fill_center):
-        st_write(bs.cycle, "CCSET13", tag=t.div)
-        st_write(bs.title, "Measuring Quality", tag=t.div, toc_lvl="1", label="CCSET13 — Measuring Quality")
+        st_write(bs.cycle, "Day 4 · morning", tag=t.div)
+        st_write(bs.title, "Measuring Quality", tag=t.div, toc_lvl="1", label="Measuring Quality")
         st_write(bs.sub, "A signal you can check, instead of the agent's word", tag=t.div)

@@ -15,6 +15,6 @@ bs = BlockStyles
 
 def build():
     with st_block(s.project.containers.page_fill_center):
-        st_write(bs.cycle, "CCSET09", tag=t.div)
-        st_write(bs.title, "Software Engineering Concepts", tag=t.div, toc_lvl="1", label="CCSET09 — SE concepts, your GenSEM")
+        st_write(bs.cycle, "Day 3 · morning", tag=t.div)
+        st_write(bs.title, "Software Engineering Concepts", tag=t.div, toc_lvl="1", label="SE concepts, your GenSEM")
         st_write(bs.sub, "Why a method, what the research says, what a GenSEM must define", tag=t.div)

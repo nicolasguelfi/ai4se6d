@@ -36,7 +36,7 @@ _NOTES = [
 
 def build():
     gse_solution(
-        cycle="CCSET03 · The tools ecosystem, the AI Act, practical rules",
+        cycle="The tools ecosystem, the AI Act, practical rules",
         label="GSE-One solution — one method, many agents",
         problem="Every coding agent has its own settings and commands, "
                 "and the rules you set in one are lost in the next.",

@@ -19,7 +19,7 @@ _NOTES = [
 def build():
     gse_solution(
         zoom=84,  # tuned by measure: bottom <= 1000 px at 1920x1080
-        cycle="CCSET15 · Framing a project",
+        cycle="Framing a project",
         label="GSE-One solution — sizing the method",
         problem="A full method on a one-day project costs more than it gives; no method lets the scope explode.",
         solution=[
@@ -30,6 +30,6 @@ def build():
             "The sprint has a complexity budget: what does not fit goes to the backlog.",
             ((CMD, "/gse-go --adopt"), " brings an existing project under GSE-One without starting again."),
         ],
-        foot="Now: exercises E17 and E18.",
+        foot="Now: exercises « Your Project Card » and « Start Your Mini-Project ».",
         notes=_NOTES,
     )

@@ -27,7 +27,7 @@ def build():
                         with l.item(): st_write(bs.item, "What went to the backlog to hold 11:30 tomorrow?")
                         with l.item(): st_write(bs.item, "Which Gate did you change, and why?")
                 with g.cell():
-                    st_write(bs.label, "The deployment (cycle 16)", tag=t.div)
+                    st_write(bs.label, "The deployment", tag=t.div)
                     with st_list(l_style=bs.item, li_style=bs.item, list_type=lt.unordered) as l:
                         with l.item(): st_write(bs.item, "What got stuck?")
                         with l.item(): st_write(bs.item, "Build log or runtime log: where did you look first?")

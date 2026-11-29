@@ -10,7 +10,7 @@ bs = BlockStyles
 
 _NOTES = [
     ("Trainer action",
-     "Read and comment — nothing to type. Concept only (CCSET07): learners use /gse-tests and /gse-produce"
+     "Read and comment — nothing to type. Concept only: learners use /gse-tests and /gse-produce"
      " from day 3."),
     ("The message",
      "An agent can write code that looks right, and tests that prove nothing. GSE-One makes tests a step with "
@@ -49,7 +49,7 @@ _NOTES = [
 
 def build():
     gse_solution(
-        cycle="CCSET07 · Testing with AI",
+        cycle="Testing with AI",
         label="GSE-One solution — tests",
         problem="An agent can write code that looks right, and tests that prove nothing.",
         solution=[

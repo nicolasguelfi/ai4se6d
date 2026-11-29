@@ -15,10 +15,10 @@ class BlockStyles:
 bs = BlockStyles
 
 ROWS = [
-    ("09:15", "CCSET12", "E14 — your test strategy, then tests, production, review"),
-    ("11:45", "CCSET13", "Measuring quality — E15"),
-    ("13:15", "CCSET14", "Delivery, maintenance, capitalisation — E16"),
-    ("15:00", "CCSET15", "Framing a project — E17 and E18: your mini-project starts"),
+    ("09:15", "Exercise", "Your test strategy, then tests, production, review"),
+    ("11:45", "Theory, exercise", "Measuring quality"),
+    ("13:15", "Theory, exercise", "Delivery, maintenance, capitalisation"),
+    ("15:00", "Theory, exercises", "Framing a project: your mini-project starts"),
 ]
 
 
@@ -40,12 +40,12 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title='Trainer notes — Day 4 — Close the Loop', entries=_NOTES,
                                      position="left", width="50vw")
-            with st_grid(cols="14% 20% 62%", gap="6px", cell_styles=s.project.containers.table_header_cell) as g:
+            with st_grid(cols="12% 26% 62%", gap="6px", cell_styles=s.project.containers.table_header_cell) as g:
                 with g.cell(): st_write(bs.hdr, "Time")
-                with g.cell(): st_write(bs.hdr, "Cycle")
+                with g.cell(): st_write(bs.hdr, "Part")
                 with g.cell(): st_write(bs.hdr, "Topic")
             for time, cycle, topic in ROWS:
-                with st_grid(cols="14% 20% 62%", gap="6px", cell_styles=s.project.containers.table_normal_cell) as g:
+                with st_grid(cols="12% 26% 62%", gap="6px", cell_styles=s.project.containers.table_normal_cell) as g:
                     with g.cell(): st_write(bs.lbl, time)
                     with g.cell(): st_write(bs.lbl, cycle)
                     with g.cell(): st_write(bs.txt, topic)

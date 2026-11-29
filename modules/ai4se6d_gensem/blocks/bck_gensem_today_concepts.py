@@ -40,10 +40,10 @@ _NOTES = [
 ]
 
 ROWS = [
-    ("09:15", "CCSET09", "Software engineering concepts — defining your GenSEM"),
-    ("10:15", "CCSET10", "Requirements elicitation"),
-    ("11:15", "CCSET11", "Non-functional requirements"),
-    ("12:00", "CCSET12", "Verification and validation"),
+    ("09:15", "Theory", "Software engineering concepts — defining your GenSEM"),
+    ("10:15", "Theory", "Requirements elicitation"),
+    ("11:15", "Theory", "Non-functional requirements"),
+    ("12:00", "Theory", "Verification and validation"),
     ("13:30", "Exercises", "With GSE-One on your CalcApp: discover, plan, requirements and design"),
 ]
 
@@ -64,7 +64,7 @@ def build():
             st_space("v", "1vh")
             with st_grid(cols="14% 20% 62%", gap="6px", cell_styles=s.project.containers.table_header_cell) as g:
                 with g.cell(): st_write(bs.hdr, "Time")
-                with g.cell(): st_write(bs.hdr, "Cycle")
+                with g.cell(): st_write(bs.hdr, "Part")
                 with g.cell(): st_write(bs.hdr, "Topic")
             for time, cycle, topic in ROWS:
                 with st_grid(cols="14% 20% 62%", gap="6px", cell_styles=s.project.containers.table_normal_cell) as g:

@@ -45,4 +45,4 @@ def build():
             with st_block(s.project.containers.callout):
                 st_write(bs.warn, "The course token reaches every app on the server: deploy only your own. "
                          "It is revoked, and every app removed, after the course.", tag=t.div)
-            st_write(bs.foot, "Exercise E19 — the sheet follows.", tag=t.div)
+            st_write(bs.foot, "Exercise « Deploy CalcApp » — the sheet follows.", tag=t.div)
