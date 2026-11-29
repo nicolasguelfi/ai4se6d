@@ -55,4 +55,4 @@ def build():
                 tag=t.div,
             )
             st_space("v", "9vh")
-            st_write(bs.info, "AI for Software Engineering · opencode 2 + GSE-One v0.93.5", tag=t.div)
+            st_write(bs.info, "AI for Software Engineering · opencode 2 + GSE-One", tag=t.div)

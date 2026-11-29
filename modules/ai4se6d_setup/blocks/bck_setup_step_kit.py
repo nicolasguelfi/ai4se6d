@@ -85,7 +85,7 @@ def build():
                 with l.item():
                     st_write(bs.body, (bs.cmd, "tutor"), " — an AI helper prepared by the trainer (step 8)")
                 with l.item():
-                    st_write(bs.body, "the course syllabus and the GSE-One v0.93.5 docs")
+                    st_write(bs.body, "the course syllabus and the GSE-One docs")
                 with l.item():
                     st_write(bs.body, "the default model for the workshops (never your key)")
             # Kit 2026-11-22.4: the folder holding the kit is the course folder (ss2-ul-gse, NG).

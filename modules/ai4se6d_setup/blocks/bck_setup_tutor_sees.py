@@ -53,7 +53,7 @@ _ROWS = [
     ("Sees:", bs.sees, ("the folders in ", (bs.cmd, "~/.config/ai4se/tutor-paths"))),
     ("Default:", bs.label, ((bs.cmd, "~/ai4se"), " — all the course repos")),
     ("Add:", bs.label, ((bs.cmd, "~/ai4se/ai4se-kit/tutor add ~/work/repo"),)),
-    ("Sees:", bs.sees, ("the course syllabus and the GSE-One v0.93.5 docs",)),
+    ("Sees:", bs.sees, ("the course syllabus and the GSE-One docs",)),
     ("Never:", bs.never, ("your secrets — ", (bs.cmd, ".env"), ", keys, ", (bs.cmd, "~/.ssh"),
                           ", opencode credentials")),
     ("Read-only:", bs.label, ("it never changes your files",)),

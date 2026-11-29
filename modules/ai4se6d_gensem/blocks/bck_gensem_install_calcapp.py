@@ -1,4 +1,4 @@
-"""Slide — Install GSE-One v0.93.5 in your CalcApp folder (exercise E11, step 1, edition 2)."""
+"""Slide — Install GSE-One (latest release) in your CalcApp folder (exercise E11, step 1, edition 2)."""
 # @guideline: maximize-viewport
 from streamtex import *
 from streamtex.enums import Tags as t
@@ -18,10 +18,10 @@ bs = BlockStyles
 _GSE = (
     "~/ai4se/ai4se-kit/tutor update   # it prints a fix: line for GSE-One? run that line first\n"
     "cd ~/ai4se/calcapp && git switch -c chore/gse-one main\n"
-    "curl -fsSL https://raw.githubusercontent.com/nicolasguelfi/gensem/v0.93.5/install.sh \\\n"
-    "  | GSE_PLATFORM=opencode GSE_VERSION=v0.93.5 sh\n"
+    "curl -fsSL https://raw.githubusercontent.com/nicolasguelfi/gensem/main/install.sh \\\n"
+    "  | GSE_PLATFORM=opencode sh\n"
     "cp ~/ai4se/ai4se-kit/syllabus/tracking-sheet.md docs/tracking.md   # your tracking sheet, days 3-4\n"
-    "git add . && git commit -m \"chore: install GSE-One v0.93.5\"\n"
+    "git add . && git commit -m \"chore: install GSE-One\"\n"
     "git switch main && git merge --no-ff --no-edit chore/gse-one"
 )
 
@@ -33,8 +33,10 @@ _NOTES = [
      "Updates the tutor; if it prints a line starting with fix: for the GSE-One clone, run that line first."),
     ("Command — git switch -c chore/gse-one main",
      "Creates the branch chore/gse-one from main and switches to it: the install is a change like any other."),
-    ("Command — curl … install.sh | GSE_PLATFORM=opencode GSE_VERSION=v0.93.5 sh",
-     "Downloads the GSE-One installer of version v0.93.5 and runs it for opencode, in the current folder."),
+    ("Command — curl … install.sh | GSE_PLATFORM=opencode sh",
+     "Downloads the GSE-One installer and runs it for opencode, in the current folder: it installs the latest release."),
+    ("Rescue — the rehearsed version",
+     "Rehearsed with GSE-One v0.93.5 (2026-11-28); the check accepts v0.93.5 or newer. If the latest release misbehaves, install the rehearsed one: curl -fsSL https://raw.githubusercontent.com/nicolasguelfi/gensem/v0.93.5/install.sh | GSE_PLATFORM=opencode GSE_VERSION=v0.93.5 sh"),
     ("Command — cp … tracking-sheet.md docs/tracking.md",
      "Copies the course tracking sheet into your project as docs/tracking.md (cp source destination). You fill it in at each Gate and exercise of days 3-4; it goes into the install commit, and the trainer reads it on GitHub."),
     ("Command — git add . && git commit",
