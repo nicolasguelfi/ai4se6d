@@ -8,7 +8,7 @@ done_when, midpoint (optional), if_stuck, debrief. Timetable: docs/plans/2026-11
 SHEETS = {
     # ── Day 3 afternoon ─────────────────────────────────────────────────────
     "discover": {
-        "cycle": "CCSET09 · Exercise E11 (P1)",
+        "cycle": "Defining your GenSEM, now with GSE-One",
         "time": "13:30 · 50 min",
         "title": "Discover GSE-One on Your CalcApp",
         "goal": "Bring your CalcApp under GSE-One and pass your first Gate.",
@@ -30,7 +30,7 @@ SHEETS = {
         "debrief": "Which principles from this morning did you see: a Gate, a guardrail, the memory in files?",
     },
     "plan": {
-        "cycle": "CCSET06 again, now with GSE-One · Exercise E12 (P3)",
+        "cycle": "Technical planning, now with GSE-One",
         "time": "14:35 · 35 min",
         "title": "Plan the Sprint with GSE-One",
         "goal": "A sprint plan you validated, with at least one change of your own.",
@@ -38,7 +38,7 @@ SHEETS = {
             "Let `/gse-go` chain collect → assess → plan (or run `/gse-plan`).",
             "Open `.gse/plan.yaml`: count the tasks and the complexity points.",
             "At the plan Gate, apply the grid and change at least one thing: split, reorder or remove a task. "
-            "Keep only 2 or 3 tasks in this sprint (you deliver it tomorrow, E16) and move the rest to the backlog.",
+            "Keep only 2 or 3 tasks in this sprint (you deliver it tomorrow afternoon) and move the rest to the backlog.",
             "Compare with the `docs/plan.md` you wrote by hand on day 2.",
         ],
         "done_when": "`/gse-status` shows a validated plan of 2 or 3 tasks, and your change is noted in the tracking sheet.",
@@ -48,7 +48,7 @@ SHEETS = {
                    "How many Gates did you accept as proposed? (After a run of them, the coach asks you to pick Discuss once.)",
     },
     "requirements": {
-        "cycle": "CCSET10 and CCSET11 · Exercise E13 (P5)",
+        "cycle": "Requirements elicitation and non-functional requirements",
         "time": "15:30 · 65 min",
         "title": "Requirements and Design",
         "goal": "The functional and non-functional requirements of CalcApp's next version, then a validated design.",
@@ -69,7 +69,7 @@ SHEETS = {
     },
     # ── Day 4 ───────────────────────────────────────────────────────────────
     "testing": {
-        "cycle": "CCSET12 · Exercise E14 (P6)",
+        "cycle": "Verification and validation",
         "time": "09:25 · 80 min + 11:00 · 30 min",
         "title": "Test Strategy, Production, Review",
         "goal": "The tasks of your sprint, tested according to your strategy, then reviewed.",
@@ -88,7 +88,7 @@ SHEETS = {
         "debrief": "What did the review find that you missed by hand on day 2? What do you fix first, what do you refuse?",
     },
     "quality": {
-        "cycle": "CCSET13 · Exercise E15",
+        "cycle": "Measuring quality",
         "time": "11:58 · 12 min",
         "title": "Measure Your CalcApp",
         "goal": "Three measures of the quality of your code (the quality kit was checked at 09:00).",
@@ -105,7 +105,7 @@ SHEETS = {
                    "And are green tests a green build? (Each check sees a different thing.)",
     },
     "delivery": {
-        "cycle": "CCSET14 · Exercise E16 (P7)",
+        "cycle": "Delivery, maintenance, capitalisation",
         "time": "13:30 · 60 min",
         "title": "Full Cycle and Continuity",
         "goal": "Close the sprint loop, and know how to pick your work up again.",
@@ -125,7 +125,7 @@ SHEETS = {
         "debrief": "What did the agent keep as a lesson, and what would you have written? Did the health improve since this morning?",
     },
     "project_card": {
-        "cycle": "CCSET15 · Exercise E17",
+        "cycle": "Framing a project",
         "time": "15:20 · 25 min",
         "title": "Your Project Card",
         "goal": "A mini-project you can finish in a day and a half.",
@@ -141,7 +141,7 @@ SHEETS = {
         "debrief": "The trainer reads each card in one minute: \"green\" or \"reduce\".",
     },
     "project_start": {
-        "cycle": "CCSET15 · Exercise E18",
+        "cycle": "Framing a project",
         "time": "15:45 · 45 min",
         "title": "Start Your Mini-Project in Lightweight Mode",
         "title2": "Your Backlog and Your Card",  # title of the second slide (slides only)
@@ -166,22 +166,22 @@ SHEETS = {
     },
     # ── Day 5 ───────────────────────────────────────────────────────────────
     "sprint": {
-        "cycle": "All cycles · Exercise E20 (your mini-project, Lightweight mode)",
+        "cycle": "All topics, on your mini-project (Lightweight mode)",
         "time": "Day 5 · 09:45 → day 6 · 11:30",
         "title": "Your Mini-Project Sprint",
         "goal": "Apply the loop you learned, on your own, in Lightweight mode: plan → requirements → production → delivery.",
         "steps": [
             "`/gse-plan`: a sprint of 8 to 10 complexity points; its last task, day 6 from 11:00, the empty-shell hunt "
-            "and the README (sheet E22). What does not fit goes to the backlog (`/gse-backlog`).",
+            "and the README (sheet « Deliver, Then Freeze », day 6). What does not fit goes to the backlog (`/gse-backlog`).",
             "`/gse-reqs`: 2 to 5 requirements with Given / When / Then criteria, at least one of them a measurable "
-            "non-functional requirement (sheet E21: you run it on two models).",
+            "non-functional requirement (sheet « Compare Two Models »: you run it on two models).",
             "Show your plan and requirements to the trainer: day 5, 15:15-16:30, one by one.",
             "`/gse-produce`, task by task: each task on its branch, its acceptance test first (taken from the Given/When/Then "
             "of `reqs.md`, seen failing), then the code, its tests run. Lightweight has no `/gse-tests` "
             "step: a minimal test strategy is generated for you.",
             "At every Gate, the 3-question grid: at least one change or one refusal per activity, in the tracking sheet.",
             "Every evening: `/gse-pause`, then `git push --all origin`.",
-            "Day 6, 11:30: first delivery with `/gse-deliver` (sheet E22).",
+            "Day 6, 11:30: first delivery with `/gse-deliver` (sheet « Deliver, Then Freeze »).",
         ],
         "done_when": "Day 5, 16:30: requirements and plan validated by the trainer. "
                      "Day 6, 11:30: the first delivery is on `main`.",
@@ -191,7 +191,7 @@ SHEETS = {
         "debrief": "Day 5, 16:30: what did you move to the backlog to hold the 11:30 delivery? Which Gate did you change, and why?",
     },
     "model_comparison": {
-        "cycle": "CCSET05 and CCSET10 · Exercise E21",
+        "cycle": "Driving an agent and requirements elicitation",
         "time": "Day 5 · 09:45 · 60 min, with the plan",
         "title": "Compare Two Models",
         "goal": "Keep the better version of your requirements, by giving the same instruction to two models.",
@@ -215,7 +215,7 @@ SHEETS = {
                    "Compare the structure, not the words.",
     },
     "deploy_calcapp": {
-        "cycle": "CCSET16 · Exercise E19",
+        "cycle": "Deployment",
         "time": "Day 5 · waves of 5 learners, 11:00-14:45 · 35-45 min per wave",
         "title": "Deploy CalcApp",
         "goal": "CalcApp online at its own address, to learn the path before your project.",
@@ -243,7 +243,7 @@ SHEETS = {
     },
     # ── Day 6 ───────────────────────────────────────────────────────────────
     "deliver_freeze": {
-        "cycle": "CCSET08 and CCSET14 · Exercise E22",
+        "cycle": "Code review, living documentation, delivery",
         "time": "Day 6 · 11:30 · 45 min",
         "title": "Deliver, Then Freeze",
         "goal": "A version you can present, honest about its limits.",
@@ -251,7 +251,7 @@ SHEETS = {
             "From 11:00, the last task of your sprint, through GSE-One like any other (on its task branch): hunt the "
             "empty shells (`git grep -n -E \"NotImplemented|TODO|FIXME\"`, click every button, run your demo); write the "
             "README project card (pitch, how to run it, live address — CalcApp's if not deployed, \"Known limits\", "
-            "an \"Ethics and compliance\" placeholder for E23).",
+            "an \"Ethics and compliance\" placeholder, filled in by the audit of sheet « Audit Your Project »).",
             "11:30, `/gse-deliver`: its integrity check lists at most 5 findings; a HIGH one stops the merge until you "
             "decide (fix it, or accept the risk as a recorded decision). Choose the merge strategy at the Gate.",
             "Push the delivery, then mark it as the demo version (a tag, not a commit): `git push origin main --tags`, "
@@ -268,7 +268,7 @@ SHEETS = {
                    "new task branches, a new `/gse-deliver`.",
     },
     "project_audit": {
-        "cycle": "CCSET03 applied · Exercise E23",
+        "cycle": "The AI Act and practical rules, on your project",
         "time": "Day 6 · 12:15 · 30 min",
         "title": "Audit Your Project",
         "goal": "Check your own project against the AI Act, licences, secrets and personal data.",
@@ -291,7 +291,7 @@ SHEETS = {
         "debrief": "Who found a secret in their history, or a licence they did not know? What would change for a real client?",
     },
     "gallery_demo": {
-        "cycle": "All cycles · Exercise E24",
+        "cycle": "All topics",
         "time": "Day 6 · 13:45 · 15 min + 14:00 · 90 min",
         "title": "Gallery Demo",
         "goal": "Show your approach in 5 to 7 minutes, and test the projects of the others.",
@@ -306,10 +306,10 @@ SHEETS = {
         "midpoint": "14:45 — swap roles.",
         "if_stuck": "The app breaks during the demo? Show the requirements, the tests and the release notes instead: "
                     "the process is what is judged.",
-        "debrief": "Which GSE moment did you see most often? Which project would you use tomorrow? (Taken up in E25.)",
+        "debrief": "Which GSE moment did you see most often? Which project would you use tomorrow? (Taken up in the lessons learned.)",
     },
     "lessons": {
-        "cycle": "All cycles · Exercise E25",
+        "cycle": "All topics",
         "time": "Day 6 · 15:45 · 50 min",
         "title": "Lessons Learned and Monday Morning",
         "goal": "What you keep, change or drop, and one first concrete step at work.",
@@ -371,7 +371,7 @@ NOTES = {
         "steps": [
             ("Trainer action", "Learners do it — on their machine, 65 min. At 16:00 the requirements must be "
              "validated; then design and preview."),
-            ("Watch for", "Vague words (fast, easy) → ask the agent for a scale, a meter and a goal (CCSET11). "
+            ("Watch for", "Vague words (fast, easy) → ask the agent for a scale, a meter and a goal (non-functional requirements course). "
              "No non-functional requirement → the learner adds one: the agent rarely insists."),
             ("Behind at 16:00?", "Restart from p5-start (plan validated) so that design and preview are still done."),
         ],
