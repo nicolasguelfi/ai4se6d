@@ -1,9 +1,10 @@
 """Slide — Key takeaways from SOTA review."""
 # @guideline: minimalist-visual + maximize-viewport
 from streamtex import *
-from streamtex.enums import Tags as t, ListTypes as lt
+from streamtex.enums import Tags as t
 from custom.styles import Styles as s
 from streamtex.bib import cite
+from row_grid import row_grid
 from shared_widgets import st_hover_tooltip
 
 class BlockStyles:
@@ -11,6 +12,8 @@ class BlockStyles:
     heading = s.project.titles.slide_title + s.center_txt
     body = s.project.titles.body
     keyword = s.bold + s.project.colors.accent
+    num = Style.create(s.project.titles.table_label + s.center_txt, "gs_takeaway_num")
+    title = Style.create(s.project.titles.body + s.bold + s.project.colors.primary, "gs_takeaway_title")
     stat = s.bold + s.project.colors.highlight
     transition = Style.create(
         s.project.titles.body_accent + s.center_txt,
@@ -52,16 +55,21 @@ def build():
                 st_hover_tooltip(title="Trainer notes — Key Takeaways", entries=_NOTES, position="left",
                                  width="60vw")
 
-        with st_zoom(96):  # tuned by measure (bottom <= 1000 px)
+        with st_zoom(86):  # tuned by measure (bottom <= 1000 px)
             st_space("v", 2)
-            with st_list(l_style=bs.body, li_style=bs.body, list_type=lt.ordered) as l:
-                with l.item():
-                    st_write(bs.body, (bs.keyword, "Process discipline persists"), " across all paradigms \u2014 from waterfall to agentic, structured processes consistently outperform ad-hoc approaches")
-                with l.item():
-                    st_write(bs.body, (bs.keyword, "The methodology is the multiplier: "), "tool alone yields ", (bs.stat, "10\u201315%"), " more productivity; tool + process yields ", (bs.stat, "25\u201330%"), " in some companies \u2014 ", cite("bain2025"))
-                with l.item():
-                    st_write(bs.body, (bs.keyword, "Plan and review first: "), "Compound Engineering puts about ", (bs.stat, "80%"), " of an engineer\u2019s time into planning and review, ", (bs.stat, "20%"), " into execution \u2014 ", cite("compound-engineering"))
-
+            rows = [
+                ("Process discipline persists",
+                 ["From waterfall to agentic, structured processes consistently outperform ad-hoc approaches"]),
+                ("The methodology is the multiplier",
+                 ["Tool alone yields ", (bs.stat, "10\u201315%"), " more productivity; tool + process yields ",
+                  (bs.stat, "25\u201330%"), " in some companies \u2014 ", cite("bain2025")]),
+                ("Plan and review first",
+                 ["Compound Engineering puts about ", (bs.stat, "80%"), " of an engineer\u2019s time into planning "
+                  "and review, ", (bs.stat, "20%"), " into execution \u2014 ", cite("compound-engineering")]),
+            ]
+            row_grid("6% 26% 68%",
+                     rows=[[(bs.num, str(i)), (bs.title, title), (bs.body, *desc)]
+                           for i, (title, desc) in enumerate(rows, 1)])
             st_space("v", 3)
             with st_block(s.center_txt):
                 st_write(bs.transition, "These takeaways define a discipline: Generative Software Engineering. Let\u2019s practice it through GSE-One.")
