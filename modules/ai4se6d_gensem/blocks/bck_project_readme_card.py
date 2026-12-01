@@ -3,6 +3,7 @@
 from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from shared_widgets import st_hover_tooltip
 
 
 class BlockStyles:
@@ -29,11 +30,35 @@ _CARD = (
     "<written at 12:15, in the project audit>"
 )
 
+_NOTES = [
+    ("Trainer action", "Read and comment — nothing to type now; learners write this card in the last task of their "
+     "sprint, from 11:00, through GSE-One like any other task (on its task branch). At 13:45 the trainer opens each "
+     "README on GitHub."),
+    ("README", "README.md, the Markdown file at the root of the repository that GitHub shows on the project's "
+     "page. Markdown: plain text where # makes a title and ## a section title, - a bullet."),
+    ("Angle brackets", "Each part between angle brackets is an instruction to replace with the learner's own text, "
+     "brackets included: e.g. the first line becomes « # BudgetBuddy »."),
+    ("Run it", "The exact commands a visitor types to install and start the app, copied from a terminal where they "
+     "worked (e.g. npm install, then npm run dev)."),
+    ("Live", "The address where the app runs on the Internet. If the mini-project is not deployed, the learner writes "
+     "the address of their deployed CalcApp instead."),
+    ("Known limits", "What does not work yet, including every empty shell kept (a part that looks done but does "
+     "nothing). Said by the author, a limit is honesty; found by a visitor, it is a bug."),
+    ("Ethics and compliance", "A placeholder now; filled at 12:15 in the project audit (AI Act, licences, secrets, "
+     "personal data)."),
+]
+
 
 def build():
     with st_block(s.project.containers.page_fill_top):
         with st_zoom(66):
-            st_write(bs.heading, "README: Your Project Card", tag=t.div, toc_lvl="+1", label="README project card")
+            with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
+                with h.cell():
+                    st_write(bs.heading, "README: Your Project Card", tag=t.div, toc_lvl="+1",
+                             label="README project card")
+                with h.cell():
+                    st_hover_tooltip(title="Trainer notes — README: Your Project Card", entries=_NOTES,
+                                     position="left", width="60vw")
             st_write(bs.body, "The last task of your sprint, from 11:00. What a visitor reads first — and what the trainer checks at 13:45.", tag=t.div)
             with st_zoom(120):
                 st_code(s.none, code=_CARD, language="markdown", line_numbers=False)

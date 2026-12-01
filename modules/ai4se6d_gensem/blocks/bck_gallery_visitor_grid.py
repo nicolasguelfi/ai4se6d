@@ -3,6 +3,7 @@
 from streamtex import *
 from streamtex.enums import Tags as t, ListTypes as lt
 from custom.styles import Styles as s
+from shared_widgets import st_hover_tooltip
 
 
 class BlockStyles:
@@ -13,11 +14,32 @@ class BlockStyles:
     foot = Style.create(s.project.titles.caption + s.italic + s.center_txt, "visitor_grid_foot")
 bs = BlockStyles
 
+_NOTES = [
+    ("Trainer action", "Read and comment — nothing to type. Visitors keep this grid open during their rotation and "
+     "write one line per project. The message: kind and precise, as they would like to be reviewed."),
+    ("Question 1 — the problem", "The visitor uses the app, not only watches it: does it do what the README's first "
+     "sentence promises?"),
+    ("Question 2 — requirement and test", "A requirement is one thing the app must do, written by /gse-reqs with "
+     "Given / When / Then criteria (e.g. Given an empty list, When I add « milk », Then the list shows « milk »). "
+     "The presenter shows that requirement in reqs.md and the automated test that checks it, then runs it. It is "
+     "the traceability of the course: requirement → test → code."),
+    ("Question 3 — limit or risk", "Something that does not work, could fail or could harm (a secret, personal "
+     "data, an AI output nobody checks). Compare with the README's « Known limits »: did the author say it first?"),
+    ("Kind and precise", "Every project, the learner's own included, is visited with this same grid: review as "
+     "you want to be reviewed. Same idea as the 3-question grid of every GSE-One Gate (do I understand? what do I "
+     "lose if it is wrong? would I have chosen differently?): a short fixed grid makes a review precise and fair."),
+]
+
 
 def build():
     with st_block(s.project.containers.page_fill_top):
         with st_zoom(72):
-            st_write(bs.heading, "Visitors: 3 Questions", tag=t.div, toc_lvl="+1", label="Visitor grid")
+            with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
+                with h.cell():
+                    st_write(bs.heading, "Visitors: 3 Questions", tag=t.div, toc_lvl="+1", label="Visitor grid")
+                with h.cell():
+                    st_hover_tooltip(title="Trainer notes — Visitors: 3 Questions", entries=_NOTES,
+                                     position="left", width="60vw")
             with st_block(s.project.containers.callout):
                 with st_list(l_style=bs.question, li_style=bs.question, list_type=lt.ordered) as l:
                     with l.item(): st_write(bs.question, "Does it solve the problem announced? Try it yourself.")

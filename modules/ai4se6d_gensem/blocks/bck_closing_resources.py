@@ -3,6 +3,7 @@
 from streamtex import *
 from streamtex.enums import Tags as t, ListTypes as lt
 from custom.styles import Styles as s
+from shared_widgets import st_hover_tooltip
 
 
 class BlockStyles:
@@ -13,18 +14,48 @@ class BlockStyles:
     thanks = Style.create(s.project.titles.subtitle + s.center_txt, "resources_thanks")
 bs = BlockStyles
 
+_NOTES = [
+    ("Trainer action", "Read and comment — nothing to type. Hand out the certificates while this slide is on; "
+     "remind learners to push their mini-project before leaving."),
+    ("~/ai4se", "The course folder in each learner's home directory (~ means the home folder). It stays on their "
+     "machine after the course."),
+    ("FreeSelfApp", "The app each learner built on day 1 afternoon by pure « vibe coding » (prompting without a "
+     "method), the starting point of the comparison with CalcApp."),
+    ("CalcApp with its tags", "The course app built on days 2-4; its git tags mark the restart points of each "
+     "session, so any step can be replayed."),
+    ("Course kit", "~/ai4se/ai4se-kit: the syllabus (one document per half-day, 12 for the 6 days), a glossary of "
+     "the terms used, a FAQ (frequently asked questions) and the tutor. Updated with ~/ai4se/ai4se-kit/tutor update."),
+    ("CC BY 4.0", "Creative Commons Attribution 4.0: anyone may copy, adapt and share the kit, also in a company, "
+     "provided the authors are credited."),
+    ("GSE-One, free for your own projects", "GSE-One is under the Business Source License 1.1: free to use for "
+     "managing and developing one's own software projects, source code public on GitHub; offering it as a hosted "
+     "service is not allowed. It becomes Apache 2.0 (open source) on 2030-11-29."),
+    ("Codex CLI · Gemini CLI", "The command-line coding agents of OpenAI and Google. GSE-One supports them as "
+     "experimental; opencode, Claude Code and Cursor are the main platforms."),
+    ("Your own model key", "During the course the model access was provided. After it, the learner needs an API "
+     "key (a secret access code) from a model provider, or a subscription, set in their coding agent — never "
+     "committed to git."),
+    ("Source", "gensem README and LICENSE file; course kit."),
+]
+
 
 def build():
     with st_block(s.project.containers.page_fill_top):
         with st_zoom(66):
-            st_write(bs.heading, "What You Keep", tag=t.div, toc_lvl="+1", label="Certificates and resources")
+            with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
+                with h.cell():
+                    st_write(bs.heading, "What You Keep", tag=t.div, toc_lvl="+1",
+                             label="Certificates and resources")
+                with h.cell():
+                    st_hover_tooltip(title="Trainer notes — What You Keep", entries=_NOTES,
+                                     position="left", width="60vw")
             with st_list(l_style=bs.body, li_style=bs.body, list_type=lt.unordered) as l:
                 with l.item(): st_write(bs.body, "Your work in ", (bs.cmd, "~/ai4se"), ": FreeSelfApp, CalcApp with "
                                         "its tags, and your mini-project on GitHub")
                 with l.item(): st_write(bs.body, "The course kit: syllabus of the 12 half-days, glossary, FAQ "
-                                        "(CC BY 4.0) — ", (bs.cmd, "~/ai4se/ai4se-kit/syllabus"))
-                with l.item(): st_write(bs.body, "GSE-One, open source, for opencode, Claude Code, Cursor, Codex CLI "
-                                        "and Gemini CLI — ", (bs.cmd, "github.com/nicolasguelfi/gensem"))
+                                        "(CC BY 4.0: free to reuse with credit) — ", (bs.cmd, "~/ai4se/ai4se-kit/syllabus"))
+                with l.item(): st_write(bs.body, "GSE-One, free for your own projects, for opencode, Claude Code, "
+                                        "Cursor, Codex CLI and Gemini CLI — ", (bs.cmd, "github.com/nicolasguelfi/gensem"))
                 with l.item(): st_write(bs.body, "After the course you only need your own model key")
                 with l.item(): st_write(bs.body, "Your certificate of attendance: handed out now")
             st_write(bs.thanks, "Thank you — build with discipline.", tag=t.div)

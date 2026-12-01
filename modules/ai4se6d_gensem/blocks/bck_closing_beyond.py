@@ -19,7 +19,7 @@ bs = BlockStyles
 CARDS = [
     ("Your agent", "GSE-One also runs in Claude Code, Cursor, Codex and Gemini: same method, a different command "
                    "form (see « Written for opencode », day 1)."),
-    ("Keep learning", "/gse-learn <topic>: a 5-minute or 15-minute session on your project; "
+    ("Keep learning", "/gse-learn git branching: a 5-minute or 15-minute session on your project; "
                       "/gse-learn --roadmap: what you learned, what is next."),
     ("Make it yours", "In .gse/config.yaml: the mode, the budget, the guardrails, the test strategy — "
                       "the method adapts to your team and your domain."),
@@ -28,8 +28,24 @@ CARDS = [
 _NOTES = [
     ("Trainer action", "Read and comment — nothing to type. One minute; link it to the Monday-morning plan: one of "
      "these three is a good first step at work."),
+    ("Your agent", "GSE-One installs in five coding agents: opencode (this week), Claude Code (Anthropic), "
+     "Cursor (an AI code editor), and — still experimental — Codex CLI (OpenAI) and Gemini CLI (Google). Same "
+     "commands, a different form: /gse-plan in opencode and Cursor, /gse:plan in Claude Code and Gemini CLI, "
+     "$gse-plan in Codex."),
+    ("Command — /gse-learn git branching", "Starts a learning session on a topic, here « git branching » (any topic "
+     "in plain words works). Quick mode: about 5 min, key ideas applied to the current project; deep mode: about "
+     "15 min, with a small exercise in the project. Sessions are recorded in the user's competency map."),
+    ("Option — --roadmap", "/gse-learn --roadmap shows the competency map: what the user has learned, the gaps "
+     "left, and what GSE-One recommends next (about 2 min)."),
+    (".gse/config.yaml", "The project's GSE-One settings file, in the hidden .gse folder. Examples: lifecycle.mode "
+     "(micro, lightweight, full), complexity.budget_per_sprint (10 points by default), guardrails.sensitivity "
+     "(relaxed, standard, strict), testing.strategy (acceptance test first or test after). /gse-hug --update "
+     "changes the profile; the file can also be edited by hand."),
+    ("Business Source License 1.1", "The licence of GSE-One: anyone may read, copy and modify the code, and use it "
+     "to manage and develop their own software projects; offering it as a hosted service to others is not "
+     "allowed. On 2030-11-29 it becomes Apache 2.0, a standard open-source licence."),
     ("Source", "gensem README (five coding agents, per-agent install); GSE-One spec §3.3 (/gse:learn: quick ~5 min, "
-     "deep ~15 min, roadmap) and §13 (configuration and customisation); April edition p. 198-203 (« GSE-One "
+     "deep ~15 min, roadmap) and §13 (configuration and customisation); LICENSE file of the gensem repository; April edition p. 198-203 (« GSE-One "
      "everywhere », /gse:learn) and p. 209-212 (specialising GSE-One)."),
 ]
 

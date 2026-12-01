@@ -3,6 +3,7 @@
 from streamtex import *
 from streamtex.enums import Tags as t, ListTypes as lt
 from custom.styles import Styles as s
+from shared_widgets import st_hover_tooltip
 
 
 class BlockStyles:
@@ -14,11 +15,34 @@ class BlockStyles:
     foot = Style.create(s.project.titles.caption + s.italic + s.center_txt, "monday_foot")
 bs = BlockStyles
 
+_NOTES = [
+    ("Trainer action", "Learners do it — at 16:15, alone, 5 minutes: they fill the sentence in the tracking sheet, "
+     "then tell it to their neighbour in one minute. Walk around and push for small, visible actions."),
+    ("The sentence", "Each part between angle brackets is replaced by the learner's own words. A filled example: "
+     "« On Tuesday, I will write a plan before asking the agent for code on the invoicing module. First step: ask "
+     "for a plan only, no code. I will know it worked when the plan is attached to the pull request. »"),
+    ("I will know it worked when", "Something one can see or count (a file, a test, a review comment), not a "
+     "feeling: otherwise nobody can tell on Friday whether the change happened."),
+    ("A written plan before code", "Days 3-5: /gse-plan and /gse-reqs before /gse-produce. Without GSE-One: ask "
+     "the agent for a plan first, read it, then let it code."),
+    ("One branch per task, tests first", "Days 3-5: each task on its own git branch; its acceptance test "
+     "written and seen failing before the code (test-driven)."),
+    ("The 3-question grid", "The grid of every GSE-One Gate: do I understand what is proposed? What do I lose if it "
+     "is wrong? Would I have chosen differently? Applied here before merging code an AI suggested."),
+    ("A README that states its limits", "Today's project card: a « Known limits » section written by the author."),
+]
+
 
 def build():
     with st_block(s.project.containers.page_fill_top):
         with st_zoom(66):
-            st_write(bs.heading, "Your Monday-Morning Plan", tag=t.div, toc_lvl="+1", label="Monday-morning plan")
+            with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
+                with h.cell():
+                    st_write(bs.heading, "Your Monday-Morning Plan", tag=t.div, toc_lvl="+1",
+                             label="Monday-morning plan")
+                with h.cell():
+                    st_hover_tooltip(title="Trainer notes — Your Monday-Morning Plan", entries=_NOTES,
+                                     position="left", width="60vw")
             with st_block(s.project.containers.callout):
                 st_write(bs.template, "On <day>, I will <one concrete action> on <project or team>. "
                          "First step: <…>. I will know it worked when <something I can see>.", tag=t.div)
