@@ -24,10 +24,14 @@ _ASK = "Run /gse-pause, then push every branch of this project to origin, and sh
 _NOTES = [
     ("Trainer action", "Learners do it — on their machine, 16:30, last step of the afternoon session. Wait until "
      "everyone sees the push succeed, then laptops closed for the debrief."),
-    ("Why /gse-pause first", "It commits GSE-One's state (plan, requirements, checkpoint); pushed after, nothing of "
-     "the day stays on the laptop."),
-    ("Command — git push --all origin", "Sends every branch to origin, the learner's own repository of the "
-     "mini-project (created on day 4)."),
+    ("Command — /gse-pause", "Typed in opencode, in the mini-project. Commits the work in progress and GSE-One's "
+     "state (plan, requirements, decisions) and saves a checkpoint that /gse-resume reloads tomorrow morning."),
+    ("Why /gse-pause first", "It commits GSE-One's state; pushed after, nothing of the day stays on the laptop."),
+    ("Command — git push --all origin", "Typed in a terminal, in the mini-project's folder. Sends every branch "
+     "(--all: not only the current one — GSE-One keeps one branch per task) to origin, the learner's own "
+     "repository of the mini-project on GitHub (created on day 4)."),
+    ("Prompt — « Or ask opencode »", "The same two steps asked in plain English: opencode runs /gse-pause and the "
+     "push itself and shows the result. Either way, check that the push succeeded."),
 ]
 
 

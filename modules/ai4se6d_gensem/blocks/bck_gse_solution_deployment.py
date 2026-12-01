@@ -12,6 +12,26 @@ class BlockStyles:
     """Layout and styles come from the shared gse_solution component."""
 bs = BlockStyles
 
+_NOTES = [
+    ("Trainer action", "Read and comment — nothing to type. The message: GSE-One turns the long list of deployment "
+     "steps into one guided command that can be stopped and resumed; and it checks the result, not just the build."),
+    ("Command — /gse-deploy", "GSE-One's deployment activity. Alone (Solo role) it walks through six phases: tools, "
+     "a rented server, its security, the Coolify platform, the domain and HTTPS, then the app. In the course "
+     "(Learner role) the server is ready: it only checks the course file and the remote, then deploys the app."),
+    ("From the server to the live address", "The six phases: Setup, Provision (create the server), Secure (firewall, "
+     "SSH hardening), Install Coolify, Configure DNS (the domain name and its certificate), Deploy Application."),
+    ("Dockerfile only if absent", "When the project has no Dockerfile, GSE-One proposes one from a template that "
+     "matches the project type and shows it for approval before writing it. An existing Dockerfile — CalcApp's — is "
+     "never replaced."),
+    ("File — .gse/deploy.json", "GSE-One's deployment state: the phases completed, the server, the deployed apps. On a "
+     "re-run, completed phases are skipped, so an interrupted deployment resumes where it stopped."),
+    ("Checks the app answers", "After the deployment, it calls the app's address until it answers (health check) "
+     "and reports healthy, unhealthy or timeout; on failure it offers to read the logs (/gse-deploy --logs)."),
+    ("The live version is the one you pushed", "Healthy is not the right version: a deployment can still serve an "
+     "old build. GSE-One compares what is live with your last commit and reports a mismatch."),
+    ("Source", "GSE-One spec, activity /gse-deploy (src/activities/deploy.md): phases 1-6, live-version check."),
+]
+
 
 def build():
     gse_solution(
@@ -27,4 +47,5 @@ def build():
             "After deploying, it checks that the app answers — and that the live version is the one you pushed.",
         ],
         foot="Concept only — the course set-up for exercise « Deploy CalcApp » comes next.",
+        notes=_NOTES,
     )

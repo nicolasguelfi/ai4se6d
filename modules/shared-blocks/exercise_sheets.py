@@ -238,7 +238,7 @@ SHEETS = {
             "sheet, e.g. `v07`) — never your name: the address is public. `git status` must not list `.env`.",
             "In opencode: `/gse-deploy`, choose Learner. It checks `.env` and your remote, then builds and starts "
             "CalcApp (1-3 min). A warning about uncommitted `.gse/` files only: accept it.",
-            "Open the address it gives (`https://calcapp-<identifier>.<course domain>`) and do one calculation.",
+            "Open the address it gives (it starts with `https://calcapp-` followed by your identifier, e.g. `https://calcapp-v07.`) and do one calculation.",
             "`/gse-deploy --logs`: find your own visit in the log, then the other lines — who else is calling your app?",
             "Write your address in the tracking sheet.",
         ],
@@ -246,7 +246,7 @@ SHEETS = {
                      "is in the tracking sheet.",
         "midpoint": None,
         "if_stuck": "The build failed? Run `npm run test:run && npm run build` on your laptop: the server runs the same "
-                    "steps. Fix, push, run `/gse-deploy` again (it reuses your app). A 503 page: the container is "
+                    "steps. Fix, push, run `/gse-deploy` again (it reuses your app). A 503 page (« Service Unavailable »): the container is "
                     "starting, wait one minute. Then the trainer, at the deployment table.",
         "debrief": "At 16:30, debrief of the deployment: what got stuck, where you read your logs, and what the robots in "
                    "your log were looking for.",
@@ -536,6 +536,75 @@ NOTES = {
         ],
         "check": [
             ("Trainer action", "Read and comment — collect the table lists: they feed the next edition, with the issues labelled ai4se-ed2."),
+        ],
+    },
+    "sprint": {
+        "steps": [
+            ("Trainer action", "Learners do it — on their machine, from 09:45 today to 11:30 tomorrow. Walk around; "
+             "at 12:15 (mid-point) every plan is validated and the requirements are written."),
+            ("Command — /gse-plan", "Plans the sprint: tasks sized in complexity points (code added, AI effort, review "
+             "effort as one number), ordered; ends with a Gate where the learner changes or accepts the plan."),
+            ("Command — /gse-backlog", "Puts an idea in the backlog, the list of work for later, outside the sprint."),
+            ("Command — /gse-reqs", "Asks questions, then writes the requirements with Given / When / Then criteria "
+             "in docs/sprints/sprint-01/reqs.md."),
+            ("Measurable non-functional requirement", "A quality with a number: « the result appears in under 1 "
+             "second ». « Fast » is not measurable."),
+            ("Command — /gse-produce", "Produces one task: its own branch, the acceptance test first (seen failing), "
+             "then the code, then the tests run."),
+            ("Minimal test strategy", "Lightweight has no /gse-tests activity: /gse-produce generates a short test "
+             "plan itself."),
+            ("Command — /gse-pause, then git push --all origin", "Saves GSE-One's state and the checkpoint, then sends "
+             "every branch to the learner's GitHub repository."),
+            ("Command — /gse-deliver", "Day 6, 11:30: merges the tasks into main, tags the version, closes the sprint."),
+        ],
+        "check": [
+            ("Trainer action", "Read and comment — « Done when » aloud; the debrief questions come back at 16:40."),
+            ("Debrief — expected answers", "Features moved to the backlog to hold 11:30; a Gate changed — a task split "
+             "or removed, a requirement reworded — with its reason."),
+        ],
+    },
+    "model_comparison": {
+        "steps": [
+            ("Trainer action", "Learners do it — on their machine, 60 min with the plan. Check step 1: the copy is "
+             "next to the project, not inside it."),
+            ("Command — cp -R . \"../$(basename \"$PWD\")-model-b\"", "Copies the whole project folder next to itself, "
+             "named after it plus -model-b. $PWD is the current folder; basename keeps its last part only."),
+            ("Command — /models", "In opencode: the list of models; type part of a name to filter, Enter to pick."),
+            ("Model names", "openrouter/deepseek/… = the provider OpenRouter (one key, many models), then the maker, "
+             "then the model; « flash » = fast and cheaper version."),
+            ("Tokens, $ spent", "opencode's sidebar: tokens in and out, and the cost in dollars. Prices of "
+             "2026-11-22 per million tokens in / out: A about $0.05 / $0.20, B about $0.075 / $0.30."),
+            ("File — docs/sprints/sprint-01/reqs.md", "The requirements file written by /gse-reqs for sprint 1."),
+        ],
+        "check": [
+            ("Trainer action", "Read and comment — « Done when » aloud, then two learners give their grid."),
+            ("Debrief — expected answers", "The models differ more in the questions they ask and the non-functional "
+             "requirement they forget than in wording; ask whether the cheaper run lost anything that matters."),
+        ],
+    },
+    "deploy_calcapp": {
+        "steps": [
+            ("Trainer action", "Learners do it — at the deployment table, 5 per wave, 35-45 min. Hand out "
+             ".env.training on the spot; check each .env has DEPLOY_USER set and is not listed by git status."),
+            ("Command — git remote rename origin starter", "The trainer's starter repository, until now called origin, "
+             "is renamed starter."),
+            ("Command — git remote rename mine origin", "The learner's own GitHub repository (mine, since day 4) becomes "
+             "origin: Coolify clones origin."),
+            ("Command — git push origin main", "Sends main to the learner's repository: the server builds what is on "
+             "GitHub."),
+            ("DEPLOY_USER", "The variable of .env that names the learner's apps on the server (v07…); /gse-deploy refuses "
+             "to start while it holds the placeholder."),
+            ("Command — /gse-deploy, role Learner", "Checks .env, DEPLOY_USER and the GitHub remote, then builds, starts, "
+             "sets HTTPS and waits for the health check."),
+            ("Command — /gse-deploy --logs", "The last 100 lines of the app's runtime log; the learner's own visit "
+             "appears as a request line."),
+            ("Watch for", "Uncommitted .gse/ files: a warning only, accept. A 503 page (« Service Unavailable »): the "
+             "container is starting, wait one minute."),
+        ],
+        "check": [
+            ("Trainer action", "Read and comment — « Done when » aloud; the deployment debrief is at 16:40."),
+            ("Debrief — expected answers", "Requests the learner did not make: automated scanners probing every public "
+             "address for known weaknesses."),
         ],
     },
 }

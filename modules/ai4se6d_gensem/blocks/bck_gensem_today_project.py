@@ -4,6 +4,7 @@ from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
 from row_grid import row_grid
+from shared_widgets import st_hover_tooltip
 
 
 class BlockStyles:
@@ -24,11 +25,36 @@ ROWS = [
     ("16:30", "Exercise", "Save the day; then the debrief: the milestone and the deployment"),
 ]
 
+_NOTES = [
+    ("Trainer action", "Read and comment — laptops closed, 5 minutes, nothing to type. The message: one new topic "
+     "today (deployment, 20 minutes of theory); the rest of the day is the learner's own mini-project."),
+    ("Deployment", "Putting an application on a server so that other people can use it at a web address, day and "
+     "night — the opposite of running it on your laptop. The theory comes first; each learner then deploys CalcApp "
+     "(the course app of days 3 and 4), not yet their own project."),
+    ("Service", "An application that runs for its users without you: on a server, at an address, restarted when it "
+     "crashes."),
+    ("Sprint", "A short, fixed period of work with a plan at the start and a delivery at the end (Scrum's word, seen "
+     "on day 3). Here: day 5 morning to day 6, 11:30, on the mini-project framed on day 4."),
+    ("Requirements on two models", "The same /gse-reqs instruction given to two AI models; learners compare the two "
+     "results with a grid and keep the better one (exercise « Compare Two Models »)."),
+    ("Deployment waves", "One server and one trainer for the whole room: learners deploy CalcApp 5 at a time, at "
+     "11:00, 11:40, 13:15 and 14:00, at the deployment table. The others go on with their sprint."),
+    ("Milestone", "A fixed checkpoint: between 15:15 and 16:30 the trainer validates each learner's plan and "
+     "requirements, two minutes each (the « Milestone » slide lists what is checked)."),
+    ("Save the day", "/gse-pause (GSE-One writes its state and commits it), then git push: nothing of the day stays "
+     "only on the laptop."),
+]
+
 
 def build():
     with st_block(s.project.containers.page_fill_top):
         with st_zoom(70):
-            st_write(bs.heading, "Day 5 — Your Sprint Starts", tag=t.div, toc_lvl="1", label="Day 5 agenda")
+            with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
+                with h.cell():
+                    st_write(bs.heading, "Day 5 — Your Sprint Starts", tag=t.div, toc_lvl="1", label="Day 5 agenda")
+                with h.cell():
+                    st_hover_tooltip(title="Trainer notes — Day 5 — Your Sprint Starts", entries=_NOTES,
+                                     position="left", width="60vw")
             row_grid("14% 20% 62%", header=[(bs.hdr, "Time"), (bs.hdr, "Part"), (bs.hdr, "Topic")],
                      rows=[[(bs.lbl, time), (bs.lbl, cycle), (bs.txt, topic)] for time, cycle, topic in ROWS])
             st_write(bs.foot, "One new topic today (deployment); the rest of the time is your project.", tag=t.div)

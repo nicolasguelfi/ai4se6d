@@ -3,6 +3,7 @@
 from streamtex import *
 from streamtex.enums import Tags as t, ListTypes as lt
 from custom.styles import Styles as s
+from shared_widgets import st_hover_tooltip
 
 
 class BlockStyles:
@@ -14,11 +15,36 @@ class BlockStyles:
     foot = Style.create(s.project.titles.caption + s.italic + s.center_txt, "day5_debrief_foot")
 bs = BlockStyles
 
+_NOTES = [
+    ("Trainer action", "Read and comment — 16:40, laptops closed. Ask the six questions, two or three answers each, "
+     "from different learners. The message: cutting scope and reading logs are skills, not failures."),
+    ("Is every plan validated?", "The day-5 milestone: list who is not yet validated; they cut their plan first "
+     "thing tomorrow."),
+    ("Backlog", "The list of work for later (/gse-backlog). Expected answers: features moved out of the sprint to "
+     "hold the 11:30 delivery — the sign of a realistic plan."),
+    ("Gate", "A decision GSE-One asks the user to take (accept, change, discuss). Expected answers: a task split or "
+     "removed at the plan Gate, a requirement reworded at the requirements Gate — with the reason."),
+    ("What got stuck?", "Typical causes: the repository not pushed (the server builds what is on GitHub), DEPLOY_USER "
+     "not set in .env, a failing test that stops the build, a 503 page while the container starts."),
+    ("Build log or runtime log", "Build log: written while the image is built — a failed install, test or compile. "
+     "Runtime log: written while the app runs — crashes and requests, read with /gse-deploy --logs. Which one to "
+     "read depends on whether the container started."),
+    ("Was the live version the one you pushed?", "A healthy app can still serve an old build; /gse-deploy compares "
+     "the live version with the pushed commit. Ask who checked."),
+    ("Robots in the logs", "Learners usually see requests they did not make: automated scanners that probe every "
+     "public address for known weaknesses (the question of the sheet « Deploy CalcApp »)."),
+]
+
 
 def build():
     with st_block(s.project.containers.page_fill_top):
         with st_zoom(66):
-            st_write(bs.heading, "Day 5 Debrief", tag=t.div, toc_lvl="+1", label="Day 5 debrief")
+            with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
+                with h.cell():
+                    st_write(bs.heading, "Day 5 Debrief", tag=t.div, toc_lvl="+1", label="Day 5 debrief")
+                with h.cell():
+                    st_hover_tooltip(title="Trainer notes — Day 5 Debrief", entries=_NOTES,
+                                     position="left", width="60vw")
             with st_grid(cols="repeat(auto-fit, minmax(460px, 1fr))", gap="24px", cell_styles=bs.card) as g:
                 with g.cell():
                     st_write(bs.label, "The milestone", tag=t.div)
