@@ -27,10 +27,28 @@ CARDS = [
 _NOTES = [
     ("Trainer action", "Read and comment — nothing to type. The four gaps most methods of the panorama leave open; "
      "they are the reasons the course uses GSE-One."),
-    ("Sources", "April edition, p. 215; GSE-One spec §1.2 (what GSE-One adds beyond standard agile: AI integrity "
-     "P15-P16, adaptive communication P9, …; positioning: governance, adaptivity, integrity) and the README "
-     "(Claude Code, Cursor, opencode, Codex CLI, Gemini CLI)."),
+    ("Capitalisation", "Turning what a sprint taught into rules and notes the next sprint uses, instead of "
+     "relearning it. Sprint = a short iteration of work (agile term)."),
+    ("Command — /gse-compound", "At the end of a sprint: the agent gathers the lessons on three axes — the project "
+     "(patterns, errors, good practices, written to a compound file), the method itself, and what you learned."),
+    ("Command — /gse-integrate", "Right after /gse-compound: routes each lesson where it will be used — project "
+     "rules and configuration, a proposed issue for the GSE-One maintainers, your learning notes."),
+    ("AI integrity", "Protecting you from the agent's own failures: invented facts, flattery, outdated knowledge "
+     "(GSE-One principles 15 and 16)."),
+    ("States its confidence", "Every recommendation carries a level: Verified (checked by running it), High, "
+     "Moderate or Low — and the agent must not present a guess in the tone of a fact."),
+    ("Devil's advocate", "During review, a separate pass of the agent attacks its own work: does this library really "
+     "exist? what was assumed? what alternative was not shown? Findings are tagged [AI-INTEGRITY]."),
+    ("Adaptive communication", "The agent adapts its vocabulary and explanations to your profile (principle 9)."),
+    ("Profile", "What GSE-One records about you at the start (/gse-hug): IT expertise, language, preferred length of "
+     "answers, how much you want to decide yourself. A beginner gets more explanations and more Gates."),
+    ("Portability", "The same method runs in several coding agents: opencode (this course), Claude Code "
+     "(Anthropic), Cursor (an AI code editor), Codex CLI (OpenAI) and Gemini CLI (Google); the README marks the "
+     "last two as experimental."),
     ("Honesty", "This is the trainer's reading of the panorama, and GSE-One is the trainer's own method: say so."),
+    ("Sources", "April edition, p. 215; GSE-One spec §1.2 (what GSE-One adds beyond standard agile; positioning: "
+     "governance, adaptivity, integrity), §3.2.1 (profile), §3.9 (capitalisation), P15-P16, and the README (the "
+     "five coding agents)."),
 ]
 
 
@@ -43,7 +61,7 @@ def build():
                              label="What most methods leave out")
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — What Most Methods Leave Out", entries=_NOTES,
-                                     position="left", width="50vw")
+                                     position="left", width="60vw")
             st_space("v", "3vh")
             with st_grid(cols="repeat(2, 1fr)", gap="20px", cell_styles=bs.card) as g:
                 for name, text in CARDS:

@@ -19,8 +19,31 @@ bs = BlockStyles
 
 _NOTES = [
     ("Trainer action", "Read and comment — hand out the printed page now (one per learner, front and back). Walk "
-     "through the front in one minute; the back is for this afternoon, when the agent drifts."),
+     "through the front in one minute; the back is for this afternoon, when the agent drifts. Nothing to type now."),
+    ("Activities, from plan to capitalisation", "The GSE-One lifecycle of a sprint (a short iteration of work): "
+     "plan, requirements, design, tests, production, review, fix, delivery, then capitalisation — the lessons "
+     "written down for the next sprint."),
+    ("Command — /gse-status", "Shows where the project stands: current sprint, current activity, what is written, "
+     "what waits for review, the health score, the open branches. Changes nothing: safe to type whenever you are "
+     "lost."),
+    ("Full and Lightweight", "Full mode: the whole lifecycle with design, review and capitalisation — CalcApp. "
+     "Lightweight mode: plan, requirements, production, delivery — enough for a small mini-project."),
+    ("One command form in opencode", "In opencode every GSE-One command is typed /gse-… (for example /gse-go). Other "
+     "agents use another form (/gse:go); ignore it in this course."),
+    ("Agent drifts", "The agent goes beyond what was asked, loops on the same error, or changes things you did not "
+     "plan. Stop it before it goes further."),
+    ("Stop and discuss: ask why", "Interrupt the agent (Esc in opencode) and ask it to explain what it is doing "
+     "and why, before letting it continue."),
+    ("Refuse the change", "At a Gate choose another option or Discuss; outside a Gate say no and explain what you "
+     "want instead. Every merge is a Gate: nothing reaches main without your validation."),
+    ("Command — /gse-pause, then /gse-resume", "/gse-pause commits the work in progress and saves a checkpoint "
+     "(sprint state, pending tasks, decisions). /gse-resume reloads it, checks the branches and tells you where the "
+     "work stopped — use the pair to restart a session cleanly."),
+    ("Safety tag gse-backup/…", "Before a risky operation (a merge, deleting a branch) GSE-One sets a git tag named "
+     "gse-backup/ followed by the sprint and the operation; it is kept 30 days. To go back to it, ask the agent "
+     "or the trainer."),
     ("Where it lives", "The same text is in the kit: ~/ai4se/ai4se-kit/syllabus/orientation.md."),
+    ("Source", "GSE-One spec §3.1 (status, pause, resume), §10.6 (safety tags), §13.2 (modes)."),
 ]
 
 
@@ -32,7 +55,7 @@ def build():
                     st_write(bs.heading, "Your Orientation Page", tag=t.div, toc_lvl="+1", label="Orientation page")
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Your Orientation Page", entries=_NOTES,
-                                     position="left", width="50vw")
+                                     position="left", width="60vw")
             with st_grid(cols="repeat(auto-fit, minmax(460px, 1fr))", gap="24px", cell_styles=bs.card) as g:
                 with g.cell():
                     st_write(bs.label, "Front — where am I?", tag=t.div)

@@ -26,11 +26,30 @@ TIERS = [
 _NOTES = [
     ("Trainer action", "Read and comment — nothing to type. This afternoon the learners meet their first Gate: say "
      "that a Gate is a high-risk decision, not a formality. Then the 3-question grid (next slide)."),
+    ("How the risk is judged", "Before acting, the agent rates each decision on six dimensions: can it be undone, "
+     "and the impact on quality, time, cost, security and scope (what the sprint delivers)."),
+    ("Auto", "Low risk on every dimension, trivially undone — for example naming a component after the project's "
+     "convention. The agent decides and writes it in a log; /gse-status --decisions shows it."),
+    ("Inform", "Moderate risk, undoable with effort. The agent decides and explains why in one line; at the end of "
+     "the activity it lists these decisions so you can accept them, promote one to a Gate, or discuss."),
+    ("Gate", "High risk on any dimension, or costly to undo — for example the choice of database, or any "
+     "merge. The agent presents the options with their consequences now, in 3 months and in 1 year, and "
+     "waits for your choice."),
     ("Rules worth saying", "Three moderate risks together make a Gate; a dimension the agent cannot assess counts as "
-     "high. The profile (HUG) moves the thresholds: a beginner gets more Gates."),
-    ("Guardrails", "Soft warns, Hard blocks until you give a reason (Override is recorded as a decision), Emergency "
-     "is absolute: force push, committing a secret, destroying data."),
-    ("Source", "GSE-One spec P7 (risk-based decision classification) and §9 (guardrails); April edition p. 118-123."),
+     "high. Your profile moves the thresholds: a beginner gets more Gates, an expert more Auto and Inform."),
+    ("Profile (HUG)", "HUG = Human User Grounding: the short interview at the start (/gse-hug) where GSE-One records "
+     "your expertise, language and how much you want to decide yourself."),
+    ("Decision journal (DEC-…)", "The file where every Gate decision is written: the question, the options, your "
+     "choice and why. Each entry has an identifier DEC- followed by a number (DEC-005, …), so a commit or a design "
+     "can point to the decision behind it."),
+    ("Guardrails", "Protections against actions with serious consequences. Soft warns (« you skip the tests: I mark "
+     "the feature untested »). Hard blocks until you give a reason; that « Override » is recorded as a decision. "
+     "Emergency never yields."),
+    ("Force push, secret in git, destroyed data", "Force push: overwriting the shared history of a branch, which can "
+     "erase other people's commits. A secret in git: a password or API key committed, so readable by anyone with "
+     "the repository, for ever. Destroyed data: deleting a database, files or infrastructure."),
+    ("Source", "GSE-One spec P7 (risk-based decision classification), P8 (consequence horizons), §9 (guardrails), "
+     "§11 (decision journal), §3.2.1 (HUG profile); April edition p. 118-123."),
 ]
 
 
@@ -43,7 +62,7 @@ def build():
                              label="Auto, Inform, Gate")
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Who Decides?", entries=_NOTES,
-                                     position="left", width="50vw")
+                                     position="left", width="60vw")
             st_space("v", "2vh")
             with st_grid(cols="repeat(3, 1fr)", gap="18px", cell_styles=bs.card) as g:
                 for tier, risk, does in TIERS:

@@ -3,6 +3,7 @@
 from streamtex import *
 from streamtex.enums import Tags as t, ListTypes as lt
 from custom.styles import Styles as s
+from shared_widgets import st_hover_tooltip
 
 
 class BlockStyles:
@@ -15,10 +16,40 @@ class BlockStyles:
 bs = BlockStyles
 
 
+_NOTES = [
+    ("Trainer action", "Read and comment — nothing to type. Ask the room to learn the three questions by heart: "
+     "this afternoon each learner applies them at every Gate and notes the result."),
+    ("Gate", "Reminder of the previous slide: a high-risk decision where the agent shows the options with their "
+     "consequences and waits for your choice."),
+    ("Do I understand what is proposed?", "If you cannot explain the option in your own words, choose Discuss and "
+     "ask the agent to explain before deciding."),
+    ("What do I lose if it is wrong?", "Look at the consequences the agent shows (now, in 3 months, in 1 year): the "
+     "higher the cost of a mistake, the more you must check."),
+    ("Would I have chosen differently?", "Compare with what you would have done without the agent; a difference is "
+     "worth a question, not an automatic yes."),
+    ("At least one change or one refusal per activity", "The course rule for the practice sessions: in each GSE-One "
+     "activity, change or refuse at least one proposal of the agent, so you stay the one who decides."),
+    ("Tracking sheet", "Your record of the practice sessions, copied into your project as docs/tracking.md: for each "
+     "Gate, what was proposed, what you decided and why."),
+    ("« Looks good » is not a review", "Approving without reading teaches the agent nothing and protects you from "
+     "nothing — the automation bias seen in the risks."),
+    ("The coach and Discuss", "Each Gate offers the agent's recommended option, the alternatives and Discuss. "
+     "GSE-One counts how many times in a row you accept the recommended option; after 3 for a beginner (5 "
+     "intermediate, 8 expert) its coach invites you to challenge the next one."),
+    ("Source", "GSE-One spec P16 (user pushback encouragement, consecutive_acceptances counter), P8 (consequence "
+     "horizons), §1.6 (coach role)."),
+]
+
+
 def build():
     with st_block(s.project.containers.page_fill_top):
+        with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
+            with h.cell(), st_zoom(108):
+                st_write(bs.heading, "At Every Gate: 3 Questions", tag=t.div, toc_lvl="+1", label="The Gate grid")
+            with h.cell():
+                st_hover_tooltip(title="Trainer notes — At Every Gate: 3 Questions", entries=_NOTES,
+                                 position="left", width="60vw")
         with st_zoom(119):
-            st_write(bs.heading, "At Every Gate: 3 Questions", tag=t.div, toc_lvl="+1", label="The Gate grid")
             with st_block(s.project.containers.callout):
                 with st_list(l_style=bs.question, li_style=bs.question, list_type=lt.ordered) as l:
                     with l.item(): st_write(bs.question, "Do I understand what is proposed?")

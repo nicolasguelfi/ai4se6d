@@ -20,11 +20,25 @@ bs = BlockStyles
 _NOTES = [
     ("Trainer action",
      "Read and comment — nothing to type: laptops stay closed this morning. Every manipulation of day 3 (tutor "
-     "update, starter fix, push, GSE-One) is grouped in the 13:30 session (NG, j34g « j3am=A »)."),
+     "update, starter fix, push, GSE-One) is grouped in the 13:30 session."),
+    ("GenSEM", "Generative software engineering method: a defined way of working with AI agents — which activities, "
+     "in which order, what is written down, who decides. The first part of the morning lists what such a method must "
+     "define, so each learner can describe their own."),
+    ("Requirements elicitation", "Finding out what the users really need, by asking, observing and checking, "
+     "before writing any requirement down."),
+    ("Non-functional requirements", "Requirements on how well the software works rather than what it does: "
+     "speed, security, accessibility, reliability. Example: « the page shows in under 2 seconds »."),
+    ("Verification and validation", "Verification: is the software built right (does it match its design)? "
+     "Validation: is it the right software (does it do what the user asked)?"),
+    ("GSE-One", "Generative Software Engineering One, the method used from this afternoon: a plugin for opencode, "
+     "commands typed /gse-…"),
+    ("Discover, plan, requirements and design", "The first GSE-One activities of the afternoon on CalcApp: "
+     "the agent inventories the project, plans the sprint, writes the requirements, then the design."),
+    ("CalcApp", "Reminder: the budget-tracker app built on day 2 (v0.1); it continues today."),
 ]
 
 ROWS = [
-    ("09:05", "Theory", "Software engineering concepts — defining your GenSEM"),
+    ("09:05", "Theory", "Software engineering concepts — defining your GenSEM (generative software engineering method)"),
     ("10:20", "Theory", "Requirements elicitation"),
     ("11:15", "Theory", "Non-functional requirements"),
     ("12:00", "Theory", "Verification and validation"),
@@ -39,7 +53,7 @@ def build():
             with h.cell(), st_zoom(75):
                 st_write(bs.heading, "Day 3 — From Concepts to Method", tag=t.div, toc_lvl="1", label="Day 3 agenda")
             with h.cell():
-                st_hover_tooltip(title="Trainer notes — Day 3", entries=_NOTES, position="left", width="50vw")
+                st_hover_tooltip(title="Trainer notes — Day 3", entries=_NOTES, position="left", width="60vw")
         with st_zoom(75):
             st_space("v", "2vh")
             row_grid("14% 20% 62%", header=[(bs.hdr, "Time"), (bs.hdr, "Part"), (bs.hdr, "Topic")],

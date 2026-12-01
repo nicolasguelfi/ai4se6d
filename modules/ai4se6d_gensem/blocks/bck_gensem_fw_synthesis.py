@@ -26,16 +26,38 @@ bs = BlockStyles
 
 _WEAK = "\u2717"  # ✗
 
-_HEADERS = ("Framework", "Practical", "Agile", "Tool Support", "Enterprise", "Learning")
+_HEADERS = ("Framework", "Practical", "Agile", "Tool Support", "Enterprise", "Learning effort")
 
 _ROWS = [
     ("AgileGen", "\u2713", "\u2713\u2713", "\u2717", "\u2717", "Medium", False),
     ("Agentic DevOps", "\u2717", "\u2713", "\u2713\u2713", "\u2713\u2713", "High", False),
     ("SE 3.0", "\u2717", "\u2717", "\u2717", "\u2713", "High", False),
     ("V-Bounce", "\u2713", "\u2713", "\u2717", "\u2717", "Medium", False),
-    ("Promptware Eng.", "\u2713\u2713", "\u2713", "\u2713", "\u2713", "Low", False),
+    ("Promptware Engineering", "\u2713\u2713", "\u2713", "\u2713", "\u2713", "Low", False),
     ("GSE-One", "\u2713\u2713", "\u2713\u2713", "\u2713\u2713", "\u2713\u2713", "Low", True),
 ]
+
+_NOTES = [
+    ("Trainer action", "Read and comment — nothing to type. Read one row and one column, not the whole table; then "
+     "ask the discussion question at the bottom."),
+    ("Generative software engineering", "Building software with AI agents that generate the artefacts, under human "
+     "control. Methodology = method: a defined way of working."),
+    ("Symbols", "✓✓ = strong, ✓ = partial, ✗ (red) = weak or only theoretical."),
+    ("Practical", "Can a team apply it tomorrow, with concrete steps and examples?"),
+    ("Agile", "Does it work in short iterations with frequent feedback, as Scrum does?"),
+    ("Tool Support", "Is there a tool (plugin, commands, templates) that applies it for you, or only a paper?"),
+    ("Enterprise", "Does it fit a company setting: several people, governance, traceability, audits?"),
+    ("Learning effort", "How long it takes to become productive with it: Low = quick to learn, High = long."),
+    ("The rows", "The methods of the previous slide (AgileGen, Agentic DevOps, SE 3.0, V-Bounce, Promptware "
+     "Engineering) plus GSE-One; MAISTRO and Compound Engineering are not rated here."),
+    ("Honesty", "The ratings are the trainer's own assessment, not a published benchmark — and GSE-One is the "
+     "trainer's method: say so."),
+    ("Discipline view", "All these methods answer the same emerging discipline, generative software engineering; "
+     "each covers different facets, none is complete alone."),
+    ("GSE-One in this training", "Used here because it covers the widest scope. The principles transfer to any of "
+     "these methods."),
+]
+
 
 def build():
     with st_block(s.project.containers.page_fill_top):
@@ -48,28 +70,20 @@ def build():
                 with g.cell():
                     with st_zoom(70):
                         with st_zoom(84):
-                            st_write(bs.heading, "Generative SE Methodologies: A Panorama", tag=t.div, toc_lvl="+1")
+                            st_write(bs.heading, "Generative Engineering Methods: A Panorama", tag=t.div, toc_lvl="+1")
                 with g.cell():
-                    st_hover_tooltip(
-                        title="Generative SE Methodologies Compared",
-                        entries=[
-                            ("Reading the table", "Columns rate each methodology on practicality, agility, tool support, enterprise readiness, and learning curve."),
-                            ("Symbols", "\u2713\u2713 = strong, \u2713 = partial, \u2717 (red) = weak or theoretical."),
-                            ("Discipline view", "These are all responses to the same emerging discipline: Generative Software Engineering. Each addresses different facets \u2014 none is complete in isolation."),
-                            ("GSE-One in this training", "GSE-One is the methodology we practice here because it covers the widest scope. The principles you learn transfer to any of these frameworks."),
-                        ],
-                        scale="2vw", width="70vw", position="left",
-                    )
+                    st_hover_tooltip(title="Trainer notes — Generative Engineering Methods: A Panorama",
+                                     entries=_NOTES, position="left", width="60vw")
             with st_zoom(89):
                 st_space("v", "2vh")
 
                 # Grid with margins and alternating rows; GSE-One stands out by its label colour
-                row_grid("20% 14% 14% 14% 14% 14%", header=[(bs.header_text, h) for h in _HEADERS],
+                row_grid("28% 12% 12% 13% 13% 12%", header=[(bs.header_text, h) for h in _HEADERS],
                          rows=[[(bs.label_active if is_active else bs.label, framework)]
                                + [(bs.weak if _WEAK in val else bs.cell_text, val)
                                   for val in (practical, agile, tool, enterprise, learning)]
                                for framework, practical, agile, tool, enterprise, learning, is_active in _ROWS])
 
                 st_space("v", 2)
-                st_write(bs.discussion, "Ratings: trainer's assessment (pre-release), not a published benchmark.")
+                st_write(bs.discussion, "Ratings: the trainer's own assessment, not a published benchmark.")
                 st_write(bs.discussion, "Discussion: Which methodology best fits your context? What principles are shared across all of them?")

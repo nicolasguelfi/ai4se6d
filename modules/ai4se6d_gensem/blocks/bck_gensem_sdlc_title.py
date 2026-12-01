@@ -5,6 +5,7 @@ from pathlib import Path
 from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from shared_widgets import st_hover_tooltip
 
 _page_fill = s.project.containers.page_fill_center
 
@@ -30,17 +31,29 @@ class BlockStyles:
 bs = BlockStyles
 
 
+_NOTES = [
+    ("Trainer action", "Let the video play (64 s, no sound) while you announce the second half of the part: after "
+     "what any method must define, the method chosen for the course. Nothing to type."),
+    ("G, S, E", "The three coloured letters give the name: GSE = Generative Software Engineering, the discipline; "
+     "GSE-One = the first method the trainer built for it, used from this afternoon."),
+    ("Built by AI. Governed by Humans.", "The motto of GSE-One: the agents generate the artefacts (code, tests, "
+     "documents), the humans decide at the risky points (the Gates) and validate the results."),
+    ("What comes", "The method in four ideas, then who decides what (Auto, Inform, Gate), the 3-question grid for "
+     "each Gate, and the printed orientation page."),
+]
+
+
 def build():
     with st_block(_page_fill):
         with st_block(s.center_txt):
-            with st_zoom(90):
-                st_write(
-                bs.title,
-                (bs.title_g, "G"), "enerative ",
-                (bs.title_s, "S"), "oftware ",
-                (bs.title_e, "E"), "ngineering",
-                tag=t.div, toc_lvl="1",
-                )
+            with st_grid(cols="95% 5%", gap="0px", cell_styles=s.project.containers.grid_cell_centered) as h:
+                with h.cell():
+                    with st_zoom(90):
+                        st_write(bs.title, (bs.title_g, "G"), "enerative ", (bs.title_s, "S"), "oftware ",
+                                 (bs.title_e, "E"), "ngineering", tag=t.div, toc_lvl="1")
+                with h.cell():
+                    st_hover_tooltip(title="Trainer notes — Generative Software Engineering", entries=_NOTES,
+                                     position="left", width="60vw")
             st_space("v", "2vh")
             with st_grid(cols="1fr 2fr 1fr", gap="0px") as g:
                 with g.cell():

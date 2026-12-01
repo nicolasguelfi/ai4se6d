@@ -9,9 +9,29 @@ bs = BlockStyles
 
 
 _NOTES = [
-    ("Trainer action", "Read and comment — nothing to type. A concept slide: name the four ideas, then go to the Gate grid; "
-     "learners use GSE-One for the first time this afternoon (E11)."),
-    ("Where to read more", "~/ai4se/gensem/gse-one-spec.md § 1.4 (design philosophy), § 2 (principles), § 3.10 (commands by phase)."),
+    ("Trainer action", "Read and comment — nothing to type. A concept slide: name the four ideas, then go to « Who "
+     "decides? »; learners use GSE-One for the first time this afternoon."),
+    ("GenSEM", "Generative software engineering method — the previous slide listed what one must define; GSE-One is "
+     "the one chosen for the course."),
+    ("16 principles", "The rules GSE-One follows, numbered P1 to P16. The four quoted: P3 artefacts are everything "
+     "(what matters is written in files: requirements, plan, decisions, code); P4 human in the loop (you validate "
+     "the important points); P7 risk classification (each decision is sorted by risk: Auto, Inform or Gate); P15 "
+     "agent fallibility (the agent can be wrong, so it states its confidence and verifies)."),
+    ("Sprint", "A short iteration of work (agile term). In GSE-One a sprint has a complexity budget and ends when "
+     "the budget is used up or all its tasks are delivered — not on a calendar date."),
+    ("The lifecycle, step by step", "Collect: inventory what exists. Assess: compare it with the goals, find the "
+     "gaps. Plan: choose the tasks of the sprint. Requirements: what the software must do, with acceptance "
+     "criteria. Design: how it is built. Preview: show what it will look like before building it. Tests: the "
+     "strategy and the tests themselves. Production: the agent builds each task on its own branch. Review: the "
+     "agent's reviewer roles and you check the work. Fix: correct what the review found. Delivery: merge, tag the "
+     "version. Capitalisation: write down the lessons for the next sprint. Each step is a /gse-… command."),
+    ("Three modes", "The amount of ceremony is sized to the project. Full: the whole lifecycle, used for CalcApp. "
+     "Lightweight: plan, requirements, production, delivery — for your mini-project. Micro: production and "
+     "delivery only, for a throw-away script."),
+    ("Gates", "The decisions GSE-One will not take alone: it shows the options and their consequences and waits "
+     "for your choice. The 3-question grid helps you decide well — on the slide after next."),
+    ("Where to read more", "~/ai4se/gensem/gse-one-spec.md § 1.4 (design philosophy), § 2 (principles), § 3.10 "
+     "(commands by phase), § 13.2 (the three modes)."),
 ]
 
 

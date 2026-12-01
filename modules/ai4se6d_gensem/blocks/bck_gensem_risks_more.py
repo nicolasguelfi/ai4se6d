@@ -40,16 +40,16 @@ class BlockStyles:
 bs = BlockStyles
 
 _RISKS = [
-    ("\u26a0\ufe0f", "Security", "45% failed security tests",
-     "45% of AI-generated code samples failed security tests; generated code inherits training-data weaknesses."),
-    ("\U0001f47b", "Hallucinations", "5.2% to 21.7% invented packages",
-     "LLMs invent plausible but nonexistent dependencies — supply chain attack vectors."),
+    ("\u26a0\ufe0f", "Security", "45% of code samples failed",
+     "45% of AI-generated code samples failed security tests: the AI repeats the flaws of the code it learned from."),
+    ("\U0001f47b", "Hallucinations", "5.2% to 21.7% of packages invented",
+     "LLMs (large language models) suggest packages that do not exist — an attacker can publish one under that name."),
     ("\U0001f4c9", "Technical Debt", "Homogenization reduces diversity",
      "AI-generated code converges toward similar patterns, creating uniform fragile codebases."),
     ("\U0001f916", "Automation Bias", "Uncritical acceptance of AI output",
      "Developers trust AI suggestions without verification, especially novices."),
-    ("\u2696\ufe0f", "IP & Legal", "Unsettled legal status",
-     "Ongoing litigation on training data consent. Who owns AI-generated code?"),
+    ("\u2696\ufe0f", "Intellectual Property", "Unsettled legal status",
+     "Lawsuits on training models with code used without consent. Who owns AI-generated code?"),
     ("\U0001f9ed", "Ethics", "Bias and skill erosion",
      "AI reproduces training biases. Junior developers may miss foundational learning."),
 ]
@@ -64,13 +64,30 @@ _PROMPT_GAP = (
 )
 
 
+_NOTES = [
+    ("Trainer action", "Read and comment — nothing to type. Three risks that figures capture less well than the "
+     "first three, but that a team feels after a few months."),
+    ("Technical debt", "The future cost of shortcuts taken today: code that works but is hard to change, so every "
+     "later change costs more — like interest on a loan."),
+    ("Homogenization", "AI tools tend to produce the same patterns for everyone; when one of these patterns is "
+     "flawed, the flaw is everywhere at once. The trainer's synthesis — no figure on the slide."),
+    ("Automation bias", "The tendency to trust what an automated system proposes and to stop checking it — known "
+     "from aviation and medicine long before AI code. Novices are more exposed, because they cannot yet tell a "
+     "plausible answer from a correct one."),
+    ("Intellectual property", "Who owns a creation and may copy it: copyright, licences. Open questions: may a model "
+     "be trained on public code without the authors' consent? Can AI-generated code be protected, and who is liable "
+     "if it copies licensed code? Lawsuits are under way in several countries; ask your legal department before "
+     "relying on an answer."),
+    ("Training biases", "A model reproduces the preferences and blind spots of the data it learned from — for "
+     "example the most common libraries, or assumptions about users."),
+    ("Skill erosion", "If juniors let the agent write everything, they may never learn the foundations they need to "
+     "judge its output — the reason why this course makes you check, refuse and decide."),
+    ("GSE-One link", "Gates keep the risky decisions human, the review hunts AI errors, and the coach notices when "
+     "you accept everything without discussion (principles 7, 15, 16)."),
+]
+
+
 def build():
-    _tt_entries = [
-        ("Security", "Veracode (2025): 45% of AI-generated code samples failed security tests. Rates vary widely with language, model and task: about 40% of Copilot programs (Pearce et al., 2022), at least 62% of LLM-written C programs (Tihanyi et al., 2024)."),
-        ("Hallucinations", "Spracklen et al. (2025): 5.2% (commercial models) to 21.7% (open-source models) of suggested packages don't exist \u2014 creating supply chain attack vectors."),
-        ("Why it matters", "These risks don't disappear with better models. They require structured processes: review, testing, and verification at every step."),
-        ("GSE-One link", "Principles P15 (Agent Fallibility) and P16 (Devil's Advocate) directly address these risks."),
-    ]
 
     # ── Slide 1b: Risks 4-6 ────────────────────────────────────────
     with st_block(_page_fill):
@@ -83,11 +100,8 @@ def build():
                         tag=t.div, toc_lvl="+1",
                         )
                 with h.cell():
-                    st_hover_tooltip(
-                        title="6 Risks of AI-Assisted Development",
-                        entries=_tt_entries,
-                        position="left", width="50vw",
-                    )
+                    st_hover_tooltip(title="Trainer notes — The Risks Are Real (2/2)", entries=_NOTES,
+                                     position="left", width="60vw")
 
             with st_zoom(80):
                 with st_grid(

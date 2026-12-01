@@ -24,8 +24,9 @@ ROWS = [
                       "(under 14% in early 2024)."),
     ("Gartner, 2024", "80% of the engineering workforce will need to upskill through 2027."),
     ("Bain, 2025", "Writing and testing code is only 25-35% of the time from idea to launch. Code assistants alone "
-                   "give about 10%; some companies report 25-30% when they redesign the whole process."),
-    ("McKinsey", "The value comes from redesigning the whole development life cycle, not from AI in isolated steps."),
+                   "give 10-15% more productivity; some companies report 25-30% when they redesign the whole "
+                   "process."),
+    ("McKinsey, 2025", "The value comes from redesigning the whole development life cycle, not from AI in isolated steps."),
     ("Forrester, 2025", "Prediction: at least one organisation will try to replace 50% of its developers with AI "
                         "— and fail."),
 ]
@@ -33,15 +34,29 @@ ROWS = [
 _NOTES = [
     ("Trainer action", "Read and comment — nothing to type. The message: tools spread fast, but the gains come "
      "from the process. Do not read every figure aloud."),
-    ("Sources", "Gartner press release 2025-07-01 (top strategic trends in software engineering, the 90% figure; "
-     "the April 2024 release said 75%); Gartner press release 2024-10-03 (80% upskilling); Bain Technology Report "
-     "2025 « From Pilots to Payoff » (25-35%; 10% vs 25-30%, self-reported by some companies); McKinsey, "
-     "« Unlocking the value of AI in software development » (survey of about 300 companies: embed AI across the life "
-     "cycle); Forrester, « Predictions 2025: GenAI Reality Bites Back For Software Developers »."),
+    ("Who they are", "Gartner and Forrester are IT research and advisory firms; Bain & Company and McKinsey are "
+     "management consulting firms. Their figures come from surveys of companies and from forecasts, not from "
+     "controlled experiments — weaker evidence than the studies of the previous slides."),
+    ("Gartner, 2025 — 90% by 2028", "A forecast: by 2028, 90% of the software engineers in large companies will use "
+     "AI code assistants — an AI that completes and writes code in the editor, such as GitHub Copilot — against "
+     "under 14% in early 2024. (Gartner's April 2024 release said 75% by 2028.)"),
+    ("Gartner, 2024 — 80% must upskill", "Generative AI will require 80% of the engineering workforce to upskill — "
+     "learn new skills such as specifying for agents and validating their output — through 2027."),
+    ("Bain, 2025 — 25-35%", "From idea to launch, writing and testing code takes only about a quarter to a third of "
+     "the time; speeding up only that part has a limited effect. Teams that just add an assistant gain 10-15%; some "
+     "companies report 25-30% when they change the whole way of working from idea to launch (self-reported)."),
+    ("McKinsey, 2025", "A survey of about 300 companies: the value comes from using AI across the whole development "
+     "life cycle — requirements, design, code, test, deployment — not in one isolated step."),
+    ("Forrester, 2025", "A prediction for 2025: at least one organisation will try to replace 50% of its developers "
+     "with AI, and fail. (The April slide wrongly said « 50% of enterprises ».)"),
     ("Fowler", "The April slide quoted Martin Fowler (« current enthusiasm for replacing developers with AI "
      "fundamentally misunderstands what makes software development valuable »). Checked 2026-11-29: the sentence is "
      "found only in a secondary article (WebProNews), not on martinfowler.com, so it is not on the slide. Say it in "
      "your own words if you wish: writing code is not building software."),
+    ("Sources", "Gartner press release 2025-07-01 (top strategic trends in software engineering); Gartner press "
+     "release 2024-10-03 (80% upskilling); Bain Technology Report 2025 « From Pilots to Payoff »; McKinsey, "
+     "« Unlocking the value of AI in software development »; Forrester, « Predictions 2025: GenAI Reality Bites "
+     "Back For Software Developers »."),
 ]
 
 
@@ -54,7 +69,7 @@ def build():
                              label="What the analysts say")
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — What the Analysts Say", entries=_NOTES,
-                                     position="left", width="50vw")
+                                     position="left", width="60vw")
             st_space("v", "2vh")
             row_grid(_COLS, rows=[[(bs.who, who), (bs.txt, what)] for who, what in ROWS])
             st_space("v", "2vh")

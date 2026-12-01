@@ -40,6 +40,28 @@ _PROMPT = (
 )
 
 
+_NOTES = [
+    ("Trainer action", "Read and comment — nothing to type. Left: what a developer's day was made of. Right: what it "
+     "is becoming with agents. The message: the hard part moves from writing code to saying what you want and "
+     "checking what you get."),
+    ("Yesterday", "Write code, debug (find and fix the cause of a bug), deploy (put the software in service)."),
+    ("Specify intent", "Say precisely what the software must do and why, in requirements and acceptance criteria "
+     "the agent can follow and a test can check."),
+    ("Orchestrate agents", "Give the agents tasks in the right order, with the right context (AGENTS.md, the plan), "
+     "and decide when to stop them — as a conductor, not as a player."),
+    ("Validate results", "Check that what the agent produced is correct and is what was asked: run the tests, read "
+     "the diff, try the feature."),
+    ("Code recedes", "Writing and testing code is only about 25-35% of the time from idea to launch (Bain & "
+     "Company, Technology Report 2025). Generative AI speeds up that part; the rest — specifying, deciding, "
+     "validating — becomes the larger share."),
+    ("Where this comes from", "The trainer's state-of-the-art synthesis (a review of the recent literature, "
+     "section 9.1) lists 15 core software engineering tasks and sorts them into new, elevated and transformed by "
+     "generative AI — next slide. Not yet externally validated: say so."),
+    ("Why it matters", "The skills that make a good developer are changing: judgment and orchestration count more, "
+     "typing speed and syntax less."),
+]
+
+
 def build():
     with st_block(_page_fill):
         with st_block(s.center_txt):
@@ -52,15 +74,8 @@ def build():
                             tag=t.div, toc_lvl="1",
                         )
                 with h.cell():
-                    st_hover_tooltip(
-                        title="The Shifting Center of Gravity",
-                        entries=[
-                            ("What changed", "The trainer's state-of-the-art synthesis lists 15 core SE tasks; 5 are new or dramatically elevated by generative AI (SOTA AI-4-SE, Section 9.1; not yet externally validated)."),
-                            ("The shift", "Writing and testing code is only about 25-35% of the time from idea to launch (Bain, 2025). GenAI moves effort further to specifying intent, engineering context and validating AI output."),
-                            ("Why it matters", "This means the skills that make a great developer are changing — orchestration and judgment replace typing speed and syntax knowledge."),
-                        ],
-                        position="left", width="50vw",
-                    )
+                    st_hover_tooltip(title="Trainer notes — The Shifting Center of Gravity", entries=_NOTES,
+                                     position="left", width="60vw")
             with st_grid(cols="2fr 3fr", gap="24px", cell_styles=_cell) as g:
                 with g.cell():
                     st_image(

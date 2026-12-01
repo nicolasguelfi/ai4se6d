@@ -31,6 +31,28 @@ HERO_PROMPT = (
     f"discipline. Geometric, minimal. {_SUFFIX}"
 )
 
+_NOTES = [
+    ("Trainer action", "Read and comment — nothing to type. Open days 3 to 6: same CalcApp as day 2, now built with a "
+     "method that runs the loop for you."),
+    ("Generative software engineering", "The emerging discipline where AI agents generate the artefacts (code, "
+     "tests, documents) while humans specify what they want, orchestrate the agents, validate the results and keep "
+     "the lessons learned."),
+    ("Method", "A defined way of working: which activities, in which order, what is written down, who decides what. "
+     "Scrum is a method; « ask the agent and hope » is not."),
+    ("GSE-One", "Generative Software Engineering One: the method used from today. It is a plugin for coding agents "
+     "(opencode in this course; commands typed /gse-…) with 16 principles, 4 lifecycle stages, 24 commands and 11 "
+     "agent roles (one orchestrator and 10 specialists). It illustrates the discipline and prepares you to adapt to "
+     "other methods. It is the trainer's own method: say so."),
+    ("VibeCoding", "Reminder of day 1: asking the AI for code and accepting what comes, without requirements, tests "
+     "or review (FreeSelfApp)."),
+    ("Disciplined generative engineering", "The same AI, inside a method: requirements, tests first, review, human "
+     "decisions at the risky points."),
+    ("Days 3 to 6", "GSE-One on CalcApp (days 3-4), then on your own mini-project (framed at the end of day 4, built on "
+     "days 5-6)."),
+    ("Source", "GSE-One spec §1.3 (overview), §1.6 (agent roles), §2 (principles), §3.10 (lifecycle phases)."),
+]
+
+
 def build():
     with st_block(s.project.containers.page_fill_center):
         with st_block(s.center_txt):
@@ -43,15 +65,8 @@ def build():
                     with g.cell():
                         st_write(bs.title, "Generative Software Engineering Methods", tag=t.div, toc_lvl="1")
                     with g.cell():
-                        st_hover_tooltip(
-                            title="Generative Software Engineering",
-                            entries=[
-                                ("Generative SE", "Generative Software Engineering is the emerging discipline where AI agents generate artifacts while humans specify, orchestrate, validate, and capitalize."),
-                                ("GSE-One", "GSE-One is one methodology for this discipline \u2014 16 principles, 4 lifecycle stages, 24 commands, 10 agents + 1 Orchestrator. It illustrates the discipline and equips you to adapt to others."),
-                                ("Days 3 to 6", "Days 3 to 6 of the training: GSE-One on CalcApp, then on your own mini-project (NG, planche j34b, 2026-11-28)."),
-                            ],
-                            scale="2vw", width="70vw", position="left",
-                        )
+                        st_hover_tooltip(title="Trainer notes — Generative Software Engineering Methods",
+                                         entries=_NOTES, position="left", width="60vw")
                 st_image(
                     s.none,
                     width="80%",

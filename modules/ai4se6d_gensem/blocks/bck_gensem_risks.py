@@ -41,16 +41,16 @@ class BlockStyles:
 bs = BlockStyles
 
 _RISKS = [
-    ("\u26a0\ufe0f", "Security", "45% failed security tests",
-     "45% of AI-generated code samples failed security tests; generated code inherits training-data weaknesses."),
-    ("\U0001f47b", "Hallucinations", "5.2% to 21.7% invented packages",
-     "LLMs invent plausible but nonexistent dependencies — supply chain attack vectors."),
+    ("\u26a0\ufe0f", "Security", "45% of code samples failed",
+     "45% of AI-generated code samples failed security tests: the AI repeats the flaws of the code it learned from."),
+    ("\U0001f47b", "Hallucinations", "5.2% to 21.7% of packages invented",
+     "LLMs (large language models) suggest packages that do not exist — an attacker can publish one under that name."),
     ("\U0001f4c9", "Technical Debt", "Homogenization reduces diversity",
      "AI-generated code converges toward similar patterns, creating uniform fragile codebases."),
     ("\U0001f916", "Automation Bias", "Uncritical acceptance of AI output",
      "Developers trust AI suggestions without verification, especially novices."),
-    ("\u2696\ufe0f", "IP & Legal", "Unsettled legal status",
-     "Ongoing litigation on training data consent. Who owns AI-generated code?"),
+    ("\u2696\ufe0f", "Intellectual Property", "Unsettled legal status",
+     "Lawsuits on training models with code used without consent. Who owns AI-generated code?"),
     ("\U0001f9ed", "Ethics", "Bias and skill erosion",
      "AI reproduces training biases. Junior developers may miss foundational learning."),
 ]
@@ -65,15 +65,38 @@ _PROMPT_GAP = (
 )
 
 
+_NOTES = [
+    ("Trainer action", "Read and comment — nothing to type. Three risks with measured figures; the next slide gives "
+     "three more. Ask « who checked the packages the agent installed yesterday? »"),
+    ("Security tests", "Automatic checks that look for known kinds of vulnerabilities in code, such as SQL injection "
+     "or cross-site scripting — most of them from the OWASP Top 10, the reference list of the ten most critical web "
+     "application security risks."),
+    ("45% of code samples failed", "Veracode (2025), a company that sells code-security analysis, tested code "
+     "written by more than 100 AI models in Java, Python, C# and JavaScript: 45% of the samples failed its security "
+     "tests. Other studies find other rates, depending on language, model and task: at least 62% of 331,000 C "
+     "programs written by 9 models contain a vulnerability (Tihanyi et al., 2024); about 40% of GitHub Copilot "
+     "programs in an earlier study (Pearce et al., 2022)."),
+    ("Repeats the flaws", "The models learned from public code, which contains insecure code too; they reproduce "
+     "it unless asked and checked."),
+    ("Hallucination", "An answer that sounds right but is invented — here a package name that does not exist."),
+    ("LLM", "Reminder of day 1: large language model, the AI that generates text and code (GPT, Claude, Gemini…)."),
+    ("Package", "A library published on a public registry (npm for JavaScript, PyPI for Python) that a project "
+     "downloads and uses — a dependency."),
+    ("5.2% to 21.7% of packages invented", "Spracklen et al. (USENIX Security 2025): 576,000 Python and JavaScript "
+     "code samples from 16 models. On average at least 5.2% of the suggested packages did not exist with commercial "
+     "models (GPT-3.5, GPT-4), 21.7% with open-source models; 205,474 different invented names."),
+    ("Attacker publishes one", "If many models invent the same name, an attacker can register a malicious package "
+     "under it: the next developer who installs what the AI suggests runs the attacker's code. This is a supply "
+     "chain attack — through the components you depend on, not through your own code."),
+    ("GSE-One link", "Principle 15 (agent fallibility: every recommendation carries a confidence level, critical "
+     "claims are verified) and principle 16 (a devil's advocate review that checks, among others, that every "
+     "library the agent proposes really exists)."),
+    ("Source", "Veracode, 2025 GenAI Code Security Report; Spracklen et al., USENIX Security 2025; Tihanyi et al., "
+     "Empirical Software Engineering 2024; Pearce et al., 2022; GSE-One spec P15-P16."),
+]
+
+
 def build():
-
-    _tt_entries = [
-        ("Security", "Veracode (2025): 45% of AI-generated code samples failed security tests. Rates vary widely with language, model and task: about 40% of Copilot programs (Pearce et al., 2022), at least 62% of LLM-written C programs (Tihanyi et al., 2024)."),
-        ("Hallucinations", "Spracklen et al. (2025): 5.2% (commercial models) to 21.7% (open-source models) of suggested packages don't exist \u2014 creating supply chain attack vectors."),
-        ("Why it matters", "These risks don't disappear with better models. They require structured processes: review, testing, and verification at every step."),
-        ("GSE-One link", "Principles P15 (Agent Fallibility) and P16 (Devil's Advocate) directly address these risks."),
-    ]
-
     # ── Slide 1a: Risks 1-3 ────────────────────────────────────────
     with st_block(_page_fill):
         with st_block(s.center_txt):
@@ -85,11 +108,8 @@ def build():
                         tag=t.div, toc_lvl="+1",
                         )
                 with h.cell():
-                    st_hover_tooltip(
-                        title="6 Risks of AI-Assisted Development",
-                        entries=_tt_entries,
-                        position="left", width="50vw",
-                    )
+                    st_hover_tooltip(title="Trainer notes — The Risks Are Real (1/2)", entries=_NOTES,
+                                     position="left", width="60vw")
 
             with st_zoom(80):
                 with st_grid(

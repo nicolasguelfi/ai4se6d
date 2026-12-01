@@ -45,6 +45,32 @@ _PROMPT_PARADOX = (
 )
 
 
+_NOTES = [
+    ("Trainer action", "Read and comment — nothing to type. Two controlled experiments with opposite results; ask the "
+     "room why before giving the resolution."),
+    ("Controlled experiment", "The researchers split developers at random into a group with AI and a group without, "
+     "give them the same work and compare. The papers call it an RCT (randomized controlled trial): the most reliable "
+     "way to measure an effect, because the groups differ only by the AI."),
+    ("55% faster", "Peng et al. (2023): 95 professional developers; those with GitHub Copilot wrote a small HTTP web "
+     "server from scratch 55.8% faster. One simple task, and the margin of error is wide: the true gain lies "
+     "somewhere between 21% and 89% (95% confidence interval)."),
+    ("19% slower", "METR (2025): 16 experienced open-source developers on 246 real tasks of the projects they had "
+     "worked on for years, with Cursor and Claude 3.5/3.7 Sonnet. Tasks took 19% longer with AI, although they "
+     "expected to be 24% faster. METR is an independent research lab that evaluates AI models; its February 2026 "
+     "follow-up says developers are probably faster with late-2025 tools, but its design can no longer measure it "
+     "reliably."),
+    ("Open-source developers", "Developers of software whose code is public and maintained by a community; METR "
+     "chose people who knew their own code base very well."),
+    ("Cui et al. (third source)", "Three field experiments at Microsoft, Accenture and a Fortune 100 company "
+     "(4,867 developers, 2 to 8 months): 26% more tasks completed with an AI assistant. Recent hires gained "
+     "27-39%, long-tenured developers 8-13% (noisy estimates). The gain shrinks with experience."),
+    ("Resolution", "The gain depends on the task (simple or complex), the developer (novice or expert) and how well "
+     "they know the code. Without a structured process, AI can create as many problems as it solves."),
+    ("Source", "Peng et al., arXiv 2302.06590 (2023); METR, 10 July 2025 and 24 February 2026; Cui et al., "
+     "Management Science 72(11), 2026."),
+]
+
+
 def build():
     with st_block(_page_fill):
         with st_block(s.center_txt):
@@ -56,16 +82,8 @@ def build():
                         tag=t.div, toc_lvl="1",
                         )
                 with h.cell():
-                    st_hover_tooltip(
-                        title="3 Randomized Controlled Trials (RCTs)",
-                        entries=[
-                            ("Peng +55.8%", "Developers with GitHub Copilot completed an HTTP server task 55.8% faster. But this was a single simple task — 95% CI is 21-89%, very wide."),
-                            ("Cui +26%", "4,867 developers at Microsoft, Accenture and a Fortune 100 firm, over 2-8 months: 26% more completed tasks. Recent hires gained 27-39%, long-tenured developers 8-13% (noisy estimates)."),
-                            ("METR -19%", "16 experienced OSS developers on familiar code were 19% SLOWER with AI (early-2025 tools; METR's February 2026 follow-up says it can no longer measure the effect reliably). They predicted +24% — prompt overhead and context-switching ate the gains."),
-                            ("Resolution", "The gains depend on task complexity, developer experience, and codebase familiarity. Without structured process, AI creates as many problems as it solves."),
-                        ],
-                        position="left", width="50vw",
-                    )
+                    st_hover_tooltip(title="Trainer notes — The Productivity Paradox", entries=_NOTES,
+                                     position="left", width="60vw")
 
             with st_grid(cols="2fr 3fr", gap="24px", cell_styles=_cell) as g:
                 with g.cell():
@@ -81,9 +99,9 @@ def build():
                     with st_zoom(132):
                         st_write(
                             bs.body,
-                            (bs.success, "+55%"),
-                            (bs.body, " on simple tasks  vs  "),
-                            (bs.critical, "-19%"),
+                            (bs.success, "55% faster"),
+                            (bs.body, " on a simple task  vs  "),
+                            (bs.critical, "19% slower"),
                             (bs.body, " on familiar code (early-2025 tools)"),
                         )
                         st_space("v", "2vh")

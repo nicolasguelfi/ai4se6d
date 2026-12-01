@@ -37,6 +37,27 @@ _PROMPT = (
 )
 
 
+_NOTES = [
+    ("Trainer action", "Read and comment — nothing to type. A concept slide: the developer's work moves from writing "
+     "code to specifying, orchestrating and validating."),
+    ("Implementer", "The developer who turns a specification into code with their own hands, line by line."),
+    ("Orchestrator", "The developer who directs several AI agents: gives each a clear task and its context, decides "
+     "the order, checks and accepts or refuses the results — as a conductor directs musicians without playing every "
+     "instrument."),
+    ("What changed", "Coding is a minority of a developer's time: writing and testing code is about 25-35% of the time "
+     "from idea to launch (Bain & Company, 2025). With agents, specifying, orchestrating and validating take a larger "
+     "share."),
+    ("Evidence", "Gartner (press release, 3 October 2024): generative AI will require 80% of the engineering "
+     "workforce to upskill — learn new skills — through 2027. Gartner is an IT research and advisory firm."),
+    ("GSE-One link", "GSE-One gives each of the three roles a command: Specify with /gse-reqs (writes the "
+     "requirements and their acceptance criteria), Orchestrate with /gse-produce (the agent builds a task on its own "
+     "branch), Validate with /gse-review (the agent and its reviewer roles check the work). Seen from this "
+     "afternoon."),
+    ("Source", "Bain Technology Report 2025 « From Pilots to Payoff »; Gartner press release 2024-10-03; GSE-One "
+     "spec §3.6-3.7."),
+]
+
+
 def build():
     # Anti-scroll: invisible marker before first content
 
@@ -52,16 +73,8 @@ def build():
                         tag=t.div, toc_lvl="+1",
                         )
                 with h.cell():
-                    st_hover_tooltip(
-                        title="Implementer to Orchestrator",
-                        entries=[
-                            ("Trainer action", "Read and comment — nothing to type. A concept slide: the developer's work moves from writing code to specifying, orchestrating and validating."),
-                            ("What changed", "Coding is a minority of a developer's time (about 25-35% from idea to launch, with testing \u2014 Bain, 2025). With agents, specifying intent, orchestrating and validating take a larger share."),
-                            ("Evidence", "Gartner (press release, 3 October 2024): generative AI will require 80% of the engineering workforce to upskill through 2027."),
-                            ("GSE-One link", "GSE-One structures this transition by providing a lifecycle that covers all 3 new roles: Specify (/gse-reqs), Orchestrate (/gse-produce), Validate (/gse-review)."),
-                        ],
-                        position="left", width="50vw",
-                    )
+                    st_hover_tooltip(title="Trainer notes — Implementer → Orchestrator", entries=_NOTES,
+                                     position="left", width="60vw")
             st_image(
                 s.none, width="60%",
                 editable=IS_EDITABLE,
