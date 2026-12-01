@@ -164,7 +164,7 @@ SHEETS = {
             "Install GSE-One in the folder; run `/gse-go` and choose Lightweight mode. Commit the `.gse/` folder "
             "(never list it in `.gitignore`): it is your project's memory, and what the trainer reads.",
             "Put every extra idea in the backlog, not in the plan.",
-            "Folder outside `~/ai4se`? Run `~/ai4se/ai4se-kit/tutor add ~/path/to/your-project`.",
+            "Folder outside `~/ai4se`? In that folder, run `~/ai4se/ai4se-kit/tutor add \"$PWD\"` (`$PWD` = the current folder).",
             "Show your card to the trainer: \"green\" or \"reduce\".",
             "Save the day: `/gse-pause` in each project, then push both — CalcApp: `git push mine --all && git push mine --tags`; your mini-project: `git push --all origin`.",
         ],
@@ -196,7 +196,7 @@ SHEETS = {
         "done_when": "Day 5, 16:30: requirements and plan validated by the trainer. "
                      "Day 6, 11:30: the first delivery is on `main`.",
         "midpoint": "Day 5, 12:15 — the plan is validated and the requirements are written.",
-        "if_stuck": "Your tutor window (project outside `~/ai4se`? `~/ai4se/ai4se-kit/tutor add ~/path/to/your-project`) → the back of "
+        "if_stuck": "Your tutor window (project outside `~/ai4se`? in its folder, `~/ai4se/ai4se-kit/tutor add \"$PWD\"`) → the back of "
                     "your orientation page, \"when the agent drifts\" → raise your hand. No recovery tag: the project is yours.",
         "debrief": "Day 5, 16:30: what did you move to the backlog to hold the 11:30 delivery? Which Gate did you change, and why?",
     },
