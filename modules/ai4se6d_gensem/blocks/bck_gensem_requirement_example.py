@@ -54,9 +54,14 @@ _NOTES = [
      "field if the field has a label."),
     ("Automated accessibility test", "A test that checks the rendered form against accessibility rules (missing "
      "labels, contrast…) and fails like any other test."),
+    ("A requirement and a user story", "This morning: the story first (who, what, why), then its acceptance "
+     "criteria. GSE-One packs both into one numbered requirement: Actor = the « As a », the function = the « I "
+     "want », Rationale = the « so that », plus the Given / When / Then criteria. GSE-One writes the REQ first, "
+     "test-driven (/gse-reqs, step 2); in Full mode it then shows each functional REQ as a story with its "
+     "scenarios (« Story: REQ-007 — As a…, I want…, so that… »), for the learner to validate (step 4)."),
     ("Source", "The format of GSE-One's requirements template (gse-one/src/templates/sprint/reqs.md: REQ-001.. "
      "functional, REQ-101.. non-functional, Priority Must / Should / Could, Metric / Target / Measurement); the "
-     "examples of the April edition (p. 135-136), rewritten for the current CalcApp."),
+     "examples of the April edition (p. 135-136), rewritten for the current CalcApp; gse-one/src/activities/reqs.md, steps 2 and 4."),
 ]
 
 
@@ -79,3 +84,5 @@ def build():
             st_space("v", "2vh")
             st_write(bs.foot, "Functions get Given / When / Then; qualities get a metric, a target and a measure.",
                      tag=t.div)
+            st_write(bs.foot, "Actor + Rationale = the story's « As a… so that… »; Given / When / Then = its "
+                     "acceptance criteria.", tag=t.div)
