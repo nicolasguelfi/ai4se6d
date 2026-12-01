@@ -1,16 +1,19 @@
-"""Slide — Stakeholders and sources of requirements (CCSET10, edition 2)."""
+"""Slide — Stakeholders and sources of requirements, as two tables like « A Good Requirement » (CCSET10, edition 2;
+NG, 2026-12-01)."""
 # @guideline: minimalist-visual + maximize-viewport
 from streamtex import *
-from streamtex.enums import Tags as t, ListTypes as lt
+from streamtex.enums import Tags as t
 from custom.styles import Styles as s
 from shared_widgets import st_hover_tooltip
+from row_grid import row_grid
 
 
 class BlockStyles:
     """Stakeholders styles."""
     heading = s.project.titles.heading
-    label = s.project.titles.label
-    body = s.project.titles.body
+    hdr = Style.create(s.project.titles.table_header + s.center_txt, "stakeholders_th")
+    lbl = Style.create(s.project.titles.table_label + s.center_txt, "stakeholders_tl")
+    txt = s.project.titles.table_cell
     foot = Style.create(s.project.titles.caption + s.italic + s.center_txt, "stakeholders_foot")
 bs = BlockStyles
 
@@ -37,28 +40,33 @@ _NOTES = [
 ]
 
 
+_STAKEHOLDERS = [
+    ("Users — each kind", "Their daily tasks: a beginner and a daily user need different things"),
+    ("The customer, who pays", "Cost and deadlines"),
+    ("Operations and support", "Logs, backups, simple deployment"),
+    ("Regulators", "The law: data protection, accessibility"),
+]
+
+_SOURCES = [
+    ("The current process", "The spreadsheet a user keeps today, the forms"),
+    ("Existing systems", "The old system's screens and its database"),
+    ("Support tickets", "Real problems, in the users' own words"),
+    ("Competing products", "What users already expect, and what they complain about"),
+]
+
+
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(112):
+        with st_zoom(85):  # tuned by measure (bottom <= 1000 px)
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
                     st_write(bs.heading, "Who and Where to Ask", tag=t.div, toc_lvl="+1", label="Stakeholders and sources")
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Who and Where to Ask", entries=_NOTES,
                                      position="left", width="60vw")
-            with st_grid(cols="repeat(auto-fit, minmax(420px, 1fr))", gap="32px") as g:
-                with g.cell():
-                    st_write(bs.label, "Stakeholders", tag=t.div)
-                    with st_list(l_style=bs.body, li_style=bs.body, list_type=lt.unordered) as l:
-                        with l.item(): st_write(bs.body, "Users — each kind of user")
-                        with l.item(): st_write(bs.body, "The customer, who pays")
-                        with l.item(): st_write(bs.body, "Operations and support")
-                        with l.item(): st_write(bs.body, "Regulators: law, data protection")
-                with g.cell():
-                    st_write(bs.label, "Sources", tag=t.div)
-                    with st_list(l_style=bs.body, li_style=bs.body, list_type=lt.unordered) as l:
-                        with l.item(): st_write(bs.body, "The current process and its tools")
-                        with l.item(): st_write(bs.body, "Existing documents and systems")
-                        with l.item(): st_write(bs.body, "Complaints and support tickets")
-                        with l.item(): st_write(bs.body, "Competing products")
+            row_grid("30% 66%", header=[(bs.hdr, "Stakeholder"), (bs.hdr, "What they bring")],
+                     rows=[[(bs.lbl, who), (bs.txt, what)] for who, what in _STAKEHOLDERS])
+            st_space("v", "2vh")
+            row_grid("30% 66%", header=[(bs.hdr, "Source"), (bs.hdr, "What you find there")],
+                     rows=[[(bs.lbl, where), (bs.txt, what)] for where, what in _SOURCES])
             st_write(bs.foot, "A requirement nobody can trace to a stakeholder is a guess.", tag=t.div)
