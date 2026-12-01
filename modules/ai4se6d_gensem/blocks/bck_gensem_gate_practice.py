@@ -39,8 +39,13 @@ _NOTES = [
      "for you: answering it also resets the count."),
     ("What resets the count", "Choosing Discuss, asking « why? » or « what about…? », changing a proposed plan, "
      "requirement, design or test strategy, refusing an option or choosing one that is not recommended."),
+    ("The coach may say it too", "A second, lighter mechanism: GSE-One's coach watches the same streaks and may "
+     "add a one-line advice (an Inform, the work does not stop). In the day-3 rehearsal it said: « you've now taken "
+     "the recommended option 4 times in a row … At the next checkpoint, pick 'Discuss' once ». The learner may "
+     "follow it or not; the Critical checkpoint above is the one that stops and asks."),
     ("Source", "GSE-One spec P16 (« Passive acceptance counter »: what counts, the thresholds 3 / 5 / 8, the "
-     "Critical checkpoint, what resets the counter)."),
+     "Critical checkpoint, what resets the counter); coach role, axis 6 « engagement_pattern » (Inform advice on "
+     "engagement); kit hd06, real case « when the coach says \"Discuss once\" »."),
 ]
 
 _ROWS = [
