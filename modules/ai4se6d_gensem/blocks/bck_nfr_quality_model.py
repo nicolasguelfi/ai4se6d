@@ -4,27 +4,29 @@ from streamtex import *
 from streamtex.bib import cite
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 from shared_widgets import st_hover_tooltip
 
 
 class BlockStyles:
     """Quality model styles."""
     heading = s.project.titles.heading
-    name = Style.create(s.project.titles.table_label + s.center_txt, "quality_model_name")
-    hint = Style.create(s.project.titles.table_cell + s.center_txt, "quality_model_hint")
+    num = Style.create(s.project.titles.table_label + s.center_txt, "quality_model_num")
+    name = Style.create(s.project.titles.body + s.bold + s.project.colors.primary, "quality_model_name")
+    hint = s.project.titles.body
     source = s.project.citation + s.large + s.center_txt
 bs = BlockStyles
 
 CHARACTERISTICS = [
-    ("Functional suitability", "complete, correct"),
-    ("Performance efficiency", "time, resources"),
-    ("Compatibility", "coexists, exchanges"),
-    ("Interaction capability", "learnable, inclusive"),
-    ("Reliability", "available, recovers"),
-    ("Security", "confidential, accountable"),
-    ("Maintainability", "modular, testable"),
-    ("Flexibility", "adaptable, installable"),
-    ("Safety", "no harm to people"),
+    ("Functional suitability", "Complete, correct"),
+    ("Performance efficiency", "Time, resources"),
+    ("Compatibility", "Coexists, exchanges"),
+    ("Interaction capability", "Learnable, inclusive"),
+    ("Reliability", "Available, recovers"),
+    ("Security", "Confidential, accountable"),
+    ("Maintainability", "Modular, testable"),
+    ("Flexibility", "Adaptable, installable"),
+    ("Safety", "No harm to people"),
 ]
 
 _NOTES = [
@@ -52,18 +54,17 @@ _NOTES = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(108):
+        with st_zoom(92):  # tuned by measure (bottom <= 1000 px)
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
                     st_write(bs.heading, "A Checklist of Qualities", tag=t.div, toc_lvl="+1", label="ISO/IEC 25010 quality model")
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — A Checklist of Qualities", entries=_NOTES,
                                      position="left", width="60vw")
-            with st_grid(cols="repeat(auto-fit, minmax(330px, 1fr))", gap="12px",
-                         cell_styles=s.project.containers.table_normal_cell) as g:
-                for name, hint in CHARACTERISTICS:
-                    with g.cell():
-                        st_write(bs.name, name, tag=t.div)
-                        st_write(bs.hint, hint, tag=t.div)
+            st_space("v", "1vh")
+            row_grid("6% 40% 54%", row_gap="0.6vh",
+                     rows=[[(bs.num, str(i)), (bs.name, name), (bs.hint, hint)]
+                           for i, (name, hint) in enumerate(CHARACTERISTICS, 1)])
+            st_space("v", "1vh")
             st_write(bs.source, "ISO/IEC 25010, the international standard for software product quality: nine characteristics — ",
                      cite("iso25010-2023"), tag=t.div)

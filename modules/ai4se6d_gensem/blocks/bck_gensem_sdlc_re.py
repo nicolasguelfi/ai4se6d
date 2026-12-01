@@ -9,8 +9,9 @@ production level integration »; « 238 articles published from 2019 to 2025 ».
 # @guideline: maximize-viewport
 from streamtex import *
 from streamtex.bib import cite
-from streamtex.enums import Tags as t, ListTypes as lt
+from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 from shared_widgets import st_hover_tooltip
 
 
@@ -24,6 +25,7 @@ class BlockStyles:
     keyword = s.project.titles.keyword
     stat = s.project.titles.stat
     source = s.project.citation + s.large + s.center_txt
+    title = Style.create(s.project.titles.body + s.bold + s.project.colors.primary, "gs_re_title")
 
 bs = BlockStyles
 
@@ -56,52 +58,27 @@ _NOTES = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(100):
+        with st_zoom(74):  # title on one line
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
                     st_write(bs.heading, "Requirements Engineering Transformed", tag=t.div, toc_lvl="1")
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Requirements Engineering Transformed", entries=_NOTES,
                                      position="left", width="60vw")
-        st_space("v", "2vh")
+        with st_zoom(104):  # tuned by measure (bottom <= 1000 px)
+            st_space("v", "2vh")
+            row_grid("24% 76%", rows=[
+                [(bs.title, "GPT models"),
+                 (bs.body, "Used in ", (bs.stat, "67.3%"), " of the 238 studies")],
+                [(bs.title, "Topics"),
+                 (bs.body, "Analysis ", (bs.stat, "(30%)"), ", elicitation ", (bs.stat, "(22.1%)"),
+                  "; requirements management only ", (bs.keyword, "(6.8%)"))],
+                [(bs.title, "Challenges"),
+                 (bs.body, "Reproducibility ", (bs.stat, "(66.8%)"), ", hallucinations ", (bs.stat, "(63.4%)"),
+                  ", interpretability ", (bs.stat, "(57.1%)"))],
+                [(bs.title, "Maturity"),
+                 (bs.body, (bs.stat, "Over 90%"), " of the studies remain early-stage.")],
+            ])
 
-        with st_list(l_style=bs.body, li_style=bs.body, list_type=lt.unordered) as l:
-            with l.item():
-                st_write(
-                    bs.body,
-                    "GPT models are used in ",
-                    (bs.stat, "67.3%"),
-                    " of the 238 studies",
-                )
-            with l.item():
-                st_write(
-                    bs.body,
-                    "Topics studied: analysis ",
-                    (bs.stat, "(30%)"),
-                    ", elicitation ",
-                    (bs.stat, "(22.1%)"),
-                    "; requirements management only ",
-                    (bs.keyword, "(6.8%)"),
-                )
-            with l.item():
-                st_write(
-                    bs.body,
-                    "Main challenges reported: reproducibility ",
-                    (bs.stat, "(66.8%)"),
-                    ", hallucinations ",
-                    (bs.stat, "(63.4%)"),
-                    ", interpretability ",
-                    (bs.stat, "(57.1%)"),
-                )
-
-        st_space("v", "2vh")
-        with st_block(s.project.containers.callout):
-            st_write(
-                bs.body,
-                "Maturity gap: ",
-                (bs.stat, "over 90%"),
-                " of the studies remain early-stage.",
-            )
-
-        st_space("v", "2vh")
-        st_write(bs.source, "A review of 238 research articles \u2014 ", cite("cheng-genai-re2025"))
+            st_space("v", "2vh")
+            st_write(bs.source, "A review of 238 research articles \u2014 ", cite("cheng-genai-re2025"))

@@ -2,8 +2,9 @@
 # @guideline: minimalist-visual + maximize-viewport
 from streamtex import *
 from streamtex.bib import cite
-from streamtex.enums import Tags as t, ListTypes as lt
+from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 from shared_widgets import st_hover_tooltip
 
 
@@ -12,6 +13,8 @@ class BlockStyles:
     heading = s.project.titles.heading
     callout = Style.create(s.project.titles.body + s.center_txt, "oracle_callout")
     body = s.project.titles.body
+    num = Style.create(s.project.titles.table_label + s.center_txt, "oracle_num")
+    title = Style.create(s.project.titles.body + s.bold + s.project.colors.primary, "oracle_title")
     source = s.project.citation + s.large + s.center_txt
 bs = BlockStyles
 
@@ -36,7 +39,7 @@ _NOTES = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(112):
+        with st_zoom(104):  # tuned by measure (bottom <= 1000 px)
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
                     st_write(bs.heading, "Who Says What Is Correct?", tag=t.div, toc_lvl="+1", label="The oracle problem")
@@ -46,8 +49,14 @@ def build():
             with st_block(s.project.containers.callout):
                 st_write(bs.callout, "A test needs an oracle: the expected result. "
                          "If the agent reads its own code to write it, the test copies the bug.", tag=t.div)
-            with st_list(l_style=bs.body, li_style=bs.body, list_type=lt.unordered) as l:
-                with l.item(): st_write(bs.body, "Take expected results from the requirements, not from the code")
-                with l.item(): st_write(bs.body, "Write or read the test before the code (day 2: red, then green)")
-                with l.item(): st_write(bs.body, "Check a test can fail: the mutant trick")
+            st_space("v", "2vh")
+            rules = [
+                ("From the requirements", "Take expected results from the requirements, not from the code"),
+                ("Test first", "Write or read the test before the code (day 2: red, then green)"),
+                ("Make it fail (mutant)", "Check a test can fail: the mutant trick"),
+            ]
+            row_grid("6% 30% 64%",
+                     rows=[[(bs.num, str(i)), (bs.title, title), (bs.body, rule)]
+                           for i, (title, rule) in enumerate(rules, 1)])
+            st_space("v", "2vh")
             st_write(bs.source, cite("barr-oracle2015"), " · ", cite("wang-llm-testing2025"), tag=t.div)

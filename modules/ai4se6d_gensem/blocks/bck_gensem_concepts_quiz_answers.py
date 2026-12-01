@@ -1,15 +1,18 @@
 """Slide — Day 3 hands-up quiz: answers (edition 2)."""
 # @guideline: minimalist-visual + maximize-viewport
 from streamtex import *
-from streamtex.enums import Tags as t, ListTypes as lt
+from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 from shared_widgets import st_hover_tooltip
 
 
 class BlockStyles:
     """Quiz answer styles."""
     heading = s.project.titles.heading
-    body = s.project.titles.table_cell
+    body = s.project.titles.body
+    num = Style.create(s.project.titles.table_label + s.center_txt, "quiz3_ans_num")
+    title = Style.create(s.project.titles.body + s.bold + s.project.colors.primary, "quiz3_ans_title")
 bs = BlockStyles
 
 
@@ -43,10 +46,16 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Quiz — Answers", entries=_NOTES,
                                      position="left", width="50vw")
-            with st_list(l_style=bs.body, li_style=bs.body, list_type=lt.ordered) as l:
-                with l.item(): st_write(bs.body, "A wish, until it has a scale, a meter and a goal.")
-                with l.item(): st_write(bs.body, "Interview for goals and the \"why\"; observation for the real work; "
-                                        "prototype when the user cannot describe it.")
-                with l.item(): st_write(bs.body, "Validation: is it the right product?")
-                with l.item(): st_write(bs.body, "A test that copies the code copies its bugs: take it from the requirement.")
-                with l.item(): st_write(bs.body, ".gse/status.yaml — or simply /gse-status.")
+        with st_zoom(80):  # tuned by measure (bottom <= 1000 px)
+            st_space("v", "2vh")
+            answers = [
+                ("\"The app is fast\": requirement?", "A wish, until it has a scale, a meter and a goal."),
+                ("Which elicitation techniques?", "Interview for goals and the \"why\"; observation for the real work; "
+                                                  "prototype when the user cannot describe it."),
+                ("A demo: verification or validation?", "Validation: is it the right product?"),
+                ("Why not from the code?", "A test that copies the code copies its bugs: take it from the requirement."),
+                ("Which file says where you are?", ".gse/status.yaml — or simply /gse-status."),
+            ]
+            row_grid("6% 30% 64%",
+                     rows=[[(bs.num, str(i)), (bs.title, question), (bs.body, answer)]
+                           for i, (question, answer) in enumerate(answers, 1)])

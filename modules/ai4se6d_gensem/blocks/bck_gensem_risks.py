@@ -7,36 +7,19 @@ from streamtex.bib import cite
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
 from custom.prompts import AI_PREFIX as _PREFIX, AI_SUFFIX_PORTRAIT as _SUFFIX
+from row_grid import row_grid
 from shared_widgets import st_hover_tooltip
 
 _page_fill = s.project.containers.page_fill_top
 _page_fill_center = s.project.containers.page_fill_center
 
-# Card styles: 2-row (header + description) like task-card pattern
-_cell = s.project.containers.cell_primary_bg + s.center_txt
-_hdr = Style.create(
-    s.project.containers.cell_primary_bg + s.project.containers.cell_pad_sm
-    + s.center_txt + Style("background-color: rgba(231,76,60,0.20);", "_risk_hdr_bg"),
-    "risk_hdr",
-)
-_desc = s.project.containers.cell_pad_sm + s.center_txt
-
-
 class BlockStyles:
     heading = s.project.titles.slide_title + s.center_txt
-    body = Style.create(s.Large + s.center_txt + s.text.wrap.hyphens, "risk_body")
-    accent = Style.create(
-        s.Large + s.bold + s.project.colors.accent + s.center_txt, "risk_acc",
-    )
-    highlight = Style.create(
-        s.Large + s.bold + s.project.colors.highlight + s.center_txt, "risk_hl",
-    )
-    critical = Style.create(
-        s.Large + s.bold + s.project.colors.critical, "risk_crit",
-    )
-    label = Style.create(
-        s.Large + s.bold + s.project.colors.critical, "risk_lbl",
-    )
+    th = Style.create(s.project.titles.table_header + s.center_txt, "risks1_th")
+    num = Style.create(s.project.titles.table_label + s.center_txt, "risks1_num")
+    title = Style.create(s.project.titles.body + s.bold + s.project.colors.primary, "risks1_title")
+    figure = Style.create(s.project.titles.body + s.bold + s.project.colors.critical, "risks1_figure")
+    body = s.project.titles.body
     source = s.project.citation + s.large + s.center_txt
 bs = BlockStyles
 
@@ -129,17 +112,12 @@ def build():
                     st_hover_tooltip(title="Trainer notes — The Risks Are Real (1/2)", entries=_NOTES,
                                      position="left", width="60vw")
 
-            with st_zoom(80):
-                with st_grid(
-                    cols="repeat(auto-fit, minmax(350px, 1fr))",
-                    gap="16px", cell_styles=_cell,
-                ) as g:
-                    for emoji, title, stat, desc in _RISKS[:3]:
-                        with g.cell():
-                            with st_block(_hdr):
-                                st_write(bs.body, (bs.label, f"{emoji} {title}  "), (bs.critical, stat))
-                            with st_block(_desc):
-                                st_write(bs.body, desc)
+            with st_zoom(76):  # tuned by measure (bottom <= 1000 px)
+                st_space("v", "2vh")
+                row_grid("5% 27% 22% 46%",
+                         header=[(bs.th, "No."), (bs.th, "Risk"), (bs.th, "Figure"), (bs.th, "What it means")],
+                         rows=[[(bs.num, str(i)), (bs.title, f"{emoji} {title}"), (bs.figure, stat), (bs.body, desc)]
+                               for i, (emoji, title, stat, desc) in enumerate(_RISKS[:3], 1)])
 
                 st_space("v", "2vh")
                 st_write(

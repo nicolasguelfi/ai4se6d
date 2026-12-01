@@ -5,23 +5,25 @@ NG, j34e « fw=annexe » — this slide in session, the method details in annex 
 from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 from shared_widgets import st_hover_tooltip
 
 
 class BlockStyles:
     """Missing pieces styles."""
     heading = s.project.titles.heading
-    name = Style.create(s.project.titles.table_header + s.center_txt, "missing_name")
-    txt = Style.create(s.project.titles.table_cell + s.center_txt, "missing_txt")
+    title = Style.create(s.project.titles.body + s.bold + s.project.colors.primary, "missing_title")
+    body = s.project.titles.body
+    cmd = Style.create(s.project.titles.body + Style("white-space: nowrap;", "missing_nowrap"), "missing_cmd")  # a command never splits
     foot = Style.create(s.project.titles.caption + s.italic + s.center_txt, "missing_foot")
-    card = Style.create(s.project.containers.cell_primary_bg + s.project.containers.cell_pad_md, "missing_card")
 bs = BlockStyles
 
 CARDS = [
-    ("Capitalisation", "Lessons of a sprint feed the next one: /gse-compound, then /gse-integrate."),
-    ("AI integrity", "The agent states its confidence and a devil's advocate challenges its own work."),
-    ("Adaptive communication", "Explanations follow your profile: level, language, how much you want to decide."),
-    ("Portability", "One method on five coding agents: opencode, Claude Code, Cursor, Codex, Gemini."),
+    ("Capitalisation", ("Lessons of a sprint feed the next one: ", (bs.cmd, "/gse-compound"), ", then ",
+                        (bs.cmd, "/gse-integrate"), ".")),
+    ("Adaptive communication", ("Explanations follow your profile: level, language, how much you want to decide.",)),
+    ("AI integrity", ("The agent states its confidence and a devil's advocate challenges its own work.",)),
+    ("Portability", ("One method on five coding agents: opencode, Claude Code, Cursor, Codex, Gemini.",)),
 ]
 
 _NOTES = [
@@ -54,7 +56,7 @@ _NOTES = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(102):
+        with st_zoom(96):  # tuned by measure (bottom <= 1000 px)
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
                     st_write(bs.heading, "What Most Methods Leave Out", tag=t.div, toc_lvl="+1",
@@ -63,12 +65,7 @@ def build():
                     st_hover_tooltip(title="Trainer notes — What Most Methods Leave Out", entries=_NOTES,
                                      position="left", width="60vw")
             st_space("v", "3vh")
-            with st_grid(cols="repeat(2, 1fr)", gap="20px", cell_styles=bs.card) as g:
-                for name, text in CARDS:
-                    with g.cell():
-                        st_write(bs.name, name, tag=t.div)
-                        st_space("v", "1vh")
-                        st_write(bs.txt, text, tag=t.div)
+            row_grid("30% 70%", rows=[[(bs.title, name), (bs.body, *parts)] for name, parts in CARDS])
             st_space("v", "3vh")
             st_write(bs.foot, "The trainer's reading of the panorama — and GSE-One is the trainer's own method.",
                      tag=t.div)

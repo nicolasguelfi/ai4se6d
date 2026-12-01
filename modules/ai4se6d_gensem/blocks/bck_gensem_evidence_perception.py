@@ -2,8 +2,9 @@
 # @guideline: minimalist-visual + maximize-viewport
 from streamtex import *
 from streamtex.bib import cite
-from streamtex.enums import Tags as t, ListTypes as lt
+from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 from shared_widgets import st_hover_tooltip
 
 
@@ -12,6 +13,9 @@ class BlockStyles:
     body = s.project.titles.body
     stat = s.project.titles.stat
     label = s.project.titles.label
+    th = Style.create(s.project.titles.table_header + s.center_txt, "perception_th")
+    who = Style.create(s.project.titles.body + s.bold + s.project.colors.primary, "perception_who")
+    slower = s.bold + s.project.colors.critical
     source = s.project.citation + s.large + s.center_txt
 bs = BlockStyles
 
@@ -48,38 +52,24 @@ def build():
                 st_hover_tooltip(title="Trainer notes — The Perception-Reality Gap", entries=_NOTES,
                                  position="left", width="60vw")
 
-        with st_zoom(108):
-            with st_list(l_style=bs.body, li_style=bs.body, list_type=lt.unordered) as l:
-                with l.item():
-                    st_write(
-                        bs.body,
-                        "In the METR study, developers felt ",
-                        (bs.stat, "+20% faster"),
-                        " \u2192 actual ",
-                        (s.bold + s.project.colors.critical, "\u221219% slower"),
-                        " (early-2025 tools)",
-                    )
-                with l.item():
-                    st_write(
-                        bs.body,
-                        "Economists predicted ",
-                        (bs.stat, "39% faster"),
-                        " \u2192 wrong",
-                    )
-                with l.item():
-                    st_write(
-                        bs.body,
-                        "Machine-learning experts predicted ",
-                        (bs.stat, "38% faster"),
-                        " \u2192 wrong",
-                    )
-                with l.item():
-                    st_write(
-                        bs.body,
-                        "Stack Overflow: developers who trust AI accuracy fell from ",
-                        (bs.label, "43%"), " to ", (bs.stat, "33%"),
-                        " (2024\u21922025)",
-                    )
+        with st_zoom(84):  # tuned by measure (bottom <= 1000 px)
+            st_space("v", "2vh")
+            row_grid("28% 34% 38%",
+                     header=[(bs.th, "Who"), (bs.th, "Expected"), (bs.th, "Reality")],
+                     rows=[
+                         [(bs.who, "METR developers"),
+                          (bs.body, "Felt ", (bs.stat, "+20% faster")),
+                          (bs.body, "Actual ", (bs.slower, "\u221219% slower"), " (early\u20112025 tools)")],
+                         [(bs.who, "Economists"),
+                          (bs.body, "Predicted ", (bs.stat, "39% faster")),
+                          (bs.body, "Wrong")],
+                         [(bs.who, "Machine-learning experts"),
+                          (bs.body, "Predicted ", (bs.stat, "38% faster")),
+                          (bs.body, "Wrong")],
+                         [(bs.who, "Stack Overflow survey"),
+                          (bs.body, "Developers who trust AI accuracy: ", (bs.label, "43%"), " (2024)"),
+                          (bs.body, "Fell to ", (bs.stat, "33%"), " (2025)")],
+                     ])
 
             st_space("v", 2)
             with st_block(s.project.containers.callout):
