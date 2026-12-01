@@ -29,6 +29,7 @@ BLOCKS_DELIVERY = [
     blocks.bck_gensem_tryit_project_card,  # session opener
     blocks.bck_gensem_sheet_project_card_steps,
     blocks.bck_gensem_sheet_project_card_check,
+    blocks.bck_project_advisor,  # the trainer as advisor, before the repository is created (NG, j34j « explain=A »)
     blocks.bck_gensem_tryit_project_start,  # session opener
     blocks.bck_gensem_sheet_project_start_steps,
     blocks.bck_gensem_sheet_project_start_steps2,  # E18 split in two (NG, planche j34c « e18=couper »)
