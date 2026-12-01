@@ -22,7 +22,8 @@ ROWS = [
     ("Question", "What does it do?", "How well must it do it?"),
     ("CalcApp", "Add an expense", "Saved even if the browser closes"),
     ("CalcApp", "Show the monthly total", "Shown in under 200 ms for 1,000 expenses"),
-    ("If missing", "A feature is absent", "Every feature is slow, unsafe or unusable"),
+    ("If not specified", "The function is not built: one feature is absent, and it shows",
+     "No quality level is required or checked: every function may be slow, unsafe or unusable, and no test fails"),
 ]
 
 _NOTES = [
@@ -33,8 +34,10 @@ _NOTES = [
      "Also called a quality requirement; written NFR in many documents and in GSE-One's files."),
     ("CalcApp rows", "The same app seen twice. « Saved even if the browser closes » is a reliability quality; "
      "« in under 200 ms for 1,000 expenses » is a performance quality (200 ms: a fifth of a second)."),
-    ("If missing", "A missing function is one absent feature. A missing quality touches all of them: everything "
-     "works, but slowly, unsafely, or in a way users cannot manage."),
+    ("If not specified", "A missing functional requirement removes one function. A missing non-functional "
+     "requirement removes a constraint on all of them: any level then satisfies the specification, so a poor "
+     "quality violates nothing and no acceptance test catches it. The danger is not that the defect is certain, "
+     "but that nothing detects it — and an agent only aims at what can be checked."),
     ("The line is not always sharp", "Glinz (2007) shows that the definitions of « non-functional » disagree. A "
      "quality often turns into functions once made precise: « the data is secure » becomes « the user logs in » "
      "and « only the owner sees the expenses »."),
@@ -45,7 +48,7 @@ _NOTES = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(104):
+        with st_zoom(90):  # tuned by measure (bottom <= 1000 px)
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
                     st_write(bs.heading, "Functional vs Non-Functional", tag=t.div, toc_lvl="+1", label="Functional versus non-functional")
