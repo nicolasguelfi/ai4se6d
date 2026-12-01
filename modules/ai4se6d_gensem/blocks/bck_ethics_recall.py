@@ -25,6 +25,7 @@ bs = BlockStyles
 CARDS = [
     ("AI Act", "Risk level: unacceptable, high, low or minimal. Transparency: people must know they deal "
                "with an AI, or with AI-made content."),
+    ("Transparency depends on the use (Art. 50)", "The transparency duty does not follow the risk level but the use: an AI that talks with people (a chatbot) must say it is an AI; AI-generated text, images, audio or video must be marked as such; a deepfake must be disclosed. Outside these uses, a low or minimal system has no obligation."),
     ("Licences", "Your repository's licence, and your dependencies': may you use them this way?"),
     ("Secrets", "Never in git. A leaked key is revoked, not just deleted."),
     ("Personal data", "Keep the fewest, say why and for how long; demo with made-up data."),

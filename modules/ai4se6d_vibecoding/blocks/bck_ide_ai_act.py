@@ -75,6 +75,7 @@ _NOTES_RISK = [
      "Unacceptable (contrary to EU values, e.g. social scoring): banned. High-risk (safety or fundamental rights: "
      "hiring, credit, exams…): strict requirements and a conformity assessment. Low or minimal (all other AI "
      "systems): no obligation, or transparency."),
+    ("Transparency depends on the use (Art. 50)", "The transparency duty does not follow the risk level but the use: an AI that talks with people (a chatbot) must say it is an AI; AI-generated text, images, audio or video must be marked as such; a deepfake must be disclosed. Outside these uses, a low or minimal system has no obligation."),
     ("The trap",
      "The tool's risk level is not your product's: an app that screens job candidates or grades exams is high-risk, "
      "even if it was written with a harmless assistant."),

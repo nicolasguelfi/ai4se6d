@@ -506,6 +506,7 @@ NOTES = {
         "steps": [
             ("Trainer action", "Learners do it — 12:15-12:45, on their own repository; answers go in the README."),
             ("AI Act risk levels", "EU Regulation 2024/1689: unacceptable (banned), high (hiring, credit, exams…), low or minimal (no obligation, or transparency: Art. 50)."),
+            ("Transparency depends on the use (Art. 50)", "The transparency duty does not follow the risk level but the use: an AI that talks with people (a chatbot) must say it is an AI; AI-generated text, images, audio or video must be marked as such; a deepfake must be disclosed. Outside these uses, a low or minimal system has no obligation."),
             ("Commands — npm view react license · pip show requests", "Print the licence of one dependency (Node.js / Python); repeat for each direct dependency."),
             ("Command — git log --all --oneline -- .env", "Lists every commit, on any branch, that touched .env. Empty output = the file was never committed."),
             ("Command — git grep -n -i -E \"api.?key|secret|password|token\"", "Searches the code for those words, ignoring case (-i); .? allows api_key, api-key, apikey. Check that no hit holds a real value."),
