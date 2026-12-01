@@ -1,6 +1,7 @@
 """Slide — What the analysts say about AI in software development (April p. 50, bck_gensem_roadmap, figures checked
 again on 2026-11-29; NG, j34e « roadmap=A »). The April « 50% of enterprises will try to replace developers » was
-wrong (Forrester predicted one organisation trying to replace 50% of its developers); the April Fowler quote is
+wrong (Forrester predicted one organisation trying to replace 50% of its developers); the 2025 Forrester row (one organisation trying to replace 50% of its developers) was replaced on
+2026-12-01 by Forrester's 2026 prediction (NG: the old one said nothing); the April Fowler quote is
 found only in a secondary article, so it is not quoted (see the trainer notes)."""
 # @guideline: minimalist-visual + maximize-viewport
 from streamtex import *
@@ -27,8 +28,8 @@ ROWS = [
                    "give 10-15% more productivity; some companies report 25-30% when they redesign the whole "
                    "process."),
     ("McKinsey, 2025", "The value comes from redesigning the whole development life cycle, not from AI in isolated steps."),
-    ("Forrester, 2025", "Prediction: at least one organisation will try to replace 50% of its developers with AI "
-                        "— and fail."),
+    ("Forrester, 2026", "Prediction: software development becomes AI's first use case, and vibe coding grows into "
+                        "vibe engineering that covers the whole life cycle."),
 ]
 
 _NOTES = [
@@ -47,16 +48,19 @@ _NOTES = [
      "companies report 25-30% when they change the whole way of working from idea to launch (self-reported)."),
     ("McKinsey, 2025", "A survey of about 300 companies: the value comes from using AI across the whole development "
      "life cycle — requirements, design, code, test, deployment — not in one isolated step."),
-    ("Forrester, 2025", "A prediction for 2025: at least one organisation will try to replace 50% of its developers "
-     "with AI, and fail. (The April slide wrongly said « 50% of enterprises ».)"),
+    ("Forrester, 2026", "Forrester's predictions for software development in 2026 (published October 2025): "
+     "software development becomes the number-one use case of AI, and vibe coding — generating code by prompts "
+     "(day 1) — evolves into « vibe engineering », which covers the whole life cycle: requirements, design, tests, "
+     "delivery. Exactly the step from day 1 to days 3-6 of this course. A prediction, not a measurement. Forrester "
+     "also predicts that the time to hire a developer will double, so upskilling your own people matters more."),
     ("Fowler", "The April slide quoted Martin Fowler (« current enthusiasm for replacing developers with AI "
      "fundamentally misunderstands what makes software development valuable »). Checked 2026-11-29: the sentence is "
      "found only in a secondary article (WebProNews), not on martinfowler.com, so it is not on the slide. Say it in "
      "your own words if you wish: writing code is not building software."),
     ("Sources", "Gartner press release 2025-07-01 (top strategic trends in software engineering); Gartner press "
      "release 2024-10-03 (80% upskilling); Bain Technology Report 2025 « From Pilots to Payoff »; McKinsey, "
-     "« Unlocking the value of AI in software development »; Forrester, « Predictions 2025: GenAI Reality Bites "
-     "Back For Software Developers »."),
+     "« Unlocking the value of AI in software development »; Forrester, « Predictions 2026: Software "
+     "Development Goes From Jamming To A Full Orchestra » (October 2025)."),
 ]
 
 
