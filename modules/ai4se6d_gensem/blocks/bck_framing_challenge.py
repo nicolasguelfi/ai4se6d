@@ -31,7 +31,7 @@ _NOTES = [
     ('Command — /gse-plan',
      'Plans the sprint: chooses the tasks from the backlog, checks they fit the complexity budget, and asks you to '
      'approve the plan before any code.'),
-    ('Testable criteria',
+    ('Testable acceptance criteria',
      'Reminder of day 3: each requirement comes with acceptance criteria that a test can check, e.g. « Given an expense '
      'of 12.50, When I add it, Then the total shows 12.50 ».'),
     ('Command — /gse-reqs',
@@ -72,7 +72,7 @@ def build():
             st_space("v", "1vh")
             rows = [
                 ("Plan", ["Plan before you build \u2014 ", (bs.cmd, "/gse-plan")]),
-                ("Requirements", ["Requirements with testable criteria before code \u2014 ", (bs.cmd, "/gse-reqs")]),
+                ("Requirements", ["Requirements with acceptance criteria before code \u2014 ", (bs.cmd, "/gse-reqs")]),
                 ("Tests, then code", ["Test strategy, then code on a branch per task \u2014 ", (bs.cmd, "/gse-tests"),
                                       ", ", (bs.cmd, "/gse-produce")]),
                 ("Review", ["Review, and fix if needed \u2014 ", (bs.cmd, "/gse-review")]),

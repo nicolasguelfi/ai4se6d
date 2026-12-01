@@ -30,7 +30,7 @@ _NOTES = [
      "repository (.worktrees/sprint-01-feat-edit-expense) where that branch is checked out. main is never touched "
      "until delivery."),
     ("Acceptance test first, then the code", "GSE-One's default test mode (auto): for a code task whose "
-     "requirement has Given–When–Then criteria, the agent first writes the acceptance test, runs it and sees it "
+     "requirement has Given / When / Then acceptance criteria, the agent first writes the acceptance test, runs it and sees it "
      "fail for the right reason (the feature is missing), commits it alone as gse(sprint-NN/test); then writes "
      "the code and its unit tests without changing that test, until it passes, and commits gse(sprint-NN/feat). "
      "This is ATDD, acceptance-test-driven development: the requirement is turned into a check before the code."),

@@ -33,7 +33,7 @@ _NOTES = [
      "and deployment."),
     ("Adaptations", "Existing agile or DevOps methods extended with AI capabilities. Familiar, but limited in scope."),
     ("AgileGen", "Zhang et al. (XP 2025 workshop): agile development with generative AI; requirements written as "
-     "Given–When–Then scenarios (the Gherkin format) keep the generated code consistent with the requirements."),
+     "Given / When / Then acceptance criteria (written in Gherkin) keep the generated code consistent with the requirements."),
     ("Agentic DevOps", "Microsoft (2025): DevOps where AI agents (GitHub Copilot, Azure) take part in every stage, "
      "from code to operations. « Agentic » = done by agents that act on their own."),
     ("AI-Native", "Methods designed from scratch for development with AI. Ambitious, mostly theoretical so far."),

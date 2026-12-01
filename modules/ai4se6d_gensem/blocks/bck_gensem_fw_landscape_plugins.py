@@ -42,7 +42,7 @@ _NOTES = [
      "fast."),
     ("GSE-One — what it inherits", "Its specification (§1.2) maps agile to GSE-One: the sprint is bounded by a "
      "budget of complexity points instead of two weeks; the user is the product owner and the agent the facilitator "
-     "(the Scrum master's role); user stories become testable requirements (REQ- with Given–When–Then criteria); the "
+     "(the Scrum master's role); user stories become testable requirements (REQ- with Given / When / Then acceptance criteria); the "
      "Definition of Done becomes guardrails the agent enforces; the retrospective becomes /gse-compound; pair "
      "programming becomes human + agent."),
     ("GSE-One — what it adds", "Things standard agile does not have: AI integrity (confidence levels, a devil's "

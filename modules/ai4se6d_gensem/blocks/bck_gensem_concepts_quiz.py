@@ -22,7 +22,7 @@ _NOTES = [
     ("Q1 — requirement or wish", "Tests the non-functional requirements course: « fast » has no number, so nobody "
      "can check it. Expected: a wish (answer on the next slide)."),
     ("Q2 — elicitation techniques", "Elicitation = finding out what the users really need. Techniques of this "
-     "morning: interview, observation, workshop, questionnaire, scenarios, prototype; each fits a situation."),
+     "morning: interview, observation, workshop, questionnaire, walk-through, prototype; each fits a situation."),
     ("Q3 — verification or validation", "Verification = « are we building the product right? » (it matches its "
      "specification); validation = « are we building the right product? » (it serves the user). A demo to the user "
      "is validation."),

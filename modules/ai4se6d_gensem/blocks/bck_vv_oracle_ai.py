@@ -26,7 +26,7 @@ _NOTES = [
     ("The test copies the bug", "If the agent reads its code to decide the expected value, a wrong total in the "
      "code becomes the « expected » total in the test: the test passes and proves nothing."),
     ("Expected results from the requirements", "Take the numbers from the acceptance criteria (Food total 20.00 in "
-     "the Given–When–Then example), not from running the code."),
+     "the Given / When / Then acceptance criterion of day 3), not from running the code."),
     ("Red, then green (day 2)", "Reminder: write the test first and see it fail (red) — the code does not exist "
      "yet, so it cannot have dictated the expected value; then write the code until it passes (green)."),
     ("The mutant trick (day 2)", "Reminder: break the code on purpose (change a + into a −); a good test must go "

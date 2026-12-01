@@ -56,7 +56,7 @@ _NOTES = [
      "ten coding tools. Enterprise ✓: review agents, but no traceability from requirements to tests and no "
      "journal of decisions. Learning Low: a few commands to start. In the April edition it was the course's method "
      "(the highlighted row); GSE-One replaced it on 15 April 2026."),
-    ("Built on", "Where each method comes from: AgileGen — agile (user stories, Given–When–Then scenarios); Agentic "
+    ("Built on", "Where each method comes from: AgileGen — agile (user stories, Given / When / Then acceptance criteria); Agentic "
      "DevOps — DevOps; SE 3.0 — none, a new vision of software engineering with AI teammates; V-Bounce — the V-model "
      "(each design step paired with a test step); Promptware Engineering — classic software engineering applied to "
      "prompts; GSE-One — agile adapted, plus mechanisms designed for agents (spec §1.2). Compound Engineering "

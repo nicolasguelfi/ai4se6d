@@ -27,7 +27,7 @@ bs = BlockStyles
 _TEST_TYPES = [
     ("Unit", "verification", "One function, in isolation", "Design, code"),
     ("Integration", "verification", "Modules working together", "Design, requirements"),
-    ("End-to-end", "validation", "A complete user workflow", "User stories"),
+    ("End-to-end", "validation", "A complete user workflow", "Requirements"),
     ("Visual", "validation", "What the screen shows", "Screen requirements"),
     ("Acceptance", "validation", "A requirement met (user view)", "Acceptance criteria"),
     ("Regression", "both", "An old bug does not come back", "Past review findings"),
@@ -49,7 +49,7 @@ _NOTES = [
     ("End-to-end (E2E)", "Plays a complete user workflow through the real app in a browser, e.g. open the page, "
      "add an expense, see it in the list. Often with Playwright, a browser-automation tool."),
     ("Visual", "Takes screenshots of the app and compares or analyses them; for web and mobile apps only."),
-    ("Acceptance", "Checks one acceptance criterion of a requirement (Given–When–Then, day 3) from the user's "
+    ("Acceptance", "Checks one acceptance criterion of a requirement (Given / When / Then, day 3) from the user's "
      "point of view. With the acceptance-test-first strategy, /gse-produce writes it and sees it fail before the "
      "code (next slide)."),
     ("Regression", "A test that keeps an old bug from coming back. During /gse-review the whole suite is run "

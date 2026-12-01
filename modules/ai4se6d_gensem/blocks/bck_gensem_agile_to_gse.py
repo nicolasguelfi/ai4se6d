@@ -39,8 +39,8 @@ _NOTES = [
     ("Story points, complexity points", "Story points: the team's relative estimate of a task's effort. Complexity "
      "points: what a task adds in code complexity, agent work and human review; indicatively 1 point ≈ one focused "
      "hour of you + the agent. A new dependency costs 1-2 points, an architecture change 3-5."),
-    ("User story, REQ-…", "User story: « As a [role], I want [goal], so that [benefit] ». GSE-One writes a requirement "
-     "REQ-001… whose acceptance criteria (Given / When / Then) are directly the specification of a test."),
+    ("User story, REQ-…", "User story: « As a [actor], I want [a function], so that [a reason] », the sentence of a functional "
+     "requirement. GSE-One writes it as a requirement REQ-001… (Actor, function, Rationale) whose acceptance criteria (Given / When / Then) are directly the specification of a test."),
     ("Definition of done, guardrails", "Definition of done: the checklist a task must satisfy to count as finished. "
      "In GSE-One the agent enforces it as guardrails: it refuses to deliver while the requirements, tests or review "
      "are missing."),

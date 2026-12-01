@@ -17,7 +17,7 @@ class BlockStyles:
     foot = Style.create(s.project.titles.caption + s.italic + s.center_txt, "model_grid_foot")
 bs = BlockStyles
 
-CRITERIA = [
+POINTS = [
     "Number of requirements",
     "Testable ones (Given / When / Then)",
     "Non-functional requirement forgotten",
@@ -69,8 +69,8 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Two Models, One Grid", entries=_NOTES,
                                      position="left", width="60vw")
-            row_grid("44% 26% 26%", header=[(bs.hdr, "Criterion"), (bs.hdr, "Model A (course)"), (bs.hdr, "Model B (backup)")],
-                     rows=[[(bs.lbl, criterion), (bs.txt, "…"), (bs.txt, "…")] for criterion in CRITERIA])
+            row_grid("44% 26% 26%", header=[(bs.hdr, "Point of comparison"), (bs.hdr, "Model A (course)"), (bs.hdr, "Model B (backup)")],
+                     rows=[[(bs.lbl, point), (bs.txt, "…"), (bs.txt, "…")] for point in POINTS])
             with st_block(s.project.containers.callout):
                 st_write(bs.lesson, "Compare the structure, not the words.", tag=t.div)
             st_write(bs.foot, "A: openrouter/deepseek/deepseek-v4.1-flash · B: openrouter/minimax/minimax-m3.1-flash "

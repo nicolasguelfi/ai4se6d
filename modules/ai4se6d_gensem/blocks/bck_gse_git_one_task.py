@@ -54,8 +54,8 @@ _NOTES = [
      "a commit. The task becomes status: review; nothing is merged yet."),
     ("Acceptance test first (ATDD)",
      "ATDD = acceptance-test-driven development: the test of the requirement is written before its code. "
-     "testing.strategy: auto (the default) = atdd for a code task whose REQ has Given/When/Then criteria. The agent "
-     "writes one test per scenario, runs only these tests and checks they fail for the right reason: the feature "
+     "testing.strategy: auto (the default) = atdd for a code task whose REQ has Given / When / Then acceptance criteria. The agent "
+     "writes one test per acceptance criterion, runs only these tests and checks they fail for the right reason: the feature "
      "is missing (assertion fails, function not found), not a typo. Never weakened to make it fail."),
     ("The test cannot be changed afterwards",
      "Before the code commit, git diff --quiet on the acceptance test files, compared with the test commit, must "
@@ -67,7 +67,7 @@ _NOTES = [
      "code, in msg2. No merge after the task: the task waits for /gse-review, and merges happen only at "
      "/gse-deliver."),
     ("Acceptance test, unit test",
-     "An acceptance test checks a scenario of the requirement as the user sees it (« given an expense, when I "
+     "An acceptance test checks an acceptance criterion of the requirement as the user sees it (« given an expense, when I "
      "change its amount, then the list shows the new amount »). A unit test checks one function alone. Here the "
      "acceptance test comes first; the unit tests come with the code."),
     ("(red), (green)",

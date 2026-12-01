@@ -47,7 +47,7 @@ _NOTES = [
      "runs them, adds a sprint branch between the tasks and main, one folder per task, and backup tags."),
     ("Row by row",
      "Main line: the sprint branch is created by /gse-plan. Where a task lives: git.strategy: worktree (default). "
-     "Test first: testing.strategy: auto = atdd for code tasks with Given/When/Then. When merged: /gse-deliver. How: "
+     "Test first: testing.strategy: auto = atdd for code tasks with Given / When / Then acceptance criteria. When merged: /gse-deliver. How: "
      "merge_strategy_default: squash, then merge --no-ff into main. Safety net: backup_before_destructive: true, "
      "backup_retention_days: 30, tag_on_deliver: true. Who types: every merge is a Gate."),
     ("All in .gse/config.yaml",
@@ -70,8 +70,8 @@ _NOTES = [
      "Reminder of TDD (test-driven development): write a test that fails (red), the code that makes it pass "
      "(green), then improve the code without changing its behaviour (refactor)."),
     ("Acceptance test of the REQ",
-     "REQ-001… = a requirement written on day 3 by /gse-reqs, with Given–When–Then scenarios. Its acceptance test "
-     "checks one scenario as the user sees it (« given an expense, when I change its amount, then the list shows "
+     "REQ-001… = a requirement written on day 3 by /gse-reqs, with Given / When / Then acceptance criteria. Its "
+     "acceptance test checks one acceptance criterion as the user sees it (« given an expense, when I change its amount, then the list shows "
      "the new amount »), where a unit test checks one function. GSE-One writes it first: ATDD, acceptance-test-"
      "driven development."),
     ("Fast-forward (day 2)",

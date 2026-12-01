@@ -19,7 +19,7 @@ class BlockStyles:
 bs = BlockStyles
 
 _PHASES = [
-    ("Requirements Engineering", "Generation of user stories, acceptance criteria and Given–When–Then specs",
+    ("Requirements Engineering", "Generation of requirements, user stories and Given / When / Then acceptance criteria",
      "GPT models are used in 67.3% of 238 studies"),
     ("Architecture & Design", "AI-assisted design decisions, pattern selection and trade-off analysis",
      "Helping the architect decide is the focus of 38% of 46 studies"),
@@ -35,17 +35,18 @@ _NOTES = [
     ("SDLC", "Software Development Life Cycle: the phases a piece of software goes through — requirements, "
      "architecture and design, code, testing, deployment, maintenance."),
     ("Requirements engineering", "Finding out, writing down and checking what the software must do."),
-    ("User story", "A short need written from the user's side: « As a student, I want to save my results so that "
+    ("User story", "The sentence of a functional requirement, from the user's side: « As a student, I want to save my results so that "
      "I can review them later. »"),
-    ("Acceptance criteria", "The conditions a feature must meet to be accepted. Each one becomes a test."),
-    ("Given–When–Then specs", "Acceptance criteria written as scenarios: Given the starting situation, When the "
+    ("Acceptance criterion", "A checkable condition a requirement must meet to be accepted. Each one becomes an "
+     "acceptance test."),
+    ("Given / When / Then", "The format of an acceptance criterion: Given the starting situation, When the "
      "action, Then the expected result. Example:<br>"
      "&nbsp;&nbsp;Scenario: Log in with valid credentials<br>"
      "&nbsp;&nbsp;&nbsp;&nbsp;Given Alice has an active account<br>"
      "&nbsp;&nbsp;&nbsp;&nbsp;When she logs in with her valid credentials<br>"
      "&nbsp;&nbsp;&nbsp;&nbsp;Then she sees her dashboard<br>"
-     "The format is also called Gherkin (the language of the Cucumber test tool). GSE-One writes its acceptance "
-     "criteria this way."),
+     "Its formal language is called Gherkin (test tools such as Cucumber run it); « Scenario: » is its keyword. "
+     "GSE-One writes its acceptance criteria this way."),
     ("GPT", "The family of language models from OpenAI, behind ChatGPT."),
     ("67.3% of 238 studies", "A review of 238 studies on generative AI for requirements engineering found that "
      "67.3% used a GPT model: the research depends heavily on one vendor (Cheng et al., 2026)."),

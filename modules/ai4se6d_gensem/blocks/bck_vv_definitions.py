@@ -28,7 +28,7 @@ _NOTES = [
      "checks that several parts work together (code and database, front end and server)."),
     ("Review", "People (or an agent) read the requirements, the design or the code to find problems, without running "
      "anything."),
-    ("Acceptance tests, demos", "Acceptance tests come from the user's acceptance criteria (Given–When–Then); a demo "
+    ("Acceptance tests, demos", "Acceptance tests come from the user's acceptance criteria (Given / When / Then); a demo "
      "shows the running product to the user, who says whether it is what they need."),
     ("90% coverage", "Coverage: the share of the code that the tests execute. 90% says the code was exercised, not "
      "that anyone needed it."),
