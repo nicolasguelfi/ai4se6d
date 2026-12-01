@@ -74,16 +74,44 @@ _NOTES = [
     ("Automation bias", "The tendency to trust what an automated system proposes and to stop checking it — known "
      "from aviation and medicine long before AI code. Novices are more exposed, because they cannot yet tell a "
      "plausible answer from a correct one."),
-    ("Intellectual property", "Who owns a creation and may copy it: copyright, licences. Open questions: may a model "
-     "be trained on public code without the authors' consent? Can AI-generated code be protected, and who is liable "
-     "if it copies licensed code? Lawsuits are under way in several countries; ask your legal department before "
-     "relying on an answer."),
+    ("Intellectual property", "Who owns a creation and may copy it: copyright, licences. Three questions: may a "
+     "model be trained on other people's code without their consent? Can AI-generated code be protected? Who is "
+     "liable if the agent copies licensed code? State of play on 1 December 2026 below — the law moves fast; ask your "
+     "legal department before relying on an answer."),
+    ("1 · Training on others' work", "United States: no appeal court has yet decided for generative AI. Two trial "
+     "judges (June 2025) found training on lawfully acquired books to be fair use (Kadrey v. Meta, Bartz v. "
+     "Anthropic), but not keeping pirated copies: Anthropic settled for $1.5 billion with the authors. The Third "
+     "Circuit (Thomson Reuters v. Ross, 29 September 2026) refused fair use for a non-generative legal-search tool "
+     "that competed with its source, and left generative AI open. The New York Times and other cases against OpenAI "
+     "await a fair-use ruling.<br>"
+     "Europe: training falls under the text and data mining exception, unless the rights holder opted out. But a "
+     "Munich court (GEMA v. OpenAI, 11 November 2025, under appeal) held that a model which memorises song lyrics "
+     "and outputs them infringes. In England (Getty Images v. Stability AI, 4 November 2025, appeal heard in November "
+     "2026) the model was found not to store the images, so it is not an infringing copy."),
+    ("2 · Who owns AI-generated code", "United States: only a human can be an author; the Supreme Court refused to "
+     "hear Thaler v. Perlmutter (2 March 2026), so a work made by AI alone is not protected. Code you shape yourself "
+     "(choices, edits, structure) can be; prompts alone are not enough (US Copyright Office, January 2025). In the "
+     "EU, protection also requires a human's own intellectual creation."),
+    ("3 · AI code that copies licensed code", "The first case against a coding assistant, Doe v. GitHub (Copilot), "
+     "is mostly lost for the developers: the Ninth Circuit (16 September 2026) held that Copilot generates new code "
+     "rather than copying with the licence notice removed. Two claims for breach of the open-source licences are "
+     "still pending. In practice: if the agent outputs a long block identical to known code, its licence applies "
+     "— keep the dependency check and the review."),
+    ("EU AI Act", "Since 2 August 2025, providers of general-purpose models must have a copyright policy that "
+     "respects opt-outs and publish a summary of their training data (voluntary Code of Practice, July 2025); the "
+     "Commission can fine them from 2 August 2026. These duties fall on the model providers, not on you as a user."),
     ("Training biases", "A model reproduces the preferences and blind spots of the data it learned from — for "
      "example the most common libraries, or assumptions about users."),
     ("Skill erosion", "If juniors let the agent write everything, they may never learn the foundations they need to "
      "judge its output — the reason why this course makes you check, refuse and decide."),
     ("GSE-One link", "Gates keep the risky decisions human, the review hunts AI errors, and the coach notices when "
      "you accept everything without discussion (principles 7, 15, 16)."),
+    ("Source — legal watch of 1 December 2026", "Doe v. GitHub, 9th Cir. No. 24-7700 (16 Sept. 2026); Thomson "
+     "Reuters v. Ross, 3rd Cir. (29 Sept. 2026); Bartz v. Anthropic and Kadrey v. Meta, N.D. Cal. (June 2025) and the "
+     "Anthropic settlement; Thaler v. Perlmutter, cert. denied (2 March 2026); US Copyright Office, Copyright and AI, "
+     "Part 2 (January 2025); GEMA v. OpenAI, LG München I, 42 O 14139/24 (11 Nov. 2025); Getty Images v. Stability "
+     "AI, High Court (4 Nov. 2025); EU AI Act art. 53 and the GPAI Code of Practice. Summaries from law-firm notes "
+     "(Fenwick, Haynes Boone, Ballard Spahr, Norton Rose Fulbright, Osborne Clarke), not the full judgments."),
 ]
 
 
