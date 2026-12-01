@@ -1,4 +1,6 @@
-"""Slide — The printed orientation page: front "where am I?", back "when the agent drifts" (P12, edition 2)."""
+"""Slide — Open your orientation page (kit syllabus/orientation.md): "Where am I?" and "When the agent drifts"
+(P12, edition 2). Moved from the day-3 morning theory into the first GSE-One practice session, just before the
+sheet; no printing (NG, 2026-12-01: « on a l'impression ici que tu demandes d'imprimer une page ? »)."""
 # @guideline: minimalist-visual + maximize-viewport
 from streamtex import *
 from streamtex.enums import Tags as t, ListTypes as lt
@@ -18,8 +20,11 @@ bs = BlockStyles
 
 
 _NOTES = [
-    ("Trainer action", "Read and comment — hand out the printed page now (one per learner, front and back). Walk "
-     "through the front in one minute; the back is for this afternoon, when the agent drifts. Nothing to type now."),
+    ("Trainer action", "Learners do it — 1 minute, just before the sheet. Each learner opens the page in a browser "
+     "tab (or asks the tutor window to show it) and keeps it open until day 6. Walk through « Where am I? » in "
+     "one minute; « When the agent drifts » is for the moments when the agent goes off track. Nothing is printed."),
+    ("Why now", "The learners are about to type /gse-go for the first time: the left part tells them where they "
+     "are in the lifecycle, the right part what to do when the agent goes off track."),
     ("Activities, from plan to capitalisation", "The GSE-One lifecycle of a sprint (a short iteration of work): "
      "plan, requirements, design, tests, production, review, fix, delivery, then capitalisation — the lessons "
      "written down for the next sprint."),
@@ -43,7 +48,9 @@ _NOTES = [
     ("Safety tag gse-backup/…", "Before a risky operation (a merge, deleting a branch) GSE-One sets a git tag named "
      "gse-backup/ followed by the sprint and the operation; it is kept 30 days. To go back to it, ask the agent "
      "or the trainer."),
-    ("Where it lives", "The same text is in the kit: ~/ai4se/ai4se-kit/syllabus/orientation.md."),
+    ("Where it lives", "In the kit: ~/ai4se/ai4se-kit/syllabus/orientation.md, also on GitHub at "
+     "https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/orientation.md (the address on the slide). The "
+     "tutor window can show it too: it reads the kit."),
     ("Source", "GSE-One spec §3.1 (status, pause, resume), §10.6 (safety tags), §13.2 (modes)."),
 ]
 
@@ -53,13 +60,13 @@ def build():
         with st_zoom(99):
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
-                    st_write(bs.heading, "Your Orientation Page", tag=t.div, toc_lvl="+1", label="Orientation page")
+                    st_write(bs.heading, "Open Your Orientation Page", tag=t.div, toc_lvl="+1", label="Orientation page")
                 with h.cell():
-                    st_hover_tooltip(title="Trainer notes — Your Orientation Page", entries=_NOTES,
+                    st_hover_tooltip(title="Trainer notes — Open Your Orientation Page", entries=_NOTES,
                                      position="left", width="60vw")
             with st_grid(cols="repeat(auto-fit, minmax(460px, 1fr))", gap="24px", cell_styles=bs.card) as g:
                 with g.cell():
-                    st_write(bs.label, "Front — where am I?", tag=t.div)
+                    st_write(bs.label, "Where am I?", tag=t.div)
                     with st_list(l_style=bs.item, li_style=bs.item, list_type=lt.unordered) as l:
                         with l.item(): st_write(bs.item, "The activities, in order, from plan to capitalisation")
                         with l.item(): st_write(bs.item, "Lost? ", (bs.cmd, "/gse-status"))
@@ -67,7 +74,7 @@ def build():
                         with l.item(): st_write(bs.item, "CalcApp and your mini-project in Full mode")
                         with l.item(): st_write(bs.item, "One command form in opencode: ", (bs.cmd, "/gse-…"))
                 with g.cell():
-                    st_write(bs.label, "Back — when the agent drifts", tag=t.div)
+                    st_write(bs.label, "When the agent drifts", tag=t.div)
                     with st_list(l_style=bs.item, li_style=bs.item, list_type=lt.ordered) as l:
                         with l.item(): st_write(bs.item, "Stop and discuss: ask why")
                         with l.item(): st_write(bs.item, (bs.cmd, "/gse-status"), ": where are we?")
@@ -75,4 +82,6 @@ def build():
                         with l.item(): st_write(bs.item, (bs.cmd, "/gse-pause"), ", then ", (bs.cmd, "/gse-resume"))
                         with l.item(): st_write(bs.item, "Go back to a safety tag ", (bs.cmd, "gse-backup/…"))
                         with l.item(): st_write(bs.item, "Call the trainer")
-            st_write(bs.foot, "Printed and handed out now. Also in your kit: syllabus/orientation.md.", tag=t.div)
+            st_write(bs.foot, "Open it now and keep the tab until day 6: "
+                     "github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/orientation.md", tag=t.div)
+            st_write(bs.foot, "Or ask your tutor window: « Show me the orientation page ».", tag=t.div)

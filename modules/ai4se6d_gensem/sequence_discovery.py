@@ -12,6 +12,7 @@ BLOCKS_DISCOVERY = [
     blocks.bck_gensem_starter_update,  # tutor update + the starter fix — moved from the morning welcome (NG, j34g « j3am=A »)
     blocks.bck_gensem_push_calcapp,  # moved from the morning welcome (NG, j34g « j3am=A »)
     blocks.bck_gensem_install_calcapp,
+    blocks.bck_gensem_orientation_page,  # moved from the morning theory: open it before the first /gse-go (NG, 2026-12-01)
     blocks.bck_gensem_sheet_discover_steps,
     blocks.bck_gensem_sheet_discover_check,
     # 14:35 — E12 Plan the sprint: opener + recall 12 min, exercise 35 min (14:47), debrief 3 min

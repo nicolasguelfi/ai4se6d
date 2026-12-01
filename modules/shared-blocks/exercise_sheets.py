@@ -193,8 +193,8 @@ SHEETS = {
         "done_when": "Day 5, 16:15: every sprint of the day delivered on `main`, plan and requirements seen by the trainer. "
                      "Day 6, 11:30: your last sprint delivered on `main`.",
         "midpoint": "Day 5, 12:15 — the plan is validated and the requirements are written.",
-        "if_stuck": "Your tutor window (project outside `~/ai4se`? in its folder, `~/ai4se/ai4se-kit/tutor add \"$PWD\"`) → the back of "
-                    "your orientation page, \"when the agent drifts\" → raise your hand. No recovery tag: the project is yours.",
+        "if_stuck": "Your tutor window (project outside `~/ai4se`? in its folder, `~/ai4se/ai4se-kit/tutor add \"$PWD\"`) → "
+                    "your orientation page, \"When the agent drifts\" → raise your hand. No recovery tag: the project is yours.",
         "debrief": "Day 5, 16:40: how many sprints did you deliver? Which advice did you accept, keep or decline, and why?",
     },
     "model_comparison": {

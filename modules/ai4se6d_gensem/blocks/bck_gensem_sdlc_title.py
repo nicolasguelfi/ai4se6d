@@ -39,7 +39,7 @@ _NOTES = [
     ("Built by AI. Governed by Humans.", "The motto of GSE-One: the agents generate the artefacts (code, tests, "
      "documents), the humans decide at the risky points (the Gates) and validate the results."),
     ("What comes", "The method in four ideas, then who decides what (Auto, Inform, Gate), the 3-question grid for "
-     "each Gate, and the printed orientation page."),
+     "each Gate; the orientation page comes this afternoon, before the first /gse-go."),
 ]
 
 
