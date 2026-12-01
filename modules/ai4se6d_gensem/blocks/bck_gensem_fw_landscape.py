@@ -84,7 +84,7 @@ def build():
                     with g.cell():
                         st_write(bs.body, (bs.keyword, "Agentic DevOps"))
 
-            st_space("v", "15vh")  # NG, 2026-12-01: at least 15vh between the two grids
+            st_space("v", "10vh")  # NG, 2026-12-01: 10vh between the two grids
             # Row 2 — AI-Native (accent bg)
             with st_block(
                 s.project.containers.cell_accent_bg
