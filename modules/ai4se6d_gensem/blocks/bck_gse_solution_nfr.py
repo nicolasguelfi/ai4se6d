@@ -35,7 +35,7 @@ _NOTES = [
 
 def build():
     gse_solution(
-        zoom=96,  # tuned by measure: bottom <= 1000 px at 1920x1080
+        zoom=86,  # tuned by measure: bottom <= 1000 px at 1920x1080
         cycle="Non-functional requirements",
         label="GSE-One solution — qualities",
         problem="Qualities nobody asked for are not built, and not tested.",

@@ -42,5 +42,5 @@ def build():
             "requirements, design, tests, production, review, delivery.",
         ],
         notes=_NOTES,
-        zoom=82,   # fills the slide (default 60 left the lower half empty) — NG, 2026-11-23
+        zoom=79,   # fills the slide (default 60 left the lower half empty) — NG, 2026-11-23
     )

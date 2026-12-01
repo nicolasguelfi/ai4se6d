@@ -57,5 +57,5 @@ def build():
             "Ideas that do not fit go to the backlog, not into the code.",
         ],
         notes=_NOTES,
-        zoom=92,   # fills the slide (default 60 left the lower half empty) — NG, 2026-11-23
+        zoom=84,   # fills the slide (default 60 left the lower half empty) — NG, 2026-11-23
     )

@@ -21,9 +21,10 @@ Usage in a block:
 Each item of ``solution`` is a string or a tuple of st_write parts (str or (style, str)).
 """
 from streamtex import *
-from streamtex.enums import Tags as t, ListTypes as lt
+from streamtex.enums import Tags as t
 
 from shared_styles import Styles as s
+from row_grid import row_grid
 
 CMD = Style.create(s.text.fonts.font_monospace + s.project.colors.accent, "gse_solution_cmd")
 
@@ -31,6 +32,10 @@ _CYCLE = Style.create(s.project.titles.caption + s.center_txt, "gse_solution_cyc
 _HEADING = s.project.titles.heading
 _LABEL = s.project.titles.label
 _BODY = s.project.titles.body
+_HDR = Style.create(s.project.titles.table_header + s.center_txt, "gse_solution_th")
+_TICK = Style.create(s.project.titles.table_label + s.project.colors.success + s.center_txt, "gse_solution_tick")
+_CELL = s.project.titles.table_cell
+_CROSS = Style.create(s.project.titles.table_label + s.project.colors.critical + s.center_txt, "gse_solution_cross")
 _FOOT = Style.create(s.project.titles.caption + s.italic + s.center_txt, "gse_solution_foot")
 
 DEFAULT_FOOT = "Concept only — you will use GSE-One from day 3."
@@ -55,13 +60,14 @@ def gse_solution(*, cycle, label, problem, solution, foot=DEFAULT_FOOT, zoom=60,
                                          position="left", width="50vw")
             else:
                 st_write(_HEADING, "How GSE-One Solves It", tag=t.div, toc_lvl="+1", label=label)
-            with st_block(s.project.containers.callout):
-                st_write(_BODY, (_LABEL, "The problem — "), problem, tag=t.div)
-            st_write(_LABEL, "The solution GSE-One chose", tag=t.div)
-            with st_list(l_style=_BODY, li_style=_BODY, list_type=lt.unordered) as l:
-                for item in solution:
-                    parts = item if isinstance(item, tuple) else (item,)
-                    with l.item():
-                        st_write(_BODY, *parts)
+            # the problem, then the solution, in the same two columns (✗ / ✓)
+            row_grid("6% 90%", header=[(_HDR, ""), (_HDR, "The problem")],
+                     rows=[[(_CROSS, "✗"), (_CELL, problem)]])
+            st_space("v", "2vh")
+            # one row per idea, alternating fills (NG, 2026-12-01: « au moins une grille à couleurs alternées »)
+            row_grid("6% 90%", header=[(_HDR, ""), (_HDR, "The solution GSE-One chose")],
+                     rows=[[(_TICK, "✓"), (_CELL, *(item if isinstance(item, tuple) else (item,)))]
+                           for item in solution])
+            st_space("v", "1vh")
             if foot:
                 st_write(_FOOT, foot, tag=t.div)
