@@ -26,8 +26,17 @@ _NOTES = [
     ("At least once per activity", "The course rule for the practice sessions: in each GSE-One activity (plan, "
      "requirements, design…), change a proposal or choose another option at least once, so you stay the one who "
      "decides."),
-    ("Tracking sheet", "Your record of the practice sessions, copied into your project as docs/tracking.md: for each "
-     "Gate, what was proposed, what you decided and why."),
+    ("Tracking sheet — what it is", "A course file copied into the project as docs/tracking.md (exercise « Discover "
+     "GSE-One on Your CalcApp »): one table per exercise, with for each Gate what was proposed, the learner's "
+     "answers to the 3 questions and the choice. The learner does not edit it by hand: after the Gate they tell "
+     "opencode in one sentence what they answered and chose, and ask it to note it in docs/tracking.md, in the "
+     "table of the exercise."),
+    ("Tracking sheet — why", "GSE-One already writes every Gate decision by itself in its decision journal "
+     "(.gse/decisions.md: the options, the choice, the agent's rationale). It does not keep the learner's own "
+     "reading: whether they understood, what they would lose, what they would have chosen. The tracking sheet "
+     "keeps that: it is the evidence that the learner supervised the agent rather than approved it, it is what the "
+     "trainer reads in the repository, and it feeds the debriefs, the day-6 audit and the « GSE moment » of the "
+     "gallery demo."),
     ("Taking the recommended option without reading", "Approving without reading protects you from nothing — the "
      "automation bias seen in the risks. « Looks good » is not a review."),
     ("The count", "GSE-One counts the Gates where you take the recommended option as it is, and the plans, "
@@ -49,11 +58,12 @@ _NOTES = [
 ]
 
 _ROWS = [
-    ("What you see", ["At each Gate, GSE-One shows the options, one marked ", (bs.em, "(recommended)"),
+    ("What you see", ["GSE-One shows the options, one marked ", (bs.em, "(recommended)"),
                       ", with their consequences."]),
     ("What you do", ["Read them with the 3 questions. At least once per activity, change a proposal or choose "
-                     "another option, and write it in the tracking sheet. Taking the recommended option without "
-                     "reading is not a decision."]),
+                     "another option. Then ask opencode to note your answers in the tracking sheet: GSE-One logs "
+                     "the decision, the sheet keeps your reasons. Taking the recommended option without reading is "
+                     "not a decision."]),
     ("What GSE-One does by itself", ["It counts the recommended options you accept as they are. After 3 in a row "
                                      "(beginner profile), it stops and shows a « Critical checkpoint »: your 3 most "
                                      "important recent decisions, and whether you want to revisit one. Changing a "
@@ -70,6 +80,6 @@ def build():
             with h.cell():
                 st_hover_tooltip(title="Trainer notes — At a Gate: You Decide", entries=_NOTES,
                                  position="left", width="60vw")
-        with st_zoom(84):  # tuned by measure (bottom <= 1000 px)
+        with st_zoom(78):  # tuned by measure (bottom <= 1000 px)
             st_space("v", "2vh")
             row_grid("26% 74%", rows=[[(bs.title, title), (bs.body, *desc)] for title, desc in _ROWS])

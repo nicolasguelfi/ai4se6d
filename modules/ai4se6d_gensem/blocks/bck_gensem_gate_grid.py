@@ -41,7 +41,7 @@ def build():
             with h.cell():
                 st_hover_tooltip(title="Trainer notes — At Every Gate: 3 Questions", entries=_NOTES,
                                  position="left", width="60vw")
-        with st_zoom(150):  # tuned by measure (bottom <= 1000 px)
+        with st_zoom(130):  # tuned by measure (bottom <= 1000 px)
             st_space("v", "2vh")
             questions = [
                 ("Understand", "Do I understand what is proposed?"),
