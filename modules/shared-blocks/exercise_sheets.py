@@ -183,7 +183,7 @@ SHEETS = {
         "goal": "Apply the cycle you learned on CalcApp, on your own, in Full mode — in short sprints that may each deliver only some artefacts, with your trainer as advisor.",
         "steps": [
             "Each sprint is small — about 3 complexity points, one to two hours. `/gse-plan --strategic` opens it: first your trainer's advice (GitHub issues labelled `gse-advisor`) — decide each one with the 3-question grid: accept, keep for later, or decline with a reason; then choose the tasks. What does not fit goes to the backlog (`/gse-backlog`).",
-            "First sprint: `/gse-reqs` — 2 to 5 requirements with Given / When / Then criteria, at least one of them a measurable non-functional requirement (sheet « Compare Two Models »: you run it on two models). In later sprints, `/gse-reqs` again only for new requirements.",
+            "First sprint: `/gse-reqs` — 2 to 5 requirements with Given / When / Then acceptance criteria, at least one of them a measurable non-functional requirement (sheet « Compare Two Models »: you run it on two models). In later sprints, `/gse-reqs` again only for new requirements.",
             "Then the rest of the cycle, as on CalcApp: `/gse-design` if a task needs an architecture choice, `/gse-tests` (the test strategy), `/gse-produce` task by task (its branch, its acceptance test first, seen failing, then the code), `/gse-review`, and `/gse-fix` if the review finds HIGH or MEDIUM problems. A short sprint may stop earlier: the first one often delivers only the plan and the requirements.",
             "At every Gate, the 3-question grid: at least one change or one refusal per activity, in the tracking sheet.",
             "`/gse-deliver` closes the sprint: the finished tasks go to `main` (an unfinished task: « Deliver partial », the next `/gse-plan` offers it again); `/gse-compound` writes down its lessons. Push (`git push --all origin`), then open the next sprint.",
@@ -395,7 +395,7 @@ NOTES = {
         "check": [
             ("Trainer action", "Read and comment — at 16:40, 5-minute debrief; the save (/gse-pause, then push) is the last step of "
              "the sheet, then the quiz with laptops closed (NG, j34g « j3pm=A »)."),
-            ("Debrief — expected answers", "Elicitation: mostly interview and scenarios; the missing quality is "
+            ("Debrief — expected answers", "Elicitation: mostly interview and walk-through; the missing quality is "
              "usually performance, persistence or accessibility."),
         ],
     },
@@ -408,7 +408,7 @@ NOTES = {
              "/gse-deliver (E16) refuses while one is not."),
             ("Behind?", "Restart from p6-start (requirements, design and preview validated, quality kit in)."),
             ("Command — /gse-tests", "Proposes the test strategy of the sprint (levels: unit, integration, acceptance; edge cases) and writes the test definitions (TST-…). The learner compares it with the 5 lines written on paper."),
-            ("Acceptance test, gse(…/test)", "The test of one Given–When–Then scenario of the requirement, committed alone and seen failing before any code: the commit message starts with gse(sprint-01/test)."),
+            ("Acceptance test, gse(…/test)", "The test of one Given / When / Then acceptance criterion of the requirement, committed alone and seen failing before any code: the commit message starts with gse(sprint-01/test)."),
             ("Command — /gse-produce", "Produces one task: its branch and folder, the acceptance test (red), the code and unit tests (green), then the whole suite."),
         ],
         "check": [
@@ -543,7 +543,7 @@ NOTES = {
             ("Advisor tickets at /gse-plan", "The first step of /gse-plan --strategic lists the open gse-advisor issues not yet handled and asks ONE grouped question: Accept into this sprint / Keep in the pool / Decline (one-line reason). Check that each learner decides with the 3-question grid and writes it in the tracking sheet; a reasoned refusal is a good answer."),
             ("Command — /gse-plan --strategic", "Opens a new sprint: advisor tickets, unfinished tasks of the previous sprint (carryover), then the pool; tasks sized in complexity points; ends with a Gate where the learner changes or accepts the plan. --strategic makes sure a new sprint is opened after a delivery."),
             ("Command — /gse-backlog", "Puts an idea in the backlog, the list of work for later, outside the sprint."),
-            ("Command — /gse-reqs", "Asks questions, then writes the requirements with Given / When / Then criteria in the sprint's reqs.md."),
+            ("Command — /gse-reqs", "Asks questions, then writes the requirements with Given / When / Then acceptance criteria in the sprint's reqs.md."),
             ("Measurable non-functional requirement", "A quality with a number: « the result appears in under 1 second ». « Fast » is not measurable."),
             ("Command — /gse-produce", "Produces one task: its own branch, the acceptance test first (seen failing), then the code, then the tests run."),
             ("Command — /gse-tests · /gse-review · /gse-fix · /gse-compound", "As on CalcApp: the test strategy before the code; the review after it; the fix only for HIGH or MEDIUM findings; the lessons of the sprint written down after delivery. /gse-design is added only when a task needs an architecture choice."),
