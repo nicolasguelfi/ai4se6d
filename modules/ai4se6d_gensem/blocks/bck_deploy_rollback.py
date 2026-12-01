@@ -2,16 +2,17 @@
 # @guideline: minimalist-visual + maximize-viewport
 from streamtex import *
 from streamtex.bib import cite
-from streamtex.enums import Tags as t, ListTypes as lt
+from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 from shared_widgets import st_hover_tooltip
 
 
 class BlockStyles:
     """Rollback styles."""
     heading = s.project.titles.heading
-    label = s.project.titles.label
     body = s.project.titles.body
+    title = Style.create(s.project.titles.body + s.bold + s.project.colors.primary, "deploy_rollback_title")
     lesson = Style.create(s.project.titles.body + s.bold + s.center_txt, "deploy_rollback_lesson")
     source = s.project.citation + s.large + s.center_txt
 bs = BlockStyles
@@ -44,18 +45,23 @@ def build():
         with st_zoom(66):
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
-                    st_write(bs.heading, "When It Breaks: Roll Back", tag=t.div, toc_lvl="+1", label="Rollback")
+                    st_write(bs.heading, "When It Breaks: Roll Back", tag=t.div, toc_lvl="+1",
+                             label="Rollback")
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — When It Breaks: Roll Back", entries=_NOTES,
                                      position="left", width="60vw")
-            with st_list(l_style=bs.body, li_style=bs.body, list_type=lt.unordered) as l:
-                with l.item(): st_write(bs.body, (bs.label, "Roll back first, debug after"), ": redeploy the last "
-                                        "version that worked")
-                with l.item(): st_write(bs.body, "Only possible if you kept it: tagged releases, the previous image, "
-                                        "one change per deployment")
-                with l.item(): st_write(bs.body, "Data is the hard part: a changed database does not go back by itself")
-                with l.item(): st_write(bs.body, "Measured by teams: how often a change fails, how long it takes "
-                                        "to restore the service")
+
+        with st_zoom(88):  # tuned by measure (bottom <= 1000 px)
+            st_space("v", "2vh")
+            rows = [
+                ("Roll back first", "Debug after: redeploy the last version that worked"),
+                ("Keep the last version", "Only possible if you kept it: tagged releases, the previous image, "
+                                          "one change per deployment"),
+                ("Data", "Data is the hard part: a changed database does not go back by itself"),
+                ("Measure", "Measured by teams: how often a change fails, how long it takes to restore the service"),
+            ]
+            row_grid("26% 74%", rows=[[(bs.title, title), (bs.body, desc)] for title, desc in rows])
+            st_space("v", "2vh")
             with st_block(s.project.containers.callout):
                 st_write(bs.lesson, "A deployment you cannot undo is a bet.", tag=t.div)
             st_write(bs.source, cite("humble-farley-cd2010"), " · ", cite("forsgren-accelerate2018"), tag=t.div)

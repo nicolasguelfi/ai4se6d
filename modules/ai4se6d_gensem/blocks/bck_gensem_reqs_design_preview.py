@@ -4,6 +4,7 @@ checked against gse-one-spec.md §3.6 and §12.1; NG, j34e « reqs=A »)."""
 from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 from shared_widgets import st_hover_tooltip
 
 
@@ -12,10 +13,11 @@ class BlockStyles:
     heading = s.project.titles.heading
     cmd = Style.create(s.text.fonts.font_monospace + s.project.colors.accent + s.project.titles.table_header
                        + s.center_txt, "rdp_cmd")
-    txt = Style.create(s.project.titles.table_cell + s.center_txt, "rdp_txt")
+    txt = s.project.titles.body
     out = Style.create(s.text.fonts.font_monospace + s.project.titles.caption + s.center_txt, "rdp_out")
     foot = Style.create(s.project.titles.body_accent + s.center_txt, "rdp_foot")
-    card = Style.create(s.project.containers.cell_primary_bg + s.project.containers.cell_pad_md, "rdp_card")
+    num = Style.create(s.project.titles.table_label + s.center_txt, "rdp_num")
+    th = Style.create(s.project.titles.table_header + s.center_txt, "rdp_th")
 bs = BlockStyles
 
 CARDS = [
@@ -59,7 +61,7 @@ _NOTES = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(100):
+        with st_zoom(74):
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
                     st_write(bs.heading, "Requirements, Design, Preview", tag=t.div, toc_lvl="+1",
@@ -68,13 +70,9 @@ def build():
                     st_hover_tooltip(title="Trainer notes — Requirements, Design, Preview", entries=_NOTES,
                                      position="left", width="60vw")
             st_space("v", "2vh")
-            with st_grid(cols="repeat(3, 1fr)", gap="18px", cell_styles=bs.card) as g:
-                for cmd, what, out in CARDS:
-                    with g.cell():
-                        st_write(bs.cmd, cmd, tag=t.div)
-                        st_space("v", "1vh")
-                        st_write(bs.txt, what, tag=t.div)
-                        st_space("v", "1vh")
-                        st_write(bs.out, out, tag=t.div)
+            row_grid("6% 16% 44% 34%",
+                     header=[(bs.th, "No."), (bs.th, "Command"), (bs.th, "What it does"), (bs.th, "Output")],
+                     rows=[[(bs.num, str(i)), (bs.cmd, cmd), (bs.txt, what), (bs.out, out)]
+                           for i, (cmd, what, out) in enumerate(CARDS, 1)])
             st_space("v", "3vh")
             st_write(bs.foot, "Each step ends at a Gate: you validate before the next one starts.", tag=t.div)

@@ -5,16 +5,17 @@ proxy; Phase 5: Let's Encrypt certificates; Phase 6: build, health check).
 """
 # @guideline: minimalist-visual + maximize-viewport
 from streamtex import *
-from streamtex.enums import Tags as t, ListTypes as lt
+from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 from shared_widgets import st_hover_tooltip
 
 
 class BlockStyles:
     """Server styles."""
     heading = s.project.titles.heading
-    label = s.project.titles.label
     body = s.project.titles.body
+    title = Style.create(s.project.titles.body + s.bold + s.project.colors.primary, "deploy_server_title")
     cmd = Style.create(s.text.fonts.font_monospace + s.project.colors.accent, "deploy_server_cmd")
     foot = Style.create(s.project.titles.caption + s.italic + s.center_txt, "deploy_server_foot")
 bs = BlockStyles
@@ -54,16 +55,20 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — The Server and the Address", entries=_NOTES,
                                      position="left", width="60vw")
-            with st_list(l_style=bs.body, li_style=bs.body, list_type=lt.unordered) as l:
-                with l.item(): st_write(bs.body, (bs.label, "Server"), ": a machine that runs your containers day and "
-                                        "night — not your laptop")
-                with l.item(): st_write(bs.body, (bs.label, "Port"), ": the container listens on one (CalcApp: ",
-                                        (bs.cmd, "3000"), "); the server routes the address to it")
-                with l.item(): st_write(bs.body, (bs.label, "Domain and HTTPS"), ": a name that points to the server, "
-                                        "a certificate so the browser trusts it")
-                with l.item(): st_write(bs.body, (bs.label, "Deployment platform"), " (the course uses Coolify): does "
-                                        "the chores — fetches your repository, builds the image, runs the container, "
-                                        "routes the domain, restarts it when it crashes")
+
+        with st_zoom(80):  # tuned by measure (bottom <= 1000 px)
+            st_space("v", "2vh")
+            rows = [
+                ("Server", ["A machine that runs your containers day and night — not your laptop"]),
+                ("Port", ["The container listens on one (CalcApp: ", (bs.cmd, "3000"),
+                          "); the server routes the address to it"]),
+                ("Domain and HTTPS", ["A name that points to the server, a certificate so the browser trusts it"]),
+                ("Deployment platform", ["Does the chores — fetches your repository, builds the image, runs the "
+                                         "container, routes the domain, restarts it when it crashes (the course "
+                                         "uses Coolify)"]),
+            ]
+            row_grid("26% 74%", rows=[[(bs.title, title), (bs.body, *desc)] for title, desc in rows])
+            st_space("v", "2vh")
             with st_block(s.project.containers.callout):
                 st_write(bs.body, "Your part: a Dockerfile that builds, an app that listens on the expected port, "
                          "and a configuration kept out of the code.", tag=t.div)

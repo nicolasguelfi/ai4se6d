@@ -1,15 +1,18 @@
 """Slide — Day 4 hands-up quiz: answers (edition 2)."""
 # @guideline: minimalist-visual + maximize-viewport
 from streamtex import *
-from streamtex.enums import Tags as t, ListTypes as lt
+from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 from shared_widgets import st_hover_tooltip
 
 
 class BlockStyles:
     """Quiz answer styles."""
     heading = s.project.titles.heading
-    body = s.project.titles.table_cell
+    body = s.project.titles.body
+    num = Style.create(s.project.titles.table_label + s.center_txt, "pqa_num")
+    title = Style.create(s.project.titles.body + s.bold + s.project.colors.primary, "pqa_title")
 bs = BlockStyles
 
 
@@ -38,7 +41,7 @@ _NOTES = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(147):
+        with st_zoom(92):
             # title and « i » on the same line, Trainer action first (NG, planche j34a, 2026-11-28)
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
@@ -46,9 +49,14 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title='Trainer notes — Quiz — Answers', entries=_NOTES,
                                      position="left", width="50vw")
-            with st_list(l_style=bs.body, li_style=bs.body, list_type=lt.ordered) as l:
-                with l.item(): st_write(bs.body, "Not necessarily: coverage says what ran, not what was checked.")
-                with l.item(): st_write(bs.body, "Read which step failed, fix it on your branch, push again — before anything else.")
-                with l.item(): st_write(bs.body, "The merge commit; squash keeps one commit per branch.")
-                with l.item(): st_write(bs.body, "Adaptive maintenance.")
-                with l.item(): st_write(bs.body, "One user, one problem — if it takes more, reduce.")
+            st_space("v", "2vh")
+            rows = [
+                ("100 % coverage = good tests?", "Not necessarily: coverage says what ran, not what was checked."),
+                ("Red CI after your push?",
+                 "Read which step failed, fix it on your branch, push again \u2014 before anything else."),
+                ("Squash or merge commit?", "The merge commit; squash keeps one commit per branch."),
+                ("New browser breaks the app?", "Adaptive maintenance."),
+                ("Mini-project in one sentence?", "One user, one problem \u2014 if it takes more, reduce."),
+            ]
+            row_grid("6% 32% 62%", rows=[[(bs.num, str(i)), (bs.title, q), (bs.body, a)]
+                                         for i, (q, a) in enumerate(rows, 1)])

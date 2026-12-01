@@ -8,6 +8,7 @@ from streamtex import *
 from streamtex.bib import cite
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 from shared_widgets import st_hover_tooltip
 
 
@@ -15,9 +16,8 @@ class BlockStyles:
     """Ethics recall styles."""
     cycle = Style.create(s.project.titles.caption + s.center_txt, "ethics_recall_cycle")
     heading = s.project.titles.heading
-    label = s.project.titles.label
-    item = s.project.titles.table_cell
-    card = Style.create(s.project.containers.cell_primary_bg + s.project.containers.cell_pad_md, "ethics_recall_card")
+    body = s.project.titles.body
+    title = Style.create(s.project.titles.body + s.bold + s.project.colors.primary, "ethics_recall_title")
     foot = Style.create(s.project.titles.caption + s.italic + s.center_txt, "ethics_recall_foot")
     source = s.project.citation + s.large + s.center_txt
 bs = BlockStyles
@@ -67,11 +67,11 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Audit Your Own Project", entries=_NOTES,
                                      position="left", width="60vw")
-            with st_grid(cols="repeat(2, 1fr)", gap="18px", cell_styles=bs.card) as g:
-                for title, text in CARDS:
-                    with g.cell():
-                        st_write(bs.label, title, tag=t.div)
-                        st_write(bs.item, text, tag=t.div)
+
+        with st_zoom(86):  # tuned by measure (bottom <= 1000 px)
+            st_space("v", "2vh")
+            row_grid("26% 74%", rows=[[(bs.title, title), (bs.body, text)] for title, text in CARDS])
+            st_space("v", "2vh")
             st_write(bs.foot, "Recall: day 1 slides \"EU AI Act\" and \"Rules for This Week\" "
                      "(syllabus, day 1 morning).", tag=t.div)
             st_write(bs.source, cite("eu-aiact2024"), " · ", cite("eu-gdpr2016"), tag=t.div)

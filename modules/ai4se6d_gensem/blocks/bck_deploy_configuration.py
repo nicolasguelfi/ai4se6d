@@ -6,8 +6,9 @@ Sources: Twelve-Factor App, factor III Config; Meli et al., NDSS 2019 (abstract:
 # @guideline: minimalist-visual + maximize-viewport
 from streamtex import *
 from streamtex.bib import cite
-from streamtex.enums import Tags as t, ListTypes as lt
+from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 from shared_widgets import st_hover_tooltip
 
 
@@ -16,6 +17,7 @@ class BlockStyles:
     heading = s.project.titles.heading
     label = s.project.titles.label
     body = s.project.titles.body
+    title = Style.create(s.project.titles.body + s.bold + s.project.colors.primary, "deploy_config_title")
     cmd = Style.create(s.text.fonts.font_monospace + s.project.colors.accent, "deploy_config_cmd")
     stat = Style.create(s.project.titles.body + s.bold + s.center_txt, "deploy_config_stat")
     source = s.project.citation + s.large + s.center_txt
@@ -62,15 +64,21 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Configuration and Secrets", entries=_NOTES,
                                      position="left", width="60vw")
-            with st_list(l_style=bs.body, li_style=bs.body, list_type=lt.unordered) as l:
-                with l.item(): st_write(bs.body, "Same image, different places: what changes is the ",
-                                        (bs.label, "configuration"), ", read from ", (bs.label, "environment variables"),
-                                        " (", (bs.cmd, "PORT"), ", a database address, an API key)")
-                with l.item(): st_write(bs.body, (bs.label, "Secrets"), " (keys, passwords, tokens) never in the code: ",
-                                        (bs.cmd, ".env"), " in ", (bs.cmd, ".gitignore"), ", and a committed ",
-                                        (bs.cmd, ".env.example"), " with the names only")
-                with l.item(): st_write(bs.body, "A pushed secret is public: deleting the commit is not enough — "
-                                        "clones and forks keep it. ", (bs.label, "Revoke the key."))
+
+        with st_zoom(86):  # tuned by measure (bottom <= 1000 px)
+            st_space("v", "2vh")
+            rows = [
+                ("Configuration", ["Same image, different places: what changes is the configuration, read from ",
+                                   (bs.label, "environment variables"), " (", (bs.cmd, "PORT"),
+                                   ", a database address, an API key)"]),
+                ("Secrets", ["Keys, passwords, tokens — never in the code: ", (bs.cmd, ".env"), " in ",
+                             (bs.cmd, ".gitignore"), ", and a committed ", (bs.cmd, ".env.example"),
+                             " with the names only"]),
+                ("Pushed secret", ["A pushed secret is public: deleting the commit is not enough — clones and "
+                                   "forks keep it. ", (bs.label, "Revoke the key.")]),
+            ]
+            row_grid("26% 74%", rows=[[(bs.title, title), (bs.body, *desc)] for title, desc in rows])
+            st_space("v", "2vh")
             with st_block(s.project.containers.callout):
                 st_write(bs.stat, "A 2019 study found secrets leaked in over 100,000 public GitHub repositories — "
                          "and thousands of new ones every day", tag=t.div)

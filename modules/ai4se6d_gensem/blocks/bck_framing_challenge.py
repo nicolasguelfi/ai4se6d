@@ -1,8 +1,9 @@
 """Slide — The mini-project challenge, and what "professional" means here (CCSET15, edition 2; adapted from the edition-1 day-5 deck)."""
 # @guideline: minimalist-visual + maximize-viewport
 from streamtex import *
-from streamtex.enums import Tags as t, ListTypes as lt
+from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 from shared_widgets import st_hover_tooltip
 
 
@@ -12,7 +13,9 @@ class BlockStyles:
     callout = Style.create(s.project.titles.body + s.bold + s.center_txt, "challenge_callout")
     label = s.project.titles.label
     body = s.project.titles.body
-    cmd = Style.create(s.text.fonts.font_monospace + s.project.colors.accent, "challenge_cmd")
+    num = Style.create(s.project.titles.table_label + s.center_txt, "challenge_num")
+    title = Style.create(s.project.titles.body + s.bold + s.project.colors.primary, "challenge_title")
+    cmd = Style.create(s.text.fonts.font_monospace + s.project.colors.accent + Style("white-space: nowrap;", "challenge_nowrap"), "challenge_cmd")
     foot = Style.create(s.project.titles.caption + s.italic + s.center_txt, "challenge_foot")
 bs = BlockStyles
 
@@ -50,7 +53,7 @@ _NOTES = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(114):
+        with st_zoom(91):
             # title and « i » on the same line, Trainer action first (NG, planche j34a, 2026-11-28)
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
@@ -61,9 +64,14 @@ def build():
             with st_block(s.project.containers.callout):
                 st_write(bs.callout, "Frame a small project of your own and drive it with GSE-One, end to end.", tag=t.div)
             st_write(bs.label, "\"Professional\" does not mean big. It means the method:", tag=t.div)
-            with st_list(l_style=bs.body, li_style=bs.body, list_type=lt.unordered) as l:
-                with l.item(): st_write(bs.body, "Plan before you build — ", (bs.cmd, "/gse-plan"))
-                with l.item(): st_write(bs.body, "Requirements with testable criteria before code — ", (bs.cmd, "/gse-reqs"))
-                with l.item(): st_write(bs.body, "Code and tests, on a branch per task — ", (bs.cmd, "/gse-produce"))
-                with l.item(): st_write(bs.body, "Deliver with an integrity check — ", (bs.cmd, "/gse-deliver"))
+            st_space("v", "1vh")
+            rows = [
+                ("Plan", ["Plan before you build \u2014 ", (bs.cmd, "/gse-plan")]),
+                ("Requirements", ["Requirements with testable criteria before code \u2014 ", (bs.cmd, "/gse-reqs")]),
+                ("Code + tests", ["Code and tests, on a branch per task \u2014 ", (bs.cmd, "/gse-produce")]),
+                ("Deliver", ["Deliver with an integrity check \u2014 ", (bs.cmd, "/gse-deliver")]),
+            ]
+            row_grid("6% 26% 68%", rows=[[(bs.num, str(i)), (bs.title, title), (bs.body, *desc)]
+                                         for i, (title, desc) in enumerate(rows, 1)])
+            st_space("v", "1vh")
             st_write(bs.foot, "That is the difference between day 1 and today.", tag=t.div)

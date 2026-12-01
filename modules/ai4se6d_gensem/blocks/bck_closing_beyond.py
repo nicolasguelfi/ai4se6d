@@ -4,21 +4,21 @@
 from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 from shared_widgets import st_hover_tooltip
 
 
 class BlockStyles:
     """Beyond styles."""
     heading = s.project.titles.heading
-    name = Style.create(s.project.titles.table_header + s.center_txt, "beyond_name")
-    txt = Style.create(s.project.titles.table_cell + s.center_txt, "beyond_txt")
     foot = Style.create(s.project.titles.caption + s.italic + s.center_txt, "beyond_foot")
-    card = Style.create(s.project.containers.cell_primary_bg + s.project.containers.cell_pad_md, "beyond_card")
+    body = s.project.titles.body
+    title = Style.create(s.project.titles.body + s.bold + s.project.colors.primary, "beyond_title")
 bs = BlockStyles
 
 CARDS = [
     ("Your agent", "GSE-One also runs in Claude Code, Cursor, Codex and Gemini: same method, a different command "
-                   "form (see « Written for opencode », day 1)."),
+                   "form (see «\u00a0Written for opencode\u00a0», day 1)."),
     ("Keep learning", "/gse-learn git branching: a 5-minute or 15-minute session on your project; "
                       "/gse-learn --roadmap: what you learned, what is next."),
     ("Make it yours", "In .gse/config.yaml: the mode, the budget, the guardrails, the test strategy — "
@@ -60,12 +60,9 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — GSE-One Goes With You", entries=_NOTES,
                                      position="left", width="50vw")
+
+        with st_zoom(88):  # tuned by measure (bottom <= 1000 px)
             st_space("v", "3vh")
-            with st_grid(cols="repeat(3, 1fr)", gap="18px", cell_styles=bs.card) as g:
-                for name, text in CARDS:
-                    with g.cell():
-                        st_write(bs.name, name, tag=t.div)
-                        st_space("v", "1vh")
-                        st_write(bs.txt, text, tag=t.div)
+            row_grid("22% 78%", rows=[[(bs.title, name), (bs.body, text)] for name, text in CARDS])
             st_space("v", "3vh")
             st_write(bs.foot, "Its source: github.com/nicolasguelfi/gensem (Business Source License 1.1)", tag=t.div)

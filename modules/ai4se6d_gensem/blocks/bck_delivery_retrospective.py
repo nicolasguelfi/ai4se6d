@@ -2,20 +2,28 @@
 # @guideline: minimalist-visual + maximize-viewport
 from streamtex import *
 from streamtex.bib import cite
-from streamtex.enums import Tags as t, ListTypes as lt
+from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 from shared_widgets import st_hover_tooltip
 
 
 class BlockStyles:
     """Retrospective styles."""
     heading = s.project.titles.heading
-    question = Style.create(s.project.titles.body + s.bold, "retro_question")
+    num = Style.create(s.project.titles.table_label + s.center_txt, "retro_num")
+    title = Style.create(s.project.titles.body + s.bold + s.project.colors.primary, "retro_title")
+    text = s.project.titles.body
     body = Style.create(s.project.titles.body + s.center_txt, "retro_body")
     source = s.project.citation + s.large + s.center_txt
 bs = BlockStyles
 
 _TITLE = "Learn Before the Next Cycle"
+ROWS = [
+    ("What went well", "Keep it"),
+    ("What hurt", "Change it"),
+    ("One action", "For the next cycle, with an owner"),
+]
 _NOTES = [
     ("Trainer action",
      "Read and comment — nothing to type. The message: three questions at the end of each cycle, and the answers "
@@ -41,16 +49,15 @@ _NOTES = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(121):
+        with st_zoom(108):
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
                     st_write(bs.heading, _TITLE, tag=t.div, toc_lvl="+1", label="Retrospective")
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — " + _TITLE, entries=_NOTES, position="left", width="60vw")
-            with st_block(s.project.containers.callout):
-                with st_list(l_style=bs.question, li_style=bs.question, list_type=lt.ordered) as l:
-                    with l.item(): st_write(bs.question, "What went well — keep it")
-                    with l.item(): st_write(bs.question, "What hurt — change it")
-                    with l.item(): st_write(bs.question, "One action for the next cycle, with an owner")
+            st_space("v", "5vh")
+            row_grid("6% 32% 62%", rows=[[(bs.num, str(i)), (bs.title, title), (bs.text, desc)]
+                                         for i, (title, desc) in enumerate(ROWS, 1)], row_gap="2vh")
+            st_space("v", "5vh")
             st_write(bs.body, "A lesson that is not written down is lost at the next session.", tag=t.div)
             st_write(bs.source, cite("derby-larsen-retro2006"), tag=t.div)

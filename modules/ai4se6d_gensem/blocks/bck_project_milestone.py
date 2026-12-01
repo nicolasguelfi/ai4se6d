@@ -1,8 +1,9 @@
 """Slide — Day 5 milestone: what the trainer checks in plan and requirements (edition 2)."""
 # @guideline: minimalist-visual + maximize-viewport
 from streamtex import *
-from streamtex.enums import Tags as t, ListTypes as lt
+from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from row_grid import row_grid
 from shared_widgets import st_hover_tooltip
 
 
@@ -10,6 +11,8 @@ class BlockStyles:
     """Milestone styles."""
     heading = s.project.titles.heading
     body = s.project.titles.body
+    num = Style.create(s.project.titles.table_label + s.center_txt, "milestone_num")
+    title = Style.create(s.project.titles.body + s.bold + s.project.colors.primary, "milestone_title")
     lesson = Style.create(s.project.titles.body + s.bold + s.center_txt, "milestone_lesson")
     foot = Style.create(s.project.titles.caption + s.italic + s.center_txt, "milestone_foot")
 bs = BlockStyles
@@ -45,13 +48,19 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Milestone: Plan and Requirements", entries=_NOTES,
                                      position="left", width="60vw")
+
+        with st_zoom(92):  # tuned by measure (bottom <= 1000 px)
             st_write(bs.body, "What the trainer checks, in two minutes:", tag=t.div)
-            with st_list(l_style=bs.body, li_style=bs.body, list_type=lt.ordered) as l:
-                with l.item(): st_write(bs.body, "The plan holds in 8 to 10 complexity points; each task traces to a "
-                                        "requirement")
-                with l.item(): st_write(bs.body, "2 to 5 requirements, each with Given / When / Then")
-                with l.item(): st_write(bs.body, "At least one measurable non-functional requirement")
-                with l.item(): st_write(bs.body, "What is out of scope sits in the backlog")
+            st_space("v", "1vh")
+            rows = [
+                ("Plan", "The plan holds in 8 to 10 complexity points; each task traces to a requirement"),
+                ("Requirements", "2 to 5 requirements, each with Given / When / Then"),
+                ("Non-functional", "At least one measurable non-functional requirement"),
+                ("Scope", "What is out of scope sits in the backlog"),
+            ]
+            row_grid("6% 26% 68%", rows=[[(bs.num, str(i)), (bs.title, title), (bs.body, desc)]
+                                         for i, (title, desc) in enumerate(rows, 1)])
+            st_space("v", "2vh")
             with st_block(s.project.containers.callout):
                 st_write(bs.lesson, "Delivered by 11:30 tomorrow? If not, cut now.", tag=t.div)
             st_write(bs.foot, "From 15:15 to 16:30, one by one: keep working until your turn.", tag=t.div)
