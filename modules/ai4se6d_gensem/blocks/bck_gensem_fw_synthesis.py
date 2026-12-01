@@ -34,6 +34,7 @@ _ROWS = [
     ("SE 3.0", "\u2717", "\u2717", "\u2717", "\u2713", "High", False),
     ("V-Bounce", "\u2713", "\u2713", "\u2717", "\u2717", "Medium", False),
     ("Promptware Engineering", "\u2713\u2713", "\u2713", "\u2713", "\u2713", "Low", False),
+    ("Compound Engineering", "\u2713\u2713", "\u2713", "\u2713\u2713", "\u2713", "Low", False),
     ("GSE-One", "\u2713\u2713", "\u2713\u2713", "\u2713\u2713", "\u2713\u2713", "Low", True),
 ]
 
@@ -48,13 +49,18 @@ _NOTES = [
     ("Tool Support", "Is there a tool (plugin, commands, templates) that applies it for you, or only a paper?"),
     ("Enterprise", "Does it fit a company setting: several people, governance, traceability, audits?"),
     ("Learning effort", "How long it takes to become productive with it: Low = quick to learn, High = long."),
-    ("The rows", "The methods of the previous slide (AgileGen, Agentic DevOps, SE 3.0, V-Bounce, Promptware "
-     "Engineering) plus GSE-One; MAISTRO and Compound Engineering are not rated here."),
+    ("The rows", "The methods of the two previous slides (AgileGen, Agentic DevOps, SE 3.0, V-Bounce, Promptware "
+     "Engineering, Compound Engineering) plus GSE-One; MAISTRO is not rated (not in the course bibliography)."),
+    ("Compound Engineering row", "Practical ✓✓: concrete commands for each phase. Agile ✓: an iterative loop with "
+     "lessons after each cycle, but no formal sprint, backlog or budget. Tool Support ✓✓: a plugin for more than "
+     "ten coding tools. Enterprise ✓: review agents, but no traceability from requirements to tests and no "
+     "journal of decisions. Learning Low: a few commands to start. In the April edition it was the course's method "
+     "(the highlighted row); GSE-One replaced it on 15 April 2026."),
     ("Built on", "Where each method comes from: AgileGen — agile (user stories, Given–When–Then scenarios); Agentic "
      "DevOps — DevOps; SE 3.0 — none, a new vision of software engineering with AI teammates; V-Bounce — the V-model "
      "(each design step paired with a test step); Promptware Engineering — classic software engineering applied to "
-     "prompts; GSE-One — agile adapted, plus mechanisms designed for agents (spec §1.2). Compound Engineering (not "
-     "rated) echoes the agile retrospective — the course's reading."),
+     "prompts; GSE-One — agile adapted, plus mechanisms designed for agents (spec §1.2). Compound Engineering "
+     "echoes the agile retrospective — the course's reading."),
     ("Honesty", "The ratings are the trainer's own assessment, not a published benchmark — and GSE-One is the "
      "trainer's method: say so."),
     ("Discipline view", "All these methods answer the same emerging discipline, generative software engineering; "
@@ -79,7 +85,7 @@ def build():
                 with g.cell():
                     st_hover_tooltip(title="Trainer notes — Generative Engineering Methods: A Panorama",
                                      entries=_NOTES, position="left", width="60vw")
-            with st_zoom(89):
+            with st_zoom(85):
                 st_space("v", "2vh")
 
                 # Grid with margins and alternating rows; GSE-One stands out by its label colour

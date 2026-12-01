@@ -55,8 +55,8 @@ _NOTES = [
     ("« Echoes agile » — our reading", "Every does not present Compound Engineering as an agile method. The plan → "
      "work → review loop and the lessons written down after each cycle recall the agile iteration and its "
      "retrospective: that link is the course's reading, say it as such."),
-    ("Next slide", "The comparison table rates GSE-One with the other methods; Compound Engineering is not rated "
-     "there."),
+    ("Next slide", "The comparison table rates both plugins with the other methods: Compound Engineering just "
+     "above GSE-One."),
     ("Source", "GSE-One spec §1.2 (« How GSE-One adapts agile », « What GSE-One adds beyond standard agile »); "
      "Compound Engineering plugin repository (bibliography: compound-engineering)."),
 ]
