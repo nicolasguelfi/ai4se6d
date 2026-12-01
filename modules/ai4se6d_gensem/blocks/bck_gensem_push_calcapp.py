@@ -23,9 +23,11 @@ _CMD = (
 
 _NOTES = [
     ("Trainer action", "Learners do it — on their machine, now. Everyone creates their own public repository and "
-     "pushes; collect the addresses (Teams direct message or e-mail) before 09:15."),
+     "pushes; collect the addresses (Teams direct message or e-mail) before the exercise starts at 13:50."),
     ("Watch for", "gh not logged in → gh auth login (day 1, installation). A repository called calcapp already "
      "exists → gh repo create calcapp-ai4se --public --source=. --remote=mine, and the same push."),
+    ("Remote", "A remote is a named address of another copy of the repository. origin = the course starter "
+     "(cloned on day 1); mine = the learner's own repository, created by the next command."),
     ("Command — cd ~/ai4se/calcapp && git switch main",
      "Go into the project and onto main, which holds the delivered v0.1 since the end of day 2."),
     ("Command — gh repo create calcapp --public --source=. --remote=mine",

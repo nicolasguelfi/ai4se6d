@@ -73,6 +73,19 @@ _NOTES = [
      "Merges the starter into your main with the default message (--no-edit). If git stops on a conflict (README.md: "
      "you wrote your own on day 2), the part after || runs: keep your README (--ours = the branch you are on), "
      "stage it, and end the merge with git commit --no-edit."),
+    ("Symbol — origin/main",
+     "The main branch of the remote called origin, i.e. the course starter on GitHub, as last downloaded by git "
+     "fetch."),
+    ("Symbol — # …",
+     "Everything after # on a line is a shell comment: it is not run, it only tells the learner what to watch."),
+    ("Symbol — || and { …; }",
+     "a || b runs b only if a failed; { …; } groups several commands so that they run together as that b."),
+    ("Coverage counted once",
+     "Coverage = the share of the code that the tests execute. Before the fix, Vitest (the test runner) also ran the "
+     "copies of the tests in GSE-One's .worktrees/ folders, so each test counted several times."),
+    ("Symbol — p3-start",
+     "A git tag of the course starter: a ready-made CalcApp at the start of this afternoon. Learners who restarted "
+     "from it on the previous slide already have the fix."),
     ("Command — npm ci && npm run test:run",
      "Installs the libraries exactly at the versions of package-lock.json (ci = clean install), then runs the "
      "tests once (test:run, not the watch mode of npm test). Every test must pass."),

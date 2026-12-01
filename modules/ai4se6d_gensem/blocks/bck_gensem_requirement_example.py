@@ -28,7 +28,8 @@ _NFR = """\
 ### REQ-101 — Accessible form
 - Type: non-functional · Priority: Should
 - Metric: every input has a label a screen reader reads
-- Target: WCAG 2.1 level AA for the expense form
+- Target: WCAG 2.1 level AA (the web accessibility
+  guidelines) for the expense form
 - Measurement: an automated accessibility test
   on the form, run with the other tests"""
 
@@ -36,8 +37,26 @@ _NOTES = [
     ("Trainer action", "Read and comment — nothing to type. Ask « which line would you turn into a test? » (the Then "
      "line). In the exercise, every requirement of the agent must be checkable like these two; a vague word (fast, "
      "easy) gets a metric and a target."),
-    ("Source", "The format of GSE-One's requirements template (gensem plugin/templates/sprint/reqs.md); the examples "
-     "of the April edition (p. 135-136), rewritten for the current CalcApp."),
+    ("REQ-001, REQ-101", "GSE-One's numbering: REQ-001 to REQ-099 for functional requirements (what the app does), "
+     "REQ-101 to REQ-199 for non-functional ones (how well it does it). Tasks, tests and design point to these "
+     "identifiers."),
+    ("Priority: Must, Should", "Must = the version is not acceptable without it; Should = important but the version "
+     "can ship without it; the template also has Could (nice to have)."),
+    ("Actor, Rationale", "Actor = who uses the function; Rationale = why it is needed. The rationale helps decide "
+     "when two requirements conflict."),
+    ("Given / When / Then", "The acceptance criterion in three lines: Given the starting situation, When the user "
+     "acts, Then the observable result. Each Then line becomes the expected result of an acceptance test."),
+    ("Metric, Target, Measurement", "For a quality: what is measured (Metric), the value to reach (Target) and how "
+     "it is checked (Measurement) — this morning's scale, goal and meter."),
+    ("WCAG 2.1 level AA", "The Web Content Accessibility Guidelines of the W3C (the body that standardises the web), "
+     "version 2.1. Level A is the minimum, AA the usual target (labels, contrast, keyboard use), AAA the strictest."),
+    ("Screen reader", "Software that reads the screen aloud for blind or visually impaired users; it can only name a "
+     "field if the field has a label."),
+    ("Automated accessibility test", "A test that checks the rendered form against accessibility rules (missing "
+     "labels, contrast…) and fails like any other test."),
+    ("Source", "The format of GSE-One's requirements template (gse-one/src/templates/sprint/reqs.md: REQ-001.. "
+     "functional, REQ-101.. non-functional, Priority Must / Should / Could, Metric / Target / Measurement); the "
+     "examples of the April edition (p. 135-136), rewritten for the current CalcApp."),
 ]
 
 
@@ -50,7 +69,7 @@ def build():
                              label="A requirement in GSE-One's form")
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Two Testable Requirements", entries=_NOTES,
-                                     position="left", width="50vw")
+                                     position="left", width="60vw")
             st_space("v", "2vh")
             with st_grid(cols="repeat(2, 1fr)", gap="18px") as g:
                 with g.cell(), st_zoom(120):

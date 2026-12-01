@@ -21,10 +21,22 @@ _NOTES = [
     ("Trainer action", "Read and comment — nothing to type yet. Before planning, /gse-go has already listed what "
      "exists (/gse-collect) and what is missing (/gse-assess). At the plan Gate the learners apply the grid: a task "
      "they cannot check is a vague task."),
+    ("Linked to a requirement and a test", "Traceability: each task points to the requirement (REQ-…) it implements "
+     "and to the test that checks it, so « done » can be verified, not just declared."),
+    ("Their cost in points", "Complexity points: what a task adds in code complexity, agent work and human review "
+     "(indicatively 1 point ≈ one focused hour of you + the agent)."),
+    ("The rest in the backlog", "The backlog is the list of all tasks; what does not fit this sprint stays in its "
+     "pool for a later sprint — nothing is lost."),
     ("The budget", "Each task costs complexity points. When planning, an overloaded sprint gives a Gate (continue, "
      "reduce, defer, discuss); during production the agent warns at 80% and asks at 100%."),
+    ("Warning at 80%, Gate at 100%", "At 80% of the budget a soft guardrail: a warning, work goes on. At 100% a Gate: "
+     "the agent stops and asks you whether to go over, cut or defer."),
+    ("The scope drifts", "Scope = what the sprint promised to deliver. It drifts when tasks are added or grow along "
+     "the way; the agent tells you (Inform), it does not block."),
     ("The living plan", "The agent re-reads the plan at every step and tells you (Inform) about budget pressure, "
-     "scope drift or a velocity risk; it does not block."),
+     "scope drift or a velocity risk (velocity = complexity points actually consumed per sprint, against the estimate); it does not block."),
+    ("Command — /gse-plan", "Moves tasks from the backlog pool into the sprint and writes .gse/plan.yaml (order, "
+     "budget, sprint branch); called again during the sprint, it adjusts and reorders."),
     ("Source", "GSE-One spec §3.5 (collect, assess, plan), P10 (complexity budget), §14 note on PLAN; April edition "
      "p. 90-91, 99-100."),
 ]
@@ -39,7 +51,7 @@ def build():
                              label="The plan as a contract")
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — A Plan Is a Contract", entries=_NOTES,
-                                     position="left", width="50vw")
+                                     position="left", width="60vw")
             st_space("v", "2vh")
             with st_grid(cols="repeat(2, 1fr)", gap="20px", cell_styles=bs.card) as g:
                 with g.cell():

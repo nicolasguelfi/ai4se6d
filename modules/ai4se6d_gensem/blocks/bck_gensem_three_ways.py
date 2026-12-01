@@ -31,7 +31,30 @@ ROWS = [
 _NOTES = [
     ("Trainer action", "Read and comment — nothing to type. Read one row aloud (Tests); the learners already did the "
      "middle column by hand yesterday: GSE-One does not replace their discipline, it makes it the default."),
-    ("Source", "April edition p. 59 (GSE-One vs pure VibeCoding), extended with day 2; GSE-One spec §1.2 and §3."),
+    ("VibeCoding", "Day 1: asking the agent for an app in a prompt and accepting what comes back, without plan, "
+     "tests or review."),
+    ("REQ-… with Given / When / Then", "Each requirement gets an identifier (REQ-001, REQ-002…) and acceptance "
+     "criteria in three lines: Given a starting situation, When the user does something, Then the expected result. "
+     "Example: Given an expense of €25.50, When I change it to €12.00, Then the total decreases by €13.50."),
+    ("Gate", "A decision the agent may not take alone: it shows the options and their consequences, then waits for "
+     "your answer (this morning's « Who decides? »)."),
+    ("Complexity budget", "Each task costs complexity points (about one hour of you + the agent per point); the "
+     "sprint has a budget of points, and the agent warns when it is exceeded."),
+    ("Acceptance test seen failing", "Test-first as on day 2, at the level of the requirement: the agent turns the "
+     "Given / When / Then into an automated test, runs it and shows it failing (the feature does not exist yet), "
+     "then writes the code until it passes. The spec calls it ATDD (acceptance-test-driven development)."),
+    ("Branch or worktree, main protected", "One branch per task (a worktree = a separate folder for it in Full mode); "
+     "the agent never commits the product straight on main, and a hook (an automatic check run by the coding agent) "
+     "blocks it if it tries."),
+    ("Several reviewers + a devil's advocate", "/gse-review runs independent reviewer sub-agents, each with its own "
+     "angle, plus a devil's advocate that hunts invented libraries, unverified claims and missing alternatives in "
+     "the agent's own work."),
+    ("Decisions (DEC-)", "The decision journal .gse/decisions.md: each Gate or explained decision gets an entry "
+     "DEC-001, DEC-002… with the options and why."),
+    ("compound.md", "The lessons of the sprint written by /gse-compound in docs/sprints/sprint-NN/compound.md: "
+     "patterns, errors, good practices to reuse."),
+    ("Source", "April edition p. 59 (GSE-One vs pure VibeCoding), extended with day 2; GSE-One spec §1.2 (agile "
+     "adaptation), §3 (commands), §6.3 (acceptance test first), P12 (main protected) and §11 (decision journal)."),
 ]
 
 
@@ -44,7 +67,7 @@ def build():
                              label="Day 1, day 2, GSE-One")
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Day 1, Day 2, GSE-One", entries=_NOTES,
-                                     position="left", width="50vw")
+                                     position="left", width="60vw")
             st_space("v", "2vh")
             row_grid(_COLS, header=[(bs.hdr, head) for head in ("", "Day 1 — VibeCoding", "Day 2 — by hand", "Days 3-6 — GSE-One")],
                      rows=[[(bs.lbl, label), (bs.txt, d1), (bs.txt, d2), (bs.gse, gse)] for label, d1, d2, gse in ROWS])

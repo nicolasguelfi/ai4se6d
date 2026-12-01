@@ -31,15 +31,27 @@ _NOTES = [
     ("Command — git switch -c chore/gse-one main",
      "Creates the branch chore/gse-one from main and switches to it: the install is a change like any other."),
     ("Command — curl … install.sh | GSE_PLATFORM=opencode sh",
-     "Downloads the GSE-One installer and runs it for opencode, in the current folder: it installs the latest release."),
+     "Downloads the GSE-One installer and runs it for opencode, in the current folder: it installs the latest release. "
+     "curl downloads a web address; sh runs what it receives."),
+    ("Symbol — \\ and |", "A \\ at the end of a line continues the command on the next line. | (pipe) sends the "
+     "output of curl (the installer script) to sh, which runs it."),
+    ("Symbol — GSE_PLATFORM=opencode", "An environment variable set for this one command: it tells the installer to "
+     "install GSE-One for opencode (the commands appear in .opencode/ and are typed /gse-…)."),
+    ("Symbol — curl -fsSL", "-f fails on an HTTP error instead of running an error page; -s silent; -S still shows "
+     "errors; -L follows redirections."),
     ("Rescue — the rehearsed version",
      "Rehearsed with GSE-One v0.93.5 (2026-11-28); the check accepts v0.93.5 or newer. If the latest release misbehaves, install the rehearsed one: curl -fsSL https://raw.githubusercontent.com/nicolasguelfi/gensem/v0.93.5/install.sh | GSE_PLATFORM=opencode GSE_VERSION=v0.93.5 sh"),
     ("Command — cp … tracking-sheet.md docs/tracking.md",
      "Copies the course tracking sheet into your project as docs/tracking.md (cp source destination). You fill it in at each Gate and exercise of days 3-4; it goes into the install commit, and the trainer reads it on GitHub."),
     ("Command — git add . && git commit",
      "Stages every new file of the install (.opencode/, .gse/, AGENTS.md changes) and commits them on the branch."),
+    ("Symbol — chore/gse-one", "The branch name: chore/ is the usual prefix for a change that is neither a feature "
+     "nor a fix (the same convention as the commit message « chore: … »)."),
     ("Command — git switch main && git merge --no-ff --no-edit chore/gse-one",
      "Back on main, merge the branch with a merge commit (--no-ff) and its default message (--no-edit): main only receives merges."),
+    ("Command — cat .gse/registry", "Prints the file where the installer records where it put GSE-One for "
+     "this project; « .opencode » = in the project's own .opencode/ folder, where opencode finds the /gse-… "
+     "commands. An opencode started before the install does not see them: quit and restart it in this folder."),
 ]
 
 

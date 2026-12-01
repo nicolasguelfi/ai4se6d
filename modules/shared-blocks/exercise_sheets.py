@@ -347,16 +347,21 @@ SHEETS = {
 NOTES = {
     "discover": {
         "steps": [
-            ("Trainer action", "Learners do it — on their machine, 50 min. The install commands are on the previous "
-             "slide: everyone runs them first. Walk around; at 14:00 check that the profile questions are done."),
+            ("Trainer action", "Learners do it — on their machine, 40 min. The install commands are on the previous "
+             "slide: everyone runs them first. Walk around; at 14:15 (mid-point) check that the profile questions are done."),
             ("Watch for", "/gse-go not recognised = opencode was started before the install, or in another folder: "
              "quit, cd ~/ai4se/calcapp, restart opencode."),
             ("Step 5 — the guardrail", "The agent refuses by itself at a Gate and offers safe paths (a branch…). "
              "The hook blocks the commit only if the agent tries anyway: do not expect a visible error."),
             ("Tracking sheet", "Each learner writes the mode Gate (3 questions) and the guardrail Gate."),
+            ("Full mode", "The whole GSE-One lifecycle (design, review, capitalisation, complexity budget); chosen at "
+             "the mode Gate."),
+            ("Protect-main guardrail, hook", "Guardrail = a protection the agent applies by itself; hook = an automatic "
+             "check run by the coding agent before a git commit, which blocks a commit on main."),
+            ("p3-start", "A git tag of the course starter: a ready-made CalcApp to restart from."),
         ],
         "check": [
-            ("Trainer action", "Read and comment — at 14:20, read « Done when » aloud, then the 10-minute debrief "
+            ("Trainer action", "Read and comment — at 14:30, read « Done when » aloud, then the 10-minute debrief "
              "question. Learners still on the profile: restart from p3-start after the session."),
             ("Debrief — expected answers", "A Gate (mode, guardrail), a guardrail (protect main), the memory in files "
              "(.gse/profile.yaml, status.yaml)."),
@@ -369,6 +374,8 @@ NOTES = {
              "sprint (rehearsal 2026-11-28: 8 tasks planned, 1 or 2 done by E16)."),
             ("Watch for", "Learners who accept the plan as proposed: ask them which task they would split or remove, "
              "and why. The coach speaks after 3 accepted recommendations in a row (next slide)."),
+            ("Command — /gse-task --spike", "A time-limited experiment outside the sprint (at most 3 points, not "
+             "delivered); its conclusion goes to the decision journal as a DEC- entry."),
         ],
         "check": [
             ("Trainer action", "Read and comment — at 15:10, 5-minute debrief: one plan from GSE-One against one "
@@ -384,6 +391,9 @@ NOTES = {
             ("Watch for", "Vague words (fast, easy) → ask the agent for a scale, a meter and a goal (non-functional requirements course). "
              "No non-functional requirement → the learner adds one: the agent rarely insists."),
             ("Behind at 16:15?", "Restart from p5-start (plan validated) so that design and preview are still done."),
+            ("Command — /gse-pause", "Commits the unsaved work and GSE-One's state and writes a checkpoint; "
+             "/gse-resume reloads it tomorrow."),
+            ("p5-start", "Course-starter tag with the plan already validated."),
         ],
         "check": [
             ("Trainer action", "Read and comment — at 16:40, 5-minute debrief; the save (/gse-pause, then push) is the last step of "

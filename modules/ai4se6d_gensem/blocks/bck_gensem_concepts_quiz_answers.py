@@ -15,7 +15,22 @@ bs = BlockStyles
 
 _NOTES = [
     ("Trainer action", "Read and comment — one line per answer; link each one to this morning's course "
-     "(non-functional requirements, elicitation, V&V, V&V, then the afternoon's first exercise)."),
+     "(non-functional requirements, elicitation, verification and validation twice, then the afternoon's first "
+     "exercise)."),
+    ("1 — a scale, a meter and a goal", "Tom Gilb's way of making a quality measurable: the scale says what is "
+     "measured (seconds from a click on « Summary » to the totals shown), the meter how it is measured (an automated "
+     "test with 1,000 stored expenses), the goal the value to reach (under 0.2 s) — this morning's example."),
+    ("2 — interview, observation, prototype", "Interview: people tell their goals and why. Observation: you see the "
+     "real work, including habits nobody mentions. Prototype: for the user who « will know it when they see it ». "
+     "Combine several techniques."),
+    ("3 — validation", "Validation checks that the product serves the user's real need (the right product); "
+     "verification checks that it matches its specification (the product right). A demo to the user is validation."),
+    ("4 — from the requirement", "The expected result (the test oracle) must come from the requirement or the "
+     "acceptance criterion. A test whose expected value was copied from the code's output passes on the bug."),
+    ("5 — .gse/status.yaml or /gse-status", "status.yaml holds the sprint, the phase, the health and the budget; "
+     "/gse-status displays it without changing anything."),
+    ("Source", "Gilb, Competitive Engineering (2005) for scale and meter; Zowghi and Coulin (2005) for elicitation "
+     "techniques; GSE-One spec §12.1 (.gse/status.yaml) and §3.1 (/gse-status)."),
 ]
 
 

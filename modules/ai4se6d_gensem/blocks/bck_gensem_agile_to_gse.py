@@ -29,10 +29,30 @@ ROWS = [
 
 _NOTES = [
     ("Trainer action", "Read and comment — nothing to type. Most learners know Scrum: use their words. Then /gse-plan "
-     "(next slides): a sprint of 2 or 3 tasks, the rest in the backlog."),
+     "(next slides): a sprint of 2 or 3 tasks, the rest in the backlog. The message: nothing new to learn, the same "
+     "ideas adapted to one person and an agent."),
+    ("Scrum", "The most widespread agile method: a team works in sprints, with a product owner who sets the "
+     "priorities and a Scrum master who runs the process."),
+    ("Sprint", "In Scrum, a fixed period (often 2 weeks) that ends with a working increment. In GSE-One the sprint "
+     "ends when its budget of complexity points is used or its tasks are delivered — a solo developer with an agent "
+     "has no fixed rhythm."),
+    ("Story points, complexity points", "Story points: the team's relative estimate of a task's effort. Complexity "
+     "points: what a task adds in code complexity, agent work and human review; indicatively 1 point ≈ one focused "
+     "hour of you + the agent. A new dependency costs 1-2 points, an architecture change 3-5."),
+    ("User story, REQ-…", "User story: « As a [role], I want [goal], so that [benefit] ». GSE-One writes a requirement "
+     "REQ-001… whose acceptance criteria (Given / When / Then) are directly the specification of a test."),
+    ("Definition of done, guardrails", "Definition of done: the checklist a task must satisfy to count as finished. "
+     "In GSE-One the agent enforces it as guardrails: it refuses to deliver while the requirements, tests or review "
+     "are missing."),
+    ("Retrospective, /gse-compound", "Retrospective: the end-of-sprint meeting on how to work better. /gse-compound "
+     "writes the lessons on three axes: the project, the method itself, and your skills."),
+    ("Scrum master, product owner", "The agent plays the facilitator (it guides the process and proposes the next "
+     "step); you are the product owner: you decide what is built and in what order."),
+    ("Backlog", "The single list of all tasks (TASK-…): the pool of what is not planned yet, and the current sprint."),
     ("Source", "GSE-One spec §1.2 « How GSE-One adapts agile for solo AI-assisted development » (complexity-boxed "
-     "sprint, complexity points, test-driven requirements, lifecycle guardrails, /gse:compound, the agent as "
-     "facilitator) and §8.1 (1 point ≈ 1 pair-session hour, indicative); April edition p. 60."),
+     "sprint, complexity points, test-driven requirements, lifecycle guardrails, /gse-compound, the agent as "
+     "facilitator), P10 and §8.1 (1 point ≈ 1 pair-session hour, indicative; point costs), §1.5 (backlog); April "
+     "edition p. 60."),
 ]
 
 
@@ -45,7 +65,7 @@ def build():
                              label="From agile to GSE-One")
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — From Agile to GSE-One", entries=_NOTES,
-                                     position="left", width="50vw")
+                                     position="left", width="60vw")
             st_space("v", "2vh")
             row_grid(_COLS, header=[(bs.hdr, head) for head in ("Notion", "In Scrum", "In GSE-One")],
                      rows=[[(bs.lbl, notion), (bs.txt, scrum), (bs.txt, gse)] for notion, scrum, gse in ROWS])
