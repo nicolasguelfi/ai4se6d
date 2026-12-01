@@ -3,6 +3,7 @@
 from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
+from shared_widgets import st_hover_tooltip
 from row_grid import row_grid
 
 
@@ -21,11 +22,29 @@ ROWS = [
     ("Flexibility ↔ simplicity", "\"any currency\" today costs a week; \"euros only\" costs nothing"),
 ]
 
+_NOTES = [
+    ("Trainer action", "Read and comment — nothing to type. Ask the room for one trade-off from their own work."),
+    ("Trade-off", "Improving one quality makes another worse: you cannot maximise them all, you choose."),
+    ("Security ↔ usability", "A second login step (a code sent to the phone) protects the data and slows the user "
+     "down every time."),
+    ("Performance ↔ maintainability", "A cache keeps ready-made results to answer faster, but it must be kept up "
+     "to date: one more thing to understand before any change."),
+    ("Flexibility ↔ simplicity", "Supporting any currency means exchange rates, rounding rules and formats; « euros "
+     "only » means none of that."),
+    ("Write it down, with its reason", "A decision record: the options, the choice, why, and its consequences. "
+     "GSE-One writes one per design decision (DEC- files, created by /gse-design)."),
+]
+
 
 def build():
     with st_block(s.project.containers.page_fill_top):
         with st_zoom(117):
-            st_write(bs.heading, "Qualities Conflict", tag=t.div, toc_lvl="+1", label="Quality trade-offs")
+            with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
+                with h.cell():
+                    st_write(bs.heading, "Qualities Conflict", tag=t.div, toc_lvl="+1", label="Quality trade-offs")
+                with h.cell():
+                    st_hover_tooltip(title="Trainer notes — Qualities Conflict", entries=_NOTES,
+                                     position="left", width="60vw")
             row_grid("36% 60%", header=[(bs.hdr, "Tension"), (bs.hdr, "Example")],
                      rows=[[(bs.lbl, tension), (bs.txt, example)] for tension, example in ROWS])
             st_write(bs.foot, "A trade-off is a decision: write it down, with its reason.", tag=t.div)

@@ -27,9 +27,26 @@ _SCENARIO = (
 
 _NOTES = [
     ("Trainer action", "Read and comment — nothing to type. Read the scenario aloud and ask: which test would you "
-     "write from it? Learners write criteria in this form in E13 (/gse-reqs)."),
-    ("Given / When / Then", "Given = the starting situation, When = the action, Then = the observable result. "
-     "Each Then line becomes one assertion of an acceptance test."),
+     "write from it? Learners write criteria in this form this afternoon with /gse-reqs."),
+    ("Acceptance criteria", "The conditions a story must meet to be accepted by the customer. Each one becomes a "
+     "test."),
+    ("Given–When–Then", "Acceptance criteria written as scenarios: Given the starting situation, When the action, "
+     "Then the expected result. Example:<br>"
+     "&nbsp;&nbsp;Scenario: Log in with valid credentials<br>"
+     "&nbsp;&nbsp;&nbsp;&nbsp;Given Alice has an active account<br>"
+     "&nbsp;&nbsp;&nbsp;&nbsp;When she logs in with her valid credentials<br>"
+     "&nbsp;&nbsp;&nbsp;&nbsp;Then she sees her dashboard<br>"
+     "Each Then line becomes one assertion of an acceptance test. The format is also called Gherkin (the language "
+     "of the Cucumber test tool). GSE-One writes its acceptance criteria this way."),
+    ("Scenario", "The name of one example; a story usually has several (normal case, empty month, refund…)."),
+    ("And", "Continues the previous line: here, a second starting expense, then a second expected total."),
+    ("Acceptance test", "An automated test written from a criterion, checking the result the user sees (here the "
+     "two totals), not the internal code."),
+    ("When the story is done", "No criterion, no stopping rule: neither you nor the agent can tell whether the work "
+     "is finished."),
+    ("Source", "North, D. (2006). Introducing BDD. Better Software magazine — origin of the Given / When / Then "
+     "template. BDD means Behaviour-Driven Development: describing the expected behaviour with examples before "
+     "writing the code."),
 ]
 
 
@@ -41,7 +58,7 @@ def build():
                     st_write(bs.heading, "Acceptance Criteria", tag=t.div, toc_lvl="+1", label="Given / When / Then")
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Acceptance Criteria", entries=_NOTES,
-                                     position="left", width="50vw")
+                                     position="left", width="60vw")
             st_write(bs.body, "Each criterion is an example you could turn into a test.", tag=t.div)
             with st_zoom(195):
                 st_code(s.none, code=_SCENARIO, language="gherkin", line_numbers=False)
