@@ -28,11 +28,35 @@ AXES = [
 
 _NOTES = [
     ("Trainer action", "Read and comment — nothing to type yet. In the exercise the learners write one lesson in the "
-     "capitalisation file; /gse-compound finds the lessons, /gse-integrate routes them."),
+     "capitalisation file; /gse-compound finds the lessons, /gse-integrate routes them. The message: a lesson acts "
+     "only once it sits where the agent reads it next time."),
+    ("Capitalise",
+     "Keep what was learned in a form that is reused — the GSE-One version of the retrospective of the previous "
+     "slides."),
+    ("Command — /gse-compound",
+     "Run at the end of a sprint (Full mode). Reads the sprint's review, plan and decisions and writes the lessons, "
+     "axis by axis, in docs/sprints/sprint-NN/compound.md — the capitalisation file. You read them and add your own."),
+    ("Axis 1 — the project",
+     "Patterns (solutions that worked and can be repeated), errors to avoid, good practices confirmed, technical "
+     "debt. compound.md first; /gse-integrate then turns them into project rules: review checks and constraints in "
+     ".gse/config.yaml, linter rules, backlog items for the debt."),
+    ("Axis 2 — the method",
+     "What worked or not in GSE-One itself. You choose: a local feedback document, proposed GitHub issues to the "
+     "GSE-One project (each one validated by you, at most 3 per sprint by default), or both."),
+    ("Axis 3 — your skills",
+     "What you learned during the sprint: learning notes in docs/learning/ (one file per topic) and an update of "
+     "your competency map — the list of skills GSE-One keeps in your profile (.gse/profile.yaml) to adapt its "
+     "explanations to you."),
+    ("Command — /gse-integrate",
+     "Run after /gse-compound: puts each lesson where it acts next time (the targets above). --dry-run shows the plan "
+     "without changing anything."),
     ("Command — /gse-health", "A score from 0 to 10 on 8 dimensions (requirements coverage, test pass rate, design "
      "debt, review findings, complexity budget, traceability, git hygiene, AI integrity); any dimension under 7 "
-     "raises an alert. In Lightweight mode only 3 dimensions."),
-    ("Source", "GSE-One spec §3.9 (capitalisation, 3 axes) and §7.1 (health score); April edition p. 178-188."),
+     "raises an alert. In Lightweight mode only 3 dimensions. Example: « git hygiene » = few open or stale branches, "
+     "no uncommitted changes, no merge conflict, main clean and tagged; « traceability » = the share of tasks traced "
+     "from requirement to design, code and test."),
+    ("Source", "GSE-One spec §3.9 (capitalisation, 3 axes) and §7.1 (health score); gse-one/src/activities/"
+     "compound.md, integrate.md, health.md; April edition p. 178-188."),
 ]
 
 

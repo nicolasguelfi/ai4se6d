@@ -54,6 +54,45 @@ _NOTES = [
      "git.strategy (worktree | branch-only | none), git.merge_strategy_default (squash | merge | rebase), "
      "git.tag_on_deliver, git.cleanup_on_deliver, git.backup_retention_days, testing.strategy (auto | atdd | "
      "test-after). Change them with /gse-hug --update."),
+    ("mywork (day 2)",
+     "Reminder: on day 2 each learner worked on a branch called mywork and merged it into main at the end of the "
+     "day. GSE-One replaces it with one sprint branch per sprint."),
+    ("Sprint branch",
+     "gse/sprint-01/integration: the branch where the finished tasks of sprint 01 are collected before main. main "
+     "receives the whole sprint once, at delivery."),
+    ("Folder .worktrees/…",
+     "A worktree: a second working folder of the same repository, checked out on another branch. Each task gets "
+     "one, so several tasks can be open at once without git switch (slides One Task and Tasks in Parallel)."),
+    ("stash (day 2)",
+     "Reminder: git stash puts uncommitted changes aside so that git switch can change branch; git stash pop "
+     "brings them back. Not needed when each task has its own folder."),
+    ("Red, green, refactor (day 2)",
+     "Reminder of TDD (test-driven development): write a test that fails (red), the code that makes it pass "
+     "(green), then improve the code without changing its behaviour (refactor)."),
+    ("Acceptance test of the REQ",
+     "REQ-001… = a requirement written on day 3 by /gse-reqs, with Given–When–Then scenarios. Its acceptance test "
+     "checks one scenario as the user sees it (« given an expense, when I change its amount, then the list shows "
+     "the new amount »), where a unit test checks one function. GSE-One writes it first: ATDD, acceptance-test-"
+     "driven development."),
+    ("Fast-forward (day 2)",
+     "Reminder: when the target branch has not moved since the task branch left it, git simply moves the target's "
+     "name to the last commit of the task: no merge commit."),
+    ("Squash",
+     "git merge --squash: all the commits of a task become ONE commit on the sprint branch, so the sprint history "
+     "shows one line per task. Proposed by default (merge_strategy_default: squash), confirmed at a Gate."),
+    ("merge --no-ff",
+     "--no-ff = no fast-forward: git always creates a merge commit, even when a fast-forward was possible. Into "
+     "main, it keeps the sprint visible as one block that can be found and undone."),
+    ("gse-backup/… tag",
+     "Before each merge or branch deletion the agent tags the commit it may lose, e.g. "
+     "gse-backup/sprint-01-pre-main-merge. git reset --hard on that tag undoes the operation. Kept 30 days "
+     "(backup_retention_days)."),
+    ("Version tag",
+     "At delivery the agent tags main with the new version, e.g. v0.2 (tag_on_deliver: true): the delivered "
+     "state can always be found again."),
+    ("Gate",
+     "A decision GSE-One never takes alone: it stops, shows the options and their consequences, and waits for "
+     "your choice (merge strategy, deleting a branch…). The other decisions are Auto or Inform."),
     ("The next slides",
      "Opening the sprint (/gse-plan), One task (/gse-produce), Tasks in parallel (worktrees, spike), Review and fix, "
      "Tasks into the sprint, Sprint into main, Cleanup and undo (/gse-deliver), The quick path (/gse-task --quick)."),

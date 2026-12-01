@@ -53,17 +53,35 @@ _NOTES = [
      "acceptance test now passes. Then the canonical test run (the whole suite, a TCP report, test_evidence) — not "
      "a commit. The task becomes status: review; nothing is merged yet."),
     ("Acceptance test first (ATDD)",
+     "ATDD = acceptance-test-driven development: the test of the requirement is written before its code. "
      "testing.strategy: auto (the default) = atdd for a code task whose REQ has Given/When/Then criteria. The agent "
      "writes one test per scenario, runs only these tests and checks they fail for the right reason: the feature "
      "is missing (assertion fails, function not found), not a typo. Never weakened to make it fail."),
     ("The test cannot be changed afterwards",
-     "Before the code commit, git diff --quiet <test commit> -- <test files> must be clean: the agent may not edit "
+     "Before the code commit, git diff --quiet on the acceptance test files, compared with the test commit, must "
+     "find no change: the agent may not edit "
      "the acceptance test to make its code pass. If it thinks the test is wrong, it stops and asks (Gate: Fix the "
      "test / Keep it / Discuss)."),
     ("Differences with day 2",
      "No unit-level red/green micro-steps and no refactor commit: unit and integration tests are written with the "
      "code, in msg2. No merge after the task: the task waits for /gse-review, and merges happen only at "
      "/gse-deliver."),
+    ("Acceptance test, unit test",
+     "An acceptance test checks a scenario of the requirement as the user sees it (« given an expense, when I "
+     "change its amount, then the list shows the new amount »). A unit test checks one function alone. Here the "
+     "acceptance test comes first; the unit tests come with the code."),
+    ("(red), (green)",
+     "Reminder of day 2: red = the test runs and fails; green = it passes. msg1 is committed red on purpose: it "
+     "proves the test can detect the missing feature."),
+    ("All green, whole suite",
+     "After msg2 the agent runs EVERY test of the project, not only the new ones (the canonical test run). It "
+     "writes a test campaign report (TCP-001…, in docs/sprints/sprint-01/test-reports/) and a test_evidence block "
+     "on the task in backlog.yaml: pass rate, coverage, date. /gse-review and /gse-health read that evidence."),
+    ("status: review",
+     "The task's status in backlog.yaml: produced, waiting for /gse-review. Nothing is merged at this point."),
+    ("gse(sprint-01/test): …",
+     "GSE-One's commit message format: gse(sprint/type) then the summary. The type tells what the commit holds: "
+     "test (a test alone), feat (a feature), fix (a correction), docs, chore."),
     ("Worktree",
      "A worktree is a second working folder of the same repository, on another branch: "
      ".worktrees/sprint-01-feat-edit-expense holds feat/edit-expense while your main folder stays where it was. "
@@ -79,6 +97,9 @@ _NOTES = [
     ("Command — git worktree add .worktrees/sprint-01-feat-edit-expense gse/sprint-01/feat/edit-expense",
      "Creates the folder .worktrees/sprint-01-feat-edit-expense with that branch checked out in it. All the task's "
      "files are written there."),
+    ("Command — /gse-produce",
+     "Produces the next task of the plan: branch and folder, acceptance test (red), code and unit tests (green), "
+     "whole suite, then status: review. Run once per task."),
     ("Source",
      "gse-one/src/activities/produce.md — Step 2 (Strategy: worktree), Step 3.1 (Acceptance Test First), Step 4 "
      "(canonical test run), Finalize (status: review)."),

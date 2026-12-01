@@ -27,6 +27,24 @@ ROWS = [
 _NOTES = [
     ('Trainer action',
      'Read and comment — nothing to type now. Learners run these four commands in E15 at 11:58 and write the numbers in the tracking sheet.'),
+    ('The message',
+     'A signal is a check a tool runs and anyone can re-run: its answer does not depend on who asks. The agent\'s '
+     '« all done » is not one. Each signal sees a different thing, so you need all four.'),
+    ('Lint',
+     'Static analysis: a tool reads the code without running it and flags rule breaks and suspicious code — an '
+     'unused variable, a forgotten await, a == instead of ===. It finds no wrong result, only risky writing.'),
+    ('Tests',
+     'Reminder of day 2: code that runs the app\'s code with chosen inputs and checks the result. Green = every '
+     'check passed.'),
+    ('Coverage',
+     'The share of the code the tests executed: lines, statements, branches (each side of an if), functions, as '
+     'a percentage per file. It says what ran, not what was checked (next slide).'),
+    ('Build',
+     'Turning the source into the app that is shipped. For CalcApp: the type check of the whole project, then the '
+     'packaging for the browser. It fails on a type error even when every test passes.'),
+    ('Type check',
+     'TypeScript checks that each value is used according to its declared type (a number where a number is '
+     'expected, a module that exists…). Done by tsc, not by the tests.'),
     ('Command — npm run lint',
      'Runs eslint . : rule breaks and suspicious code, found without running the app.'),
     ('Command — npm run test:run',
@@ -35,6 +53,10 @@ _NOTES = [
      'Runs the tests and measures which lines they executed; files no test loads may be missing from the table.'),
     ('Command — npm run build',
      'Runs tsc -b (type check of the whole project, tests included) then vite build (the packaged app).'),
+    ('eslint, vitest, tsc, vite',
+     'The tools behind the npm scripts of package.json: eslint = the linter; vitest = the test runner; tsc = the '
+     'TypeScript compiler (-b: build every sub-project of tsconfig.json); vite = the bundler that packages the app '
+     'into dist/.'),
 ]
 
 

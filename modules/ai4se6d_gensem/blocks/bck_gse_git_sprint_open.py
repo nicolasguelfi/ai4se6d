@@ -60,6 +60,17 @@ _NOTES = [
     ("Never on main",
      "Sprint work is never committed on main: the protect-main hook refuses it. main receives the sprint once, at "
      "/gse-deliver."),
+    ("tag v0.1",
+     "The version tag put on main at the end of day 2: the starting point of sprint 01."),
+    ("TASK-001, REQ-001",
+     "GSE-One numbers what it writes: REQ-001 = a requirement (day 3, /gse-reqs), TASK-001 = a task of the plan "
+     "that implements it. Each task names the requirement it traces."),
+    ("Command — /gse-plan",
+     "Turns the validated requirements and design into the sprint plan: tasks, complexity points, one branch name "
+     "per task. Writes plan.yaml and backlog.yaml, creates the sprint branch, and stops at a Gate for your OK."),
+    ("Command — /gse-produce",
+     "Produces the tasks of the plan one by one: creates each task branch and its folder, writes the test, then "
+     "the code (next slide)."),
     # Command recap: every command of the slide, in plain words (NG, 2026-11-24)
     ("Command — git branch gse/sprint-01/integration main",
      "Creates the sprint branch on main's last commit, without switching to it. No file changes, no commit."),

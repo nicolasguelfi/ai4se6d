@@ -56,6 +56,19 @@ _NOTES = [
      "Eligible only when ALL hold: at most 1 complexity point; one concern; no security-sensitive area "
      "(authentication, authorisation, cryptography, secrets, validation of untrusted input); no data migration or "
      "deletion; no new dependency. Otherwise the agent says why in one line and follows the normal path."),
+    ("1 point",
+     "GSE-One sizes work in complexity points: one point measures the added code complexity, the AI generation effort "
+     "and the human review effort together; as a rough guide, 1 point ≈ 1 hour of AI work plus your review. A sprint "
+     "has a budget of points (10 by default)."),
+    ("One concern",
+     "The change does one thing only (e.g. the decimals of the total), not « fix the total and rename the menu »."),
+    ("Backlog entry · TASK-014",
+     "The backlog is GSE-One's list of work items (.gse/backlog.yaml); each item has an identifier TASK-NNN. The "
+     "quick path writes its own item (here TASK-014, an example number) in the same commit, so the change stays "
+     "traceable."),
+    ("No new library",
+     "The change may not add a dependency (a package installed from outside, e.g. with npm install): a new dependency "
+     "is a real decision, so it goes through the normal path."),
     ("When a test fails",
      "If the change breaks a test and the fix is not obvious, the quick path stops: the branch is kept and the "
      "normal path is proposed. Never weaken or delete a test to get green."),

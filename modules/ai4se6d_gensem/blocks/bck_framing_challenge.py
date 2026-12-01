@@ -19,7 +19,32 @@ bs = BlockStyles
 
 _NOTES = [
     ('Trainer action',
-     'Read and comment — nothing to type. The four commands are the ones they used on CalcApp in Full mode; the mini-project uses them in Lightweight mode.'),
+     'Read and comment — nothing to type. The four commands are the ones they used on CalcApp in Full mode; the mini-project uses them in Lightweight mode. '
+     'The message: the mini-project is judged on the method, not on its size.'),
+    ('Full mode · Lightweight mode',
+     'Full mode = the complete GSE-One cycle used on CalcApp (with review, fix and capitalisation). Lightweight mode = '
+     'the shorter cycle for a simple project: plan → requirements → production → delivery.'),
+    ('Command — /gse-plan',
+     'Plans the sprint: chooses the tasks from the backlog, checks they fit the complexity budget, and asks you to '
+     'approve the plan before any code.'),
+    ('Testable criteria',
+     'Reminder of day 3: each requirement comes with acceptance criteria that a test can check, e.g. « Given an expense '
+     'of 12.50, When I add it, Then the total shows 12.50 ».'),
+    ('Command — /gse-reqs',
+     'Writes the requirements of the sprint with their acceptance criteria; GSE-One refuses to code a task with no '
+     'requirement traced to it.'),
+    ('Command — /gse-produce',
+     'Codes the tasks of the plan, each on its own branch, test first, then the code.'),
+    ('Integrity check',
+     'In Lightweight mode, /gse-deliver first runs a short « devil\'s advocate » pass on the AI\'s own work: do the '
+     'libraries and functions used really exist, are the versions right, are critical claims verified? At most 5 '
+     'findings; a HIGH one stops the merge until you decide.'),
+    ('Day 1 and today',
+     'On day 1 the learners asked the agent directly for code; today the same agent works inside a method that plans, '
+     'specifies, tests and checks before delivering.'),
+    ('Source',
+     'GSE-One spec §13.2 (Lightweight mode) and §14.3 (no production without requirements); gse-one/src/activities/plan.md, reqs.md, '
+     'produce.md, deliver.md (Step 1.6).'),
 ]
 
 

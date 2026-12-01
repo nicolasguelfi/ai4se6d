@@ -19,6 +19,19 @@ _NOTES = [
      'Learners do it — hands up, no machine. Read each question, let a few people answer, then show the answers slide.'),
     ('Before the quiz', 'The save of both projects (/gse-pause, then push) was the last step of the sheet: check that everyone did it, '
      'then laptops closed for the quiz (NG, j34g).'),
+    ('Q1 — 100 % coverage',
+     'Code coverage = the share of the code lines that the tests executed. Taught this morning (slide « Coverage Is Not '
+     'Quality »).'),
+    ('Q2 — The CI is red',
+     'CI = continuous integration (this morning): a server builds and tests every push automatically; « red » = a '
+     'step of that check failed.'),
+    ('Q3 — Squash or merge commit',
+     'The merge strategies of this afternoon: squash turns a branch into one commit, a merge commit keeps every '
+     'commit of the branch.'),
+    ('Q4 — A new browser version',
+     'The four kinds of maintenance of this afternoon: corrective, adaptive, perfective, preventive.'),
+    ('Q5 — Your mini-project',
+     'The framing of this afternoon: one user, one problem, 2-4 requirements.'),
 ]
 
 

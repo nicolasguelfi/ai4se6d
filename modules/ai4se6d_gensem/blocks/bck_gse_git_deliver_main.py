@@ -67,6 +67,15 @@ _NOTES = [
     ("No remote yet?",
      "At the first delivery, if the project has no remote, the agent asks once whether to set one up (GitHub, "
      "GitLab) to protect the work against a disk failure. It never pushes on its own."),
+    ("Version tag",
+     "A tag is a fixed name on one commit; unlike a branch it never moves. v0.2 names the exact commit delivered, so "
+     "anyone can return to it (git checkout v0.2). The number follows semantic versioning (the release slide)."),
+    ("Merge commit · two parents",
+     "A normal commit has one parent (the commit before it). A merge commit has two: it joins two lines of work. "
+     "Here M joins main (msg1) and the sprint branch (msg3)."),
+    ("Release notes",
+     "In the same delivery /gse-deliver writes docs/sprints/sprint-01/release.md: what is new, the quality summary "
+     "(tests, open findings, health) and the known issues — the change log of this version."),
     # Command recap: every command of the slide, in plain words (NG, 2026-11-24)
     ("Command — git merge --no-ff gse/sprint-01/integration -m \"gse(deliver): sprint S01 delivery\"",
      "Run on main: creates the merge commit M with that message, even though a fast-forward was possible."),

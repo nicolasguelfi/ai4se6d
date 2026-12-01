@@ -58,10 +58,24 @@ _NOTES = [
      "git diff gse/sprint-01/integration...gse/sprint-01/feat/edit-expense — the three dots mean: only what the task "
      "branch changed since it left the sprint branch. The review works on that diff, not on the whole project, and "
      "includes a devil's-advocate pass (another agent, fresh context)."),
+    ("Finding, RVW-001",
+     "A finding = a possible defect or weakness the review reports, with a severity (HIGH, MEDIUM, LOW), a file "
+     "and a suggested fix. GSE-One numbers them RVW-001, RVW-002… in docs/sprints/sprint-01/review.md. HIGH or "
+     "MEDIUM findings send the task to /gse-fix; LOW ones are noted."),
+    ("Triage",
+     "Deciding, finding by finding: fix it, refuse it with a written reason (a false alarm, out of scope), or "
+     "keep it as a known limit. Some findings are wrong: refusing with a reason is part of the job."),
+    ("Devil's advocate",
+     "A last reviewer whose job is to challenge the agent's own work: claims not verified, libraries that do not "
+     "exist, too many « yes » from you. Its findings are tagged [AI-INTEGRITY]."),
+    ("Regression test",
+     "A test that reproduces a defect once found and stays in the suite: if the defect ever comes back (« "
+     "regresses »), this test fails."),
     ("Regression test first",
      "With testing.strategy auto/atdd, a finding in code first gets an automated test that reproduces it, committed "
      "alone (msg3) and seen failing. It stays in the suite, so the defect cannot come back unnoticed. After the fix "
-     "the test must pass and be unchanged since its commit (git diff --quiet <test commit> -- <test file>)."),
+     "the test must pass and be unchanged since its commit (git diff --quiet on the test file, compared with "
+     "msg3)."),
     ("Fix commit trailers",
      "Under msg4 the agent must write Root cause: (why the defect existed) and Evidence: (how it was shown), plus "
      "Sprint: and Traces: RVW-001."),
@@ -69,6 +83,13 @@ _NOTES = [
      "The fix branch starts on the task's last commit and the task branch has not moved: git only moves the name "
      "(fast-forward, as on day 2). --ff-only = refuse anything else, so a surprise merge commit can never appear "
      "here."),
+    ("Command — /gse-review",
+     "Reviews every produced task of the sprint: several reviewer sub-agents (code quality, requirements, "
+     "security…), each with a fresh context, read the diff, then the devil's advocate; it writes review.md and "
+     "stops at a Gate to triage."),
+    ("Command — /gse-fix",
+     "Fixes the accepted findings, each in its own branch and folder: regression test first, then the fix, then "
+     "merge back into the task branch."),
     # Command recap: every command of the slide, in plain words (NG, 2026-11-24)
     ("Command — git branch gse/sprint-01/fix/rvw-001 gse/sprint-01/feat/edit-expense",
      "Creates the fix branch on the task's last commit; git worktree add .worktrees/sprint-01-fix-rvw-001 … gives it "

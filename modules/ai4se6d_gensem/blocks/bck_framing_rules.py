@@ -17,7 +17,30 @@ bs = BlockStyles
 
 _NOTES = [
     ('Trainer action',
-     'Read and comment — nothing to type. Read the rules once; learners check their card against them in E17, step 4.'),
+     'Read and comment — nothing to type. Read the rules once; learners check their card against them in the '
+     'exercise « Your Project Card », step 4.'),
+    ('Judged on the process',
+     'What counts is the method followed — plan, requirements, tests, delivery, all visible in the .gse/ folder that '
+     'the trainer reads — not the number of features.'),
+    ('8-10 complexity points',
+     'GSE-One sizes work in complexity points: one point combines the code complexity added, the AI generation effort '
+     'and your review effort; as a rough guide, 1 point ≈ 1 hour of AI work plus your review. /gse-plan checks the '
+     'sprint against its budget (10 by default).'),
+    ('Lightweight mode',
+     'The shorter GSE-One cycle for a simple project: plan → requirements → production → delivery, no review, fix or '
+     'capitalisation step.'),
+    ('Multi-service infrastructure',
+     'Several programs that must run together (e.g. a web front-end, an API server, a database server, a message '
+     'queue). Too much to deploy and debug in a day and a half: keep one app.'),
+    ('Deployable technology · Dockerfile',
+     'A technology that can run on a server, since day 5 is about deployment. Otherwise, bring your own Dockerfile: '
+     'the recipe file that tells Docker how to build an image of your app (base system, dependencies, start command).'),
+    ('Private repository',
+     'On GitHub a private repository is visible only to the people you invite (here, also the trainer). Never put '
+     'client or employer code in a public one.'),
+    ('Demo on day 6',
+     'Five to seven minutes: the problem, the product, one moment where GSE-One changed something (a Gate, a test '
+     'that caught a bug, a finding), and one lesson learned.'),
     ('Command — /gse-go --adopt',
      'Starts GSE-One on a project that already exists: it collects what is there instead of starting from an empty folder.'),
 ]

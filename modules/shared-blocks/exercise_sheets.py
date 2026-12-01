@@ -410,12 +410,17 @@ NOTES = {
              "your requirement? Red tests left for later block the delivery. Every task of the sprint must be produced: "
              "/gse-deliver (E16) refuses while one is not."),
             ("Behind?", "Restart from p6-start (requirements, design and preview validated, quality kit in)."),
+            ("Command — /gse-tests", "Proposes the test strategy of the sprint (levels: unit, integration, acceptance; edge cases) and writes the test definitions (TST-…). The learner compares it with the 5 lines written on paper."),
+            ("Acceptance test, gse(…/test)", "The test of one Given–When–Then scenario of the requirement, committed alone and seen failing before any code: the commit message starts with gse(sprint-01/test)."),
+            ("Command — /gse-produce", "Produces one task: its branch and folder, the acceptance test (red), the code and unit tests (green), then the whole suite."),
         ],
         "check": [
             ("Trainer action", "Read and comment — at 11:30, 15-minute debrief of the review triage: two learners read "
              "one refused finding and its reason."),
             ("Debrief — expected answers", "The review finds what day 2's review by hand missed (edge cases, "
              "security, types); some findings are false: refusing with a reason is part of the job."),
+            ("Findings, review.md, triage", "/gse-review writes docs/sprints/sprint-01/review.md: findings RVW-… sorted HIGH, MEDIUM, LOW. Triage = for each: fix, refuse with a reason, or keep as a known limit."),
+            ("Devil's advocate", "A last reviewer, in a fresh context, that challenges the agent's own work; its findings are tagged [AI-INTEGRITY]."),
         ],
     },
     "quality": {
@@ -423,10 +428,13 @@ NOTES = {
             ("Trainer action", "Learners do it — on their machine and on GitHub, 12 min. Open one learner's Actions "
              "tab on the projector if a CI run is red."),
             ("Watch for", "No CI run = nothing pushed to their own repository: git push mine --all."),
+            ("The three numbers", "npm run lint = number of problems; npm run test:coverage = percentage of statements executed by the tests; the colour of the last CI (continuous integration) run in the Actions tab."),
+            ("Command — /gse-health", "Scores the project 0-10 per dimension (8 in Full mode, as CalcApp) from the test evidence, review findings and git; changes nothing."),
         ],
         "check": [
             ("Trainer action", "Read and comment — 5-minute debrief: coverage counts executed lines, not checks; "
              "green tests are not a green build (real case of the previous slides)."),
+            ("Debrief — expected answers", "Coverage counts executed lines, not checks; files no test imports are missing from the table; the build type-checks test files, which the tests do not."),
         ],
     },
     "delivery": {
@@ -440,16 +448,22 @@ NOTES = {
             ("Behind?", "Restart from p7-start (sprint produced and reviewed): recovery.md recipe — main on the tag, the "
              "sprint branches from the p7-branch/* tags, your .gse/profile.yaml copied back, then /gse-go "
              "(/gse-resume finds no checkpoint in a tag)."),
+            ("Regression test", "An automated test that reproduces the defect and fails before the fix; /gse-fix writes it first, and it stays in the suite so the defect cannot come back."),
+            ("Finding · known limit", "A finding is a problem found by the review (HIGH, MEDIUM or LOW). Accepting it as a known limit records a decision (DEC-) and lists it in the release notes."),
+            ("Command — /gse-integrate --dry-run", "Shows where each lesson would be routed (project rules, feedback, docs/learning/) without changing anything."),
         ],
         "check": [
             ("Trainer action", "Read and comment — at 14:30, 15-minute debrief: one lesson kept by the agent against "
              "one written by the learner; health this morning against now."),
+            ("Health", "/gse-health: a score from 0 to 10 on 8 dimensions in Full mode; any dimension under 7 raises an alert."),
         ],
     },
     "project_card": {
         "steps": [
             ("Trainer action", "Learners do it — on paper or in docs/project.md, 25 min. Walk around and push for "
              "one user, one problem, 2-4 requirements."),
+            ("Out of scope", "Written in the card and later in the backlog (/gse-backlog), not in the code."),
+            ("Dockerfile", "The recipe file that tells Docker how to build an image of the app: base system, dependencies, start command."),
         ],
         "check": [
             ("Trainer action", "Read and comment — you read each card in one minute and say « green » or « reduce »."),
@@ -460,16 +474,68 @@ NOTES = {
             ("Trainer action", "Learners do it — on their machine, 45 min. Collect every repository address (Teams "
              "direct message or e-mail); check private repositories invite nicolasguelfi."),
             ("Watch for", ".gse/ listed in .gitignore (it must be committed)."),
+            ("Lightweight mode", "The shorter GSE-One cycle: plan → requirements → production → delivery, no review, fix or capitalisation; chosen at /gse-go."),
+            (".gse/ folder", "GSE-One's state of the project (config, profile, status, backlog, plan): its memory, and what the trainer reads."),
+            ("gse-advisor issues", "GitHub issues the trainer may open with that label; /gse-plan shows them and the learner accepts, defers or declines each one."),
         ],
         "steps2": [
             ("Trainer action", "Learners do it — same 45 min, second half of the sheet: backlog, tutor add if needed, "
              "then each learner shows the card. Say « green » or « reduce »."),
             ("Watch for", "Extra ideas written into the plan instead of the backlog; a folder outside ~/ai4se without "
              "tutor add; a card still « reduce »."),
+            ("Command — git push mine --all && git push mine --tags", "Sends every branch, then every tag, of CalcApp to the remote named mine (the learner's own copy on GitHub, created on day 3). The mini-project is pushed to origin."),
         ],
         "check": [
             ("Trainer action", "Read and comment — the save of both projects is the last step of the sheet; then the hands-up quiz, "
              "laptops closed (NG, j34g « j4pm=A »)."),
+        ],
+    },
+    "deliver_freeze": {
+        "steps": [
+            ("Trainer action", "Learners do it — on their mini-project, 11:30-12:15. Walk around: at 12:00 everyone has the tag demo on GitHub, then stops changing code."),
+            ("Empty shells", "Parts that look done but do nothing: a button without action, a function raising NotImplemented, a TODO or FIXME left by the agent."),
+            ("Command — git grep -n -E \"NotImplemented|TODO|FIXME\"", "Searches the tracked files for any of the three words (-E: the | means « or »; -n: line numbers). Each hit is a candidate empty shell."),
+            ("Integrity check", "In Lightweight mode /gse-deliver first re-checks what the agent wrote: libraries and APIs that really exist, versions, unverified claims. At most 5 findings."),
+            ("HIGH finding", "The most serious level. It stops the merge until the learner decides: fix it, or accept the risk, recorded as a decision and listed in the known limits."),
+            ("Merge strategy", "How the task branches join main, chosen at a Gate: squash (one commit per task), merge (keeps every commit) or rebase (replays the commits in a line)."),
+            ("Commands — git push origin main --tags · git tag demo main · git push origin demo", "Push main and its release tag; put a tag named demo on the delivered commit; push that tag. The demo runs from it this afternoon."),
+            ("Freeze", "From 12:00 no more change to the app's code: only rehearsal. A late change is the classic way to break a demo."),
+        ],
+        "check": [
+            ("Trainer action", "Read and comment — at 12:15 read « Done when » aloud, then the debrief question."),
+            ("Sprint freeze", "After /gse-deliver the sprint is closed: GSE-One will not add tasks to it; /gse-task or /gse-plan opens the next one."),
+        ],
+    },
+    "project_audit": {
+        "steps": [
+            ("Trainer action", "Learners do it — 12:15-12:45, on their own repository; answers go in the README."),
+            ("AI Act risk levels", "EU Regulation 2024/1689: unacceptable (banned), high (hiring, credit, exams…), low or minimal (no obligation, or transparency: Art. 50)."),
+            ("Commands — npm view react license · pip show requests", "Print the licence of one dependency (Node.js / Python); repeat for each direct dependency."),
+            ("Command — git log --all --oneline -- .env", "Lists every commit, on any branch, that touched .env. Empty output = the file was never committed."),
+            ("Command — git grep -n -i -E \"api.?key|secret|password|token\"", "Searches the code for those words, ignoring case (-i); .? allows api_key, api-key, apikey. Check that no hit holds a real value."),
+            ("Personal data", "GDPR (EU General Data Protection Regulation, 2016), Art. 5: keep the fewest, with a purpose and a retention period."),
+        ],
+        "check": [
+            ("Trainer action", "Read and comment — read « Done when », then the debrief: who found a secret or an unknown licence?"),
+        ],
+    },
+    "gallery_demo": {
+        "steps": [
+            ("Trainer action", "Learners do it — 13:45 preparation, 14:00 and 14:45 rotations; call the swap at 14:45."),
+            ("Command — git switch --detach demo", "Puts the working folder on the commit tagged demo without being on a branch (« detached »): exactly the delivered version."),
+            ("GSE moment", "A Gate where the learner decided against the agent, a finding, a refusal."),
+        ],
+        "check": [
+            ("Trainer action", "Read and comment — read « Done when », then the debrief question; keep the answers for the lessons learned."),
+        ],
+    },
+    "lessons": {
+        "steps": [
+            ("Trainer action", "Learners do it — alone 5 min, table 15 min, one voice per table, then the Monday plan at 16:15."),
+            ("Keep / change / drop", "Three short notes: one habit to keep, one to change, one to drop — about the agent, the method, oneself."),
+        ],
+        "check": [
+            ("Trainer action", "Read and comment — collect the table lists: they feed the next edition, with the issues labelled ai4se-ed2."),
         ],
     },
 }

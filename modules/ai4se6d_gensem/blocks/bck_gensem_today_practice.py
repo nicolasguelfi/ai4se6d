@@ -28,6 +28,25 @@ _NOTES = [
      "Read and comment — nothing to type. One minute on the day's plan, then the welcome: tutor update, /gse-resume, the quality kit."),
     ('Start of the day',
      'Learners run ~/ai4se/ai4se-kit/tutor update (and any fix: line it prints), open the tutor window in a second terminal, then cd ~/ai4se/calcapp && opencode and /gse-resume.'),
+    ('Close the Loop',
+     'Day 3 opened the sprint (requirements, design, plan). Day 4 closes it: test, measure, deliver, keep the '
+     'lessons — then the same cycle starts again on each learner\'s own mini-project.'),
+    ('09:15 — Test strategy, tests, production, review',
+     'A test strategy says which levels of test (unit, integration, acceptance) and which edge cases the next '
+     'requirement needs. Production = /gse-produce writes the code of each task, acceptance test first. Review = '
+     '/gse-review reads what each task changed and lists findings (possible defects) that the learner triages.'),
+    ('11:45 — Measuring quality',
+     'Lint, tests, coverage and build: four signals you can check yourself, then the CI (continuous integration) '
+     'that runs them on GitHub at every push, and /gse-health.'),
+    ('13:15 — Delivery, maintenance, capitalisation',
+     'Delivery = /gse-deliver merges the tasks into the sprint branch, then the sprint into main, with a version '
+     'tag. Maintenance = changing the software after its release. Capitalisation = /gse-compound keeps the lessons '
+     'of the sprint for the next one.'),
+    ('15:00 — Framing a project',
+     'Each learner chooses a small project of their own and frames it with GSE-One (goal, scope, first '
+     'requirements): it is the subject of days 5 and 6.'),
+    ('Command — /gse-resume',
+     'Reloads the checkpoint GSE-One saved at the end of day 3 (/gse-pause) and briefs where the sprint stands.'),
 ]
 
 

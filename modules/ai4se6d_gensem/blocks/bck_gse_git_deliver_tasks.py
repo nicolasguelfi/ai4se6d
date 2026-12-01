@@ -53,17 +53,28 @@ _NOTES = [
      "(edit-expense: acceptance test, code, regression test, fix = 4 commits; sort-expenses: 2). Squash turns each "
      "task into ONE new commit on the sprint branch (msg2, msg3). tag1 and tag2 are backup tags put on the sprint "
      "branch just before each merge."),
+    ("Sprint branch · task branches",
+     "Reminder: in GSE-One the sprint has its own branch, gse/sprint-01/integration (« integration » = where the "
+     "tasks are put together); each task is coded on its own branch, e.g. gse/sprint-01/feat/edit-expense."),
+    ("Gate",
+     "Reminder of the decision tiers: a Gate is a decision the agent does not take alone — it shows the options and "
+     "their consequences, then waits for the learner's answer."),
     ("The Gate — three strategies",
      "squash (proposed: merge_strategy_default: squash) = one clean commit per task, the task's own commits stay on "
      "its branch only. merge = git merge --no-ff, every commit kept plus a merge commit. rebase = the task's commits "
      "replayed on the sprint branch, then a fast-forward. A beginner sees two words: « Clean summary » (squash) or "
      "« Full history » (merge)."),
     ("Backup tags (class 1)",
-     "git tag gse-backup/sprint-01-pre-merge-feat-edit-expense on the sprint branch before merging that task. A bad "
-     "merge is undone with git checkout gse/sprint-01/integration && git reset --hard <that tag>. Kept 30 days."),
+     "A tag is a fixed name on one commit. git tag gse-backup/sprint-01-pre-merge-feat-edit-expense is put on the "
+     "sprint branch just before merging that task. A bad merge is undone with git checkout gse/sprint-01/integration "
+     "&& git reset --hard gse-backup/sprint-01-pre-merge-feat-edit-expense. Kept 30 days."),
     ("Checks before merging",
-     "Pre-flight: every task reviewed and fixed, its tests green, and git merge-tree predicts the conflicts before "
+     "Pre-flight (the checks before take-off): every task reviewed and fixed, its tests green (passing), and git "
+     "merge-tree — a git command that simulates a merge without changing anything — predicts the conflicts before "
      "any merge is made. Tasks are merged in dependency order."),
+    ("Command — /gse-deliver",
+     "The GSE-One delivery activity: checks, backup tags, merges of the tasks into the sprint branch (this slide), "
+     "then of the sprint into main with a version tag and release notes (next slide), then the cleanup."),
     ("main has not moved",
      "Everything on this slide happens on the sprint branch; main still ends at v0.1. The next slide brings the "
      "sprint into main."),

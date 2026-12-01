@@ -16,6 +16,23 @@ bs = BlockStyles
 _NOTES = [
     ('Trainer action',
      'Read and comment — after the hands-up round; one sentence per answer, each linked to the slide of the day where it was taught.'),
+    ('1 — Coverage',
+     'A test can run a line without checking its result (no assertion, or a weak one): the line counts as covered, '
+     'yet a wrong result would pass. Coverage shows what was NOT tested; it does not prove the tests are good. '
+     'Slide « Coverage Is Not Quality » (this morning).'),
+    ('2 — Red CI',
+     'Continuous integration (CI) runs the build and the tests on every push; red = one step failed. Fix it first: '
+     'while main or your branch is red, every other push hides new failures behind the old one. Slide « Continuous '
+     'Integration » (this morning).'),
+    ('3 — Squash or merge commit',
+     'A merge commit keeps every commit of the branch plus a merge point; squash replaces them with one commit on the '
+     'target branch. Slide « Bringing Work to Main ».'),
+    ('4 — Adaptive',
+     'The code did not change, its environment did (the browser): adapting to it is adaptive maintenance '
+     '(ISO/IEC/IEEE 14764). Slide « Delivered Is Not Finished ».'),
+    ('5 — One sentence',
+     'If the project cannot be said in one sentence — for whom, which problem — the scope is too big: reduce it '
+     'before planning. Slide « Small Enough to Finish ».'),
 ]
 
 

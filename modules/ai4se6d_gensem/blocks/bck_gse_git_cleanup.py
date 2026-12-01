@@ -53,6 +53,16 @@ _NOTES = [
      "child. The names gse/sprint-01/integration and the task branches are gone. The backup tags remain: tag3 (before "
      "the main merge, on msg1), tag4-tag5 (on the last commit of each deleted task branch — those 4 + 2 commits are "
      "not drawn), and tag1-tag2 of the previous slide (before each task merge)."),
+    ("Worktree",
+     "A second working folder attached to the same repository, with another branch checked out in it. In Full mode "
+     "GSE-One gives each task its own folder under .worktrees/, so tasks never mix their files. "
+     "git worktree remove deletes that folder (not the commits)."),
+    ("Branch name vs commits",
+     "Deleting a branch deletes only its name (a label). The commits stay as long as something reaches them: here "
+     "M on main, or a backup tag."),
+    ("Backup tag",
+     "A tag (a fixed name on one commit) that GSE-One puts before every risky step, named gse-backup/…, so that the "
+     "step can be undone."),
     ("Order of the cleanup, per task",
      "1. git tag gse-backup/sprint-01-feat-edit-expense-deleted (taken at the start of /gse-deliver, Step 0). "
      "2. git worktree remove .worktrees/sprint-01-feat-edit-expense — FIRST, because git refuses to delete a branch "
@@ -72,6 +82,18 @@ _NOTES = [
     ("30 days",
      "git.backup_retention_days: 30 in .gse/config.yaml. The next /gse-deliver deletes the backup tags older than "
      "that (git tag -l \"gse-backup/*\", then git tag -d)."),
+    # Command recap: every command of the slide, in plain words
+    ("Command — git worktree remove",
+     "Deletes a task's working folder (.worktrees/…) and tells git it is gone. Refuses if the folder has uncommitted "
+     "changes."),
+    ("Command — git branch -D",
+     "Deletes a branch name even if git thinks it is not merged (-D = force). -d (lower case) is the safe version: it "
+     "refuses when the branch's commits are not in the current branch — which is always the case after a squash."),
+    ("Command — git checkout main && git reset --hard gse-backup/sprint-01-pre-main-merge",
+     "Goes to main, then moves main back to the commit of the backup tag; --hard also resets the files of the folder "
+     "to that commit. && = run the second command only if the first succeeded."),
+    ("Command — git checkout -b gse/sprint-01/feat/edit-expense gse-backup/sprint-01-feat-edit-expense-deleted",
+     "-b creates a new branch with that name, starting at the commit of the backup tag, and switches to it."),
     ("Source",
      "gse-one/src/activities/deliver.md — Step 0 (tag classes 2 and 3), Step 5 (Cleanup), Step 8 (Cleanup Backup "
      "Tags). templates/config.yaml — cleanup_on_deliver: true, backup_retention_days: 30."),

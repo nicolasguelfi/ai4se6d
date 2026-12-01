@@ -74,6 +74,23 @@ _NOTES = [
     ("Name of the spike branch",
      "Every /gse-task branch (spike included, except --quick) is gse/sprint-NN/task/{slug}, in the folder "
      ".worktrees/sprint-NN-task-{slug}; its commits use the task scope: gse(sprint-01/task): …"),
+    ("Spike",
+     "Agile word for a short, time-boxed experiment that answers a question (which library? is it fast enough?) "
+     "instead of producing a feature. Its code is thrown away; its answer is kept."),
+    ("DEC-",
+     "A decision record of GSE-One (DEC-001, DEC-002…): the question, the options, the choice and why. Written "
+     "in the decision journal, so the choice can be found and questioned later."),
+    ("Max 3 points",
+     "Complexity points: GSE-One's measure of the effort of a task for the agent and you together (code added, "
+     "generation, your review). A sprint has a budget of points; a spike may use at most 3."),
+    ("Backup tag",
+     "Before deleting the spike branch the agent tags its last commit (gse-backup/sprint-01-task-chart-library-"
+     "deleted): the experiment can still be read or restored, kept 30 days."),
+    ("REQ-003",
+     "The requirement « sort the expenses » written on day 3, traced by TASK-002."),
+    ("Command — /gse-task --spike",
+     "Opens a spike outside the plan: its own branch gse/sprint-01/task/… and folder, one experiment, then a "
+     "DEC- and the cleanup shown in the graph."),
     # Command recap: every command of the slide, in plain words (NG, 2026-11-24)
     ("Command — git worktree list",
      "Lists the folders of the repository and the branch of each: your main folder plus one line per .worktrees/… "

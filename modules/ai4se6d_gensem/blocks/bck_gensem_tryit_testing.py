@@ -10,6 +10,16 @@ bs = BlockStyles
 _NOTES = [
     ("Trainer action", "Read and comment — 30 seconds: the duration, the mode and the goal; the session starts now."),
     ("Timing", "09:15: this opener and the recall 10 min (commands, GSE-One in git), exercise 80 min, break, 30 min, debrief 15 min."),
+    ("Test strategy", "Before any test is written: which levels (unit = one function; integration = several parts "
+     "together; acceptance = the requirement seen by the user, its Given–When–Then scenarios) and which edge cases "
+     "(empty list, amount 0, negative value…). Learners write theirs on paper, then compare with /gse-tests."),
+    ("Production", "/gse-produce, task by task: the acceptance test first, seen failing, then the code and its unit "
+     "tests (next slides: GSE-One in git)."),
+    ("Review", "/gse-review: several reviewer sub-agents read what each task changed and list findings, sorted HIGH, "
+     "MEDIUM, LOW; the learner triages them — fix, or refuse with a reason."),
+    ("Sprint", "The short iteration planned on day 3 with /gse-plan: its 2 or 3 tasks are produced and reviewed "
+     "this morning, delivered after lunch."),
+    ("Source", "gse-one/src/activities/tests.md, produce.md, review.md."),
 ]
 
 

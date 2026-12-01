@@ -21,7 +21,7 @@ bs = BlockStyles
 
 _CHECK = (
     "cd ~/ai4se/calcapp           # stay on your branch: ci.yml is on every branch since day 2\n"
-    "ls .github/workflows        # ci.yml: the CI, merged from the starter on day 2\n"
+    "ls .github/workflows        # ci.yml: continuous integration (CI)\n"
     "npm run test:coverage       # the tests, then the coverage table"
 )
 
@@ -48,6 +48,28 @@ _NOTES = [
     ('Command — npm run test:coverage',
      'Runs the tests and measures which lines they executed (Vitest + coverage-v8): a percentage per file. You '
      'read it again at 11:45 (exercise E15).'),
+    ('CI — continuous integration',
+     'Every push is checked automatically on a clean machine of GitHub, not only on yours. ci.yml asks GitHub '
+     'Actions to run, in order: npm ci (install), npm run lint, npm run test:coverage, npm run build. One red step '
+     '= the run is red.'),
+    ('.github/workflows and the Actions tab',
+     'GitHub Actions is the CI service of GitHub: it runs every workflow file found in .github/workflows. The '
+     'Actions tab of the repository lists each run (one per push), green or red, and each step\'s output.'),
+    ('Lint',
+     'A tool (eslint here) reads the code without running it and reports rule breaks and suspicious code: an unused '
+     'variable, a missing await. npm run lint.'),
+    ('Tests with coverage',
+     'Coverage = the share of lines (and statements, branches, functions) that the tests executed. It says what was '
+     'run, not what was checked (slide « Coverage Is Not Quality »).'),
+    ('Build',
+     'npm run build = tsc -b (the TypeScript compiler checks the types of every file) then vite build (packages the '
+     'app for the browser). It can fail while the tests pass (slide « Green Tests, Red Build »).'),
+    ('Prompt — Or ask opencode',
+     'The same check in one sentence for whoever prefers to let the agent type: it lists the workflow, runs '
+     'npm run test:coverage and shows the table.'),
+    ('git push mine --all',
+     'Reminder of day 3: mine = the remote of the learner\'s own GitHub repository (created with gh repo create … '
+     '--remote=mine); --all pushes every branch. No push, no CI run.'),
 ]
 
 
