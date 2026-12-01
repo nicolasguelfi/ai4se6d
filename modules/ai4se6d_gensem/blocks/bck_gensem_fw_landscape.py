@@ -1,4 +1,5 @@
-"""Slide — The Methodological Landscape: visual overview of 3 framework categories."""
+"""Slide — The Methodological Landscape (1/2): adaptations and AI-native methods. The process plugins are on the next
+slide, bck_gensem_fw_landscape_plugins (NG, planche j34h « slide=A, découper en deux », 2026-12-01)."""
 # @guideline: minimalist-visual + maximize-viewport
 from streamtex import *
 from streamtex.enums import Tags as t
@@ -24,8 +25,9 @@ bs = BlockStyles
 
 
 _NOTES = [
-    ("Trainer action", "Read and comment — nothing to type. Three families of methods; name one example per row, "
-     "do not detail them all. The comparison comes on the next slide."),
+    ("Trainer action", "Read and comment — nothing to type. Two families of methods: those that extend agile or "
+     "DevOps, and those designed for AI from the start; name one example per row, do not detail them all. The next "
+     "slide shows the third family, the process plugins, which take from both."),
     ("Agile, DevOps", "Agile: short iterations, working software delivered often, feedback from users (Scrum is the "
      "best-known agile method). DevOps: development and operations work as one team, with automated build, test "
      "and deployment."),
@@ -43,14 +45,8 @@ _NOTES = [
      "given to a model are treated as software, with requirements, tests and versions."),
     ("MAISTRO", "Described in the trainer's state of the art (§5.2) as a seven-phase agile method for AI systems. "
      "Not yet in the course bibliography: do not detail it."),
-    ("Process Plugins", "A method packaged as a plugin for coding agents: commands and rules the agent follows inside "
-     "your project, across several tools."),
-    ("Compound Engineering", "Every Inc. (2025): a plugin with a six-phase workflow — brainstorm, plan, work, "
-     "simplify, review, compound — where each cycle's lessons are written down to make the next one easier."),
-    ("GSE-One", "Generative Software Engineering One, the method of this course; also a plugin, with a full "
-     "lifecycle, risk-based decisions and AI-integrity checks. The trainer's own method: say so."),
     ("Source", "Bibliography: zhang-agilegen2025, microsoft-agenticdevops2025, hassan-se30vision2024, "
-     "hassan-se30-2025, hymel-vbounce2025, chen-promptware2025, compound-engineering."),
+     "hassan-se30-2025, hymel-vbounce2025, chen-promptware2025."),
 ]
 
 
@@ -62,10 +58,10 @@ def build():
             cell_styles=s.project.containers.grid_cell_centered,
         ) as g:
             with g.cell():
-                with st_zoom(90):
-                    st_write(bs.heading, "The Methodological Landscape", tag=t.div, toc_lvl="+1")
+                with st_zoom(80):
+                    st_write(bs.heading, "The Methodological Landscape (1/2)", tag=t.div, toc_lvl="+1")
             with g.cell():
-                st_hover_tooltip(title="Trainer notes — The Methodological Landscape", entries=_NOTES,
+                st_hover_tooltip(title="Trainer notes — The Methodological Landscape (1/2)", entries=_NOTES,
                                  position="left", width="60vw")
         with st_zoom(90):
             st_space("v", "2vh")
@@ -105,26 +101,8 @@ def build():
                         with g.cell():
                             st_write(bs.body, (bs.keyword, name))
 
-            # Row 3 — Process Plugins (active/highlight bg)
-            with st_block(
-                s.project.containers.cell_active_bg
-                + s.project.containers.cell_pad_md,
-            ):
-                st_write(bs.cat_label, "Process Plugins", (bs.body, " — a method installed inside your coding agent"),
-                         tag=t.div)
-                st_space("v", 0.5)
-                with st_grid(
-                    cols="repeat(auto-fit, minmax(280px, 1fr))",
-                    gap="12px",
-                    cell_styles=s.project.containers.cell_primary_bg + s.project.containers.cell_pad_sm,
-                ) as g:
-                    with g.cell():
-                        st_write(bs.body, (bs.keyword, "Compound Engineering"))
-                    with g.cell():
-                        st_write(bs.body, (bs.keyword, "GSE-One"))
-
             st_space("v", 2)
             st_write(
                 bs.message,
-                "We\u2019ll survey each, then deep-dive into GSE-One.",
+                "Next: the methods you install inside your coding agent.",
             )

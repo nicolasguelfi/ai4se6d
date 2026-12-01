@@ -28,6 +28,7 @@ BLOCKS_CONCEPTS = [
     blocks.bck_gensem_risks_more_ai,
     blocks.bck_gensem_risks_gap,
     blocks.bck_gensem_fw_landscape,
+    blocks.bck_gensem_fw_landscape_plugins,  # split: process plugins are hybrids (NG, j34h, 2026-12-01)
     blocks.bck_gensem_fw_synthesis,
     blocks.bck_gensem_fw_missing,  # April « What's missing everywhere » (NG, j34e, 2026-11-29)
     blocks.bck_gensem_analysts_view,  # April roadmaps, figures checked again (NG, j34e, 2026-11-29)

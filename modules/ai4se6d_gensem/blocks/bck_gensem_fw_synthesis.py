@@ -50,6 +50,11 @@ _NOTES = [
     ("Learning effort", "How long it takes to become productive with it: Low = quick to learn, High = long."),
     ("The rows", "The methods of the previous slide (AgileGen, Agentic DevOps, SE 3.0, V-Bounce, Promptware "
      "Engineering) plus GSE-One; MAISTRO and Compound Engineering are not rated here."),
+    ("Built on", "Where each method comes from: AgileGen — agile (user stories, Given–When–Then scenarios); Agentic "
+     "DevOps — DevOps; SE 3.0 — none, a new vision of software engineering with AI teammates; V-Bounce — the V-model "
+     "(each design step paired with a test step); Promptware Engineering — classic software engineering applied to "
+     "prompts; GSE-One — agile adapted, plus mechanisms designed for agents (spec §1.2). Compound Engineering (not "
+     "rated) echoes the agile retrospective — the course's reading."),
     ("Honesty", "The ratings are the trainer's own assessment, not a published benchmark — and GSE-One is the "
      "trainer's method: say so."),
     ("Discipline view", "All these methods answer the same emerging discipline, generative software engineering; "
