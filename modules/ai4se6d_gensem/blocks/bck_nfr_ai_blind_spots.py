@@ -35,8 +35,9 @@ _NOTES = [
      "common web vulnerabilities, such as injection or broken access control."),
     ("You ask — valid and applicable", "Almonte et al. (2025) asked language models to propose non-functional "
      "requirements for 34 functional requirements, using the ISO/IEC 25010 quality model. Experts rated them "
-     "valid and applicable (median 5 on a 1-to-5 scale) and agreed with the quality the model chose in 80.4% of "
-     "the cases."),
+     "valid and applicable: on a 1-to-5 scale, 4.63 on average for validity and 4.59 for applicability. The "
+     "median was 5: at least half of the requirements got the top mark, not all of them. Experts also agreed with "
+     "the quality the model chose in 80.4% of the cases."),
     ("So", "Ask for each quality, with a metric and a target. /gse-reqs does it for you: it ends with a quality "
      "checklist that shows the qualities nobody asked for."),
     ("Sources", "Veracode (2025). GenAI Code Security Report. — Almonte, J. T., Boominathan, S. A. and Nascimento, "
@@ -53,7 +54,7 @@ def _rows():
         ("Evidence",
          (bs.cell, "45% of code samples had a known security flaw — no security instruction ",
           (bs.cite_style, cite("veracode-genai2025"))),
-         (bs.cell, "Experts rated them valid and applicable, median 5 out of 5 ",
+         (bs.cell, "Experts rated them valid and applicable: 4.6 out of 5 on average ",
           (bs.cite_style, cite("lima-nfr-iso25010-2025")))),
     ]
 
@@ -67,10 +68,11 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — What the Agent Forgets", entries=_NOTES,
                                      position="left", width="60vw")
-            row_grid("22% 37% 37%",
-                     header=[(bs.hdr, ""), (bs.hdr, "You do not ask for the quality"),
-                             (bs.hdr, "You ask for the quality")],
-                     rows=[[(bs.lbl, name), a, b] for name, a, b in _rows()])
+            with st_zoom(110):
+                row_grid("17% 41% 41%",
+                        header=[(bs.hdr, ""), (bs.hdr, "You do not ask for the quality"),
+                                (bs.hdr, "You ask for the quality")],
+                        rows=[[(bs.lbl, name), a, b] for name, a, b in _rows()])
             st_space("v", "2vh")
             st_write(bs.foot, "So ask for each quality, with a metric and a target: /gse-reqs ends with a quality "
                      "checklist.", tag=t.div)
