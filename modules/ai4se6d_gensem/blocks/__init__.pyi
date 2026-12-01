@@ -36,6 +36,7 @@ from . import bck_elicitation_title as bck_elicitation_title
 from . import bck_elicitation_our_words as bck_elicitation_our_words
 from . import bck_elicitation_user_stories as bck_elicitation_user_stories
 from . import bck_elicitation_with_ai as bck_elicitation_with_ai
+from . import bck_elicitation_ai_watch as bck_elicitation_ai_watch
 from . import bck_ethics_readme_section as bck_ethics_readme_section
 from . import bck_ethics_recall as bck_ethics_recall
 from . import bck_framing_challenge as bck_framing_challenge

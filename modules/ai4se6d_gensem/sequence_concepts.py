@@ -52,6 +52,7 @@ BLOCKS_CONCEPTS = [
     blocks.bck_elicitation_acceptance,
     blocks.bck_elicitation_ambiguity,
     blocks.bck_elicitation_with_ai,
+    blocks.bck_elicitation_ai_watch,
     blocks.bck_gensem_sdlc_re,
     blocks.bck_gse_solution_requirements,
     # 11:00 — Break (15 min)
