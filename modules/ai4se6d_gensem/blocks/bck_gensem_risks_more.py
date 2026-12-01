@@ -48,7 +48,7 @@ _RISKS = [
      "AI-generated code converges toward similar patterns, creating uniform fragile codebases."),
     ("\U0001f916", "Automation Bias", "Uncritical acceptance of AI output",
      "Developers trust AI suggestions without verification, especially novices."),
-    ("\u2696\ufe0f", "Intellectual Property", "Unsettled legal status",
+    ("\u2696\ufe0f", "Intellectual Property", "Unsettled law: check what the agent copies",
      "Lawsuits on training models with code used without consent. Who owns AI-generated code?"),
     ("\U0001f9ed", "Ethics", "Bias and skill erosion",
      "AI reproduces training biases. Junior developers may miss foundational learning."),
