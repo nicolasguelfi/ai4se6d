@@ -151,7 +151,7 @@ SHEETS = {
     "project_start": {
         "cycle": "Framing a project",
         "time": "15:45 · 45 min",
-        "title": "Start Your Mini-Project in Lightweight Mode",
+        "title": "Start Your Mini-Project in Full Mode",
         "title2": "Your Backlog and Your Card",  # title of the second slide (slides only)
         "split": 2,  # slides only: steps 1-2, then 3-5 on a second slide (NG, planche j34c « e18=couper »)
         "goal": "Your mini-project started under GSE-One and validated by the trainer.",
@@ -161,31 +161,32 @@ SHEETS = {
             "a Teams direct message to the trainer or an e-mail to nicolas.guelfi@ros.lu. The trainer may leave you "
             "advice as GitHub issues labelled `gse-advisor`: GSE-One shows them when you open your next sprint "
             "(`/gse-plan`), and you decide — accept, keep for later, or decline with a reason.",
-            "Install GSE-One in the folder; run `/gse-go` and choose Lightweight mode. Commit the `.gse/` folder "
+            "Install GSE-One in the folder; run `/gse-go` and choose Full mode, the cycle you ran on CalcApp (for a "
+            "small project it proposes Lightweight: choose Full at that Gate). Commit the `.gse/` folder "
             "(never list it in `.gitignore`): it is your project's memory, and what the trainer reads.",
             "Put every extra idea in the backlog, not in the plan.",
             "Folder outside `~/ai4se`? In that folder, run `~/ai4se/ai4se-kit/tutor add \"$PWD\"` (`$PWD` = the current folder).",
             "Show your card to the trainer: \"green\" or \"reduce\".",
             "Save the day: `/gse-pause` in each project, then push both — CalcApp: `git push mine --all && git push mine --tags`; your mini-project: `git push --all origin`.",
         ],
-        "done_when": "`/gse-status` shows Lightweight mode, the card is \"green\", the repository is pushed.",
+        "done_when": "`/gse-status` shows Full mode, the card is \"green\", the repository is pushed.",
         "midpoint": None,
         "if_stuck": "Your tutor window → raise your hand.",
-        "further": "Ask the agent what Full mode would add to your project compared with Lightweight mode, and note in your card why Lightweight is enough.",
+        "further": "Ask the agent what Lightweight mode would leave out of your project compared with Full mode, and note in your card which of those steps matters most to you.",
         "debrief": "Push both repositories (CalcApp and your project) — from now on, before each break; hands-up quiz.",
     },
     # ── Day 5 ───────────────────────────────────────────────────────────────
     "sprint": {
-        "cycle": "All topics, on your mini-project (Lightweight mode)",
+        "cycle": "All topics, on your mini-project (Full mode)",
         "time": "Day 5 · 09:45 → day 6 · 11:30",
         "title": "Your Mini-Project in Short Sprints",
-        "goal": "Apply the loop you learned, on your own, in Lightweight mode — plan → requirements → production → delivery — in short sprints, with your trainer as advisor.",
+        "goal": "Apply the cycle you learned on CalcApp, on your own, in Full mode — in short sprints that may each deliver only some artefacts, with your trainer as advisor.",
         "steps": [
             "Each sprint is small — about 3 complexity points, one to two hours. `/gse-plan --strategic` opens it: first your trainer's advice (GitHub issues labelled `gse-advisor`) — decide each one with the 3-question grid: accept, keep for later, or decline with a reason; then choose the tasks. What does not fit goes to the backlog (`/gse-backlog`).",
             "First sprint: `/gse-reqs` — 2 to 5 requirements with Given / When / Then criteria, at least one of them a measurable non-functional requirement (sheet « Compare Two Models »: you run it on two models). In later sprints, `/gse-reqs` again only for new requirements.",
-            "`/gse-produce`, task by task: each task on its branch, its acceptance test first (taken from the Given/When/Then of `reqs.md`, seen failing), then the code, its tests run. Lightweight has no `/gse-tests` step: a minimal test strategy is generated for you.",
+            "Then the rest of the cycle, as on CalcApp: `/gse-design` if a task needs an architecture choice, `/gse-tests` (the test strategy), `/gse-produce` task by task (its branch, its acceptance test first, seen failing, then the code), `/gse-review`, and `/gse-fix` if the review finds HIGH or MEDIUM problems. A short sprint may stop earlier: the first one often delivers only the plan and the requirements.",
             "At every Gate, the 3-question grid: at least one change or one refusal per activity, in the tracking sheet.",
-            "`/gse-deliver` closes the sprint: the finished tasks go to `main` (an unfinished task: « Deliver partial », the next `/gse-plan` offers it again). Push (`git push --all origin`), then open the next sprint.",
+            "`/gse-deliver` closes the sprint: the finished tasks go to `main` (an unfinished task: « Deliver partial », the next `/gse-plan` offers it again); `/gse-compound` writes down its lessons. Push (`git push --all origin`), then open the next sprint.",
             "Day 5, 15:15-16:15: show your plan, requirements and deliveries to the trainer, one by one. At 16:15, deliver your current sprint; at 16:30, `/gse-pause` and push.",
             "Day 6 from 09:15: the next sprints; the last one holds, from 11:00, the empty-shell hunt and the README; delivery at 11:30 (sheet « Deliver, Then Freeze »).",
         ],
@@ -258,7 +259,7 @@ SHEETS = {
             "empty shells (`git grep -n -E \"NotImplemented|TODO|FIXME\"`, click every button, run your demo); write the "
             "README project card (pitch, how to run it, live address — CalcApp's if not deployed, \"Known limits\", "
             "an \"Ethics and compliance\" placeholder, filled in by the audit of sheet « Audit Your Project »).",
-            "11:30, `/gse-deliver` of your last sprint: its integrity check lists at most 5 findings; a HIGH one stops the merge until you "
+            "11:30, `/gse-deliver` of your last sprint, after its `/gse-review`: a HIGH finding stops the merge until you "
             "decide (fix it, or accept the risk as a recorded decision). Choose the merge strategy at the Gate.",
             "Push the delivery, then mark it as the demo version (a tag, not a commit): `git push origin main --tags`, "
             "`git tag demo main`, `git push origin demo`.",
@@ -470,7 +471,7 @@ NOTES = {
             ("Trainer action", "Learners do it — on their machine, 45 min. Collect every repository address (Teams "
              "direct message or e-mail); check private repositories invite nicolasguelfi."),
             ("Watch for", ".gse/ listed in .gitignore (it must be committed)."),
-            ("Lightweight mode", "The shorter GSE-One cycle: plan → requirements → production → delivery, no review, fix or capitalisation; chosen at /gse-go."),
+            ("Full mode", "The complete GSE-One cycle used on CalcApp. For a small project /gse-go proposes Lightweight (plan → requirements → production → delivery); the learner chooses Full at that Gate, to practise the whole cycle on their own project. Check that /gse-status shows Full."),
             (".gse/ folder", "GSE-One's state of the project (config, profile, status, backlog, plan): its memory, and what the trainer reads."),
             ("gse-advisor issues", "GitHub issues the trainer may open with that label; /gse-plan shows them and the learner accepts, defers or declines each one."),
         ],
@@ -491,7 +492,7 @@ NOTES = {
             ("Trainer action", "Learners do it — on their mini-project, 11:30-12:15. Walk around: at 12:00 everyone has the tag demo on GitHub, then stops changing code."),
             ("Empty shells", "Parts that look done but do nothing: a button without action, a function raising NotImplemented, a TODO or FIXME left by the agent."),
             ("Command — git grep -n -E \"NotImplemented|TODO|FIXME\"", "Searches the tracked files for any of the three words (-E: the | means « or »; -n: line numbers). Each hit is a candidate empty shell."),
-            ("Integrity check", "In Lightweight mode /gse-deliver first re-checks what the agent wrote: libraries and APIs that really exist, versions, unverified claims. At most 5 findings."),
+            ("Review before delivery", "In Full mode /gse-deliver refuses to merge before /gse-review: the review (several reviewers plus a devil's advocate that checks the agent's own work) lists findings by severity."),
             ("HIGH finding", "The most serious level. It stops the merge until the learner decides: fix it, or accept the risk, recorded as a decision and listed in the known limits."),
             ("Merge strategy", "How the task branches join main, chosen at a Gate: squash (one commit per task), merge (keeps every commit) or rebase (replays the commits in a line)."),
             ("Commands — git push origin main --tags · git tag demo main · git push origin demo", "Push main and its release tag; put a tag named demo on the delivered commit; push that tag. The demo runs from it this afternoon."),
@@ -545,7 +546,8 @@ NOTES = {
             ("Command — /gse-reqs", "Asks questions, then writes the requirements with Given / When / Then criteria in the sprint's reqs.md."),
             ("Measurable non-functional requirement", "A quality with a number: « the result appears in under 1 second ». « Fast » is not measurable."),
             ("Command — /gse-produce", "Produces one task: its own branch, the acceptance test first (seen failing), then the code, then the tests run."),
-            ("Minimal test strategy", "Lightweight has no /gse-tests activity: /gse-produce generates a short test plan itself."),
+            ("Command — /gse-tests · /gse-review · /gse-fix · /gse-compound", "As on CalcApp: the test strategy before the code; the review after it; the fix only for HIGH or MEDIUM findings; the lessons of the sprint written down after delivery. /gse-design is added only when a task needs an architecture choice."),
+            ("A short sprint, some artefacts", "Full mode does not mean a big sprint: about 3 points, and a sprint may deliver only the plan and the requirements, or one feature with its tests. Aim at 2 to 3 points if sprints drag on."),
             ("Command — /gse-deliver, « Deliver partial »", "Merges the finished tasks into main, tags the version, closes the sprint. An unfinished task stops it with a Gate: « Deliver partial » delivers the rest; the next /gse-plan offers the unfinished task again (carryover)."),
             ("Command — git push --all origin", "Sends every branch to the learner's GitHub repository — after each delivery and every evening: the trainer reads only what is pushed."),
             ("Command — /gse-pause", "Saves GSE-One's state and a checkpoint at 16:30; /gse-resume reloads it tomorrow."),

@@ -15,12 +15,12 @@ _NOTES = [
     ("Sprint", "Short sprints of about 3 complexity points (GSE-One's rough measure of effort per task), each opened "
      "with /gse-plan --strategic (the trainer's advice first) and closed with /gse-deliver. The last one holds the "
      "empty-shell hunt and the README from 11:00 and ends with the delivery at 11:30."),
-    ("Lightweight mode", "The GSE-One mode for small projects (few dependencies, one component, no database): a "
-     "reduced loop plan → requirements → production → delivery, without the separate design and review "
-     "activities of the Full mode used on CalcApp. GSE-One proposes it from the project's structure."),
+    ("Full mode", "The complete GSE-One cycle, the one used on CalcApp: plan, requirements, design if needed, "
+     "tests, production, review, fix if needed, delivery, capitalisation. Chosen on day 4 at the mode Gate; each "
+     "short sprint goes through it, even if it delivers only some artefacts."),
     ("Finish rather than start", "A started task left unfinished is an empty shell in the demo. If a task will not "
      "make it by 11:00, it goes back to the backlog (the list of work not yet planned)."),
-    ("Source", "GSE-One spec §13.2 (Lightweight mode); sheet « Your Mini-Project in Short Sprints »."),
+    ("Source", "GSE-One spec §13.2 (Full mode); sheet « Your Mini-Project in Short Sprints »."),
 ]
 
 

@@ -35,7 +35,7 @@ _NOTES = [
     ("Tests green", "All the task's tests pass (green in the test output) before /gse-deliver at 11:30: a red test "
      "delivered is a bug shown in the demo."),
     ("Gate · finding · refusal", "A Gate: a question where GSE-One stops and the learner decides. A finding: a "
-     "problem GSE-One reports (e.g. at the delivery's integrity check). A refusal: an agent proposal the learner "
+     "problem GSE-One reports (e.g. in the review before delivery). A refusal: an agent proposal the learner "
      "said no to. These are the « GSE moments » of the gallery demo."),
     ("Source", "GSE-One spec §3.1 (/gse:status), §3.4 and §12.3 (backlog)."),
 ]

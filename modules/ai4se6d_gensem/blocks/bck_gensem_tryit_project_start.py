@@ -10,11 +10,11 @@ bs = BlockStyles
 _NOTES = [
     ("Trainer action", "Read and comment — 30 seconds: the duration, the mode and the goal; the session starts now."),
     ("Timing", "15:45: this opener inside the exercise: exercise 45 min."),
-    ("Goal", "The mini-project has its folder, its repository, GSE-One installed in Lightweight mode, and a card "
+    ("Goal", "The mini-project has its folder, its repository, GSE-One installed in Full mode, and a card "
      "validated « green » by the trainer."),
-    ("Lightweight mode", "The shorter GSE-One cycle for a simple project: plan → requirements → production → "
-     "delivery, without the review, fix and capitalisation steps and with 3 health dimensions instead of 8. "
-     "Chosen at /gse-go."),
+    ("Full mode", "The complete GSE-One cycle, as on CalcApp. For a small project /gse-go proposes Lightweight (a "
+     "shorter cycle without design, tests, review or capitalisation): at that Gate the learner chooses Full, to "
+     "practise the whole cycle on their own project."),
 ]
 
 

@@ -27,7 +27,8 @@ _NOTES = [
     ("Trainer action", "Read and comment — 1 minute at 13:15, nothing to type. The message: the afternoon is the "
      "learners' sprint; waves 3 and 4 deploy CalcApp; from 15:15 each learner shows the plan and requirements, "
      "one by one, while the others keep working."),
-    ("Sprint", "The learner's mini-project in Lightweight mode: plan, requirements, then production, task by task."),
+    ("Sprint", "The learner's mini-project in Full mode, in short sprints: plan, requirements, then the rest of "
+     "the cycle as on CalcApp; a sprint may deliver only some artefacts."),
     ("Deployment waves 3 and 4", "The last two groups of 5 learners at the deployment table (sheet « Deploy "
      "CalcApp »). After wave 4, every learner has had a turn."),
     ("Validates plans and requirements", "The day-5 milestone, two minutes per learner (checklist on the next "

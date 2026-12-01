@@ -26,8 +26,9 @@ _NOTES = [
      "agent's reviewer roles and you check the work. Fix: correct what the review found. Delivery: merge, tag the "
      "version. Capitalisation: write down the lessons for the next sprint. Each step is a /gse-… command."),
     ("Three modes", "The amount of ceremony is sized to the project. Full: the whole lifecycle, used for CalcApp. "
-     "Lightweight: plan, requirements, production, delivery — for your mini-project. Micro: production and "
-     "delivery only, for a throw-away script."),
+     "Lightweight: plan, requirements, production, delivery — for a small project. Micro: production and "
+     "delivery only, for a throw-away script. In this course CalcApp and the mini-project both run in Full: the "
+     "learner chooses Full at the mode Gate even when /gse-go proposes Lightweight."),
     ("Gates", "The decisions GSE-One will not take alone: it shows the options and their consequences and waits "
      "for your choice. The 3-question grid helps you decide well — on the slide after next."),
     ("Where to read more", "~/ai4se/gensem/gse-one-spec.md § 1.4 (design philosophy), § 2 (principles), § 3.10 "
@@ -47,8 +48,8 @@ def build():
             "risk classification, agent fallibility.",
             "Full lifecycle per sprint: collect → assess → plan → requirements → design → preview → tests → "
             "production → review → (fix if needed) → delivery → capitalisation.",
-            ("Three modes sized to the project: ", (CMD, "Full"), " (CalcApp), ",
-             (CMD, "Lightweight"), " (your mini-project), ", (CMD, "Micro"), "."),
+            ("Three modes sized to the project: ", (CMD, "Full"), ", ", (CMD, "Lightweight"), ", ", (CMD, "Micro"),
+             "; this week, Full for CalcApp and for your mini-project."),
             "Gates where you decide, with a 3-question grid — next slide.",
         ],
         foot="This afternoon you use it on your CalcApp.",

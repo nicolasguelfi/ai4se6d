@@ -39,7 +39,7 @@ _NOTES = [
      'One of GSE-One\'s three project modes (Micro, Lightweight, Full): the agent proposes one from the shape of '
      'the project and you confirm it at a Gate. Lightweight = fewer ceremonies, and /gse-health computes only '
      'tests, review findings and git hygiene. CalcApp runs in Full mode (chosen on day 3): all 8 dimensions; the '
-     'mini-project will run in Lightweight.'),
+     'mini-project will run in Full mode too.'),
     ('Tests leave evidence',
      'Each test run writes a test campaign report (TCP-…) and a test_evidence block on the task: what ran, what '
      'passed, when. The review and the health score read those files, not the agent\'s « all green ».'),

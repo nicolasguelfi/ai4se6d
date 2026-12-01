@@ -36,7 +36,7 @@ _NOTES = [
     ("5-7 minutes", "The demo plan, in this order: the problem (who, what) · the product, live · one GSE moment · "
      "one lesson · questions. Short enough to repeat several times per rotation."),
     ("One GSE moment", "One point where the method changed the result: a Gate where the learner decided against "
-     "the agent's proposal, a finding of the delivery's integrity check, a refusal. It shows the process, not "
+     "the agent's proposal, a finding of the review, a refusal. It shows the process, not "
      "only the product."),
 ]
 

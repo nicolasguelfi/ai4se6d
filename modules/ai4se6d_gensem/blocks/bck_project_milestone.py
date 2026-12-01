@@ -22,10 +22,11 @@ _NOTES = [
      "with these four checks. Learners keep working until their turn."),
     ("Milestone", "A fixed checkpoint with a yes / no answer: the plan and requirements are validated, or the "
      "learner cuts now."),
-    ("8 to 10 complexity points", "The sum of the task sizes in the sprint plan (GSE-One's unit: code added, AI "
-     "effort and review effort, as one number). More than 10 will not be delivered by 11:30 tomorrow."),
+    ("About 3 complexity points", "The sum of the task sizes in the sprint plan (GSE-One's unit: code added, AI "
+     "effort and review effort, as one number). Short sprints: about 3 points each, the rest waits in the backlog "
+     "for the next sprints."),
     ("Each task traces to a requirement", "Every task of the plan names the requirement (REQ-…) it serves; in "
-     "Lightweight mode as in Full, GSE-One does not start a task without one (unless overridden at a Gate)."),
+     "Full mode as in Lightweight, GSE-One does not start a task without one (unless overridden at a Gate)."),
     ("Given / When / Then", "The acceptance criteria of a requirement: Given a situation, When the user acts, Then "
      "a visible result. Example: Given an empty list, When I add « milk », Then the list shows 1 item. Each one "
      "becomes a test."),
@@ -53,7 +54,7 @@ def build():
             st_write(bs.body, "What the trainer checks, in two minutes:", tag=t.div)
             st_space("v", "1vh")
             rows = [
-                ("Plan", "The plan holds in 8 to 10 complexity points; each task traces to a requirement"),
+                ("Plan", "The sprint plan holds in about 3 complexity points; each task traces to a requirement"),
                 ("Requirements", "2 to 5 requirements, each with Given / When / Then"),
                 ("Non-functional", "At least one measurable non-functional requirement"),
                 ("Scope", "What is out of scope sits in the backlog"),

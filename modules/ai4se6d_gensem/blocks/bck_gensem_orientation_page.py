@@ -26,8 +26,9 @@ _NOTES = [
     ("Command — /gse-status", "Shows where the project stands: current sprint, current activity, what is written, "
      "what waits for review, the health score, the open branches. Changes nothing: safe to type whenever you are "
      "lost."),
-    ("Full and Lightweight", "Full mode: the whole lifecycle with design, review and capitalisation — CalcApp. "
-     "Lightweight mode: plan, requirements, production, delivery — enough for a small mini-project."),
+    ("Full mode for both", "Full mode: the whole lifecycle with design, review and capitalisation — CalcApp, then "
+     "the mini-project in short sprints. Lightweight mode (plan, requirements, production, delivery) exists for small "
+     "projects; in this course we keep one cycle."),
     ("One command form in opencode", "In opencode every GSE-One command is typed /gse-… (for example /gse-go). Other "
      "agents use another form (/gse:go); ignore it in this course."),
     ("Agent drifts", "The agent goes beyond what was asked, loops on the same error, or changes things you did not "
@@ -63,7 +64,7 @@ def build():
                         with l.item(): st_write(bs.item, "The activities, in order, from plan to capitalisation")
                         with l.item(): st_write(bs.item, "Lost? ", (bs.cmd, "/gse-status"))
                         with l.item(): st_write(bs.item, "A sprint ends after delivery, then capitalisation")
-                        with l.item(): st_write(bs.item, "CalcApp in Full mode, your mini-project in Lightweight")
+                        with l.item(): st_write(bs.item, "CalcApp and your mini-project in Full mode")
                         with l.item(): st_write(bs.item, "One command form in opencode: ", (bs.cmd, "/gse-…"))
                 with g.cell():
                     st_write(bs.label, "Back — when the agent drifts", tag=t.div)

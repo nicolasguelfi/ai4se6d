@@ -12,8 +12,9 @@ _NOTES = [
     ("Timing", "09:35: this opener and the resume 10 min (tutor update, /gse-resume), then the sprint from 09:45."),
     ("Mini-project", "The learner's own small application, framed on day 4 with a project card and started in "
      "GSE-One; presented in the gallery on day 6."),
-    ("Lightweight mode", "GSE-One's reduced cycle for a simple project: plan, requirements, production, delivery — "
-     "no separate tests, review, fix or capitalisation activity (previous slide)."),
+    ("Full mode", "The complete GSE-One cycle, as on CalcApp: plan, requirements, design if needed, tests, "
+     "production, review, fix if needed, delivery, capitalisation (previous slide). A short sprint may deliver only "
+     "some artefacts, for example the plan and the requirements."),
     ("Sprint", "A period of work with a plan at the start and a delivery at the end, bounded by complexity points, "
      "not by time. Short sprints here (about 3 points, one to two hours): often 4 to 8 per project from now to "
      "tomorrow 11:30. Each /gse-plan --strategic first shows the trainer's advice (gse-advisor issues) left since "

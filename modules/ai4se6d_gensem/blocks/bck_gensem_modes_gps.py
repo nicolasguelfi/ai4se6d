@@ -29,7 +29,7 @@ ROWS = [
 
 _NOTES = [
     ("Trainer action", "Read and comment — nothing to type. In the first exercise the learners choose Full at the "
-     "mode Gate; on day 5 their mini-project runs in Lightweight. /gse-go is the GPS; this week they also use the "
+     "mode Gate; their mini-project also runs in Full, chosen at the same Gate even if /gse-go proposes Lightweight. /gse-go is the GPS; this week they also use the "
      "commands one by one, to see each phase. The message: the ceremony scales with the project."),
     ("Mode", "How much of the method GSE-One applies. /gse-go recommends one from structural signals of the project "
      "(dependencies, data storage, several components, existing tests, automatic builds), not from its size in "

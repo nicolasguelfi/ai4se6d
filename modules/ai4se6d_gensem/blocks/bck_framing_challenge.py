@@ -22,11 +22,12 @@ bs = BlockStyles
 
 _NOTES = [
     ('Trainer action',
-     'Read and comment — nothing to type. The four commands are the ones they used on CalcApp in Full mode; the mini-project uses them in Lightweight mode. '
+     'Read and comment — nothing to type. The commands are the ones they used on CalcApp in Full mode; the mini-project runs the same Full cycle, in short sprints. '
      'The message: the mini-project is judged on the method, not on its size.'),
-    ('Full mode · Lightweight mode',
-     'Full mode = the complete GSE-One cycle used on CalcApp (with review, fix and capitalisation). Lightweight mode = '
-     'the shorter cycle for a simple project: plan → requirements → production → delivery.'),
+    ('Full mode',
+     'The complete GSE-One cycle used on CalcApp: plan, requirements, design if needed, tests, production, review, '
+     'fix if needed, delivery, capitalisation. For a small project /gse-go proposes Lightweight (a shorter cycle); '
+     'in this course the learner chooses Full at that Gate.'),
     ('Command — /gse-plan',
      'Plans the sprint: chooses the tasks from the backlog, checks they fit the complexity budget, and asks you to '
      'approve the plan before any code.'),
@@ -38,22 +39,26 @@ _NOTES = [
      'requirement traced to it.'),
     ('Command — /gse-produce',
      'Codes the tasks of the plan, each on its own branch, test first, then the code.'),
-    ('Integrity check',
-     'In Lightweight mode, /gse-deliver first runs a short « devil\'s advocate » pass on the AI\'s own work: do the '
-     'libraries and functions used really exist, are the versions right, are critical claims verified? At most 5 '
-     'findings; a HIGH one stops the merge until you decide.'),
+    ('Command — /gse-tests',
+     'Writes the test strategy before the code: which tests will check the requirements and the design.'),
+    ('Command — /gse-review',
+     'The agent reviews what was produced from several points of view (code, security, tests, its own possible '
+     'mistakes) and lists findings by severity: HIGH, MEDIUM, LOW. /gse-fix follows only for HIGH or MEDIUM findings.'),
+    ('Command — /gse-deliver · /gse-compound',
+     '/gse-deliver merges the reviewed tasks into main and tags the version; /gse-compound writes down the lessons '
+     'of the sprint (capitalisation).'),
     ('Day 1 and today',
      'On day 1 the learners asked the agent directly for code; today the same agent works inside a method that plans, '
      'specifies, tests and checks before delivering.'),
     ('Source',
-     'GSE-One spec §13.2 (Lightweight mode) and §14.3 (no production without requirements); gse-one/src/activities/plan.md, reqs.md, '
-     'produce.md, deliver.md (Step 1.6).'),
+     'GSE-One spec §13.2 (Full mode) and §14.3 (no production without requirements or without a test strategy); '
+     'gse-one/src/activities/plan.md, reqs.md, tests.md, produce.md, review.md, deliver.md, compound.md.'),
 ]
 
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(91):
+        with st_zoom(84):  # tuned by measure (bottom <= 1000 px)
             # title and « i » on the same line, Trainer action first (NG, planche j34a, 2026-11-28)
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
@@ -68,8 +73,11 @@ def build():
             rows = [
                 ("Plan", ["Plan before you build \u2014 ", (bs.cmd, "/gse-plan")]),
                 ("Requirements", ["Requirements with testable criteria before code \u2014 ", (bs.cmd, "/gse-reqs")]),
-                ("Code + tests", ["Code and tests, on a branch per task \u2014 ", (bs.cmd, "/gse-produce")]),
-                ("Deliver", ["Deliver with an integrity check \u2014 ", (bs.cmd, "/gse-deliver")]),
+                ("Tests, then code", ["Test strategy, then code on a branch per task \u2014 ", (bs.cmd, "/gse-tests"),
+                                      ", ", (bs.cmd, "/gse-produce")]),
+                ("Review", ["Review, and fix if needed \u2014 ", (bs.cmd, "/gse-review")]),
+                ("Deliver, learn", ["Deliver, then write down the lessons \u2014 ", (bs.cmd, "/gse-deliver"), ", ",
+                                    (bs.cmd, "/gse-compound")]),
             ]
             row_grid("6% 26% 68%", rows=[[(bs.num, str(i)), (bs.title, title), (bs.body, *desc)]
                                          for i, (title, desc) in enumerate(rows, 1)])

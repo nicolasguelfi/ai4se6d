@@ -25,13 +25,15 @@ _NOTES = [
     ('Judged on the process',
      'What counts is the method followed — plan, requirements, tests, delivery, all visible in the .gse/ folder that '
      'the trainer reads — not the number of features.'),
-    ('8-10 complexity points',
+    ('About 3 complexity points per sprint',
      'GSE-One sizes work in complexity points: one point combines the code complexity added, the AI generation effort '
      'and your review effort; as a rough guide, 1 point ≈ 1 hour of AI work plus your review. /gse-plan checks the '
-     'sprint against its budget (10 by default).'),
-    ('Lightweight mode',
-     'The shorter GSE-One cycle for a simple project: plan → requirements → production → delivery, no review, fix or '
-     'capitalisation step.'),
+     'sprint against its budget. Short sprints of about 3 points (one to two hours) give several deliveries and '
+     'several rounds of the trainer\'s advice before day 6, 11:30.'),
+    ('Full mode',
+     'The complete GSE-One cycle, the one used on CalcApp: plan, requirements, design if needed, tests, production, '
+     'review, fix if needed, delivery, capitalisation. /gse-go proposes Lightweight (a shorter cycle) for a small '
+     'project; in this course you choose Full at that Gate. A short sprint may deliver only some artefacts.'),
     ('Multi-service infrastructure',
      'Several programs that must run together (e.g. a web front-end, an API server, a database server, a message '
      'queue). Too much to deploy and debug in a day and a half: keep one app.'),
@@ -62,7 +64,7 @@ def build():
             st_space("v", "1vh")
             rows = [
                 ("Process", ["Judged on the process, not on the size"]),
-                ("Size", ["A first sprint of 8-10 complexity points, in Lightweight mode"]),
+                ("Size", ["Short sprints of about 3 complexity points, in Full mode"]),
                 ("One app", ["No multi-service infrastructure: one app"]),
                 ("Technology", ["A deployable technology, or your own Dockerfile"]),
                 ("Existing project", ["An existing project? One small change, with ", (bs.cmd, "/gse-go --adopt")]),
