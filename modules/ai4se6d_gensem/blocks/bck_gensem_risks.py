@@ -42,7 +42,7 @@ bs = BlockStyles
 
 _RISKS = [
     ("\u26a0\ufe0f", "Security", "45% of code samples failed",
-     "45% of AI-generated code samples failed security tests: the AI repeats the flaws of the code it learned from."),
+     "45% of AI-generated code samples failed security tests. Not far from human code: the new risk is volume and trust."),
     ("\U0001f47b", "Hallucinations", "5.2% to 21.7% of packages invented",
      "LLMs (large language models) suggest packages that do not exist — an attacker can publish one under that name."),
     ("\U0001f4c9", "Technical Debt", "Homogenization reduces diversity",
