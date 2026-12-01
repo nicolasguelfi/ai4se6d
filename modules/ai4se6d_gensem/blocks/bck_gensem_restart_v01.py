@@ -50,7 +50,21 @@ _NOTES = [
      "folder where it was started. Once opencode runs in ~/ai4se/calcapp, it can copy AGENTS.md back: « Give me "
      "the commands to copy AGENTS.md from ~/ai4se/calcapp-old into this project and commit it as 'docs: my "
      "rules', then run them. »"),
+    ("Tag — p3-start (tests green)",
+     "A tag the trainer prepared in the starter repository: the reference CalcApp v0.1 from which this afternoon's "
+     "practice starts, on which all the tests pass (« green »). The later tags p5-start, p6-start, p7-start play "
+     "the same role for the next exercises (« If stuck » line of each sheet)."),
     # Command recap: every command and option of the slide, in plain words (same recipe as day 2)
+    ("Command — cd ~/ai4se",
+     "Go into the course folder. ~ = your home folder; cd = change directory."),
+    ("Symbol — &&",
+     "Runs the next command only if the previous one succeeded: one failure stops the line, nothing is half done."),
+    ("Symbol — #",
+     "Starts a comment: the shell ignores the rest of the line. Here it tells you what to watch (README.md "
+     "conflict) or what to do first (quit opencode)."),
+    ("Word — origin/main",
+     "origin = the GitHub repository you cloned from (here the course starter); origin/main = its main branch as "
+     "git last downloaded it."),
     ("Command — git clone (address) calcapp-restart",
      "Copies the course starter from GitHub, with its history and its tags, into a new folder calcapp-restart "
      "inside ~/ai4se. The folder must not exist yet: if it does, git refuses; pick calcapp-restart2 and use it in "
@@ -64,6 +78,9 @@ _NOTES = [
      "Adds the starter updates published after the tag (AGENTS.md git rules, lint settings for GSE-One, quality "
      "kit). README.md conflicts, tested: the next line keeps the tag's README (--ours = the branch you are on), "
      "then git commit --no-edit ends the merge with its default message."),
+    ("Command — git checkout --ours README.md && git add README.md && git commit --no-edit",
+     "Ends the README.md conflict: keep the version of the branch you are on (the tag's README), mark the conflict "
+     "as solved (git add), and commit the merge with git's default message."),
     ("Command — npm ci",
      "Installs the libraries exactly at the versions of package-lock.json (ci = clean install). Needed once per "
      "fresh clone."),

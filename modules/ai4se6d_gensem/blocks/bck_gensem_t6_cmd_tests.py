@@ -1,4 +1,5 @@
-"""Slide — /gse-tests: test strategy, execution, and evidence."""
+"""Slide — /gse-tests: test strategy, execution, and evidence (checked against gse-one-spec.md §6.1, §6.3, §6.5 and
+gse-one/src/activities/tests.md, v0.93.5; NG, 2026-12-01: terms explained, notes complete)."""
 # @guideline: minimalist-visual + maximize-viewport
 from streamtex import *
 from streamtex.enums import Tags as t
@@ -24,12 +25,46 @@ class BlockStyles:
 bs = BlockStyles
 
 _TEST_TYPES = [
-    ("Unit", "verification", "Individual functions in isolation", "DES, code"),
-    ("Integration", "verification", "Modules working together", "DES, REQ"),
-    ("E2E", "validation", "Complete user workflows", "REQ (stories)"),
-    ("Visual", "validation", "UI rendering (screenshots)", "REQ (UI)"),
-    ("Acceptance", "validation", "Requirement met (user view)", "REQ (criteria)"),
-    ("Regression", "both", "Previously fixed bugs", "RVW"),
+    ("Unit", "verification", "One function, in isolation", "Design, code"),
+    ("Integration", "verification", "Modules working together", "Design, requirements"),
+    ("End-to-end", "validation", "A complete user workflow", "User stories"),
+    ("Visual", "validation", "What the screen shows", "Screen requirements"),
+    ("Acceptance", "validation", "A requirement met (user view)", "Acceptance criteria"),
+    ("Regression", "both", "An old bug does not come back", "Past review findings"),
+]
+
+_NOTES = [
+    ("Trainer action", "Read and comment — nothing to type yet. In the exercise « Test Strategy, Production, "
+     "Review » the learners first write their 5-line test strategy on paper (step 1), then run /gse-tests and "
+     "compare: accept or refuse at least one point."),
+    ("Command — /gse-tests", "Manages the whole testing life: the strategy (which types, how many of each, what "
+     "first), the setup (finds or installs the test tool, e.g. Vitest for CalcApp), writing the tests, running "
+     "them and keeping the evidence. The strategy goes to docs/sprints/sprint-NN/test-strategy.md; each test gets "
+     "an id TST-001, TST-002…"),
+    ("Kind — verification, validation, both", "Reminder of day 3: verification = « build the thing right », "
+     "checked against the design; validation = « build the right thing », checked against the requirements. A "
+     "regression can be either, depending on what broke."),
+    ("Unit, Integration", "Unit test = one function alone, e.g. « total() of 3 expenses returns their sum ». "
+     "Integration test = several modules together, e.g. the form really saves the expense in storage."),
+    ("End-to-end (E2E)", "Plays a complete user workflow through the real app in a browser, e.g. open the page, "
+     "add an expense, see it in the list. Often with Playwright, a browser-automation tool."),
+    ("Visual", "Takes screenshots of the app and compares or analyses them; for web and mobile apps only."),
+    ("Acceptance", "Checks one acceptance criterion of a requirement (Given–When–Then, day 3) from the user's "
+     "point of view. With the acceptance-test-first strategy, /gse-produce writes it and sees it fail before the "
+     "code (next slide)."),
+    ("Regression", "A test that keeps an old bug from coming back. During /gse-review the whole suite is run "
+     "again; a test that passed last sprint and fails now is flagged REGRESSION, severity HIGH."),
+    ("Traces to", "Each test records what it checks: a design element (DES-…), a requirement (REQ-…), or a past "
+     "review finding (RVW-…). So you can ask « which requirement has no test? »."),
+    ("The test pyramid by kind of project", "The share of each test type is calibrated by the kind of project "
+     "(8 domains: web frontend, API, CLI tool, data pipeline, mobile…). Example, web frontend: 20% unit, 20% "
+     "integration, 30% end-to-end and visual, 20% acceptance, 5% policy (rules on the code's structure, licences), "
+     "5% other (accessibility, performance). The pyramid was seen on day 3."),
+    ("Evidence", "Every run saves its results (pass/fail, coverage, screenshots) in tests/evidence/, and a test "
+     "report (id TCP-…, test campaign) in docs/sprints/sprint-NN/test-reports/. The agent shows a short summary in "
+     "the chat after each run."),
+    ("Source", "GSE-One spec §6.1 (test types, Kind column, pyramid by domain), §6.3 (canonical test run, "
+     "evidence), §6.5 (test review); gse-one/src/activities/tests.md (v0.93.5)."),
 ]
 
 
@@ -40,20 +75,8 @@ def build():
                 with st_zoom(97):
                     st_write(bs.heading, "/gse-tests \u2014 How Do We Verify?", tag=t.div, toc_lvl="+1")
             with h.cell():
-                st_hover_tooltip(
-                    title="/gse-tests \u2014 Full Testing Lifecycle",
-                    entries=[
-                        ('Trainer action', 'Read and comment — nothing to type yet. Learners first write their 5-line test strategy on paper (E14, step 1), then run /gse-tests in the exercise and compare.'),
-                        ("Strategy", "Define test types, distribution (pyramid calibrated by domain), and risk-based prioritization."),
-                        ("Kind column", "verification = 'build the thing right' (traces to DES-). validation = 'build the right thing' (traces to REQ-). Regression = both."),
-                        ("Environment", "Auto-detect framework from package manifest, install as dev dependency (pytest, vitest, etc.), configure runner."),
-                        ("Visual testing", "For web/mobile: optional Playwright setup with screenshots, video on failure, visual regression."),
-                        ("Evidence", "Test results, coverage, screenshots saved to tests/evidence/sprint-NN/TASK-NNN/. Campaign report: docs/sprints/sprint-NN/test-reports/campaign-{date}-{TASK-ID}.md (TCP- id in frontmatter)."),
-                        ("Cross-sprint regression", "Full test suite runs during /gse-review. Tests that passed last sprint but fail now \u2192 [REGRESSION] HIGH."),
-                        ("See also", "The 'Test Pyramid by Domain' slide shows the 8-domain distribution (Unit / Integration / E2E-Visual / Acceptance / Other)."),
-                    ],
-                    position="left", width="50vw",
-                )
+                st_hover_tooltip(title="Trainer notes — /gse-tests — How Do We Verify?", entries=_NOTES,
+                                 position="left", width="60vw")
 
         with st_zoom(91):
             row_grid("18% 15% 40% 27%",
@@ -62,4 +85,4 @@ def build():
                             (bs.table_txt, traces)] for test_type, kind, purpose, traces in _TEST_TYPES])
 
             st_space("v", "2vh")
-            st_write(bs.accent, "Test pyramid calibrated by project domain \u2014 not one-size-fits-all.")
+            st_write(bs.accent, "How many tests of each type depends on the kind of project: the test pyramid.")

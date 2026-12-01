@@ -1,4 +1,5 @@
-"""Slide — /gse-review: multi-perspective review with devil's advocate."""
+"""Slide — /gse-review: multi-perspective review with devil's advocate (checked against gse-one/src/activities/review.md
+and gse-one-spec.md P16, §6.1, §6.5, v0.93.5; NG, 2026-12-01: terms explained, notes complete)."""
 # @guideline: minimalist-visual + maximize-viewport
 from streamtex import *
 from streamtex.enums import Tags as t
@@ -20,13 +21,48 @@ class BlockStyles:
 bs = BlockStyles
 
 _AGENTS = [
-    ("\U0001f50d", "requirements-analyst", "Completeness"),
-    ("\U0001f3d7\ufe0f", "architect", "Structure"),
-    ("\U0001f4dd", "code-reviewer", "Quality"),
-    ("\U0001f6e1\ufe0f", "security-auditor", "Vulnerabilities"),
-    ("\U0001f9ea", "test-strategist", "Test implementation quality (IMPL tier) + cross-sprint regression scan"),
-    ("\U0001f464", "ux-advocate", "Experience \u2014 conditional (UI projects)"),
-    ("\U0001f608", "devil-advocate", "Self-critique (P16)"),
+    ("\U0001f50d", "requirements-analyst", "Every requirement covered?"),
+    ("\U0001f3d7\ufe0f", "architect", "Does it fit the design?"),
+    ("\U0001f4dd", "code-reviewer", "Clean, readable code?"),
+    ("\U0001f6e1\ufe0f", "security-auditor", "Security holes, secrets?"),
+    ("\U0001f9ea", "test-strategist", "Useful tests? An old test broken?"),
+    ("\U0001f464", "ux-advocate", "Easy to use? (apps with screens)"),
+    ("\U0001f608", "devil-advocate", "Challenges the agent's own work"),
+]
+
+_NOTES = [
+    ("Trainer action", "Read and comment — nothing to type yet. Learners run /gse-review in part 2 of the exercise "
+     "« Test Strategy, Production, Review », at 11:00 after the break, read the 3 most severe findings, then refuse "
+     "at least one with a written reason."),
+    ("Command — /gse-review", "Reviews everything the sprint changed — requirements, design, code, tests, docs — "
+     "from 7 points of view, and writes the findings in docs/sprints/sprint-NN/review.md. It reviews only the "
+     "sprint's changes: the difference between the sprint branch and the task branch (git diff), not the whole "
+     "project. Tests must have run first, otherwise it stops and asks."),
+    ("7 reviewers = 7 sub-agents", "Each point of view is a separate helper agent with its own fresh context, "
+     "launched together when the tool allows it (in opencode since version 2.3, in the background). They read "
+     "only, change no file, and report; GSE-One waits for all 7 reports, then writes review.md alone."),
+    ("requirements-analyst", "Is each change linked to a requirement (REQ-…)? Which requirement has no test? Any "
+     "change nobody asked for (scope creep)? Are the acceptance criteria met?"),
+    ("architect", "Does the code follow the design decisions (DES-…) and keep the modules well separated?"),
+    ("code-reviewer", "Naming, structure, duplication, error handling, performance, comments."),
+    ("security-auditor", "Input checks, access rights, secrets written in the code (passwords, API keys), "
+     "vulnerable libraries, injections (SQL, XSS = a script injected into a web page)."),
+    ("test-strategist", "Are the written tests meaningful (real assertions, edge cases, no test that always "
+     "passes)? Then it runs the whole suite: a test that passed last sprint and fails now is a REGRESSION, "
+     "severity HIGH."),
+    ("ux-advocate", "UX = user experience: accessibility, screens that adapt to the window size, a consistent "
+     "flow, clear error messages. Runs only for projects with a user interface — CalcApp has one."),
+    ("devil-advocate", "Runs after the others, in a fresh context so it does not inherit the agent's own "
+     "justifications. It hunts hallucinations (does this library or function really exist?), challenges "
+     "assumptions, asks whether you were only told what you wanted to hear, tests edge cases, checks for outdated "
+     "knowledge. Its findings carry the tag AI-INTEGRITY. This is GSE-One principle P16, « adversarial "
+     "self-review »."),
+    ("Findings — RVW-…, HIGH / MEDIUM / LOW", "Each finding gets an id (RVW-001…) and a severity. A task with a HIGH "
+     "or MEDIUM finding goes to status « fixing »: /gse-fix must deal with it before /gse-deliver; LOW findings "
+     "are kept but do not block. You may refuse a finding — with a reason."),
+    ("Health", "The project health score (/gse-health, 0 to 10) is recomputed after the review."),
+    ("Source", "gse-one/src/activities/review.md (Steps 0-6); GSE-One spec P16 (devil's advocate), §6.1 "
+     "(cross-sprint regression), §6.5 (test implementation review); v0.93.5."),
 ]
 
 
@@ -34,23 +70,11 @@ def build():
     with st_block(_pf):
         with st_grid(cols="95% 5%", gap="0px", cell_styles=s.project.containers.grid_cell_centered) as h:
             with h.cell():
-                with st_zoom(90):
+                with st_zoom(78):
                     st_write(bs.heading, "/gse-review \u2014 Challenge Everything", tag=t.div, toc_lvl="+1")
             with h.cell():
-                st_hover_tooltip(
-                    title="/gse-review \u2014 7 Perspectives",
-                    entries=[
-                        ('Trainer action', 'Read and comment — nothing to type yet. Learners run /gse-review in E14 part 2, at 11:00 after the break, then refuse at least one finding with a reason.'),
-                        ("Branch diff", "Review operates on git diff sprint-branch...feature-branch, not just file state. This ensures only sprint changes are reviewed."),
-                        ("All artefact types", "Requirements, design, code, tests, docs \u2014 complete review of the current sprint."),
-                        ("Devil\u2019s advocate (P16)", "The agent challenges its own productions: hunts hallucinations, verifies libraries/APIs exist, questions assumptions."),
-                        ("RVW- findings", "Each finding gets a RVW- ID with severity. Findings are persisted in docs/sprints/sprint-NN/review.md — /gse-fix reads them there (the TASK just flips to status: fixing)."),
-                        ("Independent, read-only reviewers", "Each perspective is a separate sub-agent, launched together when the tool allows it (opencode 2.3+: in the background). Reviewers change no file \u2014 on opencode their permissions forbid edits. GSE-One waits for every report; only the orchestrator writes review.md."),
-                        ("Cross-sprint regression", "Full test suite runs; tests that passed last sprint but fail now are flagged [REGRESSION] HIGH."),
-                        ("Health update", "Health score is recalculated after review."),
-                    ],
-                    position="left", width="50vw",
-                )
+                st_hover_tooltip(title="Trainer notes — /gse-review — Challenge Everything", entries=_NOTES,
+                                 position="left", width="60vw")
 
         with st_zoom(85):
             with st_grid(cols="repeat(4, 1fr)", gap="12px") as g:  # 4 + 3 cards: seven in one row wrapped every word (2026-11-28)

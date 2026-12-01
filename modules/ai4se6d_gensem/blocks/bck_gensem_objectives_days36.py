@@ -20,13 +20,36 @@ OBJECTIVES = [
     ("Explain", "how generative AI moves the work: less writing code, more specifying, orchestrating, validating."),
     ("Compare", "generative software engineering methods, and name what a method must define."),
     ("Drive", "a full sprint with GSE-One: plan, requirements, tests, production, review, delivery."),
-    ("Decide", "at every Gate what you accept, change or refuse — and keep a trace of it."),
-    ("Deliver", "your own mini-project, deployed, audited (AI Act, licences, secrets) and shown to the others."),
+    ("Decide", "at every Gate (the agent stops and asks you) what you accept, change or refuse — and keep a trace."),
+    ("Deliver", "your own mini-project, deployed, audited (EU AI Act, licences, secrets) and shown to the others."),
 ]
 
 _NOTES = [
     ("Trainer action", "Read and comment — nothing to type. One sentence per line; come back to this slide at the "
      "day-6 lessons learned (« which one can you do now? »)."),
+    ("Explain — specifying, orchestrating, validating", "Specifying = saying precisely what the software must do "
+     "(requirements, acceptance criteria). Orchestrating = giving the work to the agent in the right order and size. "
+     "Validating = checking that what the agent produced is right (tests, review). Writing code becomes a smaller "
+     "share of the work."),
+    ("Compare — generative software engineering methods", "A method = a defined way of working with AI agents: "
+     "which activities, in which order, what is written down, who decides. This morning compares several (GenSEM = "
+     "generative software engineering method) and lists what such a method must define."),
+    ("Drive — GSE-One", "Generative Software Engineering One, the method used from this afternoon: a plugin for "
+     "opencode, commands typed /gse-…, first on CalcApp, then on the mini-project."),
+    ("Sprint", "A short, fixed period of work that ends with a delivered version — here, a few hours to a day. The "
+     "activities listed (plan, requirements, tests, production, review, delivery) are the GSE-One commands of days "
+     "3 and 4, one per step of the sprint."),
+    ("Gate", "A decision point where the agent stops, shows the options and their consequences, and waits for your "
+     "choice; it never decides for you. Explained in full later this morning (decision tiers)."),
+    ("Keep a trace", "Each decision asked or explained is written in the project's decision journal "
+     "(.gse/decisions.md, entries DEC-001, DEC-002…), so you can see later why a choice was made."),
+    ("Mini-project", "Each learner's own small project, run with GSE-One from day 4 to day 6 in two sprints, then "
+     "delivered and shown."),
+    ("Deployed", "Running on a server, reachable at a web address, not only on your laptop (day 5)."),
+    ("Audited — EU AI Act, licences, secrets", "Day-6 check of your own project. EU AI Act = the European regulation "
+     "on AI seen on day 1 (risk levels: unacceptable, high, low, minimal). Licences = the right to use each "
+     "library your project depends on. Secrets = passwords and API keys that must never be committed to git."),
+    ("Shown to the others", "The day-6 gallery demo: each learner presents their project in a few minutes."),
     ("Source", "The five learning objectives of the April edition (p. 3), rewritten for edition 2: opencode, "
      "GSE-One, the mini-project."),
 ]
