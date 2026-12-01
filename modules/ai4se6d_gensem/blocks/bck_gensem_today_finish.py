@@ -17,7 +17,7 @@ class BlockStyles:
 bs = BlockStyles
 
 ROWS = [
-    ("09:15", "Exercise", "Sprint 2: your trainer's advice first; from 11:00, its last task: empty shells, README"),
+    ("09:15", "Exercise", "Your last sprints: your trainer's advice first; from 11:00: empty shells, README"),
     ("11:30", "Exercise", "Deliver, tag the demo version; 12:00 code freeze: rehearse your demo"),
     ("12:15", "Exercise", "Audit your project: EU AI Act, licences, secrets, personal data"),
     ("13:45", "Exercise", "Prepare your demo; gallery in two rotations (14:00, 14:45)"),

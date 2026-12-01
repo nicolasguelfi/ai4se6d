@@ -56,8 +56,8 @@ _NOTES = [
     ("Advisor tickets", "Advice the trainer leaves as GitHub issues labelled gse-advisor on the learner's "
      "repository (an issue = a ticket in the Issues tab). When a sprint opens, /gse-plan asks one grouped "
      "question: accept into the sprint, keep for later (in the pool), or decline with a reason; the decision is "
-     "recorded (DEC-…) and written on the issue. Used on the mini-project only, which has two sprints: advice is "
-     "read when sprint 1 opens (day 5, 09:45) and when sprint 2 opens (day 6, 09:15). Explained in full on day 4, "
+     "recorded (DEC-…) and written on the issue. Used on the mini-project only, which runs in short sprints: "
+     "advice is read each time a sprint opens. Explained in full on day 4, "
      "slide « Your Trainer as Advisor »."),
     ("Source", "GSE-One spec P5 (planning levels, re-planning triggers, planning debt), P10 (complexity budget), "
      "§12.3 (external advisor tickets); gse-one/src/activities/plan.md (Step 0.4) and the orchestrator's plan "

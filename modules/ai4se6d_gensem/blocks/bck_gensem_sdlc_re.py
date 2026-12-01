@@ -1,4 +1,4 @@
-"""Slide — Requirements Engineering Transformed (Cheng et al.).
+"""Slide — What GenAI Changes in Requirements (Cheng et al.; title shortened by NG, 2026-12-01).
 
 NG, 2026-12-01: each figure says what it measures (share of the 238 reviewed studies); every term is defined in the
 trainer notes. 67.3% and « over 90% early-stage » are in the references.bib note of cheng-genai-re2025; the
@@ -58,12 +58,12 @@ _NOTES = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(74):  # title on one line
+        with st_zoom(90):  # usual title size (NG, 2026-12-01)
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
-                    st_write(bs.heading, "Requirements Engineering Transformed", tag=t.div, toc_lvl="1")
+                    st_write(bs.heading, "What GenAI Changes in Requirements", tag=t.div, toc_lvl="1")
                 with h.cell():
-                    st_hover_tooltip(title="Trainer notes — Requirements Engineering Transformed", entries=_NOTES,
+                    st_hover_tooltip(title="Trainer notes — What GenAI Changes in Requirements", entries=_NOTES,
                                      position="left", width="60vw")
         with st_zoom(104):  # tuned by measure (bottom <= 1000 px)
             st_space("v", "2vh")

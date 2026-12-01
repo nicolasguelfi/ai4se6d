@@ -10,7 +10,7 @@ BLOCKS_FINISH = [
     blocks.bck_gensem_today_finish,
     blocks.bck_gensem_tryit_sprint_finish,  # session opener (NG, j34g « d56=A »)
     blocks.bck_project_resume_sprint,  # tutor update, /gse-resume (NG, j34g « d56=A »)
-    # 09:15 — Sprint 2 (E20): /gse-plan with the advisor tickets, then the sprint (75 min, break 10:30, 45 min)
+    # 09:15 — Short sprints (E20): /gse-plan --strategic with the advisor tickets, then the sprints (75 min, break 10:30, 45 min)
     blocks.bck_project_finish_line,
     # 11:00 — the last task of the sprint: empty shells, README project card (sheet E22, step 1)
     blocks.bck_project_readme_card,

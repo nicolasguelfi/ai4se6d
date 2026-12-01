@@ -178,23 +178,23 @@ SHEETS = {
     "sprint": {
         "cycle": "All topics, on your mini-project (Lightweight mode)",
         "time": "Day 5 · 09:45 → day 6 · 11:30",
-        "title": "Your Mini-Project in Two Sprints",
-        "goal": "Apply the loop you learned, on your own, in Lightweight mode — plan → requirements → production → delivery — twice, with your trainer as advisor.",
+        "title": "Your Mini-Project in Short Sprints",
+        "goal": "Apply the loop you learned, on your own, in Lightweight mode — plan → requirements → production → delivery — in short sprints, with your trainer as advisor.",
         "steps": [
-            "Sprint 1, day 5 at 09:45 — `/gse-plan` first shows your trainer's advice (GitHub issues labelled `gse-advisor`): decide each one with the 3-question grid — accept, keep for later, or decline with a reason. Then a sprint of about 6 complexity points; what does not fit goes to the backlog (`/gse-backlog`).",
-            "`/gse-reqs`: 2 to 5 requirements with Given / When / Then criteria, at least one of them a measurable non-functional requirement (sheet « Compare Two Models »: you run it on two models).",
+            "Each sprint is small — about 3 complexity points, one to two hours. `/gse-plan --strategic` opens it: first your trainer's advice (GitHub issues labelled `gse-advisor`) — decide each one with the 3-question grid: accept, keep for later, or decline with a reason; then choose the tasks. What does not fit goes to the backlog (`/gse-backlog`).",
+            "First sprint: `/gse-reqs` — 2 to 5 requirements with Given / When / Then criteria, at least one of them a measurable non-functional requirement (sheet « Compare Two Models »: you run it on two models). In later sprints, `/gse-reqs` again only for new requirements.",
             "`/gse-produce`, task by task: each task on its branch, its acceptance test first (taken from the Given/When/Then of `reqs.md`, seen failing), then the code, its tests run. Lightweight has no `/gse-tests` step: a minimal test strategy is generated for you.",
             "At every Gate, the 3-question grid: at least one change or one refusal per activity, in the tracking sheet.",
-            "Day 5, 15:15-16:15: show your plan, requirements and first tasks to the trainer, one by one. Then deliver sprint 1 with `/gse-deliver` before 16:30 (an unfinished task: « Deliver partial », it comes back in sprint 2).",
-            "Every evening: `/gse-pause`, then `git push --all origin`. Tonight the trainer reads what you pushed and may leave new advice.",
-            "Sprint 2, day 6 at 09:15 — `/gse-plan` again: your trainer's new advice, the unfinished tasks, then about 4 points. Its last task, from 11:00: the empty-shell hunt and the README. Delivery at 11:30 with `/gse-deliver` (sheet « Deliver, Then Freeze »).",
+            "`/gse-deliver` closes the sprint: the finished tasks go to `main` (an unfinished task: « Deliver partial », the next `/gse-plan` offers it again). Push (`git push --all origin`), then open the next sprint.",
+            "Day 5, 15:15-16:15: show your plan, requirements and deliveries to the trainer, one by one. At 16:15, deliver your current sprint; at 16:30, `/gse-pause` and push.",
+            "Day 6 from 09:15: the next sprints; the last one holds, from 11:00, the empty-shell hunt and the README; delivery at 11:30 (sheet « Deliver, Then Freeze »).",
         ],
-        "done_when": "Day 5, 16:30: sprint 1 delivered on `main`, plan and requirements seen by the trainer. "
-                     "Day 6, 11:30: sprint 2 delivered on `main`.",
+        "done_when": "Day 5, 16:15: every sprint of the day delivered on `main`, plan and requirements seen by the trainer. "
+                     "Day 6, 11:30: your last sprint delivered on `main`.",
         "midpoint": "Day 5, 12:15 — the plan is validated and the requirements are written.",
         "if_stuck": "Your tutor window (project outside `~/ai4se`? in its folder, `~/ai4se/ai4se-kit/tutor add \"$PWD\"`) → the back of "
                     "your orientation page, \"when the agent drifts\" → raise your hand. No recovery tag: the project is yours.",
-        "debrief": "Day 5, 16:40: which advice did you accept, keep or decline, and why? What did you move to the backlog to deliver at 16:30?",
+        "debrief": "Day 5, 16:40: how many sprints did you deliver? Which advice did you accept, keep or decline, and why?",
     },
     "model_comparison": {
         "cycle": "Driving an agent and requirements elicitation",
@@ -254,11 +254,11 @@ SHEETS = {
         "title": "Deliver, Then Freeze",
         "goal": "A version you can present, honest about its limits.",
         "steps": [
-            "From 11:00, the last task of sprint 2, through GSE-One like any other (on its task branch): hunt the "
+            "From 11:00, the last task of your last sprint, through GSE-One like any other (on its task branch): hunt the "
             "empty shells (`git grep -n -E \"NotImplemented|TODO|FIXME\"`, click every button, run your demo); write the "
             "README project card (pitch, how to run it, live address — CalcApp's if not deployed, \"Known limits\", "
             "an \"Ethics and compliance\" placeholder, filled in by the audit of sheet « Audit Your Project »).",
-            "11:30, `/gse-deliver` of sprint 2: its integrity check lists at most 5 findings; a HIGH one stops the merge until you "
+            "11:30, `/gse-deliver` of your last sprint: its integrity check lists at most 5 findings; a HIGH one stops the merge until you "
             "decide (fix it, or accept the risk as a recorded decision). Choose the merge strategy at the Gate.",
             "Push the delivery, then mark it as the demo version (a tag, not a commit): `git push origin main --tags`, "
             "`git tag demo main`, `git push origin demo`.",
@@ -536,21 +536,22 @@ NOTES = {
     },
     "sprint": {
         "steps": [
-            ("Trainer action", "Learners do it — sprint 1 from 09:45 to 16:30 today, sprint 2 tomorrow 09:15-11:30. Walk around; at 12:15 (mid-point) every plan is validated and the requirements are written; 15:15-16:15 the milestone, one by one; 16:15 everyone delivers sprint 1. Tonight: advisor.py, then your gse-advisor tickets (ai4se-kit/trainer/ADVISOR-MANUAL.md)."),
-            ("Advisor tickets at /gse-plan", "The first step of /gse-plan lists the open gse-advisor issues not yet handled and asks ONE grouped question: Accept into this sprint / Keep in the pool / Decline (one-line reason). Check that each learner decides with the 3-question grid and writes it in the tracking sheet; a reasoned refusal is a good answer."),
-            ("Command — /gse-plan", "Opens a sprint: advisor tickets, unfinished tasks of the previous sprint (carryover), then the pool; tasks sized in complexity points; ends with a Gate where the learner changes or accepts the plan."),
-            ("About 6 then 4 points", "Two short sprints instead of one: sprint 1 holds the core of the project, sprint 2 the advice, the leftovers and the README. Lightweight checks the budget (10 points by default)."),
+            ("Trainer action", "Learners do it — short sprints from 09:45 today to 11:30 tomorrow. Walk around; at 12:15 (mid-point) every plan is validated and the requirements are written; 15:15-16:15 the milestone, one by one; 16:15 everyone delivers the current sprint. Advise whenever you want: a gse-advisor ticket is read when the learner opens the next sprint, usually within the hour (ai4se-kit/trainer/ADVISOR-MANUAL.md)."),
+            ("Short sprints", "A GSE-One sprint is bounded by complexity points, not by time. About 3 points is one to two hours of work: each project goes through several sprints (often 4 to 8), each one planned, produced and delivered — the full loop, many times, and a fresh reading of the advice each time."),
+            ("Advisor tickets at /gse-plan", "The first step of /gse-plan --strategic lists the open gse-advisor issues not yet handled and asks ONE grouped question: Accept into this sprint / Keep in the pool / Decline (one-line reason). Check that each learner decides with the 3-question grid and writes it in the tracking sheet; a reasoned refusal is a good answer."),
+            ("Command — /gse-plan --strategic", "Opens a new sprint: advisor tickets, unfinished tasks of the previous sprint (carryover), then the pool; tasks sized in complexity points; ends with a Gate where the learner changes or accepts the plan. --strategic makes sure a new sprint is opened after a delivery."),
             ("Command — /gse-backlog", "Puts an idea in the backlog, the list of work for later, outside the sprint."),
-            ("Command — /gse-reqs", "Asks questions, then writes the requirements with Given / When / Then criteria in docs/sprints/sprint-01/reqs.md."),
+            ("Command — /gse-reqs", "Asks questions, then writes the requirements with Given / When / Then criteria in the sprint's reqs.md."),
             ("Measurable non-functional requirement", "A quality with a number: « the result appears in under 1 second ». « Fast » is not measurable."),
             ("Command — /gse-produce", "Produces one task: its own branch, the acceptance test first (seen failing), then the code, then the tests run."),
             ("Minimal test strategy", "Lightweight has no /gse-tests activity: /gse-produce generates a short test plan itself."),
             ("Command — /gse-deliver, « Deliver partial »", "Merges the finished tasks into main, tags the version, closes the sprint. An unfinished task stops it with a Gate: « Deliver partial » delivers the rest; the next /gse-plan offers the unfinished task again (carryover)."),
-            ("Command — /gse-pause, then git push --all origin", "Saves GSE-One's state and the checkpoint, then sends every branch to the learner's GitHub repository — what the trainer reads tonight."),
+            ("Command — git push --all origin", "Sends every branch to the learner's GitHub repository — after each delivery and every evening: the trainer reads only what is pushed."),
+            ("Command — /gse-pause", "Saves GSE-One's state and a checkpoint at 16:30; /gse-resume reloads it tomorrow."),
         ],
         "check": [
             ("Trainer action", "Read and comment — « Done when » aloud; the debrief questions come back at 16:40."),
-            ("Debrief — expected answers", "An advice accepted, kept or declined, with its reason; features moved to the backlog to deliver at 16:30; a Gate changed — a task split or removed, a requirement reworded."),
+            ("Debrief — expected answers", "Two to four sprints delivered today; an advice accepted, kept or declined, with its reason; a Gate changed — a task split or removed, a requirement reworded."),
         ],
     },
     "model_comparison": {

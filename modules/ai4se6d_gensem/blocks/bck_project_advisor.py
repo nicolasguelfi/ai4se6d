@@ -1,8 +1,8 @@
 """Slide — Your trainer as advisor: how advice reaches the mini-project (NG, planche j34j « explain=A », 2026-12-01).
 
 Facts: GSE-One spec §12.3 (« External advisor tickets ») and gse-one/src/activities/plan.md Step 0.4 (v0.93.5);
-ai4se-kit/trainer/ADVISOR-MANUAL.md. Two sprints on the mini-project (j34j « during=A »): the advice is read when
-sprint 1 opens (day 5, 09:45) and when sprint 2 opens (day 6, 09:15)."""
+ai4se-kit/trainer/ADVISOR-MANUAL.md. Short sprints on the mini-project: the advice is read when
+each new sprint opens (short sprints of about 3 points, often 4 to 8 per project, NG 2026-12-01)."""
 # @guideline: minimalist-visual + maximize-viewport
 from streamtex import *
 from streamtex.enums import Tags as t
@@ -33,7 +33,7 @@ ROWS = [
 
 _NOTES = [
     ("Trainer action", "Read and comment — nothing to type. Say when you will read their projects: tonight (after "
-     "the card) and tomorrow evening (after sprint 1). Insist on « you decide »: an advice is not an order, a "
+     "the card), during the sprints, and tomorrow evening. Insist on « you decide »: an advice is not an order, a "
      "reasoned refusal is a good answer — the same principle as at every Gate."),
     ("Advisor", "An external expert — here the trainer, at work a mentor or an architect — who follows a project from "
      "outside: reads it, advises, never writes in it."),
@@ -48,8 +48,8 @@ _NOTES = [
      "(the backlog, for later), Decline (a one-line reason is required). The agent may recommend; you decide, even "
      "in the most autonomous profile."),
     ("When advice is read", "Only when a sprint opens, never in the middle of one, so it does not break the work in "
-     "progress. Your mini-project has two sprints: advice left tonight is read tomorrow at 09:45 (sprint 1); advice "
-     "left tomorrow evening is read on day 6 at 09:15 (sprint 2)."),
+     "progress. Your mini-project runs in short sprints (about 3 points, one to two hours): advice is read at the "
+     "next sprint, usually within the hour; advice left tonight is read tomorrow at 09:45."),
     ("Recorded and answered", "Each decision becomes a DEC- entry in the decision journal, and GSE-One comments on the "
      "issue; a declined issue is closed at once, an accepted one when /gse-deliver delivers its task."),
     ("Source", "GSE-One spec §12.3 « External advisor tickets »; plan.md Step 0.4; ai4se-kit trainer/ADVISOR-MANUAL.md."),

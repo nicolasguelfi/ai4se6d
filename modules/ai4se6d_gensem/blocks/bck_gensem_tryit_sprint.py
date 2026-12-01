@@ -14,13 +14,13 @@ _NOTES = [
      "GSE-One; presented in the gallery on day 6."),
     ("Lightweight mode", "GSE-One's reduced cycle for a simple project: plan, requirements, production, delivery — "
      "no separate tests, review, fix or capitalisation activity (previous slide)."),
-    ("Sprint", "A fixed period of work with a plan at the start and a delivery at the end. Two sprints on the "
-     "mini-project: sprint 1 from now to 16:30 (delivered at 16:15), sprint 2 tomorrow 09:15-11:30. Between them, "
-     "tonight, the trainer reads the pushed projects and leaves advice (gse-advisor issues) that /gse-plan shows "
-     "tomorrow."),
+    ("Sprint", "A period of work with a plan at the start and a delivery at the end, bounded by complexity points, "
+     "not by time. Short sprints here (about 3 points, one to two hours): often 4 to 8 per project from now to "
+     "tomorrow 11:30. Each /gse-plan --strategic first shows the trainer's advice (gse-advisor issues) left since "
+     "the last sprint."),
     ("In opencode", "Reminder: the coding agent used since day 1; GSE-One's /gse-… commands are typed in it."),
 ]
 
 
 def build():
-    try_it("sprint", notes=_NOTES, mode="in opencode, on your mini-project", next_line='First: back to your project (next slide), then the sheet.', duration="Sprint 1 today, sprint 2 tomorrow morning", zoom=125)
+    try_it("sprint", notes=_NOTES, mode="in opencode, on your mini-project", next_line='First: back to your project (next slide), then the sheet.', duration="Short sprints, today and tomorrow morning", zoom=112)

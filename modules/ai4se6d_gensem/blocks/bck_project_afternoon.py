@@ -18,7 +18,7 @@ bs = BlockStyles
 ROWS = [
     ("13:15", "Sprint · deployment waves 3 (13:15) and 4 (14:00)"),
     ("15:00", "Break"),
-    ("15:15", "Sprint · the milestone, one by one; 16:15 deliver sprint 1 (/gse-deliver)"),
+    ("15:15", "Sprints · the milestone, one by one; 16:15 deliver your current sprint"),
     ("16:30", "Save the day: /gse-pause, push"),
     ("16:40", "Debrief, laptops closed: the milestone, the deployment"),
 ]
@@ -32,9 +32,9 @@ _NOTES = [
      "CalcApp »). After wave 4, every learner has had a turn."),
     ("Validates plans and requirements", "The day-5 milestone, two minutes per learner (checklist on the next "
      "slide). A learner not validated cuts the plan before going on."),
-    ("16:15 deliver sprint 1", "Everyone runs /gse-deliver: the finished tasks go to main with a version tag. An "
-     "unfinished task: « Deliver partial », it comes back in sprint 2 tomorrow. Then save and push: tonight you read "
-     "the pushed projects (advisor.py) and leave your gse-advisor tickets for sprint 2."),
+    ("16:15 deliver your current sprint", "Everyone runs /gse-deliver: the finished tasks go to main with a version "
+     "tag. An unfinished task: « Deliver partial », it comes back in the next sprint tomorrow. Then save and push: "
+     "tonight you read the pushed projects (advisor.py) and leave your gse-advisor tickets for tomorrow's first sprint."),
     ("Command — /gse-pause", "Typed in opencode: GSE-One commits its state and saves a checkpoint that /gse-resume "
      "reloads tomorrow morning."),
     ("Push", "git push --all origin: every branch of the mini-project goes to the learner's GitHub repository."),
