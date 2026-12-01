@@ -19,12 +19,14 @@ _START = (
     "PROJECT=~/ai4se/my-project         # your project's folder\n"
     'cd "$PROJECT"\n'
     "opencode\n"
-    "/gse-resume                        # in opencode"
+    "/gse-resume                        # in opencode\n"
+    "/gse-plan                          # opens sprint 2"
 )
 
 _NOTES = [
-    ("Trainer action", "Learners do it — on their machine, 10 min: the five lines, then they read what /gse-resume "
-     "says. Walk around: everyone should see their own sprint, not CalcApp's."),
+    ("Trainer action", "Learners do it — on their machine, 10 min: the six lines; they read what /gse-resume says, "
+     "then /gse-plan opens sprint 2 with your gse-advisor tickets of last night. Walk around: everyone sees their "
+     "own project, not CalcApp, and decides each ticket with the 3-question grid."),
     ("Command — ~/ai4se/ai4se-kit/tutor update", "Downloads the latest version of the course kit (sheets, tutor "
      "pages), as at the start of every half-day. Run it in the tutor window (the terminal that shows the tutor), "
      "not in opencode."),
@@ -41,8 +43,12 @@ _NOTES = [
     ("Command — ~/ai4se/ai4se-kit/tutor add \"$PROJECT\"", "Only for a project outside ~/ai4se, and only once: "
      "adds its folder to the list the tutor window may read, so the tutor can help on it. Run it in the same "
      "terminal right after the PROJECT= line, before opencode."),
-    ("Expected answer", "/gse-resume names the sprint, the task in progress and what is left before 11:30. "
-     "No /gse-pause yesterday evening? /gse-status still shows the current sprint and its tasks."),
+    ("Command — /gse-plan", "Opens sprint 2. First the advisor tickets (GitHub issues labelled gse-advisor) in one "
+     "grouped question: accept into the sprint, keep in the pool, decline with a reason; then the unfinished tasks "
+     "of sprint 1 (include, return to the pool, discard); then about 4 complexity points, the last task being the "
+     "empty-shell hunt and the README from 11:00."),
+    ("Expected answer", "/gse-resume says sprint 1 was delivered and where the work stopped; /gse-plan lists the "
+     "trainer's advice. No /gse-pause yesterday evening? /gse-status still shows the state of the project."),
     ("Source", "GSE-One spec §3.1 (/gse:resume, /gse:pause, /gse:status); ai4se-kit tutor (update, add)."),
 ]
 
@@ -52,16 +58,16 @@ def build():
         with st_zoom(72):
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
-                    st_write(bs.heading, "Back to Your Sprint", tag=t.div, toc_lvl="+1",
-                             label="Day 6 — resume the sprint")
+                    st_write(bs.heading, "Back to Your Project: Sprint 2", tag=t.div, toc_lvl="+1",
+                             label="Day 6 — resume, then open sprint 2")
                 with h.cell():
-                    st_hover_tooltip(title="Trainer notes — Back to Your Sprint", entries=_NOTES,
+                    st_hover_tooltip(title="Trainer notes — Back to Your Project: Sprint 2", entries=_NOTES,
                                      position="left", width="60vw")
-            st_write(bs.body, "Pick up your sprint where you stopped yesterday evening.",
+            st_write(bs.body, "Pick up where you stopped yesterday evening, then open sprint 2.",
                      tag=t.div)
             with st_zoom(130):
                 st_code(s.none, code=_START, language="bash", line_numbers=False)
             st_write(bs.body, "Project outside ", (bs.cmd, "~/ai4se"), "? Once: ",
                      (bs.cmd, '~/ai4se/ai4se-kit/tutor add "$PROJECT"'),
                      ", right after the PROJECT= line — so your tutor window can read it.", tag=t.div)
-            st_write(bs.foot, "/gse-resume should say: your sprint, the task in progress, what is left before 11:30.", tag=t.div)
+            st_write(bs.foot, "/gse-plan shows your trainer's advice first, then the unfinished tasks of sprint 1.", tag=t.div)

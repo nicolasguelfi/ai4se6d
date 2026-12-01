@@ -18,10 +18,10 @@ bs = BlockStyles
 
 ROWS = [
     ("09:05", "Theory", "Deployment: from code to a service"),
-    ("09:45", "Exercises", "Your sprint: the plan, then the requirements on two models"),
+    ("09:45", "Exercises", "Sprint 1: your trainer's advice, the plan, then the requirements on two models"),
     ("11:00", "Exercises", "The sprint goes on; deployment waves 1 and 2 (CalcApp)"),
     ("13:15", "Exercises", "The sprint goes on; waves 3 and 4"),
-    ("15:15", "Milestone", "The trainer validates your plan and requirements, one by one"),
+    ("15:15", "Milestone", "The trainer validates your plan and requirements; 16:15 deliver sprint 1"),
     ("16:30", "Exercise", "Save the day; then the debrief: the milestone and the deployment"),
 ]
 
@@ -34,7 +34,8 @@ _NOTES = [
     ("Service", "An application that runs for its users without you: on a server, at an address, restarted when it "
      "crashes."),
     ("Sprint", "A short, fixed period of work with a plan at the start and a delivery at the end (Scrum's word, seen "
-     "on day 3). Here: day 5 morning to day 6, 11:30, on the mini-project framed on day 4."),
+     "on day 3). Here two sprints on the mini-project framed on day 4: sprint 1 today, delivered at 16:15; "
+     "sprint 2 tomorrow 09:15-11:30, opened with the trainer's advice."),
     ("Requirements on two models", "The same /gse-reqs instruction given to two AI models; learners compare the two "
      "results with a grid and keep the better one (exercise « Compare Two Models »)."),
     ("Deployment waves", "One server and one trainer for the whole room: learners deploy CalcApp 5 at a time, at "

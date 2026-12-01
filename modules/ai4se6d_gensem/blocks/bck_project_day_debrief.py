@@ -18,10 +18,14 @@ bs = BlockStyles
 _NOTES = [
     ("Trainer action", "Read and comment — 16:40, laptops closed. Ask the six questions, two or three answers each, "
      "from different learners. The message: cutting scope and reading logs are skills, not failures."),
-    ("Is every plan validated?", "The day-5 milestone: list who is not yet validated; they cut their plan first "
-     "thing tomorrow."),
-    ("Backlog", "The list of work for later (/gse-backlog). Expected answers: features moved out of the sprint to "
-     "hold the 11:30 delivery — the sign of a realistic plan."),
+    ("Is every sprint 1 delivered?", "Sprint 1 ends with /gse-deliver before 16:30 (« Deliver partial » for an "
+     "unfinished task, which comes back in sprint 2). List who did not deliver; they deliver first thing tomorrow, "
+     "before /gse-plan."),
+    ("Advice accepted, kept or declined", "The advisor tickets read by /gse-plan this morning. Expected answers: one "
+     "accepted (and why it was worth the points), one kept for later, sometimes one declined with a reason — a "
+     "reasoned refusal is a good answer. Tonight you read the projects again and leave the advice for sprint 2."),
+    ("Backlog", "The list of work for later (/gse-backlog). Features moved out of sprint 1 to deliver at 16:30 "
+     "are the sign of a realistic plan."),
     ("Gate", "A decision GSE-One asks the user to take (accept, change, discuss). Expected answers: a task split or "
      "removed at the plan Gate, a requirement reworded at the requirements Gate — with the reason."),
     ("What got stuck?", "Typical causes: the repository not pushed (the server builds what is on GitHub), DEPLOY_USER "
@@ -47,10 +51,10 @@ def build():
                                      position="left", width="60vw")
             with st_grid(cols="repeat(auto-fit, minmax(460px, 1fr))", gap="24px", cell_styles=bs.card) as g:
                 with g.cell():
-                    st_write(bs.label, "The milestone", tag=t.div)
+                    st_write(bs.label, "Sprint 1 and the milestone", tag=t.div)
                     with st_list(l_style=bs.item, li_style=bs.item, list_type=lt.unordered) as l:
-                        with l.item(): st_write(bs.item, "Is every plan validated?")
-                        with l.item(): st_write(bs.item, "What went to the backlog to hold 11:30 tomorrow?")
+                        with l.item(): st_write(bs.item, "Is every sprint 1 delivered?")
+                        with l.item(): st_write(bs.item, "Which advice did you accept, keep or decline — and why?")
                         with l.item(): st_write(bs.item, "Which Gate did you change, and why?")
                 with g.cell():
                     st_write(bs.label, "The deployment", tag=t.div)
