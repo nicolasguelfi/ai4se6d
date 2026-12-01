@@ -69,13 +69,28 @@ _NOTES = [
     ("Trainer action", "Read and comment — nothing to type. Three risks with measured figures; the next slide gives "
      "three more. Ask « who checked the packages the agent installed yesterday? »"),
     ("Security tests", "Automatic checks that look for known kinds of vulnerabilities in code, such as SQL injection "
-     "or cross-site scripting — most of them from the OWASP Top 10, the reference list of the ten most critical web "
+     "or cross-site scripting — most of them from the OWASP Top 10 (OWASP: Open Worldwide Application Security Project, a non-profit "
+     "foundation that publishes free security guides), the reference list of the ten most critical web "
      "application security risks."),
     ("45% of code samples failed", "Veracode (2025), a company that sells code-security analysis, tested code "
      "written by more than 100 AI models in Java, Python, C# and JavaScript: 45% of the samples failed its security "
      "tests. Other studies find other rates, depending on language, model and task: at least 62% of 331,000 C "
      "programs written by 9 models contain a vulnerability (Tihanyi et al., 2024); about 40% of GitHub Copilot "
      "programs in an earlier study (Pearce et al., 2022)."),
+    ("And code written by people?", "No study measures humans on Veracode's tests: Veracode tested only AI "
+     "output. Three kinds of comparison exist, and none shows AI dramatically worse than people:<br>"
+     "• Human code in production — Veracode's State of Software Security 2025: 80% of the applications it tested "
+     "have at least one security flaw, and just under half one from the OWASP Top 10. Not comparable with 45%: a "
+     "whole application (thousands of lines, libraries included) against one small sample.<br>"
+     "• Same task, with and without AI — Perry et al. (ACM CCS 2023), 47 participants: those with an AI assistant "
+     "wrote insecure solutions more often in 4 of 5 tasks, and more often believed their code was secure. Sandoval "
+     "et al. (USENIX Security 2023), 58 students writing C: the AI-assisted group produced critical security bugs at "
+     "a rate at most about 10% higher than the group without AI — a small effect.<br>"
+     "• AI against the humans' own mistakes — Asare et al. (Empirical Software Engineering 2024): given the code "
+     "just before about 150 known vulnerabilities that developers had introduced in C/C++ projects, Copilot reproduced "
+     "the same vulnerability in about a third of the cases.<br>"
+     "The message: AI code is roughly as fallible as human code; the new risk is volume and trust — more code, "
+     "written faster, checked less, by developers who feel safer. Hence security tests and review in the process."),
     ("Repeats the flaws", "The models learned from public code, which contains insecure code too; they reproduce "
      "it unless asked and checked."),
     ("Hallucination", "An answer that sounds right but is invented — here a package name that does not exist."),
@@ -92,7 +107,10 @@ _NOTES = [
      "claims are verified) and principle 16 (a devil's advocate review that checks, among others, that every "
      "library the agent proposes really exists)."),
     ("Source", "Veracode, 2025 GenAI Code Security Report; Spracklen et al., USENIX Security 2025; Tihanyi et al., "
-     "Empirical Software Engineering 2024; Pearce et al., 2022; GSE-One spec P15-P16."),
+     "Empirical Software Engineering 2024; Pearce et al., 2022; Veracode, State of Software Security 2025; Perry et al., "
+     "« Do Users Write More Insecure Code with AI Assistants? », CCS 2023; Sandoval et al., « Lost at C », USENIX "
+     "Security 2023; Asare et al., « Is GitHub's Copilot as Bad as Humans at Introducing Vulnerabilities in Code? », "
+     "Empirical Software Engineering 2024; GSE-One spec P15-P16."),
 ]
 
 
