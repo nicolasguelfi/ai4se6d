@@ -42,6 +42,7 @@ BLOCKS_CONCEPTS = [
     blocks.bck_gensem_gate_practice,  # split from the Gate grid (NG via ss2-ul-gse, 2026-12-01)
     # 10:20 — CCSET10 Requirements elicitation (theory 35 min + solution 5 min, j34f « m3=A »)
     blocks.bck_elicitation_title,
+    blocks.bck_elicitation_our_words,
     blocks.bck_elicitation_cost,
     blocks.bck_elicitation_good_requirement,
     blocks.bck_elicitation_stakeholders,

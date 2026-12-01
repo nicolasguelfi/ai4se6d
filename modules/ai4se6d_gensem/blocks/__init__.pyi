@@ -32,6 +32,7 @@ from . import bck_elicitation_good_requirement as bck_elicitation_good_requireme
 from . import bck_elicitation_stakeholders as bck_elicitation_stakeholders
 from . import bck_elicitation_techniques as bck_elicitation_techniques
 from . import bck_elicitation_title as bck_elicitation_title
+from . import bck_elicitation_our_words as bck_elicitation_our_words
 from . import bck_elicitation_user_stories as bck_elicitation_user_stories
 from . import bck_elicitation_with_ai as bck_elicitation_with_ai
 from . import bck_ethics_readme_section as bck_ethics_readme_section

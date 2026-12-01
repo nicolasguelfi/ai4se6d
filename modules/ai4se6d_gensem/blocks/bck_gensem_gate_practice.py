@@ -60,15 +60,13 @@ _NOTES = [
 _ROWS = [
     ("What you see", ["GSE-One shows the options, one marked ", (bs.em, "(recommended)"),
                       ", with their consequences."]),
-    ("What you do", ["Read them with the 3 questions. At least once per activity, change a proposal or choose "
-                     "another option. Then ask opencode to note your answers in the tracking sheet: GSE-One logs "
-                     "the decision, the sheet keeps your reasons. Taking the recommended option without reading is "
-                     "not a decision."]),
+    ("What you do", ["Read them with the 3 questions and choose an option. ",
+                    "Then ask opencode to keep track of your reasons (GSE-One logs the decision)."
+                    ]),
     ("What GSE-One does by itself", ["It counts the recommended options you accept as they are. After 3 in a row "
                                      "(beginner profile), it stops and shows a « Critical checkpoint »: your 3 most "
                                      "important recent decisions, and whether you want to revisit one. Changing a "
-                                     "proposal, asking « why? » or choosing ", (bs.em, "Discuss"),
-                                     " resets the count."]),
+                                     "proposal, asking « why? » or choosing ", (bs.em, "Discuss"), " resets the count."]),
 ]
 
 
