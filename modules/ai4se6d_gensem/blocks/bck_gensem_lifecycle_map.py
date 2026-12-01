@@ -57,8 +57,9 @@ _NOTES = [
      ".gse/plan.yaml (order, complexity budget, sprint branch)."),
     ("Command — /gse-reqs", "The requirements: first a conversation in plain words, then functional and "
      "non-functional requirements (REQ-…) with testable acceptance criteria."),
-    ("Command — /gse-design", "The design: components, interfaces, shared state, technical choices; each significant "
-     "choice goes to the decision journal (DEC-…)."),
+    ("Command — /gse-design", "Shows you the decisions that structure the sprint — components, data, interfaces, "
+     "technologies — and you choose at a Gate; each one is written in design.md (DES-…), the Gate in the decision "
+     "journal (DEC-…)."),
     ("Command — /gse-preview", "Shows what will be built before building it: a written description (screens, API "
      "examples, a diagram) or a minimal runnable skeleton of the app."),
     ("Command — /gse-tests", "The test strategy, the tests themselves, their execution and the evidence (test "

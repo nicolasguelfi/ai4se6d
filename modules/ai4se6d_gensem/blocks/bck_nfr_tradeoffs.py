@@ -17,7 +17,7 @@ class BlockStyles:
 bs = BlockStyles
 
 ROWS = [
-    ("Security ↔ usability", "one more login step protects the data, and annoys the user"),
+    ("Security↔ usability", "one more login step protects the data, and annoys the user"),
     ("Performance ↔ maintainability", "a clever cache is fast, and hard to change"),
     ("Flexibility ↔ simplicity", "\"any currency\" today costs a week; \"euros only\" costs nothing"),
 ]
@@ -32,7 +32,8 @@ _NOTES = [
     ("Flexibility ↔ simplicity", "Supporting any currency means exchange rates, rounding rules and formats; « euros "
      "only » means none of that."),
     ("Write it down, with its reason", "A decision record: the options, the choice, why, and its consequences. "
-     "GSE-One writes one per design decision (DEC- files, created by /gse-design)."),
+     "GSE-One writes one per design decision: /gse-design writes it in design.md (DES-…), and the Gate where you "
+     "chose goes to the decision journal (DEC-…)."),
 ]
 
 
@@ -45,6 +46,6 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Qualities Conflict", entries=_NOTES,
                                      position="left", width="60vw")
-            row_grid("36% 60%", header=[(bs.hdr, "Tension"), (bs.hdr, "Example")],
+            row_grid("50% 48%", header=[(bs.hdr, "Tension"), (bs.hdr, "Example")],
                      rows=[[(bs.lbl, tension), (bs.txt, example)] for tension, example in ROWS])
             st_write(bs.foot, "A trade-off is a decision: write it down, with its reason.", tag=t.div)

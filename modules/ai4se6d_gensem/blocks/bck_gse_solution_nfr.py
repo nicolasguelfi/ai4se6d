@@ -21,28 +21,31 @@ _NOTES = [
      "maintainability, accessibility, compatibility). For each quality requirement it asks: is a target set, a way "
      "to measure it, the conditions? Gaps are ranked HIGH, MEDIUM or LOW; HIGH gaps (security, reliability, "
      "performance) raise a warning. The result is a quality coverage table saved in reqs.md."),
-    ("Command — /gse-design", "The design activity. Each significant technical choice becomes a decision record "
-     "(DEC-001, DEC-002…): context, options with pros and cons, the recommended option and why, consequences, and "
-     "how costly it would be to reverse. You validate it at a Gate."),
+    ("Command — /gse-design", "Shows you the decisions that structure the sprint — components, data, interfaces, "
+     "technologies — with their options, pros and cons, the recommended one and why, the consequences and how "
+     "costly it would be to reverse. You choose at a Gate. Each decision is written in design.md (DES-…); the Gate "
+     "is recorded in the decision journal .gse/decisions.md (DEC-…), which points to it. The small code choices "
+     "inside one task are made by the agent during production and listed at the end of /gse-produce: you can go "
+     "back on each."),
     ("The review", "/gse-review runs specialised reviewer roles — among them a code reviewer and a security auditor "
      "— over the work."),
     ("Accessibility", "Usable by people with disabilities: with a screen reader, with the keyboard only, with enough "
      "colour contrast."),
     ("Source", "GSE-One specification, /gse-reqs (non-functional requirements, quality assurance checklist) and "
-     "/gse-design (architecture decisions)."),
+     "/gse-design (design decisions, design.md)."),
 ]
 
 
 def build():
     gse_solution(
-        zoom=86,  # tuned by measure: bottom <= 1000 px at 1920x1080
+        zoom=92,  # tuned by measure: bottom <= 1000 px at 1920x1080
         cycle="Non-functional requirements",
         label="GSE-One solution — qualities",
         problem="Qualities nobody asked for are not built, and not tested.",
         solution=[
-            ((CMD, "/gse-reqs"), " asks for the qualities too, and writes them as requirements with a measure."),
-            "It ends with a checklist inspired by ISO 25010: are the qualities complete and measurable?",
-            ((CMD, "/gse-design"), " records each design decision with its reason and the qualities it serves."),
+            ((CMD, "/gse-reqs"), " asks for the qualities too, each with a metric and a target."),
+            "It ends with an ISO 25010 checklist: are the qualities complete and measurable?",
+            ((CMD, "/gse-design"), " shows you the design decisions; you choose."),
             "The review checks them again: performance, security, accessibility.",
         ],
         foot="This afternoon: exercise « Requirements and Design ».",

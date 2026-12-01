@@ -23,8 +23,8 @@ bs = BlockStyles
 CARDS = [
     ("/gse-reqs", "First a conversation in plain words, then the requirements: functions and qualities, each with "
                   "acceptance criteria.", "docs/sprints/sprint-01/reqs.md"),
-    ("/gse-design", "Components, interfaces, shared state and technical choices; every significant choice goes to "
-                    "the decision journal.", "design.md · decisions (DEC-…)"),
+    ("/gse-design", "Shows you the decisions that structure the sprint — components, data, interfaces, "
+                    "technologies — and you choose at a Gate.", "design.md (DES-…) · decisions (DEC-…)"),
     ("/gse-preview", "Shows what will be built before building it: screens, API examples, a diagram — or a minimal "
                      "runnable scaffold.", "preview.md"),
 ]
@@ -38,13 +38,15 @@ _NOTES = [
      "inspired by ISO 25010 (this morning's quality model)."),
     ("File — docs/sprints/sprint-01/reqs.md", "The requirements of sprint 1, in the format of the next slide: "
      "REQ-001… functional, REQ-101… non-functional."),
-    ("Command — /gse-design", "The design: the components and how they are split, their interfaces (what each one "
-     "offers to the others), the shared state and the technical choices; every significant choice goes to the "
-     "decision journal."),
+    ("Command — /gse-design", "Shows you the decisions that structure the sprint: the components and how they are "
+     "split, the data (including the shared state), the interfaces (what each component offers to the others) and "
+     "the technologies. You choose at a Gate. The small code choices inside one task are made by the agent during production and listed at the end of /gse-produce: you can go back on each."),
     ("Shared state", "Data that several components or screens must see identically — in CalcApp, the list of expenses "
      "and its total. The design must name it, or say explicitly that there is none."),
-    ("File — design.md · decisions (DEC-…)", "design.md sits next to reqs.md in the sprint folder; each decision "
-     "goes to .gse/decisions.md as DEC-001, DEC-002… with the options considered and why one was chosen."),
+    ("File — design.md (DES-…) · decisions (DEC-…)", "design.md sits next to reqs.md in the sprint folder; each "
+     "design decision is written there as DES-001, DES-002… The Gate where you chose is recorded in the decision "
+     "journal .gse/decisions.md as DEC-…, with the options considered and why one was chosen, and points to the "
+     "DES- entry."),
     ("Command — /gse-preview", "Shows what will be built before building it. You choose at a Gate: a static "
      "description (sketches of the screens, examples of API calls, a component diagram), or a minimal runnable "
      "scaffold — the skeleton of the app that the code then grows from."),

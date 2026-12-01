@@ -54,7 +54,7 @@ _NOTES = [
      "code (next slide)."),
     ("Regression", "A test that keeps an old bug from coming back. During /gse-review the whole suite is run "
      "again; a test that passed last sprint and fails now is flagged REGRESSION, severity HIGH."),
-    ("Traces to", "Each test records what it checks: a design element (DES-…), a requirement (REQ-…), or a past "
+    ("Traces to", "Each test records what it checks: a design decision (DES-…), a requirement (REQ-…), or a past "
      "review finding (RVW-…). So you can ask « which requirement has no test? »."),
     ("The test pyramid by kind of project", "The share of each test type is calibrated by the kind of project "
      "(8 domains: web frontend, API, CLI tool, data pipeline, mobile…). Example, web frontend: 20% unit, 20% "

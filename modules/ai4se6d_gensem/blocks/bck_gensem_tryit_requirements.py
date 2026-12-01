@@ -13,8 +13,9 @@ _NOTES = [
      "Given / When / Then acceptance criteria. Non-functional = how well it does it (speed, accessibility, "
      "security), with a metric, a target and a measure (this morning's course)."),
     ("Next version", "The version delivered tomorrow afternoon, after v0.1 of day 2."),
-    ("A validated design", "/gse-design proposes the components and technical choices; the learner validates them at "
-     "a Gate before anything is built."),
+    ("A validated design", "/gse-design shows the learner the decisions that structure the sprint — components, "
+     "data, interfaces, technologies — and the learner chooses at a Gate before anything is built. Each one is "
+     "written in design.md (DES-…); the Gate is recorded in the decision journal (DEC-…)."),
     ("Timing", "15:40-16:45: this opener and the recall 5 min (/gse-reqs, /gse-design, /gse-preview, an example), exercise 55 min (15:45), debrief 5 min."),
 ]
 
