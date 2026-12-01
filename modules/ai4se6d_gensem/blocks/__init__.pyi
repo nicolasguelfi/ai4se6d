@@ -30,6 +30,7 @@ from . import bck_elicitation_ambiguity as bck_elicitation_ambiguity
 from . import bck_elicitation_cost as bck_elicitation_cost
 from . import bck_elicitation_good_requirement as bck_elicitation_good_requirement
 from . import bck_elicitation_stakeholders as bck_elicitation_stakeholders
+from . import bck_elicitation_sources as bck_elicitation_sources
 from . import bck_elicitation_techniques as bck_elicitation_techniques
 from . import bck_elicitation_title as bck_elicitation_title
 from . import bck_elicitation_our_words as bck_elicitation_our_words

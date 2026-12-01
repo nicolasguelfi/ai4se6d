@@ -46,6 +46,7 @@ BLOCKS_CONCEPTS = [
     blocks.bck_elicitation_cost,
     blocks.bck_elicitation_good_requirement,
     blocks.bck_elicitation_stakeholders,
+    blocks.bck_elicitation_sources,
     blocks.bck_elicitation_techniques,
     blocks.bck_elicitation_user_stories,
     blocks.bck_elicitation_acceptance,
