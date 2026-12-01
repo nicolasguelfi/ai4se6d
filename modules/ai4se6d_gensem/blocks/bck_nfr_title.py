@@ -15,7 +15,7 @@ bs = BlockStyles
 
 _NOTES = [
     ("Trainer action", "Read and comment — section title, nothing to type. Announce the part: functional versus "
-     "non-functional, a checklist of qualities, how to make a quality measurable, quality scenarios, trade-offs, "
+     "non-functional, a checklist of qualities, how to make a quality measurable (metric, target, measurement), finding the metric and the target, trade-offs, "
      "what the agent forgets, then how GSE-One does it."),
     ("Non-functional requirement", "A requirement about a quality of the system — speed, security, reliability, "
      "ease of use — rather than about a function. Also called a quality requirement. Documents and GSE-One's files "

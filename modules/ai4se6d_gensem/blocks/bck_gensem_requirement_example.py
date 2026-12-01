@@ -47,18 +47,18 @@ _NOTES = [
     ("Given / When / Then", "The acceptance criterion in three lines: Given the starting situation, When the user "
      "acts, Then the observable result. Each Then line becomes the expected result of an acceptance test."),
     ("Metric, Target, Measurement", "For a quality: what is measured (Metric), the value to reach (Target) and how "
-     "it is checked (Measurement) — this morning's scale, goal and meter."),
+     "it is checked (Measurement) — the trio of this morning's « Make It Measurable »."),
     ("WCAG 2.1 level AA", "The Web Content Accessibility Guidelines of the W3C (the body that standardises the web), "
      "version 2.1. Level A is the minimum, AA the usual target (labels, contrast, keyboard use), AAA the strictest."),
     ("Screen reader", "Software that reads the screen aloud for blind or visually impaired users; it can only name a "
      "field if the field has a label."),
     ("Automated accessibility test", "A test that checks the rendered form against accessibility rules (missing "
      "labels, contrast…) and fails like any other test."),
-    ("A requirement and a user story", "This morning: the story first (who, what, why), then its acceptance "
-     "criteria. GSE-One packs both into one numbered requirement: Actor = the « As a », the function = the « I "
-     "want », Rationale = the « so that », plus the Given / When / Then criteria. GSE-One writes the REQ first, "
-     "test-driven (/gse-reqs, step 2); in Full mode it then shows each functional REQ as a story with its "
-     "scenarios (« Story: REQ-007 — As a…, I want…, so that… »), for the learner to validate (step 4)."),
+    ("A requirement and a user story", "This morning: the user story first (who, what, why), then its "
+     "acceptance criteria. GSE-One packs both into one numbered requirement: Actor = the « As a », the function = the « I "
+     "want », Rationale = the « so that », plus the Given / When / Then acceptance criteria. GSE-One writes the REQ first, "
+     "test-driven (/gse-reqs, step 2); in Full mode it then shows each functional REQ as a user story with "
+     "its acceptance criteria (« Story: REQ-007 — As a…, I want…, so that… »), for the learner to validate (step 4)."),
     ("Source", "The format of GSE-One's requirements template (gse-one/src/templates/sprint/reqs.md: REQ-001.. "
      "functional, REQ-101.. non-functional, Priority Must / Should / Could, Metric / Target / Measurement); the "
      "examples of the April edition (p. 135-136), rewritten for the current CalcApp; gse-one/src/activities/reqs.md, steps 2 and 4."),
@@ -82,7 +82,7 @@ def build():
                 with g.cell(), st_zoom(120):
                     st_code(s.none, code=_NFR, language="markdown", line_numbers=False)
             st_space("v", "2vh")
-            st_write(bs.foot, "Functions get Given / When / Then; qualities get a metric, a target and a measure.",
+            st_write(bs.foot, "Functions get Given / When / Then; qualities get a metric, a target and a measurement.",
                      tag=t.div)
             st_write(bs.foot, "Actor + Rationale = the story's « As a… so that… »; Given / When / Then = its "
                      "acceptance criteria.", tag=t.div)

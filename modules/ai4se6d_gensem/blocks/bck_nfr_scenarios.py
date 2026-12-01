@@ -1,4 +1,5 @@
-"""Slide — Quality attribute scenarios: six parts (Bass, Clements, Kazman) (CCSET11, edition 2)."""
+"""Slide — Finding the metric and the target of a quality with the six parts of Bass, Clements, Kazman (« quality
+attribute scenario ») (CCSET11, edition 2; NG board j34k « measure=A »: no « scenario » in the title)."""
 # @guideline: minimalist-visual + maximize-viewport
 from streamtex import *
 from streamtex.bib import cite
@@ -28,9 +29,13 @@ ROWS = [
 
 _NOTES = [
     ("Trainer action", "Read and comment — nothing to type. Read the six lines as one sentence: « A user closes the "
-     "browser… ». The scenario turns « reliable » into something you can test."),
-    ("Quality attribute scenario", "A short, concrete description of one quality, in six parts, used by "
-     "architects to make a quality testable and to compare designs."),
+     "browser… ». Then the bottom line: the six parts turn « reliable » into a metric, a target and a measurement."),
+    ("The six parts", "A short, concrete description of one quality in a precise situation, used by architects to "
+     "make a quality testable and to compare designs. Bass, Clements and Kazman call it a « quality attribute "
+     "scenario »; in this course « scenario » is kept for the Given / When / Then keyword."),
+    ("Bottom line", "From the six parts to the acceptance criterion of the non-functional requirement: the Response "
+     "gives the metric (confirmed expenses lost), the Measure gives the target (0) and the trials give the "
+     "measurement (100 browser closings)."),
     ("Source (of the stimulus)", "Who or what triggers the event: a user, another system, an attacker…"),
     ("Stimulus", "The event: a click, a crash, a peak of 1,000 users, an attack."),
     ("Artefact", "The part of the system concerned: here, the stored list of expenses."),
@@ -46,13 +51,14 @@ _NOTES = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(118):
+        with st_zoom(108):  # tuned by measure (bottom <= 1000 px)
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
-                    st_write(bs.heading, "A Quality Scenario", tag=t.div, toc_lvl="+1", label="Quality attribute scenario")
+                    st_write(bs.heading, "Find the Metric and Target", tag=t.div, toc_lvl="+1",
+                             label="Metric and target from a situation")
                 with h.cell():
-                    st_hover_tooltip(title="Trainer notes — A Quality Scenario", entries=_NOTES,
+                    st_hover_tooltip(title="Trainer notes — Find the Metric and Target", entries=_NOTES,
                                      position="left", width="60vw")
             row_grid("22% 74%", rows=[[(bs.lbl, name), (bs.txt, value)] for name, value in ROWS])
             st_write(bs.source, cite("bass-sap2021"), tag=t.div)
-            st_write(bs.foot, "Qualities shape the architecture: decide them before the design.", tag=t.div)
+            st_write(bs.foot, "Metric: confirmed expenses lost · Target: 0 · Measurement: 100 browser closings", tag=t.div)

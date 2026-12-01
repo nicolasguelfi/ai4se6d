@@ -1,4 +1,5 @@
-"""Slide — Making a quality requirement measurable: scale, meter, goal (Gilb) (CCSET11, edition 2)."""
+"""Slide — Making a quality requirement measurable: metric, target, measurement — Gilb's scale, goal, meter
+(CCSET11, edition 2; NG board j34k « measure=A »: one trio on screen, Gilb in the notes)."""
 # @guideline: minimalist-visual + maximize-viewport
 from streamtex import *
 from streamtex.bib import cite
@@ -18,25 +19,26 @@ class BlockStyles:
 bs = BlockStyles
 
 ROWS = [
-    ("Scale", "seconds from a click on \"Summary\" to the totals shown"),
-    ("Meter", "an automated test with 1,000 stored expenses, on the course laptop"),
-    ("Goal", "under 0.2 s"),
+    ("Metric", "seconds from a click on \"Summary\" to the totals shown"),
+    ("Target", "under 0.2 s"),
+    ("Measurement", "an automated test with 1,000 stored expenses, on the course laptop"),
     ("Tolerable", "under 1 s — beyond that, it is a defect"),
 ]
 
 _NOTES = [
     ("Trainer action", "Read and comment — nothing to type. Read the bad sentence, then the four lines: each one "
      "removes a way to argue about « fast »."),
-    ("Scale", "What you measure, with its unit: here, seconds between the click and the totals on screen."),
-    ("Meter", "How you measure it, so that anyone gets the same number: an automated test, with 1,000 stored "
+    ("Metric", "What you measure, with its unit: here, seconds between the click and the totals on screen."),
+    ("Target", "The value you aim for: under 0.2 s (200 milliseconds)."),
+    ("Measurement", "How you measure it, so that anyone gets the same number: an automated test, with 1,000 stored "
      "expenses, on a stated machine."),
-    ("Goal", "The value you aim for: under 0.2 s (200 milliseconds)."),
     ("Tolerable", "The worst value still accepted. Beyond it, the requirement is not met: it is a defect, not a "
      "nice-to-have."),
-    ("Why it matters with an agent", "« Fast » gives the agent nothing to check. A number and a meter become a "
+    ("Why it matters with an agent", "« Fast » gives the agent nothing to check. A target and a measurement become a "
      "test it can run, and that fails when the quality is lost."),
     ("Source", "Gilb, T. (2005). Competitive Engineering. Elsevier. Gilb's Planguage (planning language) writes "
-     "each quality with a scale, a meter, the past value, a goal and a tolerable level."),
+     "each quality with a scale, a meter, the past value, a goal and a tolerable level. Correspondence: Scale = "
+     "Metric, Goal = Target, Meter = Measurement — the words GSE-One uses in its quality model."),
 ]
 
 

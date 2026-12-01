@@ -22,15 +22,17 @@ INVEST = [("I", "Independent"), ("N", "Negotiable"), ("V", "Valuable"),
 _NOTES = [
     ("Trainer action", "Read and comment — nothing to type. Read the story aloud, then check it against the six "
      "letters with the room."),
-    ("User story", "A short need written from the user's side, in the form « As a role, I want a goal, so that a "
-     "benefit ». The « so that » part says why: it lets the team propose a better solution than the one asked for."),
+    ("User story", "The agile way to write a functional requirement, from the user's side: « As a [actor], I want "
+     "[a function], so that [a reason] ». The « so that » part says why: it lets the team propose a better solution "
+     "than the one asked for. A user story is the sentence of the requirement, not a separate artefact."),
     ("INVEST", "A checklist for a good user story, one word per letter. Proposed by Bill Wake (2003)."),
     ("Independent", "Can be built and delivered without waiting for another story."),
     ("Negotiable", "Not a contract: the details are agreed in conversation with the customer."),
     ("Valuable", "Brings something to a user or the customer — not « set up the database » on its own."),
     ("Estimable", "The team understands it well enough to estimate its size."),
     ("Small", "Fits in a few days of work; a bigger story is split."),
-    ("Testable", "You can write a test that says when it is done — the acceptance criteria of the next slide."),
+    ("Testable", "You can write acceptance tests that say when it is done — from the acceptance criteria of the next "
+     "slide."),
     ("Source", "Wake, B. (2003). INVEST in Good Stories, and SMART Tasks. XP123."),
 ]
 

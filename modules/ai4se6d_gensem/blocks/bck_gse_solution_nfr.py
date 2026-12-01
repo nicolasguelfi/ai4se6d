@@ -14,8 +14,8 @@ _NOTES = [
     ("Why insist", "Not asked, the agent optimises for « it works on my screen »: the quality checklist at the end of "
      "/gse-reqs is where a missing quality shows up."),
     ("Command — /gse-reqs (qualities)", "Besides the functions, /gse-reqs writes non-functional requirements by "
-     "category — performance, security, usability, reliability, maintainability — each with a measure, for "
-     "example « the monthly summary shows in under 200 ms »."),
+     "category — performance, security, usability, reliability, maintainability — each with a metric, a "
+     "target and a measurement, for example « the monthly summary shows in under 200 ms »."),
     ("ISO 25010-inspired checklist", "Reminder: ISO 25010 is the international software quality model of the "
      "earlier slide. GSE-One checks seven quality dimensions (performance, security, reliability, usability, "
      "maintainability, accessibility, compatibility). For each quality requirement it asks: is a target set, a way "

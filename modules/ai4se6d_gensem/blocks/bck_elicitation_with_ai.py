@@ -21,8 +21,8 @@ _NOTES = [
      "drafter, and keep the decisions and the checking for yourself."),
     ("Asks the questions you forgot", "Ask the agent: « Before writing anything, ask me the questions you need. » "
      "It covers error cases, limits and roles you did not think of."),
-    ("Drafts stories and criteria fast", "A first version of user stories and Given–When–Then criteria in "
-     "seconds — to be read and corrected, not accepted as is."),
+    ("Drafts requirements and acceptance criteria fast", "A first version of the requirements (as user stories) "
+     "and of their Given / When / Then acceptance criteria in seconds — to be read and corrected, not accepted as is."),
     ("Spots ambiguous words", "Ask it to list the words of a requirement that could be read two ways, as on the "
      "previous slide."),
     ("Invents requirements nobody asked for", "The model fills its answer with plausible needs (a login, an export, "
@@ -52,7 +52,7 @@ def build():
                     st_write(bs.good, "It helps", tag=t.div)
                     with st_list(l_style=bs.body, li_style=bs.body, list_type=lt.unordered) as l:
                         with l.item(): st_write(bs.body, "Asks the questions you forgot")
-                        with l.item(): st_write(bs.body, "Drafts stories and criteria fast")
+                        with l.item(): st_write(bs.body, "Drafts requirements and acceptance criteria")
                         with l.item(): st_write(bs.body, "Spots ambiguous words")
                 with g.cell():
                     st_write(bs.bad, "Watch out", tag=t.div)

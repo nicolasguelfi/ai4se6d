@@ -22,7 +22,7 @@ ROWS = [
     ("Observation", "the real work, tacit habits", "slow; being watched changes behaviour"),
     ("Workshop", "conflicts between stakeholders", "the loudest voice wins"),
     ("Questionnaire", "many users, simple facts", "no follow-up question"),
-    ("Scenarios", "concrete steps, exceptions", "misses the rare cases"),
+    ("Walk-through", "concrete steps, exceptions", "misses the rare cases"),
     ("Prototype", "\"I'll know it when I see it\"", "the mock-up becomes the product"),
 ]
 
@@ -39,8 +39,8 @@ _NOTES = [
      "the loudest or most senior voice can take over."),
     ("Questionnaire", "The same written questions sent to many users: good for simple facts at scale. Limit: you "
      "cannot ask « why? » after an answer."),
-    ("Scenarios", "Walking step by step through a concrete use of the system, including what goes wrong. Limit: "
-     "rare cases are easy to forget."),
+    ("Walk-through", "Walking step by step through a concrete use of the system, including what goes wrong; "
+     "requirements books call it a « scenario ». Limit: rare cases are easy to forget."),
     ("Prototype", "A quick mock-up shown to users, for those who « will know it when they see it ». Limit: the "
      "customer may take the mock-up for nearly finished software, and it ends up shipped."),
     ("Source", "Zowghi, D. and Coulin, C. (2005). Requirements Elicitation: A Survey of Techniques, Approaches, "
