@@ -47,7 +47,7 @@ SHEETS = {
         "if_stuck": "Your tutor window → restart from the tag `p3-start` → raise your hand.",
         "further": "Ask `/gse-plan` to fit the sprint in half the budget and see which task the agent defers; or evaluate a library first with `/gse-task --spike` (at most 3 points, not delivered) and compare its decision (DEC-) with the plan.",
         "debrief": "What did GSE-One's plan see that your `docs/plan.md` missed — and the other way round? "
-                   "How many Gates did you accept as proposed? (After a run of them, the coach asks you to pick Discuss once.)",
+                   "How many Gates did you accept as proposed? (After 3 in a row as a beginner, GSE-One shows a « Critical checkpoint » with your 3 most important recent decisions.)",
     },
     "requirements": {
         "cycle": "Requirements elicitation and non-functional requirements",

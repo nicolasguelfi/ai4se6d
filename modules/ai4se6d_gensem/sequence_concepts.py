@@ -39,6 +39,7 @@ BLOCKS_CONCEPTS = [
     blocks.bck_gse_solution_method,
     blocks.bck_gensem_decision_tiers,  # April « Decisions » (NG, j34e, 2026-11-29)
     blocks.bck_gensem_gate_grid,
+    blocks.bck_gensem_gate_practice,  # split from the Gate grid (NG via ss2-ul-gse, 2026-12-01)
     blocks.bck_gensem_orientation_page,
     # 10:20 — CCSET10 Requirements elicitation (theory 35 min + solution 5 min, j34f « m3=A »)
     blocks.bck_elicitation_title,
