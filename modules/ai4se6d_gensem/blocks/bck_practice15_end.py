@@ -9,4 +9,4 @@ bs = BlockStyles
 
 
 def build():
-    practice_end(15, 'You Are Back on Track', '/gse-resume showed where you stopped, and the Actions tab lists your CI runs.', next_line='Next: how GSE-One tests, then your test strategy.')
+    practice_end(15, 'You Are Back on Track', '/gse-resume showed where you stopped, and the Actions tab lists your CI runs. If GSE-One offers to go on, answer « Stop here, I continue in the next practice. »', next_line='Next: how GSE-One tests, then your test strategy.')

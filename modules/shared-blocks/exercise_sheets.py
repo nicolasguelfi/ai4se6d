@@ -60,6 +60,7 @@ SHEETS = {
             "**Your own decision:** your plan will differ from your neighbour's.",
             "Compare with the `docs/plan.md` you wrote by hand on day 2. Ask opencode: « Compare your sprint plan with "
             "my docs/plan.md: what did you add, what did I have that you missed? »",
+            "When your plan is validated, GSE-One may offer to go on (requirements, design): answer **« Stop here, I continue in the next practice. »**",
         ],
         "done_when": "`/gse-status` shows a validated plan of 2 or 3 tasks, and your change is noted in the tracking sheet.",
         "midpoint": None,
@@ -91,6 +92,7 @@ SHEETS = {
             "`/gse-preview`: compare with what you had in mind; if it differs, say what you want changed.",
             "`/gse-status`: check the chain requirement → design → task. Ask opencode: « Show me which task "
             "implements each of my requirements. »",
+            "Before you save, if GSE-One offers to go on (tests, production): answer **« Stop here, I continue in the next practice. »**",
             "Save the day: `/gse-pause` (it commits GSE-One's state), then `git push mine --all && git push mine --tags`.",
         ],
         "done_when": "`reqs.md` holds at least 3 functional requirements and 1 measurable non-functional one; "
@@ -112,10 +114,13 @@ SHEETS = {
             "On paper, 5 lines: your test strategy for this requirement. Which levels? Unit = one function alone (e.g. the total of 42.50 and 7.50 is 50.00); integration = parts together (e.g. the form saves an expense and the list shows it); acceptance = what the user checks (the Given / When / Then of your requirement). Which edge cases? (e.g. an amount of 0 or -5, an empty category, 1,000 expenses.) **Your own answer:** there is no single right strategy.",
             "Before `/gse-tests`, discuss your strategy with opencode: « Here is my test strategy for this requirement: … What would you add or remove, and why? Which edge case matters most for CalcApp? » Ask « why? » at least once, until you understand its reasons.",
             "`/gse-tests`: compare its strategy with yours — levels, edge cases, number of tests. Accept or refuse at least one point and say why. **Your own decision:** note it in the tracking sheet.",
+            "After `/gse-tests`, GSE-One may offer to start producing: answer **« Stop here, I continue in the next practice. »**",
             "`/gse-produce`, once for each task of your sprint (2 or 3). Before any code, it writes the acceptance test, shows it failing and commits it alone (commit `gse(…/test)`): read it — is it the Given / When / Then of your requirement? (e.g. « Given an amount of 0, when I save, then the expense is refused ».) If it is not, tell opencode before it writes the code: it never changes that test silently. **Yours alone:** your tasks and your tests are not your neighbour's.",
             "After each task, read its summary: how many tests pass? Then follow the manual testing procedure it gives you in the browser (e.g. add 42.50 Food and 7.50 Transport: the total shows 50.00). Ask opencode: « In my project ~/ai4se/calcapp, why did the acceptance test of this task fail before the code and pass after? What would we have missed without it? » A red test left for later blocks the delivery: fix it now.",
+            "When your tasks are produced, GSE-One may offer the review: answer **« Stop here, I continue in the next practice. »**",
             "Part 2 (after the break): `/gse-review`. It checks what your sprint changed from several points of view (requirements, design, code, security, tests, user experience, then a devil's advocate) and writes its findings, ranked HIGH / MEDIUM / LOW, in `docs/sprints/sprint-01/review.md`. Then ask opencode: « Show me the 3 most severe findings of the review, and for each one, why it is that severe for CalcApp. » **Yours alone:** your findings depend on your own code.",
             "Do you agree with the triage? For each of the 3 findings, decide: fix it, refuse it, or keep it as a known limit. Before refusing, discuss with opencode: « I think this finding is wrong, or not worth fixing, because … Convince me otherwise, or tell me what I am missing. » Refuse at least one finding, with a written reason. **Your own decision:** note it in the tracking sheet; a task with a HIGH or MEDIUM finding goes to `/gse-fix` before delivery.",
+            "After your triage, GSE-One may offer to fix or to deliver: answer **« Stop here, I continue in the next practice. »**",
         ],
         "done_when": "Every task of the sprint is produced, the tests are green, `review.md` exists, and your triage is noted "
                      "with at least one reasoned refusal.",
@@ -139,6 +144,7 @@ SHEETS = {
             "If your last run is red, or if you wonder why the CI checks more than the tests, ask opencode: « In my project ~/ai4se/calcapp, my last CI run on GitHub is green / red: explain which checks it runs and how the tests can be green while the build is red. »",
             "Back in opencode: `/gse-health`; compare with your three numbers. Its scores (0 to 10 per dimension) come from what GSE-One recorded — tests, review findings, git — not from lint or coverage. Ask: « Which of my health scores reflects my lint count, my coverage percentage and my CI colour, and which of these measures does it not see at all? »",
             "Note your measures: ask opencode « In my project ~/ai4se/calcapp, add to `docs/tracking.md` my lint count, my coverage percentage, the colour of my last CI run and my overall health score. » **Your own decision:** add one sentence — which measure you trust most, and why.",
+            "If GSE-One offers to go on (fix, deliver): answer **« Stop here, I continue in the next practice. »**",
         ],
         "done_when": "The three numbers and the CI colour are in the tracking sheet (ask opencode to note them in `docs/tracking.md`).",
         "midpoint": None,
@@ -161,7 +167,7 @@ SHEETS = {
             "`/gse-deliver`: it first shows a map of its steps, then stops at Gates. At the merge strategy Gate, ask opencode: « What would the history of main look like with a merge commit, and with a squash, for my sprint? » Then choose. **Your own decision:** justify your choice in one sentence and note it in the tracking sheet.",
             "`/gse-compound`: read the lessons it captured in the capitalisation file (`compound.md`) and ask opencode: « Which lessons did you keep from my sprint, and on what evidence? » **Yours alone:** add one lesson of your own — what you would do differently next sprint (e.g. « write the edge cases, such as an amount of 0, before `/gse-tests` »).",
             "`/gse-health`: compare with the numbers you noted this morning in the tracking sheet. Ask opencode: « Compared with this morning, which health dimension changed most, and which of today's actions explains it? » **Your own answer:** your scores are not your neighbour's.",
-            "Continuity: note an idea with `/gse-backlog` (ask opencode to add it to the pool, e.g. « filter the expenses by category »); **Yours alone:** the idea. Then `/gse-pause`, `/exit`, `opencode` (in `~/ai4se/calcapp`), `/gse-resume`: does it tell you where you were?",
+            "Continuity: note an idea with `/gse-backlog` (ask opencode to add it to the pool, e.g. « filter the expenses by category »); **Yours alone:** the idea. Then `/gse-pause`, `/exit`, `opencode` (in `~/ai4se/calcapp`), `/gse-resume`: does it tell you where you were? If it offers to go on: answer **« Stop here, I continue in the next practice. »**",
         ],
         "done_when": "`/gse-deliver` has tagged v0.2; your lesson is in the capitalisation file; `/gse-resume` tells you "
                      "where you were.",
@@ -469,14 +475,14 @@ NOTES = {
     },
     "testing": {
         "steps": [
-            ("Trainer action", "Learners do it — on their machine, 80 min, then 30 min after the break. PRACTICE-16 = steps 1-4 (strategy), PRACTICE-17 = steps 5-6 (produce), PRACTICE-18 = steps 7-8 (review). Step 2 on paper first: check a few strategies before anyone types /gse-tests. Mid-point 10:05."),
-            ("Watch for", "Step 5: the failing acceptance test is committed (gse(…/test)) before the code; GSE-One shows it as a short note, and asks « Is it the right check? » only for beginner / hands-on / supervised profiles — so learners must read it actively. Step 6: the summary of /gse-produce gives a sprint progress line (tasks produced, tests passing) and a manual testing procedure — make them try it. Red tests left for later block the delivery: every task must be produced, /gse-deliver (E16) refuses otherwise. Step 7: /gse-review stops and asks if the tests of a task have not run."),
+            ("Trainer action", "Learners do it — on their machine, 80 min, then 30 min after the break. PRACTICE-16 = steps 1-5 (strategy), PRACTICE-17 = steps 6-8 (produce), PRACTICE-18 = steps 9-11 (review); steps 5, 8 and 11 stop GSE-One before the next practice. Step 2 on paper first: check a few strategies before anyone types /gse-tests. Mid-point 10:05."),
+            ("Watch for", "Step 6: the failing acceptance test is committed (gse(…/test)) before the code; GSE-One shows it as a short note, and asks « Is it the right check? » only for beginner / hands-on / supervised profiles — so learners must read it actively. Step 7: the summary of /gse-produce gives a sprint progress line (tasks produced, tests passing) and a manual testing procedure — make them try it. Red tests left for later block the delivery: every task must be produced, /gse-deliver (E16) refuses otherwise. Step 9: /gse-review stops and asks if the tests of a task have not run."),
             ("Behind?", "Restart from p6-start (requirements, design and preview validated, quality kit in)."),
             ("Command — /gse-tests", "Proposes the test strategy of the sprint (levels: unit, integration, acceptance; edge cases) and writes the test definitions (TST-…). The learner compares it with the 5 lines written on paper."),
             ("Acceptance test, gse(…/test)", "The test of one Given / When / Then acceptance criterion of the requirement, committed alone and seen failing before any code: the commit message starts with gse(sprint-01/test)."),
             ("Command — /gse-produce", "Produces one task (the next by priority, after a confirmation): its branch and folder, the acceptance test (red, committed alone), the code and unit tests (green), the whole suite with its test report (TCP-…), then a summary with a manual testing procedure and the sprint progress line. Source: gse-one/src/activities/produce.md Steps 1-5."),
             ('Command — /gse-review', "Reviews the sprint's work with several reviewer sub-agents (code, security, tests, devil's advocate…); findings RVW-… ranked HIGH / MEDIUM / LOW, written in review.md."),
-            ("Steps — the learner's own choices", "Everyone works on CalcApp, but on their own requirements (written by each one with /gse-reqs on day 3), so strategies, tasks, acceptance tests, review findings and triage decisions all differ: the orange markers (Yours alone / Your own answer / Your own decision) say so. Commands, checks and the « refuse at least one » rule are the same for all. The CalcApp examples (total 50.00, amount 0 or -5, empty category, 1,000 expenses, 42.50 Food + 7.50 Transport) come from the day-2 plan (T1 validation, T6 total). Steps 3, 6, 7 and 8 = discuss with the agent before deciding: it explains its reasons."),
+            ("Steps — the learner's own choices", "Everyone works on CalcApp, but on their own requirements (written by each one with /gse-reqs on day 3), so strategies, tasks, acceptance tests, review findings and triage decisions all differ: the orange markers (Yours alone / Your own answer / Your own decision) say so. Commands, checks and the « refuse at least one » rule are the same for all. The CalcApp examples (total 50.00, amount 0 or -5, empty category, 1,000 expenses, 42.50 Food + 7.50 Transport) come from the day-2 plan (T1 validation, T6 total). Steps 3, 7, 9 and 10 = discuss with the agent before deciding: it explains its reasons."),
         ],
         "check": [
             ("Trainer action", "Read and comment — at 11:30, 15-minute debrief of the review triage: two learners read "
