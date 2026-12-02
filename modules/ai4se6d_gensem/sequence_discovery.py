@@ -5,6 +5,7 @@ BLOCKS_DISCOVERY = [
     blocks.bck_gensem_afternoon_title,
     # 13:30 — E11 Discover GSE-One: opening 20 min (incl. tutor, starter fix, push), exercise 40 min (13:50), debrief 5 (NG, j34g)
     blocks.bck_gensem_lifecycle_map,  # April lifecycle (NG, j34e « lifecycle=A »)
+    blocks.bck_gensem_gse_guide,  # the plugin details are in the kit guide gse-guide.md (NG, 2026-12-02; issue #6)
     blocks.bck_gensem_modes_gps,  # April modes, GPS or map (NG, j34e « lifecycle=A »)
     blocks.bck_gensem_three_ways,  # April GSE-One vs VibeCoding, with day 2 (NG, j34e « vsvibe=A »)
     blocks.bck_gensem_tryit_discover,  # session opener (NG, j34d « pratique=A »)

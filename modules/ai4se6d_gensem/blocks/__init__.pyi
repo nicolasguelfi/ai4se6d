@@ -145,6 +145,7 @@ from . import bck_gensem_human_junior_senior as bck_gensem_human_junior_senior
 from . import bck_gensem_human_title as bck_gensem_human_title
 from . import bck_gensem_install_calcapp as bck_gensem_install_calcapp
 from . import bck_gensem_lifecycle_map as bck_gensem_lifecycle_map
+from . import bck_gensem_gse_guide as bck_gensem_gse_guide
 from . import bck_gensem_method_adapt as bck_gensem_method_adapt
 from . import bck_gensem_method_checklist as bck_gensem_method_checklist
 from . import bck_gensem_method_fallback as bck_gensem_method_fallback
