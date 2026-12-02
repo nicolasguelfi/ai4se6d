@@ -18,9 +18,10 @@ _NOTES = [
     ("The oracle", "The acceptance test is written from the requirement's Given / When / Then criterion — fixed in "
      "/gse-reqs and accepted by you at a Gate — and run red before the code: the agent cannot copy its own bug into "
      "the expected result."),
-    ("The test is frozen", "The failing test is committed first. Before the code is committed, GSE-One checks with "
-     "git that the test file has not changed. If the agent thinks the test itself is wrong, it must stop and ask you "
-     "at a Gate (fix the test, keep it, discuss); it never edits the test silently to make the code pass."),
+    ("The test is frozen", "The failing test is committed first, alone. The /gse-produce skill then tells the agent "
+     "to check with git that the test has not changed before committing the code; if it thinks the test itself is "
+     "wrong, it must stop and ask you at a Gate (fix the test, keep it, discuss). It is an instruction, not a lock — "
+     "but the test and the code are in two separate commits, so any later change to the test shows in the history."),
     ("Where a second pair of eyes comes in", "Three times: (1) /gse-tests has its test specifications checked by the "
      "test-strategist sub-agent; (2) /gse-review runs each reviewer (code reviewer, security auditor, test "
      "strategist…) as a separate sub-agent with a fresh context — it did not write the code; (3) the devil's "
