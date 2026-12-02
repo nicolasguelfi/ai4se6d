@@ -22,7 +22,7 @@ from exercise_sheets import SHEETS  # noqa: E402
 def to_markdown(key: str) -> str:
     sh = SHEETS[key]
     lines = [
-        f"### Exercise — {sh['title']} ({sh['time']})",
+        f"### Exercise — {sh['title']} ({sh['duration'].lower()})",
         "",
         f"*{sh['cycle']}*",
         "",

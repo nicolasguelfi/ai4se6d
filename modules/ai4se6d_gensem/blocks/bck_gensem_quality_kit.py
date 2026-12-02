@@ -90,4 +90,4 @@ def build():
             st_ask_opencode(_ASK, zoom=87)
             st_write(bs.body, "Then open the Actions tab of your repository on GitHub: one CI run per push since day 3.",
                      tag=t.div)
-            st_write(bs.foot, "You read the results at 11:45 (exercise « Measure Your CalcApp »).", tag=t.div)
+            st_write(bs.foot, "You read the results later this morning (exercise « Measure Your CalcApp »).", tag=t.div)

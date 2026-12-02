@@ -20,4 +20,4 @@ _NOTES = [
 
 
 def build():
-    try_it("model_comparison", notes=_NOTES, mode="two models, the same instruction", next_line='The sheet follows.', duration="60 min, with the plan", zoom=125)
+    try_it("model_comparison", notes=_NOTES, mode="two models, the same instruction", next_line='The sheet follows.', zoom=125)

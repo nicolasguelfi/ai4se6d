@@ -76,8 +76,10 @@ def exercise_sheet(key, part="steps", zoom=58):
     label = f"Exercise sheet — {sh['title']}" + {"steps": "", "steps2": " (continued)"}.get(part, " (check)")
     with st_block(s.project.containers.page_fill_top):
         with st_zoom(zoom):
-            st_write(_CYCLE, f"{sh['cycle']} · {sh['time']}", tag=t.div)
+            st_write(_CYCLE, f"{sh['cycle']} · {sh['duration']}", tag=t.div)  # no clock time on screen (j34s « heures=A »)
             notes = NOTES.get(key, {}).get(part)
+            if notes:  # the clock times stay with the trainer
+                notes = [*notes, ("Timetable (trainer only)", sh["time"])]
             if notes:
                 # « i » on the title line, Trainer action first (same recipe as days 1-2; NG, planche j34a)
                 from shared_widgets import st_hover_tooltip

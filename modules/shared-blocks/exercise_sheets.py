@@ -2,7 +2,9 @@
 
 One entry per sheet (keys are keywords, never numbers). Text in English (slides language).
 Backticks mark commands and file names. Fields: cycle, time, title, goal, steps (list),
-done_when, midpoint (optional), if_stuck, debrief. Timetable: docs/plans/2026-11-10-012-six-days-cycles-plan.html.
+done_when, midpoint (optional), if_stuck, debrief. No clock time in what learners see (NG, planche j34s
+« heures=A », 2026-12-02): « duration » is an order of magnitude on screen; « time » is the trainer's slot,
+shown only in the trainer notes. Timetable: docs/plans/2026-11-10-012-six-days-cycles-plan.html.
 """
 
 SHEETS = {
@@ -10,6 +12,7 @@ SHEETS = {
     "discover": {
         "cycle": "Defining your GenSEM, now with GSE-One",
         "time": "13:50 · 40 min",
+        "duration": "About 40 minutes",
         "title": "Discover GSE-One on Your CalcApp",
         "goal": "Bring your CalcApp under GSE-One and pass your first Gate.",
         "steps": [
@@ -28,7 +31,7 @@ SHEETS = {
         ],
         "done_when": "`/gse-status` shows the project in Full mode, and the guardrail Gate (refusal + safe options) "
                      "is noted in the tracking sheet.",
-        "midpoint": "14:15 — the profile questions are done.",
+        "midpoint": "The profile questions are done.",
         "if_stuck": "Your tutor window → restart from the tag `p3-start`: recipe in recovery.md « Restart from a recovery tag » (https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/recovery.md) → raise your hand.",
         "further": "Ask opencode: « Which lifecycle mode and which git strategy did my choices set in GSE-One? » Then type `/gse-health` and name its two weakest dimensions.",
         "debrief": "Which principles from this morning did you see: a Gate, a guardrail, the memory in files?",
@@ -36,6 +39,7 @@ SHEETS = {
     "plan": {
         "cycle": "Technical planning, now with GSE-One",
         "time": "14:47 · 35 min",
+        "duration": "About 35 minutes",
         "title": "Plan the Sprint with GSE-One",
         "goal": "A sprint plan you validated, with at least one change of your own.",
         "steps": [
@@ -55,6 +59,7 @@ SHEETS = {
     "requirements": {
         "cycle": "Requirements elicitation and non-functional requirements",
         "time": "15:45 · 55 min",
+        "duration": "About an hour",
         "title": "Requirements and Design",
         "goal": "The functional and non-functional requirements of CalcApp's next version, then a validated design.",
         "steps": [
@@ -69,7 +74,7 @@ SHEETS = {
         ],
         "done_when": "`reqs.md` holds at least 3 functional requirements and 1 measurable non-functional one; "
                      "the design is validated; the links show in `/gse-status`.",
-        "midpoint": "16:15 — the requirements are validated.",
+        "midpoint": "The requirements are validated.",
         "if_stuck": "Your tutor window → restart from the tag `p5-start`: recipe in recovery.md « Restart from a recovery tag » (https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/recovery.md) → raise your hand.",
         "further": "Before `/gse-reqs`, write one requirement yourself with Given / When / Then, then compare it with the agent's; at the design Gate, ask for the consequences of one choice now, in 3 months and in 1 year.",
         "debrief": "Which elicitation technique did the agent use? Which non-functional requirement was missing?",
@@ -78,6 +83,7 @@ SHEETS = {
     "testing": {
         "cycle": "Verification and validation",
         "time": "09:25 · 80 min + 11:00 · 30 min",
+        "duration": "About 2 hours, in two parts",
         "title": "Test Strategy, Production, Review",
         "goal": "The tasks of your sprint, tested according to your strategy, then reviewed.",
         "steps": [
@@ -85,12 +91,12 @@ SHEETS = {
             "`/gse-tests`: compare with your strategy; accept or refuse at least one point.",
             "`/gse-produce` for each task of the sprint (2 or 3): read the failing acceptance test it shows you before the code "
             "(commit `gse(…/test)`) — is it your requirement? Then: how many tests pass?",
-            "Part 2 (11:00): `/gse-review`; then ask opencode: « Show me the 3 most severe findings of the review ».",
+            "Part 2 (after the break): `/gse-review`; then ask opencode: « Show me the 3 most severe findings of the review ».",
             "Do you agree with the triage? Refuse at least one finding, with a written reason.",
         ],
         "done_when": "Every task of the sprint is produced, the tests are green, `review.md` exists, and your triage is noted "
                      "with at least one reasoned refusal.",
-        "midpoint": "10:05 — your test strategy is validated.",
+        "midpoint": "Your test strategy is validated.",
         "if_stuck": "Your tutor window → restart from the tag `p6-start`: recipe in recovery.md « Restart from a recovery tag » (https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/recovery.md) → raise your hand.",
         "further": "During `/gse-review`, classify the findings HIGH / MEDIUM / LOW and say which one you would fix first and why; ask the devil's advocate to challenge one assumption of the agent's own code.",
         "debrief": "What did the review find that you missed by hand on day 2? What do you fix first, what do you refuse?",
@@ -98,8 +104,9 @@ SHEETS = {
     "quality": {
         "cycle": "Measuring quality",
         "time": "11:58 · 12 min",
+        "duration": "About 15 minutes",
         "title": "Measure Your CalcApp",
-        "goal": "Three measures of the quality of your code (the quality kit was checked at 09:00).",
+        "goal": "Three measures of the quality of your code (the quality kit was checked this morning).",
         "steps": [
             "Open a second terminal and type `cd ~/ai4se/calcapp` (opencode keeps the first one). `npm run lint`: how many problems?",
             "`npm run test:coverage`: which percentage? Which source files are missing from the table, and why?",
@@ -116,6 +123,7 @@ SHEETS = {
     "delivery": {
         "cycle": "Delivery, maintenance, capitalisation",
         "time": "13:30 · 60 min",
+        "duration": "About an hour",
         "title": "Full Cycle and Continuity",
         "goal": "Close the sprint loop, and know how to pick your work up again.",
         "steps": [
@@ -129,7 +137,7 @@ SHEETS = {
         ],
         "done_when": "`/gse-deliver` has tagged v0.2; your lesson is in the capitalisation file; `/gse-resume` tells you "
                      "where you were.",
-        "midpoint": "14:00 — the delivery is done.",
+        "midpoint": "The delivery is done.",
         "if_stuck": "Your tutor window → restart from the tag `p7-start`: recipe in recovery.md « Restart from a recovery tag » (https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/recovery.md) → raise your hand.",
         "further": "Run `/gse-compound` and write one methodology feedback (axis 2: what GSE-One could do better), then `/gse-integrate --dry-run` to see where each lesson would be routed.",
         "debrief": "What did the agent keep as a lesson, and what would you have written? Did the health improve since this morning?",
@@ -137,6 +145,7 @@ SHEETS = {
     "project_card": {
         "cycle": "Framing a project",
         "time": "15:20 · 25 min",
+        "duration": "About 25 minutes",
         "title": "Your Project Card",
         "goal": "A mini-project you can finish in a day and a half.",
         "steps": [
@@ -148,12 +157,13 @@ SHEETS = {
         "done_when": "The card is written in the project repository (`docs/project.md`).",
         "midpoint": None,
         "if_stuck": "Your tutor window → ask your neighbour to read your card → raise your hand.",
-        "further": "Write the card of a smaller variant of your project (one user, one problem) and keep the one you can deliver by day 6, 11:30.",
+        "further": "Write the card of a smaller variant of your project (one user, one problem) and keep the one you can deliver by day 6, late morning.",
         "debrief": "The trainer reads each card in one minute: \"green\" or \"reduce\".",
     },
     "project_start": {
         "cycle": "Framing a project",
         "time": "15:45 · 45 min",
+        "duration": "About 45 minutes",
         "title": "Start Your Mini-Project in Full Mode",
         "title2": "Your Backlog and Your Card",  # title of the second slide (slides only)
         "split": 2,  # slides only: steps 1-2, then 3-5 on a second slide (NG, planche j34c « e18=couper »)
@@ -182,6 +192,7 @@ SHEETS = {
     "sprint": {
         "cycle": "All topics, on your mini-project (Full mode)",
         "time": "Day 5 · 09:45 → day 6 · 11:30",
+        "duration": "A day and a half, in short sprints",
         "title": "Your Mini-Project in Short Sprints",
         "goal": "Apply the cycle you learned on CalcApp, on your own, in Full mode — in short sprints that may each deliver only some artefacts, with your trainer as advisor.",
         "steps": [
@@ -190,19 +201,20 @@ SHEETS = {
             "Then the rest of the cycle, as on CalcApp: `/gse-design` if a task needs an architecture choice, `/gse-tests` (the test strategy), `/gse-produce` task by task (its branch, its acceptance test first, seen failing, then the code), `/gse-review`, and `/gse-fix` if the review finds HIGH or MEDIUM problems. A short sprint may stop earlier: the first one often delivers only the plan and the requirements.",
             "At every Gate, the 3-question grid: at least one change or one refusal per activity, in the tracking sheet.",
             "`/gse-deliver` closes the sprint: the finished tasks go to `main` (an unfinished task: « Deliver partial », the next `/gse-plan` offers it again); `/gse-compound` writes down its lessons. Push (`git push --all origin`), then open the next sprint.",
-            "Day 5, 15:15-16:15: show your plan, requirements and deliveries to the trainer, one by one. At 16:15, deliver your current sprint; at 16:30, `/gse-pause` and push.",
-            "Day 6 from 09:15: the next sprints; the last one holds, from 11:00, the empty-shell hunt and the README; delivery at 11:30 (sheet « Deliver, Then Freeze »).",
+            "Day 5, late afternoon: show your plan, requirements and deliveries to the trainer, one by one. When the trainer calls it, deliver your current sprint; then `/gse-pause` and push.",
+            "Day 6 morning: the next sprints; the last one holds the empty-shell hunt and the README, then the delivery (sheet « Deliver, Then Freeze »).",
         ],
-        "done_when": "Day 5, 16:15: every sprint of the day delivered on `main`, plan and requirements seen by the trainer. "
-                     "Day 6, 11:30: your last sprint delivered on `main`.",
-        "midpoint": "Day 5, 12:15 — the plan is validated and the requirements are written.",
+        "done_when": "End of day 5: every sprint of the day delivered on `main`, plan and requirements seen by the trainer. "
+                     "Day 6, late morning: your last sprint delivered on `main`.",
+        "midpoint": "Day 5, end of the morning — the plan is validated and the requirements are written.",
         "if_stuck": "Your tutor window (project outside `~/ai4se`? in its folder, `~/ai4se/ai4se-kit/tutor add \"$PWD\"`) → "
                     "your orientation page, \"When the agent drifts\" → raise your hand. No recovery tag: the project is yours.",
-        "debrief": "Day 5, 16:40: how many sprints did you deliver? Which advice did you accept, keep or decline, and why?",
+        "debrief": "End of day 5: how many sprints did you deliver? Which advice did you accept, keep or decline, and why?",
     },
     "model_comparison": {
         "cycle": "Driving an agent and requirements elicitation",
         "time": "Day 5 · 09:45 · 60 min, with the plan",
+        "duration": "About an hour, with the plan",
         "title": "Compare Two Models",
         "goal": "Keep the better version of your requirements, by giving the same instruction to two models.",
         "steps": [
@@ -227,6 +239,7 @@ SHEETS = {
     "deploy_calcapp": {
         "cycle": "Deployment",
         "time": "Day 5 · waves of 5 learners, 11:00-14:45 · 35-45 min per wave",
+        "duration": "About 40 minutes per wave",
         "title": "Deploy CalcApp",
         "goal": "CalcApp online at its own address, to learn the path before your project.",
         "steps": [
@@ -248,29 +261,30 @@ SHEETS = {
         "if_stuck": "The build failed? Run `npm run test:run && npm run build` on your laptop: the server runs the same "
                     "steps. Fix, push, run `/gse-deploy` again (it reuses your app). A 503 page (« Service Unavailable »): the container is "
                     "starting, wait one minute. Then the trainer, at the deployment table.",
-        "debrief": "At 16:30, debrief of the deployment: what got stuck, where you read your logs, and what the robots in "
+        "debrief": "At the end of the day, debrief of the deployment: what got stuck, where you read your logs, and what the robots in "
                    "your log were looking for.",
     },
     # ── Day 6 ───────────────────────────────────────────────────────────────
     "deliver_freeze": {
         "cycle": "Code review, living documentation, delivery",
         "time": "Day 6 · 11:30 · 45 min",
+        "duration": "About 45 minutes",
         "title": "Deliver, Then Freeze",
         "goal": "A version you can present, honest about its limits.",
         "steps": [
-            "From 11:00, the last task of your last sprint, through GSE-One like any other (on its task branch): hunt the "
+            "First, the last task of your last sprint, through GSE-One like any other (on its task branch): hunt the "
             "empty shells (`git grep -n -E \"NotImplemented|TODO|FIXME\"`, click every button, run your demo); write the "
             "README project card (pitch, how to run it, live address — CalcApp's if not deployed, \"Known limits\", "
             "an \"Ethics and compliance\" placeholder, filled in by the audit of sheet « Audit Your Project »).",
-            "11:30, `/gse-deliver` of your last sprint, after its `/gse-review`: a HIGH finding stops the merge until you "
+            "When the trainer calls it, `/gse-deliver` of your last sprint, after its `/gse-review`: a HIGH finding stops the merge until you "
             "decide (fix it, or accept the risk as a recorded decision). Choose the merge strategy at the Gate.",
             "Push the delivery, then mark it as the demo version (a tag, not a commit): `git push origin main --tags`, "
             "`git tag demo main`, `git push origin demo`.",
-            "12:00, freeze: no more change to the app's code. Rehearse your demo, step by step.",
+            "Then the freeze: no more change to the app's code. Rehearse your demo, step by step.",
             "A limit found after the delivery? Say it yourself in the demo; it becomes the first task of the next sprint.",
         ],
         "done_when": "The tag `demo` is on GitHub, on the delivered commit, and its README shows the project card and the known limits.",
-        "midpoint": "12:00 — the delivery is on `main`, tagged `demo` and pushed; the freeze starts.",
+        "midpoint": "The delivery is on `main`, tagged `demo` and pushed; the freeze starts.",
         "if_stuck": "A HIGH finding blocks the merge? Small: fix it now. Otherwise accept the risk at the Gate and list it "
                     "in the known limits. Then your tutor window → raise your hand.",
         "debrief": "How many empty shells did you find? Which limit would you rather say yourself than have a visitor find? "
@@ -280,6 +294,7 @@ SHEETS = {
     "project_audit": {
         "cycle": "The AI Act and practical rules, on your project",
         "time": "Day 6 · 12:15 · 30 min",
+        "duration": "About 30 minutes",
         "title": "Audit Your Project",
         "goal": "Check your own project against the AI Act, licences, secrets and personal data.",
         "steps": [
@@ -303,17 +318,18 @@ SHEETS = {
     "gallery_demo": {
         "cycle": "All topics",
         "time": "Day 6 · 13:45 · 15 min + 14:00 · 90 min",
+        "duration": "About 2 hours",
         "title": "Gallery Demo",
         "goal": "Show your approach in 5 to 7 minutes, and test the projects of the others.",
         "steps": [
-            "13:45, prepare: launch your app from the `demo` tag (`git switch --detach demo`); open the files you will show.",
+            "Before the first rotation, prepare: launch your app from the `demo` tag (`git switch --detach demo`); open the files you will show.",
             "Your 5-7 minutes, in this order: the problem (who, what) · the product, live · one GSE moment (a Gate you "
             "changed, a finding, a refusal) · one lesson · questions.",
-            "Two rotations (14:00 and 14:45): half of the room presents at their laptop, the other half visits; then swap.",
+            "Two rotations: half of the room presents at their laptop, the other half visits; then swap.",
             "As a visitor: try the product yourself, ask the 3 questions of the visitor grid, write one line per project.",
         ],
         "done_when": "You presented during one rotation and visited during the other, with one line of notes per project visited.",
-        "midpoint": "14:45 — swap roles.",
+        "midpoint": "Swap roles.",
         "if_stuck": "The app breaks during the demo? Show the requirements, the tests and the release notes instead: "
                     "the process is what is judged.",
         "debrief": "Which GSE moment did you see most often? Which project would you use tomorrow? (Taken up in the lessons learned.)",
@@ -321,18 +337,19 @@ SHEETS = {
     "lessons": {
         "cycle": "All topics",
         "time": "Day 6 · 15:45 · 50 min",
+        "duration": "About 50 minutes",
         "title": "Lessons Learned and Monday Morning",
         "goal": "What you keep, change or drop, and one first concrete step at work.",
         "steps": [
             "Alone, 5 min: three notes — one thing to keep, one to change, one to drop (the agent, the method, your habits).",
             "At your table, 15 min: group the notes; choose the table's top keep, change and drop.",
             "One voice per table: 2 minutes for the room.",
-            "16:15, alone: your Monday-morning plan — the first thing you will do differently at work, when, "
+            "Then, alone: your Monday-morning plan — the first thing you will do differently at work, when, "
             "and how you will know it worked.",
             "Tell it to your neighbour in one minute.",
         ],
         "done_when": "Your table's keep / change / drop is reported, and your Monday-morning plan is in the tracking sheet.",
-        "midpoint": "16:15 — the table lists are reported.",
+        "midpoint": "The table lists are reported.",
         "if_stuck": "No idea for Monday? Pick one habit of this week: a plan before code, tests first, a branch per task, "
                     "the Gate grid, a README that states its limits.",
         "debrief": "The trainer collects the table lists: they feed the next edition, like your issues labelled `ai4se-ed2`.",

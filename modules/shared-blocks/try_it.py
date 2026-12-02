@@ -21,12 +21,6 @@ _LABEL = s.project.titles.label
 _FOOT = Style.create(s.project.titles.caption + s.italic + s.center_txt, "try_it_foot")
 
 
-def _duration(time: str) -> str:
-    """« 14:47 · 35 min » → « 35 min »; « 09:25 · 80 min + 11:00 · 30 min » → « 80 min + 30 min »."""
-    parts = [p.split("·", 1)[1].strip() for p in time.split("+")]
-    return " + ".join(parts)
-
-
 def try_it(key: str, *, notes, mode: str = "in opencode, on your CalcApp", next_line: str = "",
            zoom: int = 100, title: str = "", duration: str = "") -> None:
     """Render the opener of the practice session that uses the sheet ``key`` of SHEETS."""
@@ -42,7 +36,7 @@ def try_it(key: str, *, notes, mode: str = "in opencode, on your CalcApp", next_
                     st_hover_tooltip(title=f"Trainer notes — {title}", entries=notes,
                                      position="left", width="50vw")
             st_space("v", "4vh")
-            st_write(_TIMER, f"{duration or _duration(sh['time'])} — {mode}", tag=t.div)
+            st_write(_TIMER, f"{duration or sh['duration']} — {mode}", tag=t.div)  # an order of magnitude, no clock time
             st_space("v", "3vh")
             st_write(_BODY, (_LABEL, "Goal: "), sh["goal"], tag=t.div)
             st_space("v", "4vh")
