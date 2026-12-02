@@ -7,3 +7,5 @@ profile = "project"
 
 [book.defaults.source]
 live = "on"
+# shared helpers that render the slide for a block: the source marker shows the calling bck_… (NG, 2026-12-02)
+skip = ["exercise_sheet", "try_it", "gse_solution"]
