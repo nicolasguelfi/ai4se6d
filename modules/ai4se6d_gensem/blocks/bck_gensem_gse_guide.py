@@ -67,6 +67,7 @@ def build():
                      rows=[[(bs.txt, question), (bs.sec, section)] for question, section in _ROWS])
             st_space("v", "1vh")
             st_write(bs.foot, "Open it now and keep the tab open until day 6:", tag=t.div)
-            st_write(bs.url, "github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/gse-guide.md", tag=t.div)
+            st_write(bs.url, "https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/gse-guide.md", tag=t.div,
+                     link="https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/gse-guide.md")
             st_write(bs.foot, "Or ask your tutor window: « Using gse-guide.md, tell me what /gse-review does ».",
                      tag=t.div)
