@@ -18,15 +18,31 @@ _CMD = (
     "r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner 2>/dev/null) \\\n"
     "  && gh repo rename calcapp-day2 -R \"$r\" --yes   # old calcapp kept as calcapp-day2\n"
     "gh repo create calcapp --public --source=. --remote=mine\n"
-    "gh repo set-default \"$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner)\"   # gh: your repository\n"
+    "r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner)    # your-login/calcapp\n"
+    "gh repo set-default \"$r\" && gh label create gse-advisor --color 5319E7\n"
+    "gh api -X PUT \"repos/$r/collaborators/nicolasguelfi\"     # invites the trainer\n"
     "git push mine --all && git push mine --tags\n"
-    "gh repo view calcapp --json url -q .url      # your repository address: copy it into your browser"
+    "gh repo view calcapp --json url -q .url      # your repository address"
 )
 
 
 _NOTES = [
-    ("Trainer action", "Learners do it — on their machine, now. Everyone creates their own public repository and "
-     "pushes; collect the addresses (Teams direct message or e-mail) before the exercise starts at 13:50."),
+    ("Trainer action", "Learners do it — on their machine, now. Everyone creates their own public repository, "
+     "invites the trainer and pushes. Then accept all the invitations at once, in your own terminal: for id in "
+     "$(gh api user/repository_invitations -q '.[].id'); do gh api -X PATCH user/repository_invitations/$id; done "
+     "(each accepted invitation gives you the learner's repository; the e-mail with the address stays a fallback)."),
+    ("Why invite the trainer — advisor tickets",
+     "GSE-One studies, at each /gse-plan, the GitHub issues labelled gse-advisor on the project's repository: the "
+     "trainer (the « advisor ») opens them, the learner accepts, keeps or declines each one at a Gate, and GSE-One "
+     "answers on GitHub. On a public repository anyone can open an issue, but only a collaborator can put the label: "
+     "hence the label created here and the trainer invited as collaborator (on a personal repository GitHub has a "
+     "single level, write access)."),
+    ("Command — gh label create gse-advisor --color 5319E7",
+     "Creates the label gse-advisor on your repository (the default one, set just before): the label GSE-One looks "
+     "for. Already exists? gh says so; nothing to do."),
+    ("Command — gh api -X PUT \"repos/$r/collaborators/nicolasguelfi\"",
+     "Asks GitHub, through its API (gh api), to invite the trainer's account nicolasguelfi as a collaborator of "
+     "your repository calcapp (-X PUT = add). GitHub e-mails the invitation; the trainer accepts it."),
     ("Watch for", "No GitHub account, or gh not logged in → installation step 6 of day 1 (kit hd02-day1-pm.md: "
      "github.com/signup, gh auth login, git identity). calcapp-day2 already exists on GitHub → the rename fails and "
      "so does the creation (« name already exists »): rename that one by hand on GitHub, or ask the trainer."),
@@ -49,7 +65,9 @@ _NOTES = [
      "--source=. = from the current folder; --remote=mine = the name of the new remote (origin stays the course starter)."),
     ("Command — git push mine --all && git push mine --tags",
      "Sends every branch, then every tag (v0.1 included) to the learner's own repository."),
-    ("Command — gh repo set-default \"$(gh repo view calcapp …)\"",
+    ("Command — r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner)",
+     "Keeps the full name of your new repository (your-login/calcapp) in r, for the next two lines."),
+    ("Command — gh repo set-default \"$r\"",
      "The project has two GitHub repositories: origin (the course starter) and mine (yours). Without this line gh "
      "picks origin: gh repo view, gh run list (CI runs, day 4) and GSE-One's advisor tickets would all look at the "
      "course starter. The line makes your own repository the default for gh in this folder (tested: without it gh "
@@ -70,10 +88,11 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Phase 4 — Push CalcApp to GitHub", entries=_NOTES,
                                      position="left", width="50vw")
-            st_write(bs.body, "Your work goes to your own repository, pushed before each break and every evening.", tag=t.div)
-            with st_zoom(138):
+            st_write(bs.body, "Your own repository, which the trainer can follow. Copy these lines, one after the other:",
+                     tag=t.div)
+            with st_zoom(128):
                 st_code(s.none, code=_CMD, language="bash", line_numbers=False)
-            st_write(bs.body, "Send the repository address to the trainer by a Teams direct message to the trainer or an e-mail to "
-                     "nicolas.guelfi@ros.lu (with your GitHub account name).", tag=t.div)
+            st_write(bs.body, "Done when the last line prints your address, https://github.com/your-login/calcapp. "
+                     "Push again before each break and every evening.", tag=t.div)
             st_write(bs.foot, "No GitHub account, or gh not logged in? Installation step 6 of day 1 (kit hd02-day1-pm.md). "
                      "No secret in the repository: it is public.", tag=t.div)

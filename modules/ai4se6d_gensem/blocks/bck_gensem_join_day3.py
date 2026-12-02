@@ -44,6 +44,10 @@ _NOTES = [
      "Run from ~/ai4se/gse-check, the test project of installation step 5, as on day 1 (step 7): the script looks for "
      "the GSE-One plugin in the current folder, so from ~/ai4se its GSE-One line is red although the install worked. "
      "All green before Phase 2; a red line names the step of day 1 to redo."),
+    ("Command — cd ~/ai4se/gse-check",
+     "Goes into the test project of installation step 5, where GSE-One was installed on day 1."),
+    ("Command — sh ~/ai4se/ai4se-kit/check-learner.sh",
+     "Runs the course check script (sh runs a script file): one green or red line per tool of the installation."),
     ("Days 1-2 in short",
      "The kit's syllabus, one sheet per half-day: hd01 to hd04 on GitHub "
      "(https://github.com/nicolasguelfi/ai4se-kit/tree/main/syllabus). Enough to follow day 3."),

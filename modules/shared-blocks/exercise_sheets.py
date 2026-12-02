@@ -354,6 +354,10 @@ NOTES = {
             ("Protect-main guardrail, hook", "Guardrail = a protection the agent applies by itself; hook = an automatic "
              "check run by the coding agent before a git commit, which blocks a commit on main."),
             ("p3-start", "A git tag of the course starter: a ready-made CalcApp to restart from."),
+            ('Command — cd ~/ai4se/calcapp && opencode', 'Goes into your CalcApp project and starts opencode there: GSE-One is installed in this project, so its /gse-… commands only work when opencode is started in this folder.'),
+            ('Command — /gse-go', "GSE-One's single entry point: it looks at the project state and proposes or runs the next activity; the first time, it asks your profile questions and the mode."),
+            ('Command — /gse-status', 'Where am I: sprint, current activity, artefacts, health, branches. Changes nothing: safe to type at any time.'),
+            ('Command — /gse-health', 'The health dashboard of the project: a score out of 10 over several dimensions (8 in Full mode).'),
         ],
         "check": [
             ("Trainer action", "Read and comment — at 14:30, read « Done when » aloud, then the 10-minute debrief "
@@ -371,6 +375,9 @@ NOTES = {
              "and why. The coach speaks after 3 accepted recommendations in a row (next slide)."),
             ("Command — /gse-task --spike", "A time-limited experiment outside the sprint (at most 3 points, not "
              "delivered); its conclusion goes to the decision journal as a DEC- entry."),
+            ('Command — /gse-go (here)', 'Chains the next activities: collect (what the project already has), assess (what is missing), then plan.'),
+            ('Command — /gse-plan', 'Builds or adjusts the sprint plan (.gse/plan.yaml): tasks, complexity budget, sprint branch; ends with a Gate where you validate or change it.'),
+            ('Command — /gse-status', 'Where am I: shows the validated plan, its tasks and the current activity.'),
         ],
         "check": [
             ("Trainer action", "Read and comment — at 15:10, 5-minute debrief: one plan from GSE-One against one "
@@ -389,6 +396,11 @@ NOTES = {
             ("Command — /gse-pause", "Commits the unsaved work and GSE-One's state and writes a checkpoint; "
              "/gse-resume reloads it tomorrow."),
             ("p5-start", "Course-starter tag with the plan already validated."),
+            ('Command — /gse-reqs', 'Elicits and writes the functional and non-functional requirements, each with acceptance criteria; ends with a Gate.'),
+            ('Command — /gse-design', 'Shows the design decisions of the sprint (components, data, interfaces, technologies) with their options; you choose at a Gate.'),
+            ('Command — /gse-preview', 'Shows what will be built before building it: a description or a scaffold.'),
+            ('Command — /gse-status', 'Shows the links requirement → design → task of the sprint.'),
+            ('Command — git push mine --all && git push mine --tags', 'Sends every branch, then every tag, to your own GitHub repository (the remote mine, Phase 4).'),
         ],
         "check": [
             ("Trainer action", "Read and comment — at 16:40, 5-minute debrief; the save (/gse-pause, then push) is the last step of "
@@ -408,6 +420,7 @@ NOTES = {
             ("Command — /gse-tests", "Proposes the test strategy of the sprint (levels: unit, integration, acceptance; edge cases) and writes the test definitions (TST-…). The learner compares it with the 5 lines written on paper."),
             ("Acceptance test, gse(…/test)", "The test of one Given / When / Then acceptance criterion of the requirement, committed alone and seen failing before any code: the commit message starts with gse(sprint-01/test)."),
             ("Command — /gse-produce", "Produces one task: its branch and folder, the acceptance test (red), the code and unit tests (green), then the whole suite."),
+            ('Command — /gse-review', "Reviews the sprint's work with several reviewer sub-agents (code, security, tests, devil's advocate…); findings RVW-… ranked HIGH / MEDIUM / LOW, written in review.md."),
         ],
         "check": [
             ("Trainer action", "Read and comment — at 11:30, 15-minute debrief of the review triage: two learners read "
@@ -425,6 +438,12 @@ NOTES = {
             ("Watch for", "No CI run = nothing pushed to their own repository: git push mine --all."),
             ("The three numbers", "npm run lint = number of problems; npm run test:coverage = percentage of statements executed by the tests; the colour of the last CI (continuous integration) run in the Actions tab."),
             ("Command — /gse-health", "Scores the project 0-10 per dimension (8 in Full mode, as CalcApp) from the test evidence, review findings and git; changes nothing."),
+            ('Command — cd ~/ai4se/calcapp (second terminal)', 'opencode occupies the first terminal: a second one, in the same project, runs the npm and gh commands.'),
+            ('Command — npm run lint', 'Runs ESLint: reads the code without running it and lists the problems (unused variable, risky construction).'),
+            ('Command — npm run test:coverage', 'Runs the tests and measures which lines they executed: one percentage per file.'),
+            ('Command — gh run list --limit 3', 'Lists the last 3 CI runs of your repository (the default repository set in Phase 4): ✓ green or X red.'),
+            ('Command — gh run view', 'Asks which run to show (arrow keys, Enter), then prints its steps and their result.'),
+            ('Command — git push mine --all', 'Sends every branch to your own repository: each push starts a CI run.'),
         ],
         "check": [
             ("Trainer action", "Read and comment — 5-minute debrief: coverage counts executed lines, not checks; "
@@ -446,6 +465,11 @@ NOTES = {
             ("Regression test", "An automated test that reproduces the defect and fails before the fix; /gse-fix writes it first, and it stays in the suite so the defect cannot come back."),
             ("Finding · known limit", "A finding is a problem found by the review (HIGH, MEDIUM or LOW). Accepting it as a known limit records a decision (DEC-) and lists it in the release notes."),
             ("Command — /gse-integrate --dry-run", "Shows where each lesson would be routed (project rules, feedback, docs/learning/) without changing anything."),
+            ('Command — /gse-fix', 'Fixes review findings on a fix branch; a code defect starts with a failing regression test.'),
+            ('Command — /gse-deliver', 'Merges the sprint, tags the release (v0.2), writes the release notes, cleans the branches and closes the sprint; the merge strategy is a Gate.'),
+            ('Command — /gse-compound', 'End-of-sprint capitalisation: the lessons on the project, the method and your competencies.'),
+            ('Command — /gse-backlog', 'Shows and manages the list of work items: an idea noted here waits in the pool for a later sprint.'),
+            ('Command — /gse-pause, /exit, opencode, /gse-resume', '/gse-pause commits the work in progress and saves a checkpoint; /exit quits opencode; opencode (in ~/ai4se/calcapp) starts it again; /gse-resume reloads the checkpoint and tells you where you were.'),
         ],
         "check": [
             ("Trainer action", "Read and comment — at 14:30, 15-minute debrief: one lesson kept by the agent against "

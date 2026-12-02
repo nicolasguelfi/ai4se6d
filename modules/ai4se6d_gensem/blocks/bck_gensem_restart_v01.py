@@ -90,6 +90,10 @@ _NOTES = [
     ("Command — git checkout --ours README.md && git add README.md && git commit --no-edit",
      "Ends the README.md conflict: keep the version of the branch you are on (the tag's README), mark the conflict "
      "as solved (git add), and commit the merge with git's default message."),
+    ("Command — cd calcapp",
+     "Goes into the folder just cloned, ~/ai4se/calcapp: every next command works there."),
+    ("Command — npm run test:run",
+     "Runs every test once and prints the result: the last lines must say that all tests passed."),
     ("Command — npm ci",
      "Installs the libraries exactly at the versions of package-lock.json (ci = clean install). Needed once per "
      "fresh clone."),

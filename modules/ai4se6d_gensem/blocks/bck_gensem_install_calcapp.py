@@ -28,6 +28,8 @@ _GSE = (
 _NOTES = [
     ("Trainer action", "Learners do it — on their machine, at the start of E11 (13:30). Everyone runs the commands; "
      "wait until all see .opencode printed by cat .gse/registry before /gse-go."),
+    ("Command — cd ~/ai4se/calcapp",
+     "Goes into your CalcApp project: GSE-One is installed per project, so the installer must run here."),
     ("Command — git switch -c chore/gse-one main",
      "Creates the branch chore/gse-one from main and switches to it: the install is a change like any other."),
     ("Command — curl … install.sh | GSE_PLATFORM=opencode sh",
