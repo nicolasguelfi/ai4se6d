@@ -17,12 +17,14 @@ class BlockStyles:
     foot = Style.create(s.project.titles.caption + s.italic + s.center_txt, "agile_foot")
 bs = BlockStyles
 
-_COLS = "24% 34% 40%"
+
 ROWS = [
     ("Sprint", "Time-boxed (2 weeks)", "Bounded by a complexity budget (points), no fixed duration"),
     ("Story points", "Effort estimate", "Complexity points: about one hour of you + the agent per point"),
     ("User story", "As a …, I want …", "REQ-… with Given / When / Then acceptance criteria"),
-    ("Definition of done", "A checklist", "Guardrails: no delivery without requirements, tests and review"),
+    ("Definition of done", "One quality checklist for every sprint; each story adds its acceptance criteria",
+     "The same guardrails every sprint (no delivery without requirements, tests and review); each REQ adds its "
+     "Given / When / Then"),
     ("Retrospective", "The team reflects", "/gse-compound: project, method, your skills"),
     ("Scrum master", "A facilitator", "The agent guides the process; you are the product owner"),
 ]
@@ -41,9 +43,12 @@ _NOTES = [
      "hour of you + the agent. A new dependency costs 1-2 points, an architecture change 3-5."),
     ("User story, REQ-…", "User story: « As a [actor], I want [a function], so that [a reason] », the sentence of a functional "
      "requirement. GSE-One writes it as a requirement REQ-001… (Actor, function, Rationale) whose acceptance criteria (Given / When / Then) are directly the specification of a test."),
-    ("Definition of done, guardrails", "Definition of done: the checklist a task must satisfy to count as finished. "
-     "In GSE-One the agent enforces it as guardrails: it refuses to deliver while the requirements, tests or review "
-     "are missing."),
+    ("Definition of done, guardrails", "In Scrum the definition of done is the team's quality standard: the same "
+     "for every increment of every sprint (Scrum Guide 2020), strengthened over time; what is specific to each story "
+     "is its acceptance criteria, and to each sprint its Sprint Goal. GSE-One has the same two levels: generic = the "
+     "guardrails, identical every sprint (no production without a requirement with testable criteria, no production "
+     "without a test strategy in Full, no delivery with an undecided finding), tuned only in .gse/config.yaml; "
+     "specific = the Given / When / Then of each REQ, which gives each task its acceptance test."),
     ("Retrospective, /gse-compound", "Retrospective: the end-of-sprint meeting on how to work better. /gse-compound "
      "writes the lessons on three axes: the project, the method itself, and your skills."),
     ("Scrum master, product owner", "The agent plays the facilitator (it guides the process and proposes the next "
@@ -55,10 +60,11 @@ _NOTES = [
      "edition p. 60."),
 ]
 
+_COLS = "20% 25% 55%"
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(72):
+        with st_zoom(78):
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
                     st_write(bs.heading, "From Agile to GSE-One", tag=t.div, toc_lvl="+1",
