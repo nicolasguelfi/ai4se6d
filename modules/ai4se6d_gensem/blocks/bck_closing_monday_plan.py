@@ -1,4 +1,4 @@
-"""Slide — Your Monday-morning plan: one concrete change at work (exercise E25, edition 2)."""
+"""Slide — Your Monday-morning plan: one concrete change at work (PRACTICE-29, edition 2)."""
 # @guideline: maximize-viewport
 from streamtex import *
 from streamtex.enums import Tags as t, ListTypes as lt

@@ -5,7 +5,7 @@ Timetable: docs/plans/2026-11-10-012-six-days-cycles-plan.html (validated by NG,
 import blocks
 
 BLOCKS_SPRINT = [
-    # 13:15 — Sprint (E20); deployment waves 3 (13:15) and 4 (14:00) (E19)
+    # 13:15 — Sprint (PRACTICE-23); deployment waves 3 (13:15) and 4 (14:00) (PRACTICE-25)
     blocks.bck_project_afternoon,
     # 15:00 — Break (15 min)
     # 15:15 — Sprints; the trainer validates plans and requirements, one by one (milestone)

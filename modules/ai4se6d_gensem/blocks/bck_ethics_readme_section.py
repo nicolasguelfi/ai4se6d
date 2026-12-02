@@ -1,4 +1,4 @@
-"""Slide — The README section "Ethics and compliance" (exercise E23, edition 2)."""
+"""Slide — The README section "Ethics and compliance" (PRACTICE-27, edition 2)."""
 # @guideline: maximize-viewport
 from streamtex import *
 from streamtex.enums import Tags as t

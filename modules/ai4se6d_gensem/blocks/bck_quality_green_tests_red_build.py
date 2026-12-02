@@ -1,6 +1,6 @@
 """Slide — Real case: green tests, green review, red build (CCSET13, edition 2).
 
-Source: reference rehearsal of days 1-4 (2026-11-10), exercise E15. The GitHub CI failed at the
+Source: reference rehearsal of days 1-4 (2026-11-10), PRACTICE-19. The GitHub CI failed at the
 build step (tsc type error in a test file) while `npm run test:run` and the 7-reviewer
 `/gse-review` were green — Vitest runs the tests without type-checking.
 """

@@ -16,7 +16,7 @@ bs = BlockStyles
 
 _NOTES = [
     ('Trainer action',
-     "Read and comment — section title, nothing to type. Recall yesterday's verification and validation course in one sentence (verification vs validation), then announce E14: the strategy on paper first, then GSE-One."),
+     "Read and comment — section title, nothing to type. Recall yesterday's verification and validation course in one sentence (verification vs validation), then announce PRACTICE-16-18: the strategy on paper first, then GSE-One."),
 ]
 
 

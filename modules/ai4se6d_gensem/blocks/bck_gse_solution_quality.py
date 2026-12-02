@@ -10,7 +10,7 @@ bs = BlockStyles
 
 _NOTES = [
     ('Trainer action',
-     'Read and comment — concept only, nothing to type. Learners run /gse-health in E15, step 4, right after this slide.'),
+     'Read and comment — concept only, nothing to type. Learners run /gse-health in PRACTICE-19, step 6 this slide.'),
     ('Command form',
      'The slide writes /gse-health, the opencode form; the GSE-One documentation writes /gse:health (Claude Code '
      'form). Same command.'),

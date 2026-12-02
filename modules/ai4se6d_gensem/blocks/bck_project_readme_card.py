@@ -1,4 +1,4 @@
-"""Slide — The README project card, written in the last task of the sprint, from 11:00 (exercise E22, edition 2)."""
+"""Slide — The README project card, written in the last task of the sprint, from 11:00 (PRACTICE-26, edition 2)."""
 # @guideline: maximize-viewport
 from streamtex import *
 from streamtex.enums import Tags as t

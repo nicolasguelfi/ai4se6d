@@ -26,7 +26,7 @@ ROWS = [
 
 _NOTES = [
     ('Trainer action',
-     'Read and comment — nothing to type now. Learners run these four commands in E15 at 11:58 and write the numbers in the tracking sheet.'),
+     'Read and comment — nothing to type now. Learners run these four commands in PRACTICE-19 at 11:58 and write the numbers in the tracking sheet.'),
     ('The message',
      'A signal is a check a tool runs and anyone can re-run: its answer does not depend on who asks. The agent\'s '
      '« all done » is not one. Each signal sees a different thing, so you need all four.'),

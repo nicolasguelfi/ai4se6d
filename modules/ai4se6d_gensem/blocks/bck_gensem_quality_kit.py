@@ -47,7 +47,7 @@ _NOTES = [
      'GitHub at every push.'),
     ('Command — npm run test:coverage',
      'Runs the tests and measures which lines they executed (Vitest + coverage-v8): a percentage per file. You '
-     'read it again at 11:45 (exercise E15).'),
+     'read it again at 11:45 (PRACTICE-19).'),
     ('CI — continuous integration',
      'Every push is checked automatically on a clean machine of GitHub, not only on yours. ci.yml asks GitHub '
      'Actions to run, in order: npm ci (install), npm run lint, npm run test:coverage, npm run build. One red step '

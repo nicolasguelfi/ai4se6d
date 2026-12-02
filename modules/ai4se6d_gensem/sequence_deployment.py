@@ -1,4 +1,4 @@
-"""Slide sequence — day 5 morning (09:00-12:15): CCSET16 deployment, then the mini-project sprint (E20, E21, E19).
+"""Slide sequence — day 5 morning (09:00-12:15): CCSET16 deployment, then the mini-project sprint (PRACTICE-23, PRACTICE-24, PRACTICE-25).
 
 Timetable: docs/plans/2026-11-10-012-six-days-cycles-plan.html (validated by NG, 2026-11-10).
 Production tracker: docs/plans/2026-11-20-014-production-days5-6.md.
@@ -23,7 +23,7 @@ BLOCKS_DEPLOYMENT = [
     blocks.bck_project_sprint_loop,
     blocks.bck_gensem_tryit_sprint,  # session opener (NG, j34g « d56=A »)
     blocks.bck_gensem_resume_project,  # moved from 09:00 into the session (NG, j34g « d56=A »)
-    # 09:45 — the plan, then the requirements on two models (E21) (60 min)
+    # 09:45 — the plan, then the requirements on two models (PRACTICE-24) (60 min)
     blocks.bck_gensem_sheet_sprint_steps,
     blocks.bck_gensem_sheet_sprint_check,
     blocks.bck_gensem_tryit_model_comparison,  # session opener (NG, j34g « d56=A »)
@@ -31,7 +31,7 @@ BLOCKS_DEPLOYMENT = [
     blocks.bck_project_model_grid,
     blocks.bck_gensem_sheet_model_comparison_check,
     # 10:45 — Break (15 min)
-    # 11:00 — Sprint (E20); deployment waves 1 (11:00) and 2 (11:40) (E19)
+    # 11:00 — Sprint (PRACTICE-23); deployment waves 1 (11:00) and 2 (11:40) (PRACTICE-25)
     blocks.bck_gensem_tryit_deploy_calcapp,  # session opener (NG, j34g « d56=A »)
     blocks.bck_gensem_sheet_deploy_calcapp_steps,  # PLACEHOLDER steps
     blocks.bck_gensem_sheet_deploy_calcapp_check,

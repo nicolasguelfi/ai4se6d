@@ -1,11 +1,11 @@
-"""Slide sequence — day 4 morning (09:00-12:15): CCSET12 in practice (E14), CCSET13 measuring quality (E15).
+"""Slide sequence — day 4 morning (09:00-12:15): CCSET12 in practice (PRACTICE-16-18), CCSET13 measuring quality (PRACTICE-19).
 
 Timetable: docs/plans/2026-11-10-012-six-days-cycles-plan.html (validated by NG, 2026-11-10).
 """
 import blocks
 
 BLOCKS_QUALITY = [
-    # 09:00 — Agenda, laptops closed (2 min); then the E14 session opens: /gse-resume and the quality kit (13 min)
+    # 09:00 — Agenda, laptops closed (2 min); then the PRACTICE-16-18 session opens: /gse-resume and the quality kit (13 min)
     blocks.bck_gensem_today_practice,
     blocks.bck_gse_principles_title,  # GSE-One guide series, day 4 opening (NG via ss2, 2026-12-02)
     blocks.bck_gse_principles_decide,  # GSE-One guide series, day 4 opening (NG via ss2, 2026-12-02)
@@ -22,7 +22,7 @@ BLOCKS_QUALITY = [
     blocks.bck_gse_commands_finish,  # GSE-One guide series, day 4 opening (NG via ss2, 2026-12-02)
     blocks.bck_gse_commands_anytime_state,  # GSE-One guide series, day 4 opening (NG via ss2, 2026-12-02)
     blocks.bck_gse_commands_anytime_more,  # GSE-One guide series, day 4 opening (NG via ss2, 2026-12-02)
-    # 09:15 — E14 session goes on: recall + commands (10 min), E14 (80 min, break, 30 min), debrief (15 min)
+    # 09:15 — PRACTICE-16-18 session goes on: recall + commands (10 min), PRACTICE-16-18 (80 min, break, 30 min), debrief (15 min)
     blocks.bck_gensem_t2_cmd_pause_resume,  # theory: /gse-pause + /gse-resume
     # PRACTICE-15 — Resume Your Work (NG, planche j34t « decoupe=A », 2026-12-02)
     blocks.bck_practice15_start,
@@ -51,7 +51,7 @@ BLOCKS_QUALITY = [
     blocks.bck_practice18_start,
     blocks.bck_gensem_sheet_testing_review,
     blocks.bck_gensem_sheet_testing_check,
-    # 11:45 — CCSET13 Measuring quality (theory 10 + solution 3 + E15 12 + debrief 5)
+    # 11:45 — CCSET13 Measuring quality (theory 10 + solution 3 + PRACTICE-19 12 + debrief 5)
     blocks.bck_quality_title,
     blocks.bck_quality_signals,
     blocks.bck_quality_coverage_limits,

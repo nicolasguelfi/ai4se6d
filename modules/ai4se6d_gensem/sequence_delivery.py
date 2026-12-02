@@ -1,8 +1,8 @@
-"""Slide sequence — day 4 afternoon (13:15-17:00): CCSET14 delivery and capitalisation (E16), CCSET15 framing a project (E17, E18)."""
+"""Slide sequence — day 4 afternoon (13:15-17:00): CCSET14 delivery and capitalisation (PRACTICE-20), CCSET15 framing a project (PRACTICE-21, PRACTICE-22)."""
 import blocks
 
 BLOCKS_DELIVERY = [
-    # 13:15 — CCSET14 (theory 9 + solution 3 + capitalisation 3, j34f « d4=A »), E16 (60 min), debrief (15 min)
+    # 13:15 — CCSET14 (theory 9 + solution 3 + capitalisation 3, j34f « d4=A »), PRACTICE-20 (60 min), debrief (15 min)
     blocks.bck_delivery_title,
     blocks.bck_delivery_merge_strategies,
     # GSE-One in git, S5-S8 — /gse:deliver and the quick path (NG « OK série GSE », 2026-11-27)
@@ -20,7 +20,7 @@ BLOCKS_DELIVERY = [
     blocks.bck_gensem_sheet_delivery_steps2,
     blocks.bck_gensem_sheet_delivery_check,
     # 14:45 — Break (15 min)
-    # 15:00 — CCSET15 Framing a project (theory 15 + solution 5), E17 (25 min), E18 (45 min)
+    # 15:00 — CCSET15 Framing a project (theory 15 + solution 5), PRACTICE-21 (25 min), PRACTICE-22 (45 min)
     blocks.bck_framing_title,
     blocks.bck_framing_challenge,
     blocks.bck_framing_scope,
@@ -34,7 +34,7 @@ BLOCKS_DELIVERY = [
     blocks.bck_project_advisor,  # the trainer as advisor, before the repository is created (NG, j34j « explain=A »)
     blocks.bck_gensem_tryit_project_start,  # session opener
     blocks.bck_gensem_sheet_project_start_steps,
-    blocks.bck_gensem_sheet_project_start_steps2,  # E18 split in two (NG, planche j34c « e18=couper »)
+    blocks.bck_gensem_sheet_project_start_steps2,  # PRACTICE-22 split in two (NG, planche j34c « e18=couper »)
     blocks.bck_gensem_sheet_project_start_check,
     # 16:30 — Push both repositories, debrief, quiz
     blocks.bck_gensem_practice_quiz,

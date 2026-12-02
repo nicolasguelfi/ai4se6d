@@ -1,4 +1,4 @@
-"""Slide — The 3-question grid of the gallery visitors (exercise E24, edition 2)."""
+"""Slide — The 3-question grid of the gallery visitors (PRACTICE-28, edition 2)."""
 # @guideline: minimalist-visual + maximize-viewport
 from streamtex import *
 from streamtex.enums import Tags as t
