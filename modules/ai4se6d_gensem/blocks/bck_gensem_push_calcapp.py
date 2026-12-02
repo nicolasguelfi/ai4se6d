@@ -15,6 +15,8 @@ bs = BlockStyles
 
 _CMD = (
     "cd ~/ai4se/calcapp && git switch main\n"
+    "r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner 2>/dev/null) \\\n"
+    "  && gh repo rename calcapp-day2 -R \"$r\" --yes   # old calcapp kept as calcapp-day2\n"
     "gh repo create calcapp --public --source=. --remote=mine\n"
     "git push mine --all && git push mine --tags\n"
     "gh repo view --web"
@@ -24,8 +26,19 @@ _CMD = (
 _NOTES = [
     ("Trainer action", "Learners do it — on their machine, now. Everyone creates their own public repository and "
      "pushes; collect the addresses (Teams direct message or e-mail) before the exercise starts at 13:50."),
-    ("Watch for", "gh not logged in → gh auth login (day 1, installation). A repository called calcapp already "
-     "exists → gh repo create calcapp-ai4se --public --source=. --remote=mine, and the same push."),
+    ("Watch for", "No GitHub account, or gh not logged in → installation step 6 of day 1 (kit hd02-day1-pm.md: "
+     "github.com/signup, gh auth login, git identity). calcapp-day2 already exists on GitHub → the rename fails and "
+     "so does the creation (« name already exists »): rename that one by hand on GitHub, or ask the trainer."),
+    ("A calcapp already on your GitHub (lines 2-3)",
+     "Many learners already have a repository called calcapp (a rehearsal, another course, an earlier try). The "
+     "line keeps it, renamed calcapp-day2 — nothing is deleted, it stays readable and can be renamed back — so that "
+     "the new, clean calcapp can be created with the same name for everyone. No such repository? The line does "
+     "nothing and the next one creates calcapp."),
+    ("Command — r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner 2>/dev/null)",
+     "Asks GitHub for your repository calcapp and keeps its full name (your-login/calcapp) in r. It fails silently "
+     "if there is none (2>/dev/null hides the error), and then && stops the line."),
+    ("Command — gh repo rename calcapp-day2 -R \"$r\" --yes",
+     "Renames that repository calcapp-day2 on GitHub, without asking for a confirmation (--yes)."),
     ("Remote", "A remote is a named address of another copy of the repository. origin = the course starter "
      "(cloned on day 1); mine = the learner's own repository, created by the next command."),
     ("Command — cd ~/ai4se/calcapp && git switch main",
@@ -42,7 +55,7 @@ _NOTES = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(105):
+        with st_zoom(98):
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
                     st_write(bs.heading, "Your CalcApp on GitHub", tag=t.div, toc_lvl="+1", label="Push CalcApp to GitHub")
@@ -50,8 +63,9 @@ def build():
                     st_hover_tooltip(title="Trainer notes — Your CalcApp on GitHub", entries=_NOTES,
                                      position="left", width="50vw")
             st_write(bs.body, "Your work goes to your own repository, pushed before each break and every evening.", tag=t.div)
-            with st_zoom(196):
+            with st_zoom(150):
                 st_code(s.none, code=_CMD, language="bash", line_numbers=False)
             st_write(bs.body, "Send the repository address to the trainer by a Teams direct message to the trainer or an e-mail to "
                      "nicolas.guelfi@ros.lu (with your GitHub account name).", tag=t.div)
-            st_write(bs.foot, "No secret in the repository: it is public.", tag=t.div)
+            st_write(bs.foot, "No GitHub account, or gh not logged in? Installation step 6 of day 1 (kit hd02-day1-pm.md). "
+                     "No secret in the repository: it is public.", tag=t.div)
