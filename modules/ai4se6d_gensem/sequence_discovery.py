@@ -9,6 +9,7 @@ BLOCKS_DISCOVERY = [
     blocks.bck_gensem_modes_gps,  # April modes, GPS or map (NG, j34e « lifecycle=A »)
     blocks.bck_gensem_three_ways,  # April GSE-One vs VibeCoding, with day 2 (NG, j34e « vsvibe=A »)
     blocks.bck_gensem_tryit_discover,  # session opener (NG, j34d « pratique=A »)
+    blocks.bck_gensem_join_day3,  # joining on day 3: toolchain, check, CalcApp v0.1 (NG, 2026-12-02)
     blocks.bck_gensem_restart_v01,  # no v0.1 on main yet? restart from p3-start — moved from the morning welcome (NG, j34g « j3am=A »)
     blocks.bck_gensem_starter_update,  # tutor update + the starter fix — moved from the morning welcome (NG, j34g « j3am=A »)
     blocks.bck_gensem_push_calcapp,  # moved from the morning welcome (NG, j34g « j3am=A »)

@@ -44,7 +44,7 @@ _NOTES = [
      "the conversation history; it works on its own and returns a report."),
     ("§ 7 — Search recipes", "Ready-made git grep commands into the GSE-One clone (~/ai4se/gensem); the tutor window "
      "uses the same recipes. Never read the specification whole: it is about 270 KB."),
-    ("Where it lives", "In the kit: ~/ai4se/ai4se-kit/syllabus/gse-guide.md, also on GitHub at "
+    ("Where it lives", "On GitHub at "
      "https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/gse-guide.md (the address on the slide). The "
      "tutor window reads the kit too."),
     ("Source", "Kit syllabus/gse-guide.md (commit 79ea5fd); GSE-One v0.93.5: INSTALL-OPENCODE.md § 3, "

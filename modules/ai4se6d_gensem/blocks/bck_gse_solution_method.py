@@ -31,7 +31,7 @@ _NOTES = [
      "learner chooses Full at the mode Gate even when /gse-go proposes Lightweight."),
     ("Gates", "The decisions GSE-One will not take alone: it shows the options and their consequences and waits "
      "for your choice. The 3-question grid helps you decide well — on the slide after next."),
-    ("Where to read more", "~/ai4se/gensem/gse-one-spec.md § 1.4 (design philosophy), § 2 (principles), § 3.10 "
+    ("Where to read more", "https://github.com/nicolasguelfi/gensem/blob/v0.93.5/gse-one-spec.md § 1.4 (design philosophy), § 2 (principles), § 3.10 "
      "(commands by phase), § 13.2 (the three modes)."),
 ]
 
