@@ -3,9 +3,10 @@
 sheet; no printing (NG, 2026-12-01: « on a l'impression ici que tu demandes d'imprimer une page ? »)."""
 # @guideline: minimalist-visual + maximize-viewport
 from streamtex import *
-from streamtex.enums import Tags as t, ListTypes as lt
+from streamtex.enums import Tags as t
 from custom.styles import Styles as s
-from shared_widgets import st_hover_tooltip
+from shared_widgets import st_ask_opencode, st_hover_tooltip
+from row_grid import row_grid
 
 
 class BlockStyles:
@@ -16,6 +17,10 @@ class BlockStyles:
     cmd = Style.create(s.text.fonts.font_monospace + s.project.colors.accent, "orientation_cmd")
     card = Style.create(s.project.containers.cell_primary_bg + s.project.containers.cell_pad_md, "orientation_card")
     foot = Style.create(s.project.titles.caption + s.italic + s.center_txt, "orientation_foot")
+    hdr = Style.create(s.project.titles.table_header + s.center_txt, "orientation_th")
+    step = Style.create(s.project.titles.body + s.bold + s.center_txt, "orientation_step")
+    url = Style.create(s.project.titles.caption + s.text.fonts.font_monospace + s.project.colors.accent + s.center_txt
+                       + Style("white-space: nowrap;", "orientation_nowrap"), "orientation_url")
 bs = BlockStyles
 
 
@@ -55,34 +60,37 @@ _NOTES = [
 ]
 
 
+_URL = "https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/orientation.md"
+
+# What the page holds, side by side (NG, 2026-12-02: the action first, under the title; content in a grid)
+_ROWS = [
+    ("The activities, in order, from plan to capitalisation", "1 · Stop and discuss: ask why"),
+    (("Lost? ", (bs.cmd, "/gse-status")), ("2 · ", (bs.cmd, "/gse-status"), ": where are we?")),
+    ("A sprint ends after delivery, then capitalisation", "3 · Refuse the change"),
+    ("CalcApp and your mini-project in Full mode", ("4 · ", (bs.cmd, "/gse-pause"), ", then ", (bs.cmd, "/gse-resume"))),
+    (("One command form in opencode: ", (bs.cmd, "/gse-…")), ("5 · Go back to a safety tag ", (bs.cmd, "gse-backup/…"))),
+    ("", "6 · Call the trainer"),
+]
+
+
+def _cell(content):
+    parts = content if isinstance(content, tuple) else (content,)
+    return (bs.item, *parts)
+
+
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(99):
-            with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
-                with h.cell(), st_zoom(81):  # the phase title: same size on the six phases
-                    st_write(bs.heading, "Phase 6 — Open Your Orientation Page", tag=t.div, toc_lvl="+1",
-                             label="Phase 6 — Open your orientation page")
-                with h.cell():
-                    st_hover_tooltip(title="Trainer notes — Phase 6 — Open Your Orientation Page", entries=_NOTES,
-                                     position="left", width="60vw")
-            with st_grid(cols="repeat(auto-fit, minmax(460px, 1fr))", gap="24px", cell_styles=bs.card) as g:
-                with g.cell():
-                    st_write(bs.label, "Where am I?", tag=t.div)
-                    with st_list(l_style=bs.item, li_style=bs.item, list_type=lt.unordered) as l:
-                        with l.item(): st_write(bs.item, "The activities, in order, from plan to capitalisation")
-                        with l.item(): st_write(bs.item, "Lost? ", (bs.cmd, "/gse-status"))
-                        with l.item(): st_write(bs.item, "A sprint ends after delivery, then capitalisation")
-                        with l.item(): st_write(bs.item, "CalcApp and your mini-project in Full mode")
-                        with l.item(): st_write(bs.item, "One command form in opencode: ", (bs.cmd, "/gse-…"))
-                with g.cell():
-                    st_write(bs.label, "When the agent drifts", tag=t.div)
-                    with st_list(l_style=bs.item, li_style=bs.item, list_type=lt.ordered) as l:
-                        with l.item(): st_write(bs.item, "Stop and discuss: ask why")
-                        with l.item(): st_write(bs.item, (bs.cmd, "/gse-status"), ": where are we?")
-                        with l.item(): st_write(bs.item, "Refuse the change")
-                        with l.item(): st_write(bs.item, (bs.cmd, "/gse-pause"), ", then ", (bs.cmd, "/gse-resume"))
-                        with l.item(): st_write(bs.item, "Go back to a safety tag ", (bs.cmd, "gse-backup/…"))
-                        with l.item(): st_write(bs.item, "Call the trainer")
-            st_write(bs.foot, "Open it now and keep the tab until day 6: "
-                     "github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/orientation.md", tag=t.div)
-            st_write(bs.foot, "Or ask your tutor window: « Show me the orientation page ».", tag=t.div)
+        with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
+            with h.cell(), st_zoom(72):  # one line
+                st_write(bs.heading, "Phase 6 — Open Your Orientation Page", tag=t.div, toc_lvl="+1",
+                         label="Phase 6 — Open your orientation page")
+            with h.cell():
+                st_hover_tooltip(title="Trainer notes — Phase 6 — Open Your Orientation Page", entries=_NOTES,
+                                 position="left", width="60vw")
+        with st_zoom(88):  # content, tuned by measure (bottom <= 1000 px)
+            st_write(bs.step, "Open this address in your browser, and keep the tab open until day 6:", tag=t.div)
+            st_write(bs.url, _URL, tag=t.div, link=_URL)
+            st_ask_opencode("Show me the orientation page of the course kit.", zoom=90, agent="tutor window")
+            st_space("v", "2vh")
+            row_grid("48% 48%", header=[(bs.hdr, "Where am I?"), (bs.hdr, "When the agent drifts")],
+                     rows=[[_cell(left), _cell(right)] for left, right in _ROWS])
