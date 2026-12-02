@@ -18,6 +18,14 @@ class BlockStyles:
     table_hdr = s.project.titles.table_header
     table_txt = s.project.titles.table_cell
     table_lbl = s.project.titles.table_label
+    advisor_box = Style.create(
+        Style("background-color: rgba(243, 156, 18, 0.16); border: 3px solid #F39C12; border-radius: 14px; "
+              "padding: 1.2vh 1.2vw; box-sizing: border-box;", "t3cp_adv_box_css"), "t3cp_adv_box")
+    advisor_title = Style.create(s.Large + s.bold + s.center_txt + Style("color: #FFE2B0;", "t3cp_adv_t_fg"),
+                                 "t3cp_adv_title")
+    advisor_txt = Style.create(s.Large + s.center_txt + Style("color: #FFE2B0; hyphens: none;", "t3cp_adv_fg"),
+                               "t3cp_adv_txt")
+    cmd = Style.create(s.Large + s.text.fonts.font_monospace + s.project.colors.accent, "t3cp_cmd")
 bs = BlockStyles
 
 _LEVELS = [
@@ -75,7 +83,7 @@ def build():
                 st_hover_tooltip(title="Trainer notes — /gse-plan — Plan at Every Level", entries=_NOTES,
                                  position="left", width="60vw")
 
-        with st_zoom(90):
+        with st_zoom(86):  # content, tuned by measure (bottom <= 1000 px)
             row_grid("30% 40% 30%", header=[(bs.table_hdr, h) for h in ("Level", "Scope", "Approval")],
                      rows=[[(bs.table_lbl, level), (bs.table_txt, scope), (bs.table_txt, approval)]
                            for level, scope, approval in _LEVELS])
@@ -84,8 +92,13 @@ def build():
             st_write(bs.accent, "The sprint plan = the backlog tasks of this sprint + where the work stands, "
                      "kept up to date by the agent.")
             st_space("v", "1.5vh")
-            st_write(
-                bs.body, (bs.keyword, "Advisor tickets: "),
-                "when a sprint opens, the trainer's ", (bs.keyword, "gse-advisor"),
-                " issues — accept, keep for later, or decline with a reason.",
-            )
+            with st_grid(cols="5% 90% 5%", cell_styles=[s.none, bs.advisor_box, s.none]) as g:
+                with g.cell():
+                    pass
+                with g.cell():  # framed (NG, 2026-12-02): gse-advisor is a GitHub label, not a command or an agent
+                    st_write(bs.advisor_title, "Advisor tickets", tag=t.div)
+                    st_write(bs.advisor_txt, "When a sprint opens, ", (bs.cmd, "/gse-plan"), " shows the GitHub issues "
+                             "your trainer labelled ", (bs.cmd, "gse-advisor"), " on your repository. For each one, "
+                             "you decide: accept it, keep it for later, or decline it with a reason.", tag=t.div)
+                with g.cell():
+                    pass
