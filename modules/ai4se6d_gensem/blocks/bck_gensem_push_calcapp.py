@@ -18,8 +18,9 @@ _CMD = (
     "r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner 2>/dev/null) \\\n"
     "  && gh repo rename calcapp-day2 -R \"$r\" --yes   # old calcapp kept as calcapp-day2\n"
     "gh repo create calcapp --public --source=. --remote=mine\n"
+    "gh repo set-default \"$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner)\"   # gh: your repository\n"
     "git push mine --all && git push mine --tags\n"
-    "gh repo view --json url -q .url      # your repository address: copy it into your browser"
+    "gh repo view calcapp --json url -q .url      # your repository address: copy it into your browser"
 )
 
 
@@ -48,7 +49,12 @@ _NOTES = [
      "--source=. = from the current folder; --remote=mine = the name of the new remote (origin stays the course starter)."),
     ("Command — git push mine --all && git push mine --tags",
      "Sends every branch, then every tag (v0.1 included) to the learner's own repository."),
-    ("Command — gh repo view --json url -q .url",
+    ("Command — gh repo set-default \"$(gh repo view calcapp …)\"",
+     "The project has two GitHub repositories: origin (the course starter) and mine (yours). Without this line gh "
+     "picks origin: gh repo view, gh run list (CI runs, day 4) and GSE-One's advisor tickets would all look at the "
+     "course starter. The line makes your own repository the default for gh in this folder (tested: without it gh "
+     "answers nicolasguelfi/calcapp-starter)."),
+    ("Command — gh repo view calcapp --json url -q .url",
      "Prints the address of the repository (https://github.com/<your login>/calcapp) on every system: copy it into "
      "your browser and send it to the trainer. Not --web: under Windows (WSL) it often fails to open a browser."),
 ]
@@ -65,7 +71,7 @@ def build():
                     st_hover_tooltip(title="Trainer notes — Phase 4 — Push CalcApp to GitHub", entries=_NOTES,
                                      position="left", width="50vw")
             st_write(bs.body, "Your work goes to your own repository, pushed before each break and every evening.", tag=t.div)
-            with st_zoom(150):
+            with st_zoom(138):
                 st_code(s.none, code=_CMD, language="bash", line_numbers=False)
             st_write(bs.body, "Send the repository address to the trainer by a Teams direct message to the trainer or an e-mail to "
                      "nicolas.guelfi@ros.lu (with your GitHub account name).", tag=t.div)

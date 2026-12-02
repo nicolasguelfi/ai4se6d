@@ -7,6 +7,7 @@ from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
 from shared_widgets import st_hover_tooltip
+from row_grid import row_grid
 
 
 class BlockStyles:
@@ -15,6 +16,8 @@ class BlockStyles:
     body = Style.create(s.project.titles.body + s.text.wrap.hyphens, "restart_v01_body")
     cmd = Style.create(s.text.fonts.font_monospace + s.project.colors.accent, "restart_v01_cmd")
     foot = Style.create(s.project.titles.caption + s.italic + s.center_txt, "restart_v01_foot")
+    num = Style.create(s.project.titles.table_label + s.center_txt, "restart_v01_num")
+    txt = s.project.titles.table_cell
     skip = Style.create(s.project.titles.body + s.bold + s.project.colors.highlight + s.center_txt, "phase_skip")
 bs = BlockStyles
 
@@ -31,8 +34,9 @@ npm ci && npm run test:run           # every test green"""
 _NOTES = [
     ("Trainer action",
      "Learners do it — on their machine. Phase 2 is for whoever joins on day 3 (after Phase 1) and for whoever wants "
-     "to restart from a clean CalcApp, whatever they did on day 2. The others go to Phase 3. First /exit in opencode "
-     "and Ctrl+C in the terminal of npm run dev: the folder is renamed."),
+     "to restart from a clean CalcApp, whatever they did on day 2. The others go to Phase 3. Closing every terminal "
+     "first stops opencode and npm run dev if they run (they would keep working in the renamed folder), and does "
+     "nothing otherwise: the learner does not need to know what is running."),
     ("Keep or restart?",
      "A learner whose main holds a delivered v0.1 (git log --oneline -1 main shows the « docs: README » commit or "
      "later, and git tag lists v0.1) may keep it: Phase 3. Anyone else restarts here: a v0.1 that is late, broken or "
@@ -107,10 +111,14 @@ def build():
         with st_zoom(92):
             st_write(bs.skip, "Keeping your day-2 CalcApp (v0.1 on main)? Go to Phase 3.", tag=t.div)
             st_space("v", "2vh")
-            st_write(bs.body, "First type ", (bs.cmd, "/exit"), " in opencode, and press ", (bs.cmd, "Ctrl+C"), " in the terminal "
-                     "of npm run dev. Then the reference CalcApp v0.1 (tag p3-start, tests green):", tag=t.div)
+            row_grid("6% 90%", rows=[
+                [(bs.num, "1"), (bs.txt, "Close every terminal window (this also stops opencode and npm run dev).")],
+                [(bs.num, "2"), (bs.txt, "Open a new terminal, as on day 1 (Windows: the Ubuntu app).")],
+                [(bs.num, "3"), (bs.txt, "Copy these lines into it, one after the other:")],
+            ])
             st_space("v", "1vh")
             with st_zoom(_CODE_ZOOM):
                 st_code(s.none, code=_RESTART, language="bash", line_numbers=False, font_size="26pt")
-            st_space("v", "2vh")
-            st_write(bs.foot, "Your old CalcApp stays in ~/ai4se/calcapp-day2: nothing is deleted.", tag=t.div)
+            st_space("v", "1vh")
+            st_write(bs.body, "Done when the last line shows every test passed. Your old CalcApp stays in "
+                     "~/ai4se/calcapp-day2: nothing is deleted.", tag=t.div)

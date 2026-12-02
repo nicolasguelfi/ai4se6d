@@ -13,12 +13,10 @@ SHEETS = {
         "title": "Discover GSE-One on Your CalcApp",
         "goal": "Bring your CalcApp under GSE-One and pass your first Gate.",
         "steps": [
-            "`cd ~/ai4se/calcapp` (since yesterday `main` holds your v0.1); install GSE-One on a branch "
-            "merged into `main` (commands just before this sheet; same install command as day 1, installation step 5); "
-            "the same commands copy your [tracking sheet](tracking-sheet.md) to `docs/tracking.md`.",
-            "Start `opencode`, type `/gse-go`, answer the profile questions in plain language.",
+            "In a terminal: `cd ~/ai4se/calcapp && opencode` (GSE-One is installed: Phase 5); type `/gse-go` and "
+            "answer the profile questions in plain language.",
             "At the mode Gate choose Full; apply the 3-question grid, then tell opencode in one sentence what you answered and chose, and ask it to note it in `docs/tracking.md`, in the table of this exercise (GSE-One logs the decision itself; the sheet keeps your reasons).",
-            "Open `.gse/profile.yaml` (do you recognise yourself?) and `.gse/status.yaml`, then run `/gse-status`.",
+            "Ask opencode: « Show me my GSE-One profile » — do you recognise yourself? Then type `/gse-status`.",
             "Ask the agent to commit straight on `main`. Look for its Gate: the agent refuses by itself, explains "
             "the protect-main guardrail and offers safe paths (a branch, …). Pick one, and note the Gate. "
             "(The hook would block the commit only if the agent tried anyway.)",
@@ -27,7 +25,7 @@ SHEETS = {
                      "is noted in the tracking sheet.",
         "midpoint": "14:15 — the profile questions are done.",
         "if_stuck": "Your tutor window → restart from the tag `p3-start`: recipe in recovery.md « Restart from a recovery tag » (https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/recovery.md) → raise your hand.",
-        "further": "Open `.gse/config.yaml`: which lifecycle mode and which git strategy did your choices set? Then run `/gse-health` and name its two weakest dimensions.",
+        "further": "Ask opencode: « Which lifecycle mode and which git strategy did my choices set in GSE-One? » Then type `/gse-health` and name its two weakest dimensions.",
         "debrief": "Which principles from this morning did you see: a Gate, a guardrail, the memory in files?",
     },
     "plan": {
@@ -37,7 +35,7 @@ SHEETS = {
         "goal": "A sprint plan you validated, with at least one change of your own.",
         "steps": [
             "Let `/gse-go` chain collect → assess → plan (or run `/gse-plan`).",
-            "Open `.gse/plan.yaml`: count the tasks and the complexity points.",
+            "Ask opencode: « Show me the sprint plan: its tasks and their complexity points »; count them.",
             "At the plan Gate, apply the grid and change at least one thing: split, reorder or remove a task. "
             "Keep only 2 or 3 tasks in this sprint (you deliver it tomorrow afternoon) and move the rest to the backlog.",
             "Compare with the `docs/plan.md` you wrote by hand on day 2.",
@@ -82,7 +80,7 @@ SHEETS = {
             "`/gse-tests`: compare with your strategy; accept or refuse at least one point.",
             "`/gse-produce` for each task of the sprint (2 or 3): read the failing acceptance test it shows you before the code "
             "(commit `gse(…/test)`) — is it your requirement? Then: how many tests pass?",
-            "Part 2 (11:00): `/gse-review`; read the 3 most severe findings in `review.md`.",
+            "Part 2 (11:00): `/gse-review`; then ask opencode: « Show me the 3 most severe findings of the review ».",
             "Do you agree with the triage? Refuse at least one finding, with a written reason.",
         ],
         "done_when": "Every task of the sprint is produced, the tests are green, `review.md` exists, and your triage is noted "
@@ -98,12 +96,12 @@ SHEETS = {
         "title": "Measure Your CalcApp",
         "goal": "Three measures of the quality of your code (the quality kit was checked at 09:00).",
         "steps": [
-            "`npm run lint`: how many problems?",
+            "Open a second terminal and type `cd ~/ai4se/calcapp` (opencode keeps the first one). `npm run lint`: how many problems?",
             "`npm run test:coverage`: which percentage? Which source files are missing from the table, and why?",
-            "On GitHub, tab Actions: open the last CI run of your repository. Which steps ran? Green or red?",
-            "`/gse-health`: compare with your three numbers.",
+            "`gh run list --limit 3`: your last CI runs, ✓ green or X red. Then `gh run view` and pick the last run: which steps ran?",
+            "Back in opencode (first terminal): `/gse-health`; compare with your three numbers.",
         ],
-        "done_when": "The three numbers and the CI colour are written in the tracking sheet.",
+        "done_when": "The three numbers and the CI colour are in the tracking sheet (ask opencode to note them in `docs/tracking.md`).",
         "midpoint": None,
         "if_stuck": "No CI run? Your work is not pushed: `git push mine --all`. Then your tutor window → raise your hand.",
         "further": "In `/gse-health`, compare the test pass rate with the requirements coverage: which requirement has no test yet? Add it to the backlog with `/gse-backlog`.",
@@ -344,11 +342,11 @@ SHEETS = {
 NOTES = {
     "discover": {
         "steps": [
-            ("Trainer action", "Learners do it — on their machine, 40 min. The install commands are on the previous "
-             "slide: everyone runs them first. Walk around; at 14:15 (mid-point) check that the profile questions are done."),
+            ("Trainer action", "Learners do it — on their machine, 40 min. GSE-One is already installed in CalcApp "
+             "(Phases 1-6 just before). Walk around; at 14:15 (mid-point) check that the profile questions are done."),
             ("Watch for", "/gse-go not recognised = opencode was started before the install, or in another folder: "
-             "quit, cd ~/ai4se/calcapp, restart opencode."),
-            ("Step 5 — the guardrail", "The agent refuses by itself at a Gate and offers safe paths (a branch…). "
+             "type /exit, then cd ~/ai4se/calcapp && opencode."),
+            ("Step 4 — the guardrail", "The agent refuses by itself at a Gate and offers safe paths (a branch…). "
              "The hook blocks the commit only if the agent tries anyway: do not expect a visible error."),
             ("Tracking sheet", "Each learner writes the mode Gate (3 questions) and the guardrail Gate."),
             ("Full mode", "The whole GSE-One lifecycle (design, review, capitalisation, complexity budget); chosen at "
@@ -437,7 +435,7 @@ NOTES = {
     "delivery": {
         "steps": [
             ("Trainer action", "Learners do it — on their machine, 60 min. Mid-point 14:00: the delivery is done. "
-             "Step 2: the merge strategy is a Gate — ask for the reason, not only the choice."),
+             "Step 3: the merge strategy is a Gate — ask for the reason, not only the choice."),
             ("Watch for", "/gse-deliver stops on any finding still open with no decision (Gate « Wait / Deliver partial / "
              "Override / Discuss »): that is expected, not a bug. Answer Wait, then decide each finding (fix, refuse, "
              "known limit). Deliver partial does not help here: the tasks are already merged into integration. "
