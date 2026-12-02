@@ -43,6 +43,10 @@ _NOTES = [
     ("Command — gh api -X PUT \"repos/$r/collaborators/nicolasguelfi\"",
      "Asks GitHub, through its API (gh api), to invite the trainer's account nicolasguelfi as a collaborator of "
      "your repository calcapp (-X PUT = add). GitHub e-mails the invitation; the trainer accepts it."),
+    ("Trainer's own run (rehearsal)",
+     "Run with the trainer's account nicolasguelfi, the invite line answers HTTP 422 « Validation Failed — Repository "
+     "owner cannot be a collaborator » (seen 2026-12-02): normal, the owner already has every right. The other lines "
+     "are not affected."),
     ("Watch for", "No GitHub account, or gh not logged in → installation step 6 of day 1 (kit hd02-day1-pm.md: "
      "github.com/signup, gh auth login, git identity). calcapp-day2 already exists on GitHub → the rename fails and "
      "so does the creation (« name already exists »): rename that one by hand on GitHub, or ask the trainer."),
