@@ -108,23 +108,14 @@ SHEETS = {
         "title": "Test Strategy, Production, Review",
         "goal": "The tasks of your sprint, tested according to your strategy, then reviewed.",
         "steps": [
-            "Find the requirement you test first. Ask opencode: « In my project ~/ai4se/calcapp, show me the first "
-            "task of my sprint, the requirement it implements and its acceptance criteria. » "
-            "**Yours alone:** you wrote your requirements yesterday; your neighbour's may differ.",
-            "On paper, 5 lines: your test strategy for this requirement. Which levels? Unit = one function alone "
-            "(e.g. the total of 42.50 and 7.50 is 50.00); integration = parts together (e.g. the form saves an expense "
-            "and the list shows it); acceptance = what the user checks (the Given / When / Then of your requirement). "
-            "Which edge cases? (e.g. an amount of 0 or -5, an empty category, 1,000 expenses.) "
-            "**Your own answer:** there is no single right strategy.",
-            "Before `/gse-tests`, discuss your strategy with opencode: « Here is my test strategy for this requirement: "
-            "… What would you add or remove, and why? Which edge case matters most for CalcApp? » Ask « why? » at least "
-            "once, until you understand its reasons.",
-            "`/gse-tests`: compare its strategy with yours — levels, edge cases, number of tests. Accept or refuse at "
-            "least one point and say why. **Your own decision:** note it in the tracking sheet.",
-            "`/gse-produce` for each task of the sprint (2 or 3): read the failing acceptance test it shows you before the code "
-            "(commit `gse(…/test)`) — is it your requirement? Then: how many tests pass?",
-            "Part 2 (after the break): `/gse-review`; then ask opencode: « Show me the 3 most severe findings of the review ».",
-            "Do you agree with the triage? Refuse at least one finding, with a written reason.",
+            "Find the requirement you test first. Ask opencode: « In my project ~/ai4se/calcapp, show me the first task of my sprint, the requirement it implements and its acceptance criteria. » **Yours alone:** you wrote your requirements yesterday; your neighbour's may differ.",
+            "On paper, 5 lines: your test strategy for this requirement. Which levels? Unit = one function alone (e.g. the total of 42.50 and 7.50 is 50.00); integration = parts together (e.g. the form saves an expense and the list shows it); acceptance = what the user checks (the Given / When / Then of your requirement). Which edge cases? (e.g. an amount of 0 or -5, an empty category, 1,000 expenses.) **Your own answer:** there is no single right strategy.",
+            "Before `/gse-tests`, discuss your strategy with opencode: « Here is my test strategy for this requirement: … What would you add or remove, and why? Which edge case matters most for CalcApp? » Ask « why? » at least once, until you understand its reasons.",
+            "`/gse-tests`: compare its strategy with yours — levels, edge cases, number of tests. Accept or refuse at least one point and say why. **Your own decision:** note it in the tracking sheet.",
+            "`/gse-produce`, once for each task of your sprint (2 or 3). Before any code, it writes the acceptance test, shows it failing and commits it alone (commit `gse(…/test)`): read it — is it the Given / When / Then of your requirement? (e.g. « Given an amount of 0, when I save, then the expense is refused ».) If it is not, tell opencode before it writes the code: it never changes that test silently. **Yours alone:** your tasks and your tests are not your neighbour's.",
+            "After each task, read its summary: how many tests pass? Then follow the manual testing procedure it gives you in the browser (e.g. add 42.50 Food and 7.50 Transport: the total shows 50.00). Ask opencode: « In my project ~/ai4se/calcapp, why did the acceptance test of this task fail before the code and pass after? What would we have missed without it? » A red test left for later blocks the delivery: fix it now.",
+            "Part 2 (after the break): `/gse-review`. It checks what your sprint changed from several points of view (requirements, design, code, security, tests, user experience, then a devil's advocate) and writes its findings, ranked HIGH / MEDIUM / LOW, in `docs/sprints/sprint-01/review.md`. Then ask opencode: « Show me the 3 most severe findings of the review, and for each one, why it is that severe for CalcApp. » **Yours alone:** your findings depend on your own code.",
+            "Do you agree with the triage? For each of the 3 findings, decide: fix it, refuse it, or keep it as a known limit. Before refusing, discuss with opencode: « I think this finding is wrong, or not worth fixing, because … Convince me otherwise, or tell me what I am missing. » Refuse at least one finding, with a written reason. **Your own decision:** note it in the tracking sheet; a task with a HIGH or MEDIUM finding goes to `/gse-fix` before delivery.",
         ],
         "done_when": "Every task of the sprint is produced, the tests are green, `review.md` exists, and your triage is noted "
                      "with at least one reasoned refusal.",
@@ -137,13 +128,17 @@ SHEETS = {
         "cycle": "Measuring quality",
         "time": "11:58 · 12 min",
         "duration": "About 15 minutes",
+        "split": 4,  # slides only (NG, 2026-12-02: richer steps)
         "title": "Measure Your CalcApp",
         "goal": "Three measures of the quality of your code (the quality kit was checked this morning).",
         "steps": [
-            "Open a second terminal and type `cd ~/ai4se/calcapp` (opencode keeps the first one). `npm run lint`: how many problems?",
-            "`npm run test:coverage`: which percentage? Which source files are missing from the table, and why?",
-            "`gh run list --limit 3`: your last CI runs, ✓ green or X red. Then `gh run view` and pick the last run: which steps ran?",
-            "Back in opencode (first terminal): `/gse-health`; compare with your three numbers.",
+            "Open a second terminal and type `cd ~/ai4se/calcapp` (opencode keeps the first one). `npm run lint`: how many problems? **Yours alone:** the count depends on the code your agent wrote for your requirements; zero is possible.",
+            "`npm run test:coverage`: which percentage? Which source files are missing from the table, and why? (e.g. if no test imports `ExpenseForm.tsx`, it does not show 0 %: it is not listed at all.) **Your own answer:** your table differs from your neighbour's.",
+            "Back in opencode (first terminal), reason about what coverage hides: « In my project ~/ai4se/calcapp, which source files does no test load, and which test runs the total computation without checking its result (for example, that 42.50 Food + 7.50 Transport gives 50.00)? » Ask « why? » at least once, until you understand why a high percentage is not a proof.",
+            "In the second terminal, `gh run list --limit 3`: your last CI runs, ✓ green or X red. Then `gh run view` and pick the last run: which steps ran? **Yours alone:** the colour depends on your last push.",
+            "If your last run is red, or if you wonder why the CI checks more than the tests, ask opencode: « In my project ~/ai4se/calcapp, my last CI run on GitHub is green / red: explain which checks it runs and how the tests can be green while the build is red. »",
+            "Back in opencode: `/gse-health`; compare with your three numbers. Its scores (0 to 10 per dimension) come from what GSE-One recorded — tests, review findings, git — not from lint or coverage. Ask: « Which of my health scores reflects my lint count, my coverage percentage and my CI colour, and which of these measures does it not see at all? »",
+            "Note your measures: ask opencode « In my project ~/ai4se/calcapp, add to `docs/tracking.md` my lint count, my coverage percentage, the colour of my last CI run and my overall health score. » **Your own decision:** add one sentence — which measure you trust most, and why.",
         ],
         "done_when": "The three numbers and the CI colour are in the tracking sheet (ask opencode to note them in `docs/tracking.md`).",
         "midpoint": None,
@@ -156,16 +151,17 @@ SHEETS = {
         "cycle": "Delivery, maintenance, capitalisation",
         "time": "13:30 · 60 min",
         "duration": "About an hour",
+        "split": 3,  # slides only (NG, 2026-12-02: richer steps)
         "title": "Full Cycle and Continuity",
         "goal": "Close the sprint loop, and know how to pick your work up again.",
         "steps": [
-            "`/gse-fix` on 2 findings, regression test first.",
-            "Every finding still open needs a decision: fix it, refuse it, or accept it as a known limit (GSE-One "
-            "records each decision). `/gse-deliver` refuses a task that still has open findings with no decision.",
-            "`/gse-deliver`: choose the merge strategy at the Gate and justify it.",
-            "`/gse-compound`: read the lessons captured, add your own.",
-            "`/gse-health`: compare with this morning.",
-            "Continuity: note an idea with `/gse-backlog`; `/gse-pause`, `/exit`, `opencode` (in `~/ai4se/calcapp`), `/gse-resume`.",
+            "Choose the 2 findings you fix first. Ask opencode: « In my project ~/ai4se/calcapp, list the review findings of my sprint that are still open, with their severity, and tell me which two you would fix first and why. » **Your own choice:** your review and your triage of this morning are not your neighbour's.",
+            "`/gse-fix`: at its first Gate (the fix plan), keep only your 2 findings. Regression test first: read the test it commits alone (commit `gse(…/test)`) and check that it fails for the reason of the finding (e.g. an amount of -5 is accepted and saved). Then ask opencode: « Why did you write the test before the fix, and what does this test protect CalcApp from in the next sprints? »",
+            "Every finding still open needs a decision: fix it, refuse it, or accept it as a known limit (GSE-One records each decision). `/gse-deliver` refuses a task that still has open findings with no decision. Before deciding, ask opencode: « In my project ~/ai4se/calcapp, for each review finding still open, what would a CalcApp user see if I delivered with it? » **Your own decision:** for each finding, one sentence of reason.",
+            "`/gse-deliver`: it first shows a map of its steps, then stops at Gates. At the merge strategy Gate, ask opencode: « What would the history of main look like with a merge commit, and with a squash, for my sprint? » Then choose. **Your own decision:** justify your choice in one sentence and note it in the tracking sheet.",
+            "`/gse-compound`: read the lessons it captured in the capitalisation file (`compound.md`) and ask opencode: « Which lessons did you keep from my sprint, and on what evidence? » **Yours alone:** add one lesson of your own — what you would do differently next sprint (e.g. « write the edge cases, such as an amount of 0, before `/gse-tests` »).",
+            "`/gse-health`: compare with the numbers you noted this morning in the tracking sheet. Ask opencode: « Compared with this morning, which health dimension changed most, and which of today's actions explains it? » **Your own answer:** your scores are not your neighbour's.",
+            "Continuity: note an idea with `/gse-backlog` (ask opencode to add it to the pool, e.g. « filter the expenses by category »); **Yours alone:** the idea. Then `/gse-pause`, `/exit`, `opencode` (in `~/ai4se/calcapp`), `/gse-resume`: does it tell you where you were?",
         ],
         "done_when": "`/gse-deliver` has tagged v0.2; your lesson is in the capitalisation file; `/gse-resume` tells you "
                      "where you were.",
@@ -178,13 +174,15 @@ SHEETS = {
         "cycle": "Framing a project",
         "time": "15:20 · 25 min",
         "duration": "About 25 minutes",
+        "split": 3,  # slides only (NG, 2026-12-02: richer steps)
         "title": "Your Project Card",
         "goal": "A mini-project you can finish in a day and a half.",
         "steps": [
-            "Pick a subject: professional or personal. An existing project is allowed if reduced to one small change.",
-            "Fill one page: the user, the problem, 2 to 4 essential requirements, what is out of scope (backlog).",
-            "Add the technology (deployable, or with your own Dockerfile) and the 5-7 minute demo you will give.",
-            "Check it against the mini-project rules on the slide.",
+            "Pick a subject. **Yours alone:** professional or personal; an existing project is allowed if you reduce it to one small change. No idea yet? Ask opencode: « I have a day and a half to build a small app with GSE-One. Here are my interests and my work: … Propose three small project ideas, each with one user and one problem, and tell me which one I can really finish. »",
+            "Fill one page: the user, the problem, 2 to 4 essential requirements, and what is out of scope (backlog). CalcApp as a card: the user is a student who shares a flat; the problem is that she does not know where her month's money goes; the requirements are to add an expense (amount > 0, a non-empty category), to see the list and the total (42.50 Food + 7.50 Transport → total 50.00), and to keep the expenses after a reload; out of scope are accounts, currencies and charts. **Your own card:** your user and your problem are yours, not CalcApp's.",
+            "Add the technology (deployable, or with your own Dockerfile) and the 5-7 minute demo you will give. CalcApp: React + Vite + TypeScript; the demo adds two expenses, shows the total 50.00, reloads the page, shows one GSE-One Gate and tells one lesson. **Your own choice:** a technology you can make run and deploy by day 6.",
+            "Check your card against the mini-project rules: one app with no multi-service infrastructure, a deployable technology or your own Dockerfile, an existing project reduced to one small change, a demo of 5 to 7 minutes. Then discuss it with opencode: « Here is my project card: … I have a day and a half, in short sprints of about 3 complexity points. Does it have one user, one problem, 2 to 4 requirements a test can check, and one app? What would you cut or move to the backlog, and why? »",
+            "Ask « why? » at least once, until you understand its reasons. Then accept or refuse at least one of its suggestions and say why. **Your own decision:** an idea you cut is not lost: write it under « Out of scope », and it goes to the backlog in the next practice. Keep the card on paper: you create the project folder in the next practice.",
         ],
         "done_when": "The card is written in the project repository (`docs/project.md`).",
         "midpoint": None,
@@ -196,23 +194,18 @@ SHEETS = {
         "cycle": "Framing a project",
         "time": "15:45 · 45 min",
         "duration": "About 45 minutes",
+        "split": 3,  # slides only (NG, 2026-12-02: richer steps)
         "title": "Start Your Mini-Project in Full Mode",
         "title2": "Your Backlog and Your Card",  # title of the second slide (slides only)
-        "split": 2,  # slides only: steps 1-2, then 3-5 on a second slide (NG, planche j34c « e18=couper »)
         "goal": "Your mini-project started under GSE-One and validated by the trainer.",
         "steps": [
-            "Create the project folder, `git init`, and its GitHub repository. Private? Invite the trainer to read it: "
-            "on GitHub, Settings → Collaborators → add `nicolasguelfi`. Send the repository address to the trainer by "
-            "a Teams direct message to the trainer or an e-mail to nicolas.guelfi@ros.lu. The trainer may leave you "
-            "advice as GitHub issues labelled `gse-advisor`: GSE-One shows them when you open your next sprint "
-            "(`/gse-plan`), and you decide — accept, keep for later, or decline with a reason.",
-            "Install GSE-One in the folder; run `/gse-go` and choose Full mode, the cycle you ran on CalcApp (for a "
-            "small project it proposes Lightweight: choose Full at that Gate). Commit the `.gse/` folder "
-            "(never list it in `.gitignore`): it is your project's memory, and what the trainer reads.",
-            "Put every extra idea in the backlog, not in the plan.",
-            "Folder outside `~/ai4se`? In that folder, run `~/ai4se/ai4se-kit/tutor add \"$PWD\"` (`$PWD` = the current folder).",
-            "Show your card to the trainer: \"green\" or \"reduce\".",
-            "Save the day: `/gse-pause` in each project, then push both — CalcApp: `git push mine --all && git push mine --tags`; your mini-project: `git push --all origin`.",
+            "Create your project folder and its GitHub repository: `mkdir -p ~/ai4se/miniproject && cd ~/ai4se/miniproject && git init`, then `gh repo create miniproject --private --source=. --remote=origin`. Invite the trainer to read it: on GitHub, Settings → Collaborators → add `nicolasguelfi`; send the repository address by a Teams direct message to the trainer or an e-mail to nicolas.guelfi@ros.lu. Existing project in a folder outside `~/ai4se`? Work in that folder, run `~/ai4se/ai4se-kit/tutor add \"$PWD\"` there (`$PWD` = the current folder), and type `/gse-go --adopt` instead of `/gse-go` in the next step.",
+            "Install GSE-One with the Phase 5 command: `curl -fsSL https://raw.githubusercontent.com/nicolasguelfi/gensem/main/install.sh | GSE_PLATFORM=opencode sh`, then start `opencode` and type `/gse-go`; answer its profile questions as on CalcApp. As the folder is still empty, GSE-One first asks what you want to build: answer from your card (user, problem, 2 to 4 requirements, out of scope) and correct its reformulation before you confirm; it writes `docs/intent.md` and turns it into first backlog items. **Yours alone:** your project and your words; nobody else has the same intent.",
+            "At the mode Gate, GSE-One may propose Lightweight (or even Micro) for a small project: choose Full, the cycle you ran on CalcApp. Before you choose, ask opencode: « In my project ~/ai4se/miniproject, why do you recommend this mode, and what would Full mode make me do in my first sprint that this mode would skip? » After the Gate, `/gse-go` offers to go on (collect, assess, plan): answer « Stop here, I continue in the next practice. » Your first sprint opens on day 5 with `/gse-plan --strategic`.",
+            "Check that the `.gse/` folder is committed: `git ls-files .gse` must list its files. If it lists nothing, ask opencode: « In my project ~/ai4se/miniproject, commit the `.gse/` folder and make sure `.gitignore` does not list it. » Never list `.gse/` in `.gitignore`: it is your project's memory, and what the trainer reads.",
+            "Put every extra idea in the backlog, not in the plan: `/gse-backlog add` followed by the idea (on CalcApp it would be `/gse-backlog add Export the expenses to a CSV file`), then `/gse-backlog` to see it in the pool. Not sure? Ask opencode: « Is this idea needed for my 5 to 7 minute demo, or can it wait in the backlog? Why? » **Your own decision:** your ideas come from the « out of scope » part of your card.",
+            "Show your card to the trainer when the trainer calls you: « green » or « reduce ». **Your own decision:** on « reduce », choose the requirement you cut and move it to the backlog with `/gse-backlog add`. From now on the trainer may leave you advice as GitHub issues labelled `gse-advisor`: GSE-One shows them when you open your next sprint (`/gse-plan`), and you decide — accept, keep for later, or decline with a reason.",
+            "Save the day: `/gse-pause` in each project, then push both — CalcApp: `cd ~/ai4se/calcapp && git push mine --all && git push mine --tags`; your mini-project: `cd ~/ai4se/miniproject && git push --all origin`.",
         ],
         "done_when": "`/gse-status` shows Full mode, the card is \"green\", the repository is pushed.",
         "midpoint": None,
@@ -476,21 +469,14 @@ NOTES = {
     },
     "testing": {
         "steps": [
-            ("Trainer action", "Learners do it — on their machine, 80 min, then 30 min after the break. PRACTICE-16 = "
-             "steps 1-4 (strategy), PRACTICE-17 = step 5 (produce), PRACTICE-18 = steps 6-7 (review). Step 2 on "
-             "paper first: check a few strategies before anyone types /gse-tests. Mid-point 10:05."),
-            ("Steps 1-4 — the learner's own strategy", "Everyone works on CalcApp, but on their own requirements "
-             "(written by each one with /gse-reqs on day 3): the strategies differ, and that is expected. The examples "
-             "on the slide (total 50.00, amount 0 or -5, empty category, 1,000 expenses) come from the day-2 plan "
-             "(T1 validation, T6 total). Step 3 = discuss before deciding: the agent explains its reasons."),
-            ("Watch for", "Step 5: the failing acceptance test is committed (gse(…/test)) before the code. Ask: is it "
-             "your requirement? Red tests left for later block the delivery. Every task of the sprint must be produced: "
-             "/gse-deliver (E16) refuses while one is not."),
+            ("Trainer action", "Learners do it — on their machine, 80 min, then 30 min after the break. PRACTICE-16 = steps 1-4 (strategy), PRACTICE-17 = steps 5-6 (produce), PRACTICE-18 = steps 7-8 (review). Step 2 on paper first: check a few strategies before anyone types /gse-tests. Mid-point 10:05."),
+            ("Watch for", "Step 5: the failing acceptance test is committed (gse(…/test)) before the code; GSE-One shows it as a short note, and asks « Is it the right check? » only for beginner / hands-on / supervised profiles — so learners must read it actively. Step 6: the summary of /gse-produce gives a sprint progress line (tasks produced, tests passing) and a manual testing procedure — make them try it. Red tests left for later block the delivery: every task must be produced, /gse-deliver (E16) refuses otherwise. Step 7: /gse-review stops and asks if the tests of a task have not run."),
             ("Behind?", "Restart from p6-start (requirements, design and preview validated, quality kit in)."),
             ("Command — /gse-tests", "Proposes the test strategy of the sprint (levels: unit, integration, acceptance; edge cases) and writes the test definitions (TST-…). The learner compares it with the 5 lines written on paper."),
             ("Acceptance test, gse(…/test)", "The test of one Given / When / Then acceptance criterion of the requirement, committed alone and seen failing before any code: the commit message starts with gse(sprint-01/test)."),
-            ("Command — /gse-produce", "Produces one task: its branch and folder, the acceptance test (red), the code and unit tests (green), then the whole suite."),
+            ("Command — /gse-produce", "Produces one task (the next by priority, after a confirmation): its branch and folder, the acceptance test (red, committed alone), the code and unit tests (green), the whole suite with its test report (TCP-…), then a summary with a manual testing procedure and the sprint progress line. Source: gse-one/src/activities/produce.md Steps 1-5."),
             ('Command — /gse-review', "Reviews the sprint's work with several reviewer sub-agents (code, security, tests, devil's advocate…); findings RVW-… ranked HIGH / MEDIUM / LOW, written in review.md."),
+            ("Steps — the learner's own choices", "Everyone works on CalcApp, but on their own requirements (written by each one with /gse-reqs on day 3), so strategies, tasks, acceptance tests, review findings and triage decisions all differ: the orange markers (Yours alone / Your own answer / Your own decision) say so. Commands, checks and the « refuse at least one » rule are the same for all. The CalcApp examples (total 50.00, amount 0 or -5, empty category, 1,000 expenses, 42.50 Food + 7.50 Transport) come from the day-2 plan (T1 validation, T6 total). Steps 3, 6, 7 and 8 = discuss with the agent before deciding: it explains its reasons."),
         ],
         "check": [
             ("Trainer action", "Read and comment — at 11:30, 15-minute debrief of the review triage: two learners read "
@@ -505,15 +491,17 @@ NOTES = {
         "steps": [
             ("Trainer action", "Learners do it — on their machine and on GitHub, 12 min. Open one learner's Actions "
              "tab on the projector if a CI run is red."),
-            ("Watch for", "No CI run = nothing pushed to their own repository: git push mine --all."),
+            ("Watch for", "No CI run = nothing pushed to their own repository: git push mine --all. Learners who expect /gse-health to repeat their lint or coverage number: that is the point of step 6 — it measures other things (test pass rate from the backlog, review findings, git hygiene, traceability, AI integrity…)."),
             ("The three numbers", "npm run lint = number of problems; npm run test:coverage = percentage of statements executed by the tests; the colour of the last CI (continuous integration) run in the Actions tab."),
-            ("Command — /gse-health", "Scores the project 0-10 per dimension (8 in Full mode, as CalcApp) from the test evidence, review findings and git; changes nothing."),
+            ("Command — /gse-health", "Scores the project 0-10 per dimension (8 in Full mode, as CalcApp; 3 in Lightweight; disabled in Micro) from GSE-One's own records: .gse/status.yaml, .gse/backlog.yaml (test results of the tasks), review.md findings and git. It does not run lint, coverage or the CI. It does not touch the code, but it saves its scores in .gse/status.yaml and docs/health-history.yaml (correction of the former « changes nothing »). Alerts below 7/10."),
             ('Command — cd ~/ai4se/calcapp (second terminal)', 'opencode occupies the first terminal: a second one, in the same project, runs the npm and gh commands.'),
             ('Command — npm run lint', 'Runs ESLint: reads the code without running it and lists the problems (unused variable, risky construction).'),
             ('Command — npm run test:coverage', 'Runs the tests and measures which lines they executed: one percentage per file.'),
             ('Command — gh run list --limit 3', 'Lists the last 3 CI runs of your repository (the default repository set in Phase 4): ✓ green or X red.'),
             ('Command — gh run view', 'Asks which run to show (arrow keys, Enter), then prints its steps and their result.'),
             ('Command — git push mine --all', 'Sends every branch to your own repository: each push starts a CI run.'),
+            ("Steps — the learner's own choices", "Individual answers (orange markers): the lint count, the coverage table, the CI colour (each learner's code and pushes differ since day 3), and which measure they trust most. Common to all: the commands (npm run lint, npm run test:coverage, gh run list / gh run view, /gse-health) and the reading of what each measure hides. CalcApp examples come from the course app itself: ExpenseForm.tsx as a file no test may import (coverage tool lists only imported files, slide « What coverage does not tell you »), the total 42.50 Food + 7.50 Transport = 50.00 as the computation a test can run without checking (« 100 % that proves nothing »), green tests / red build (slide « Real case — green tests, red build »)."),
+            ("Steps 3 and 5 — discussions with opencode", "Step 3 makes the coverage trap concrete on their own code (unlisted files, test without assertion). Step 5 is mandatory only if the run is red; otherwise optional, for learners who finish early."),
         ],
         "check": [
             ("Trainer action", "Read and comment — 5-minute debrief: coverage counts executed lines, not checks; "
@@ -523,12 +511,8 @@ NOTES = {
     },
     "delivery": {
         "steps": [
-            ("Trainer action", "Learners do it — on their machine, 60 min. Mid-point 14:00: the delivery is done. "
-             "Step 3: the merge strategy is a Gate — ask for the reason, not only the choice."),
-            ("Watch for", "/gse-deliver stops on any finding still open with no decision (Gate « Wait / Deliver partial / "
-             "Override / Discuss »): that is expected, not a bug. Answer Wait, then decide each finding (fix, refuse, "
-             "known limit). Deliver partial does not help here: the tasks are already merged into integration. "
-             "Rehearsal 2026-11-28: decisions 3 min, then the delivery 3 min, v0.2 tagged."),
+            ("Trainer action", "Learners do it — on their machine, 60 min. Mid-point 14:00: the delivery is done. Step 4: the merge strategy is a Gate — ask for the reason, not only the choice. Step 2: check the regression test is committed alone (gse(…/test)) and seen failing before the patch."),
+            ("Watch for", "/gse-fix shows its fix plan as a Gate (Step 1 of fix.md): the learner keeps only 2 findings there, no RVW- number to type. /gse-deliver stops on any finding still open with no decision (Gate « Wait / Deliver partial / Override / Discuss »): that is expected, not a bug. Answer Wait, then decide each finding (fix, refuse, known limit). Deliver partial does not help here: the tasks are already merged into integration. Rehearsal 2026-11-28: decisions 3 min, then the delivery 3 min, v0.2 tagged."),
             ("Behind?", "Restart from p7-start (sprint produced and reviewed): recovery.md recipe — main on the tag, the "
              "sprint branches from the p7-branch/* tags, your .gse/profile.yaml copied back, then /gse-go "
              "(/gse-resume finds no checkpoint in a tag)."),
@@ -540,6 +524,8 @@ NOTES = {
             ('Command — /gse-compound', 'End-of-sprint capitalisation: the lessons on the project, the method and your competencies.'),
             ('Command — /gse-backlog', 'Shows and manages the list of work items: an idea noted here waits in the pool for a later sprint.'),
             ('Command — /gse-pause, /exit, opencode, /gse-resume', '/gse-pause commits the work in progress and saves a checkpoint; /exit quits opencode; opencode (in ~/ai4se/calcapp) starts it again; /gse-resume reloads the checkpoint and tells you where you were.'),
+            ("Steps — the learner's own choices", "Everyone works on CalcApp, but on their own requirements, their own review findings and their own triage (PRACTICE-18): the 2 findings fixed (step 1), the decision on each open finding (step 3), the merge strategy (step 4), the lesson added (step 5), the health scores (step 6) and the backlog idea (step 7) differ per learner — the orange « Your own … / Yours alone » marks say so. The CalcApp examples come from the day-2 plan and the testing sheet (amount 0 or -5 rejected by the validation T1) and from the CalcApp features (category; a filter by category is a plausible next idea, not a planned task). The opencode prompts ask for reasons, not commands: the learner decides, the agent explains."),
+            ("Merge strategy Gate (step 4)", "deliver.md Step 2 proposes squash / merge / rebase per task into the sprint branch; Step 3 proposes merge --no-ff (default, keeps the sprint boundary) / squash / defer for the sprint into main. A « defer » keeps the sprint branch and does not merge into main: no v0.2 on main — steer learners away from it today."),
         ],
         "check": [
             ("Trainer action", "Read and comment — at 14:30, 15-minute debrief: one lesson kept by the agent against "
@@ -553,6 +539,8 @@ NOTES = {
              "one user, one problem, 2-4 requirements."),
             ("Out of scope", "Written in the card and later in the backlog (/gse-backlog), not in the code."),
             ("Dockerfile", "The recipe file that tells Docker how to build an image of the app: base system, dependencies, start command."),
+            ("Steps — the learner's own choices", "Almost everything on this card is individual: the subject (step 1), the user, problem and requirements (step 2), the technology and demo (step 3) and which suggestion of the agent is accepted or refused (step 5) — hence the orange « Yours alone / Your own card / Your own choice / Your own decision ». Only the format (one page, the same rows as the framing slide), the rule check and the file docs/project.md are common to everyone. The CalcApp example is built only from what learners built on days 3-4: expense with amount > 0 and a non-empty category, dashboard list and total (42.50 Food + 7.50 Transport → 50.00), localStorage save/load, React + Vite + TypeScript. The user « a student who shares a flat » is an illustration, not part of the CalcApp spec. Out of scope (accounts, currencies, charts) = things CalcApp indeed does not have."),
+            ("opencode in this practice", "No /gse- command runs here: opencode (still open in ~/ai4se/calcapp) is a sparring partner that challenges the scope. GSE-One's mode Gate and complexity budget come in the next practice (/gse-go on the new folder; for a small project it proposes Lightweight, the learner chooses Full). Push for the « accept or refuse at least one » in step 5: an agent tends to propose more features, not fewer."),
         ],
         "check": [
             ("Trainer action", "Read and comment — you read each card in one minute and say « green » or « reduce »."),
@@ -560,12 +548,17 @@ NOTES = {
     },
     "project_start": {
         "steps": [
-            ("Trainer action", "Learners do it — on their machine, 45 min. Collect every repository address (Teams "
-             "direct message or e-mail); check private repositories invite nicolasguelfi."),
-            ("Watch for", ".gse/ listed in .gitignore (it must be committed)."),
+            ("Trainer action", "Learners do it — on their machine, about 45 minutes. Slide 1 (steps 1-3): repository, GSE-One started, Full chosen. Slide 2 (steps 4-7): .gse/ committed, backlog, card shown, save. Collect every repository address (Teams direct message or e-mail); check private repositories invite nicolasguelfi."),
+            ("Watch for", ".gse/ listed in .gitignore; extra ideas written into the plan instead of the backlog; a learner who accepts Lightweight or Micro at the mode Gate; a learner who lets /gse-go continue into collect/assess/plan; a folder outside ~/ai4se without tutor add; a card still « reduce »."),
             ("Full mode", "The complete GSE-One cycle used on CalcApp. For a small project /gse-go proposes Lightweight (plan → requirements → production → delivery); the learner chooses Full at that Gate, to practise the whole cycle on their own project. Check that /gse-status shows Full."),
             (".gse/ folder", "GSE-One's state of the project (config, profile, status, backlog, plan): its memory, and what the trainer reads."),
             ("gse-advisor issues", "GitHub issues the trainer may open with that label; /gse-plan shows them and the learner accepts, defers or declines each one."),
+            ("Steps — the learner's own choices", "Individual (marked in orange): the project intent given to /gse-go (step 2, from the learner's own card), the ideas sent to the backlog (step 5, from the card's « out of scope »), and the requirement cut on « reduce » (step 6). Common to everyone (no marker): the folder ~/ai4se/miniproject (a fixed name so every command copies without change), the install command, choosing Full at the mode Gate, stopping /gse-go after the Gate, the .gse/ check and the save. The CalcApp example (/gse-backlog add Export the expenses to a CSV file) is only there to show the command's form: the learner's ideas are about their own project. Existing project outside ~/ai4se: tutor add + /gse-go --adopt (mini-project rules slide)."),
+            ("What /gse-go does on an empty folder", "Checked in GSE-One src/activities/go.md: a greenfield folder (no source file, no docs/intent.md) starts Intent Capture — the agent asks what the user wants to build, reformulates, asks about users and boundaries, writes docs/intent.md (INT-001, committed) and seeds TASK items in the backlog. Then the mode Gate (Step 6): a tiny project may get Micro, a simple one Lightweight; the learner chooses Full. Full then starts COLLECT > ASSESS > PLAN, hence « Stop here »: the first sprint is opened on day 5 by /gse-plan --strategic (sheet « Your Mini-Project in Short Sprints »). If main has no commit, /gse-go makes a foundational commit itself (Step 2.7)."),
+            ("Command — gh repo create miniproject --private --source=. --remote=origin", "Creates the private GitHub repository miniproject and links the current folder to it under the name origin (the same command as for CalcApp on day 3, with --private and origin instead of --public and mine). gh auth login was done at installation step 6."),
+            ("Command — git ls-files .gse", "Lists the files of .gse/ that git tracks. Empty output = the folder is not committed (often because .gitignore lists it): the learner asks opencode to commit it."),
+            ("Command — /gse-backlog add …", "Adds an item to the pool (unassigned to any sprint); /gse-backlog without arguments shows the backlog grouped by sprint and pool."),
+            ("Command — git push mine --all && git push mine --tags", "Sends every branch, then every tag, of CalcApp to the remote named mine (the learner's own copy on GitHub, created on day 3). The mini-project is pushed to origin."),
         ],
         "steps2": [
             ("Trainer action", "Learners do it — same 45 min, second half of the sheet: backlog, tutor add if needed, "

@@ -8,7 +8,7 @@ class BlockStyles:
 bs = BlockStyles
 
 _NOTES = [
-    ('Trainer action', 'Read and comment — 30 seconds: step 5 of the sheet, one /gse-produce per task.'),
+    ('Trainer action', 'Read and comment — 30 seconds: steps 5-6 of the sheet, one /gse-produce per task.'),
     ('Timing', 'about 09:45-10:45 (trainer only).'),
 ]
 

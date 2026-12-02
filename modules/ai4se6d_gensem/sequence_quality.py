@@ -60,5 +60,6 @@ BLOCKS_QUALITY = [
     blocks.bck_gse_solution_quality,
     blocks.bck_gensem_tryit_quality,  # session opener (NG, j34d « pratique=A »)
     blocks.bck_gensem_sheet_quality_steps,
+    blocks.bck_gensem_sheet_quality_steps2,
     blocks.bck_gensem_sheet_quality_check,
 ]

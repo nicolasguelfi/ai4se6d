@@ -17,6 +17,7 @@ BLOCKS_DELIVERY = [
     blocks.bck_gensem_capitalise,  # April compound, integrate, health (NG, j34e « compound=A »)
     blocks.bck_gensem_tryit_delivery,  # session opener (NG, j34d « pratique=A »)
     blocks.bck_gensem_sheet_delivery_steps,
+    blocks.bck_gensem_sheet_delivery_steps2,
     blocks.bck_gensem_sheet_delivery_check,
     # 14:45 — Break (15 min)
     # 15:00 — CCSET15 Framing a project (theory 15 + solution 5), E17 (25 min), E18 (45 min)
@@ -28,6 +29,7 @@ BLOCKS_DELIVERY = [
     blocks.bck_gse_solution_framing,
     blocks.bck_gensem_tryit_project_card,  # session opener
     blocks.bck_gensem_sheet_project_card_steps,
+    blocks.bck_gensem_sheet_project_card_steps2,
     blocks.bck_gensem_sheet_project_card_check,
     blocks.bck_project_advisor,  # the trainer as advisor, before the repository is created (NG, j34j « explain=A »)
     blocks.bck_gensem_tryit_project_start,  # session opener
