@@ -87,8 +87,19 @@ SHEETS = {
         "title": "Test Strategy, Production, Review",
         "goal": "The tasks of your sprint, tested according to your strategy, then reviewed.",
         "steps": [
-            "On paper, 5 lines: your test strategy for the next requirement — which levels, which edge cases.",
-            "`/gse-tests`: compare with your strategy; accept or refuse at least one point.",
+            "Find the requirement you test first. Ask opencode: « In my project ~/ai4se/calcapp, show me the first "
+            "task of my sprint, the requirement it implements and its acceptance criteria. » "
+            "**Yours alone:** you wrote your requirements yesterday; your neighbour's may differ.",
+            "On paper, 5 lines: your test strategy for this requirement. Which levels? Unit = one function alone "
+            "(e.g. the total of 42.50 and 7.50 is 50.00); integration = parts together (e.g. the form saves an expense "
+            "and the list shows it); acceptance = what the user checks (the Given / When / Then of your requirement). "
+            "Which edge cases? (e.g. an amount of 0 or -5, an empty category, 1,000 expenses.) "
+            "**Your own answer:** there is no single right strategy.",
+            "Before `/gse-tests`, discuss your strategy with opencode: « Here is my test strategy for this requirement: "
+            "… What would you add or remove, and why? Which edge case matters most for CalcApp? » Ask « why? » at least "
+            "once, until you understand its reasons.",
+            "`/gse-tests`: compare its strategy with yours — levels, edge cases, number of tests. Accept or refuse at "
+            "least one point and say why. **Your own decision:** note it in the tracking sheet.",
             "`/gse-produce` for each task of the sprint (2 or 3): read the failing acceptance test it shows you before the code "
             "(commit `gse(…/test)`) — is it your requirement? Then: how many tests pass?",
             "Part 2 (after the break): `/gse-review`; then ask opencode: « Show me the 3 most severe findings of the review ».",
@@ -441,9 +452,14 @@ NOTES = {
     },
     "testing": {
         "steps": [
-            ("Trainer action", "Learners do it — on their machine, 80 min, then 30 min after the break. Step 1 on "
+            ("Trainer action", "Learners do it — on their machine, 80 min, then 30 min after the break. PRACTICE-16 = "
+             "steps 1-4 (strategy), PRACTICE-17 = step 5 (produce), PRACTICE-18 = steps 6-7 (review). Step 2 on "
              "paper first: check a few strategies before anyone types /gse-tests. Mid-point 10:05."),
-            ("Watch for", "Step 3: the failing acceptance test is committed (gse(…/test)) before the code. Ask: is it "
+            ("Steps 1-4 — the learner's own strategy", "Everyone works on CalcApp, but on their own requirements "
+             "(written by each one with /gse-reqs on day 3): the strategies differ, and that is expected. The examples "
+             "on the slide (total 50.00, amount 0 or -5, empty category, 1,000 expenses) come from the day-2 plan "
+             "(T1 validation, T6 total). Step 3 = discuss before deciding: the agent explains its reasons."),
+            ("Watch for", "Step 5: the failing acceptance test is committed (gse(…/test)) before the code. Ask: is it "
              "your requirement? Red tests left for later block the delivery. Every task of the sprint must be produced: "
              "/gse-deliver (E16) refuses while one is not."),
             ("Behind?", "Restart from p6-start (requirements, design and preview validated, quality kit in)."),

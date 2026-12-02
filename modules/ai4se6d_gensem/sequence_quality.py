@@ -32,6 +32,7 @@ BLOCKS_QUALITY = [
     # PRACTICE-16 — Your Test Strategy (sheet « testing », steps 1-2)
     blocks.bck_gensem_tryit_testing,
     blocks.bck_gensem_sheet_testing_steps,
+    blocks.bck_gensem_sheet_testing_strategy2,  # steps 3-4: discuss, then /gse-tests
     blocks.bck_practice16_end,
     # theory for PRACTICE-17: GSE-One in git, commit graphs like day 2 (NG « OK série GSE », 2026-11-27)
     blocks.bck_gensem_t6_cmd_produce,

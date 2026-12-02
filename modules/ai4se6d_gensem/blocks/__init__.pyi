@@ -385,6 +385,7 @@ from . import bck_practice17_end as bck_practice17_end
 from . import bck_practice18_start as bck_practice18_start
 from . import bck_gensem_sheet_testing_produce as bck_gensem_sheet_testing_produce
 from . import bck_gensem_sheet_testing_review as bck_gensem_sheet_testing_review
+from . import bck_gensem_sheet_testing_strategy2 as bck_gensem_sheet_testing_strategy2
 registry: ProjectBlockRegistry
 __all__: list[str]
 
