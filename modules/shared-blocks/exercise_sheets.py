@@ -122,7 +122,7 @@ SHEETS = {
             "`/gse-deliver`: choose the merge strategy at the Gate and justify it.",
             "`/gse-compound`: read the lessons captured, add your own.",
             "`/gse-health`: compare with this morning.",
-            "Continuity: note an idea with `/gse-backlog`; `/gse-pause`, close opencode, reopen it, `/gse-resume`.",
+            "Continuity: note an idea with `/gse-backlog`; `/gse-pause`, `/exit`, `opencode` (in `~/ai4se/calcapp`), `/gse-resume`.",
         ],
         "done_when": "`/gse-deliver` has tagged v0.2; your lesson is in the capitalisation file; `/gse-resume` tells you "
                      "where you were.",

@@ -31,8 +31,8 @@ npm ci && npm run test:run           # every test green"""
 _NOTES = [
     ("Trainer action",
      "Learners do it — on their machine. Phase 2 is for whoever joins on day 3 (after Phase 1) and for whoever wants "
-     "to restart from a clean CalcApp, whatever they did on day 2. The others go to Phase 3. First quit opencode and "
-     "stop npm run dev (Ctrl+C): the folder is renamed."),
+     "to restart from a clean CalcApp, whatever they did on day 2. The others go to Phase 3. First /exit in opencode "
+     "and Ctrl+C in the terminal of npm run dev: the folder is renamed."),
     ("Keep or restart?",
      "A learner whose main holds a delivered v0.1 (git log --oneline -1 main shows the « docs: README » commit or "
      "later, and git tag lists v0.1) may keep it: Phase 3. Anyone else restarts here: a v0.1 that is late, broken or "
@@ -107,8 +107,8 @@ def build():
         with st_zoom(92):
             st_write(bs.skip, "Keeping your day-2 CalcApp (v0.1 on main)? Go to Phase 3.", tag=t.div)
             st_space("v", "2vh")
-            st_write(bs.body, "Quit opencode and stop npm run dev first. Then the reference CalcApp v0.1 (tag p3-start, "
-                     "tests green):", tag=t.div)
+            st_write(bs.body, "First type ", (bs.cmd, "/exit"), " in opencode, and press ", (bs.cmd, "Ctrl+C"), " in the terminal "
+                     "of npm run dev. Then the reference CalcApp v0.1 (tag p3-start, tests green):", tag=t.div)
             st_space("v", "1vh")
             with st_zoom(_CODE_ZOOM):
                 st_code(s.none, code=_RESTART, language="bash", line_numbers=False, font_size="26pt")
