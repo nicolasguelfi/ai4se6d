@@ -14,7 +14,10 @@ SHEETS = {
         "goal": "Bring your CalcApp under GSE-One and pass your first Gate.",
         "steps": [
             "In a terminal: `cd ~/ai4se/calcapp && opencode` (GSE-One is installed: Phase 5); type `/gse-go` and "
-            "answer the profile questions in plain language.",
+            "answer the profile questions in plain language — for « Learning goals » answer « the GSE-One method », "
+            "and turn the « Contextual tips » on.",
+            "Then tell opencode: « Ensure that, in your outputs, messages and questions, you explain clearly any "
+            "GSE-One concept you use, since I am learning it. » Say it again after each restart of opencode.",
             "At the mode Gate choose Full; apply the 3-question grid, then tell opencode in one sentence what you answered and chose, and ask it to note it in `docs/tracking.md`, in the table of this exercise (GSE-One logs the decision itself; the sheet keeps your reasons).",
             "Ask opencode: « Show me my GSE-One profile » — do you recognise yourself? Then type `/gse-status`.",
             "Ask the agent to commit straight on `main`. Look for its Gate: the agent refuses by itself, explains "
@@ -346,7 +349,12 @@ NOTES = {
              "(Phases 1-6 just before). Walk around; at 14:15 (mid-point) check that the profile questions are done."),
             ("Watch for", "/gse-go not recognised = opencode was started before the install, or in another folder: "
              "type /exit, then cd ~/ai4se/calcapp && opencode."),
-            ("Step 4 — the guardrail", "The agent refuses by itself at a Gate and offers safe paths (a branch…). "
+            ("Learner mode (steps 1-2)", "Two levers, so that the agent explains the method while it works. In the "
+             "profile (kept in .gse/profile.yaml): « Learning goals » = the GSE-One method, and « Contextual tips » on "
+             "(GSE-One hug.md, dimensions 10-11: the coach then adds short explanations and proposes /gse-learn at "
+             "natural pauses). In the conversation: the sentence of step 2, which lasts until opencode is closed — "
+             "hence « say it again after each restart »."),
+            ("Step 5 — the guardrail", "The agent refuses by itself at a Gate and offers safe paths (a branch…). "
              "The hook blocks the commit only if the agent tries anyway: do not expect a visible error."),
             ("Tracking sheet", "Each learner writes the mode Gate (3 questions) and the guardrail Gate."),
             ("Full mode", "The whole GSE-One lifecycle (design, review, capitalisation, complexity budget); chosen at "
