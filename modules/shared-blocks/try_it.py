@@ -20,7 +20,6 @@ _BODY = Style.create(s.project.titles.body + s.center_txt, "try_it_body")
 _LABEL = s.project.titles.label
 _FOOT = Style.create(s.project.titles.caption + s.italic + s.center_txt, "try_it_foot")
 _END = Style.create(s.project.titles.stat + s.project.colors.highlight + s.center_txt, "practice_end")
-_REMEMBER = Style.create(s.project.titles.body, "practice_remember")
 _START_FOOT = ("Everything you need was shown before. Laptops open: the practice starts now, "
                "the lessons come after its end.")  # NG, j34s « pied=A »
 
@@ -81,18 +80,56 @@ def practice_end(n: int, title: str, done_when: str, *, next_line: str, zoom: in
             st_write(_FOOT, next_line, tag=t.div)
 
 
+
+# « What to remember » grid (NG, 2026-12-02): two empty 5% margins, one colour per column — blue = the number,
+# amber = the lesson — header fill stronger, cell fill alternating by row, light text in the column's colour.
+_R_TONES = [("122, 184, 245", "#7AB8F5", "#CFE6FF", "blue"), ("243, 156, 18", "#F39C12", "#FFE2B0", "amber")]
+
+
+def _r_fill(rgb, hexa, alpha, border, key, align):
+    return Style.create(
+        Style(f"background-color: rgba({rgb}, {alpha}); border: {border}px solid {hexa}; border-radius: 14px; "
+              "padding: 1.2vh 1vw; box-sizing: border-box; hyphens: none;", f"remember_fill_{key}")
+        + s.container.layouts.vertical_center_layout + align, f"remember_fill_{key}_c")
+
+
+_R_LEFT = Style("text-align: left;", "remember_left")
+_R_HDR = [s.none] + [_r_fill(rgb, hexa, 0.45, 3, f"h_{k}", s.center_txt) for rgb, hexa, _, k in _R_TONES] + [s.none]
+_R_ROWS = [[s.none] + [_r_fill(rgb, hexa, a, 2, f"r{i}_{k}", s.center_txt if k == "blue" else _R_LEFT)
+                       for rgb, hexa, _, k in _R_TONES] + [s.none] for i, a in enumerate((0.14, 0.26))]
+_R_HDR_TXT = [Style.create(s.project.titles.table_header + s.center_txt + Style(f"color: {light};", f"remember_hfg_{k}"),
+                           f"remember_hdr_{k}") for _, _, light, k in _R_TONES]
+_R_NUM = Style.create(s.project.titles.stat + Style("color: #CFE6FF;", "remember_num_fg") + s.center_txt, "remember_num")
+_R_TXT = Style.create(s.project.titles.body + Style("color: #FFE2B0; hyphens: none;", "remember_txt_fg"), "remember_txt")
+
+
 def remember(n: int, *, zoom: int = 110) -> None:
-    """« What to remember » slide, right after the end of PRACTICE-n (NG, planche j34w, 2026-12-02)."""
-    from streamtex.enums import ListTypes as lt
+    """« What to remember » slide, right after the end of PRACTICE-n (NG, planche j34w; grid design, 2026-12-02)."""
     title, lines = REMEMBER[n]
     head = f"PRACTICE-{n:02d} — What to Remember"
+    full = "5% 12% 78% 5%"
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(zoom):
-            with st_zoom(60):  # title on one line
-                st_write(_HEADING, head, tag=t.div, toc_lvl="+1", label=head)
-            st_write(_FOOT, title, tag=t.div)
-            st_space("v", "5vh")
-            with st_list(l_style=_REMEMBER, li_style=_REMEMBER, list_type=lt.unordered) as li:
-                for line in lines:
-                    with li.item():
-                        st_write(_REMEMBER, line)
+        with st_zoom(60):  # title on one line, its own zoom
+            st_write(_HEADING, head, tag=t.div, toc_lvl="+1", label=head)
+        with st_zoom(zoom):  # content, tuned by measure (bottom <= 1000 px)
+            with st_grid(cols=full, gap="0.6vw", cell_styles=_R_HDR) as g:
+                with g.cell():
+                    pass
+                with g.cell():
+                    st_write(_R_HDR_TXT[0], "#", tag=t.div)
+                with g.cell():
+                    st_write(_R_HDR_TXT[1], f"From « {title} »", tag=t.div)
+                with g.cell():
+                    pass
+            st_space("v", "1.2vh")
+            cells = [style for i in range(len(lines)) for style in _R_ROWS[i % 2]]
+            with st_grid(cols=full, gap="1.6vh 0.6vw", cell_styles=cells) as g:
+                for i, line in enumerate(lines, 1):
+                    with g.cell():
+                        pass
+                    with g.cell():
+                        st_write(_R_NUM, str(i), tag=t.div)
+                    with g.cell():
+                        st_write(_R_TXT, line, tag=t.div)
+                    with g.cell():
+                        pass

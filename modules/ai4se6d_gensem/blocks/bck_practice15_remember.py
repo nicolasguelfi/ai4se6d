@@ -9,4 +9,4 @@ bs = BlockStyles
 
 
 def build():
-    remember(15, zoom=110)  # zoom tuned by measure: bottom <= 1000 px at 1920x1080
+    remember(15, zoom=149)  # zoom tuned by measure: bottom <= 1000 px at 1920x1080
