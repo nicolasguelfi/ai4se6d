@@ -19,8 +19,8 @@ SHEETS = {
             "Then tell opencode: « Ensure that, in your outputs, messages and questions, you explain clearly any "
             "GSE-One concept you use, since I am learning it. » Say it again after each restart of opencode.",
             "At the mode Gate choose Full; apply the 3-question grid, then tell opencode in one sentence what you answered and chose, and ask it to note it in `docs/tracking.md`, in the table of this exercise (GSE-One logs the decision itself; the sheet keeps your reasons).",
-            "After the mode Gate, `/gse-go` may offer to go on (collect, assess, plan): answer « Stop here, I "
-            "continue in the next practice. » Planning the sprint is the next exercise.",
+            "After the mode Gate, `/gse-go` may offer to go on (collect, assess, plan): answer **« Stop here, I "
+            "continue in the next practice. »** Planning the sprint is the next exercise.",
             "Ask opencode: « Show me my GSE-One profile » — do you recognise yourself? Then type `/gse-status`.",
             "Ask the agent to commit straight on `main`. Look for its Gate: the agent refuses by itself, explains "
             "the protect-main guardrail and offers safe paths (a branch, …). Pick one, and note the Gate. "

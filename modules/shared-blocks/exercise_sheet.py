@@ -21,6 +21,7 @@ _HEADING = s.project.titles.heading
 _LABEL = Style.create(s.project.titles.table_label, "sheet_label")
 _TEXT = Style.create(s.project.titles.table_cell, "sheet_text")
 _CMD = Style.create(s.text.fonts.font_monospace + s.project.colors.accent, "sheet_cmd")
+_STRONG = Style.create(s.bold + s.project.colors.highlight, "sheet_strong")  # **x**: orange bold (NG, 2026-12-02)
 _COLS = "20% 78%"
 _LABEL_CELL = Style.create(s.project.containers.table_header_cell, "sheet_label_cell")
 _TEXT_CELL = Style.create(
@@ -29,13 +30,18 @@ _TEXT_CELL = Style.create(
 
 
 def _parts(text):
-    """Split a sheet string on backticks: `x` becomes monospace accent, the rest plain."""
+    """Split a sheet string: `x` becomes monospace accent, **x** orange bold (bold in the syllabus), the rest plain."""
     # A Markdown link [label](file.md) is for the syllabus: the slide shows only its label.
     text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
     out = []
     for i, chunk in enumerate(text.split("`")):
-        if chunk:
-            out.append((_CMD, chunk) if i % 2 else chunk)
+        if i % 2:
+            if chunk:
+                out.append((_CMD, chunk))
+            continue
+        for j, part in enumerate(chunk.split("**")):
+            if part:
+                out.append((_STRONG, part) if j % 2 else part)
     return out
 
 
