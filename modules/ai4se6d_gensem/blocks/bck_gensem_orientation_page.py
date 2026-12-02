@@ -87,8 +87,8 @@ def build():
             with h.cell():
                 st_hover_tooltip(title="Trainer notes — Phase 6 — Open Your Orientation Page", entries=_NOTES,
                                  position="left", width="60vw")
-        with st_zoom(120):  # content, tuned by measure (bottom <= 1000 px)
-            st_write(bs.step, "Open this address in your browser, and keep the tab open until day 6:", tag=t.div)
+        with st_zoom(90):  # content, tuned by measure (bottom <= 1000 px)
+            st_write(bs.step+"zoom:0.7;", "Open this address in your browser, and keep the tab open until day 6:", tag=t.div)
             st_write(bs.url, _URL, tag=t.div, link=_URL)
             st_ask_opencode("Show me the orientation page of the course kit.", zoom=90, agent="tutor window")
             st_space("v", "2vh")

@@ -18,7 +18,7 @@ class BlockStyles:
     foot = Style.create(s.project.titles.caption + s.italic + s.center_txt, "ways_foot")
 bs = BlockStyles
 
-_COLS = "19% 27% 27% 27%"
+
 ROWS = [
     ("Requirements", "« Make me an app »", "Your docs/plan.md", "REQ-… with Given / When / Then, validated at a Gate"),
     ("Plan", "None", "Tasks you wrote", "A sprint plan with a complexity budget"),
@@ -57,10 +57,11 @@ _NOTES = [
      "adaptation), §3 (commands), §6.3 (acceptance test first), P12 (main protected) and §11 (decision journal)."),
 ]
 
+_COLS = "17% 24% 22% 37%"
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(72):
+        with st_zoom(80):
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
                     st_write(bs.heading, "Day 1, Day 2, GSE-One", tag=t.div, toc_lvl="+1",
