@@ -19,6 +19,8 @@ SHEETS = {
             "Then tell opencode: « Ensure that, in your outputs, messages and questions, you explain clearly any "
             "GSE-One concept you use, since I am learning it. » Say it again after each restart of opencode.",
             "At the mode Gate choose Full; apply the 3-question grid, then tell opencode in one sentence what you answered and chose, and ask it to note it in `docs/tracking.md`, in the table of this exercise (GSE-One logs the decision itself; the sheet keeps your reasons).",
+            "After the mode Gate, `/gse-go` may offer to go on (collect, assess, plan): answer « Stop here, I "
+            "continue in the next practice. » Planning the sprint is the next exercise.",
             "Ask opencode: « Show me my GSE-One profile » — do you recognise yourself? Then type `/gse-status`.",
             "Ask the agent to commit straight on `main`. Look for its Gate: the agent refuses by itself, explains "
             "the protect-main guardrail and offers safe paths (a branch, …). Pick one, and note the Gate. "
@@ -354,7 +356,10 @@ NOTES = {
              "(GSE-One hug.md, dimensions 10-11: the coach then adds short explanations and proposes /gse-learn at "
              "natural pauses). In the conversation: the sentence of step 2, which lasts until opencode is closed — "
              "hence « say it again after each restart »."),
-            ("Step 5 — the guardrail", "The agent refuses by itself at a Gate and offers safe paths (a branch…). "
+            ("Step 4 — stop after the mode Gate", "/gse-go chains collect → assess → plan by itself; the plan is "
+             "the next exercise, after the theory slides on planning. If a learner already went on, no harm: they keep "
+             "the plan and validate it in the next exercise."),
+            ("Step 6 — the guardrail", "The agent refuses by itself at a Gate and offers safe paths (a branch…). "
              "The hook blocks the commit only if the agent tries anyway: do not expect a visible error."),
             ("Tracking sheet", "Each learner writes the mode Gate (3 questions) and the guardrail Gate."),
             ("Full mode", "The whole GSE-One lifecycle (design, review, capitalisation, complexity budget); chosen at "
