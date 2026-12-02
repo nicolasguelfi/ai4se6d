@@ -39,7 +39,7 @@ _NOTES = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(137):
+        with st_zoom(130):
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
                     st_write(bs.heading, "User Stories", tag=t.div, toc_lvl="+1", label="User stories and INVEST")
@@ -49,10 +49,10 @@ def build():
             with st_block(s.project.containers.callout):
                 st_write(bs.story, "As a person on a budget, I want to see my monthly total by category, "
                          "so that I know where my money goes.", tag=t.div)
-            with st_grid(cols="repeat(auto-fit, minmax(180px, 1fr))", gap="12px",
+            with st_grid(cols="repeat(auto-fit, minmax(180px, 1fr))", gap="8px",
                          cell_styles=s.project.containers.table_normal_cell) as g:
                 for letter, word in INVEST:
-                    with g.cell():
+                    with st_zoom(85),g.cell():
                         st_write(bs.letter, letter, tag=t.div)
                         st_write(bs.word, word, tag=t.div)
             st_write(bs.source, cite("wake-invest2003"), tag=t.div)

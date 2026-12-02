@@ -26,7 +26,7 @@ _NOTES = [
 
 
 def build():
-    with st_block(s.project.containers.page_fill_center):
+    with st_zoom(120),st_block(s.project.containers.page_fill_center):
         st_write(bs.cycle, "Day 3 · morning", tag=t.div)
         # title and « i » on the same line, Trainer action first (as on days 1-2)
         with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:

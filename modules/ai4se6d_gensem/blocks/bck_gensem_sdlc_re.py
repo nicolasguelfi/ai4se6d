@@ -65,9 +65,9 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — What GenAI Changes in Requirements", entries=_NOTES,
                                      position="left", width="60vw")
-        with st_zoom(104):  # tuned by measure (bottom <= 1000 px)
+        with st_zoom(115):  # tuned by measure (bottom <= 1000 px)
             st_space("v", "2vh")
-            row_grid("24% 76%", rows=[
+            row_grid("26% 74%", rows=[
                 [(bs.title, "GPT models"),
                  (bs.body, "Used in ", (bs.stat, "67.3%"), " of the 238 studies")],
                 [(bs.title, "Topics"),

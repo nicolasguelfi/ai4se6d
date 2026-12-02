@@ -51,6 +51,7 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Make It Measurable", entries=_NOTES,
                                      position="left", width="60vw")
-            st_write(bs.bad, "✗ \"The summary is fast.\"", tag=t.div)
-            row_grid("22% 74%", rows=[[(bs.lbl, name), (bs.txt, value)] for name, value in ROWS])
+            with st_zoom(110):
+                st_write(bs.bad, "✗ \"The summary is fast.\"", tag=t.div)
+                row_grid("30% 66%", rows=[[(bs.lbl, name), (bs.txt, value)] for name, value in ROWS])
             st_write(bs.source, "Quantified qualities — ", cite("gilb-competitive2005"), tag=t.div)

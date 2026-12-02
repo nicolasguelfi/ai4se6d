@@ -20,7 +20,8 @@ class BlockStyles:
     foot = Style.create(s.project.titles.body_accent + s.center_txt, "lcmap_foot")
 bs = BlockStyles
 
-_COLS = "26% 40% 32%"
+_COLS = "22% 44% 32%"
+
 ROWS = [
     ("Onboarding", "/gse-hug", "Your profile; the project is set up"),
     ("Discovery and planning", "/gse-collect · /gse-assess · /gse-plan", "What exists, what is missing, the sprint"),
@@ -92,7 +93,7 @@ _NOTES = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(68):
+        with st_zoom(76):
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
                     st_write(bs.heading, "One Sprint, Phase by Phase", tag=t.div, toc_lvl="+1",
@@ -104,5 +105,5 @@ def build():
             row_grid(_COLS, header=[(bs.hdr, h) for h in ("Phase", "Commands", "What for")],
                      rows=[[(bs.phase, phase), _commands(cmds), (bs.txt, what)] for phase, cmds, what in ROWS])
             st_space("v", "2vh")
-            st_write(bs.foot, "You do not need to remember it: /gse-go finds where you are and proposes the next step.",
+            st_write(bs.foot, "No (real) need to remember it: /gse-go finds where you are and proposes the next step.",
                      tag=t.div)

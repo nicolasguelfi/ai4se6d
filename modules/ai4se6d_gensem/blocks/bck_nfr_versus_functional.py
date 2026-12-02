@@ -48,7 +48,7 @@ _NOTES = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(90):  # tuned by measure (bottom <= 1000 px)
+        with st_zoom(95):  # tuned by measure (bottom <= 1000 px)
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
                     st_write(bs.heading, "Functional vs Non-Functional", tag=t.div, toc_lvl="+1", label="Functional versus non-functional")
