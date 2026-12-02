@@ -20,4 +20,4 @@ _NOTES = [
 
 
 def build():
-    try_it("deploy_calcapp", notes=_NOTES, mode="in waves of 5 learners, on CalcApp", next_line='The sheet follows.', zoom=125)
+    try_it("deploy_calcapp", notes=_NOTES, mode="in waves of 5 learners, on CalcApp", zoom=125)

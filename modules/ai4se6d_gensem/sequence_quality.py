@@ -23,20 +23,32 @@ BLOCKS_QUALITY = [
     blocks.bck_gse_commands_anytime_state,  # GSE-One guide series, day 4 opening (NG via ss2, 2026-12-02)
     blocks.bck_gse_commands_anytime_more,  # GSE-One guide series, day 4 opening (NG via ss2, 2026-12-02)
     # 09:15 — E14 session goes on: recall + commands (10 min), E14 (80 min, break, 30 min), debrief (15 min)
-    blocks.bck_gensem_tryit_testing,  # session opener, first slide after the agenda (NG, j34f « openers=A », j34g « j4am=A »)
-    blocks.bck_gensem_t2_cmd_pause_resume,  # /gse-resume, inside the session (NG, j34g « j4am=A »)
-    blocks.bck_gensem_quality_kit,  # inside the session (NG, j34g « j4am=A »)
-    # bck_gensem_command_form removed: the slides now write /gse-… only (NG, j34d « forme=A », 2026-11-29)
-    blocks.bck_gensem_t6_cmd_tests,
+    blocks.bck_gensem_t2_cmd_pause_resume,  # theory: /gse-pause + /gse-resume
+    # PRACTICE-15 — Resume Your Work (NG, planche j34t « decoupe=A », 2026-12-02)
+    blocks.bck_practice15_start,
+    blocks.bck_gensem_quality_kit,  # /gse-resume, then the Actions tab
+    blocks.bck_practice15_end,
+    blocks.bck_gensem_t6_cmd_tests,  # theory for PRACTICE-16
+    # PRACTICE-16 — Your Test Strategy (sheet « testing », steps 1-2)
+    blocks.bck_gensem_tryit_testing,
+    blocks.bck_gensem_sheet_testing_steps,
+    blocks.bck_practice16_end,
+    # theory for PRACTICE-17: GSE-One in git, commit graphs like day 2 (NG « OK série GSE », 2026-11-27)
     blocks.bck_gensem_t6_cmd_produce,
-    # GSE-One in git, commit graphs like day 2 (NG « OK série GSE », 2026-11-27): S0-S3 with /gse:produce
     blocks.bck_gse_git_changes,
     blocks.bck_gse_git_sprint_open,
     blocks.bck_gse_git_one_task,
     blocks.bck_gse_git_parallel,
+    # PRACTICE-17 — Produce Your Tasks (sheet « testing », step 3)
+    blocks.bck_practice17_start,
+    blocks.bck_gensem_sheet_testing_produce,
+    blocks.bck_practice17_end,
+    # Break — then the theory for PRACTICE-18 (S4, /gse:review)
     blocks.bck_gensem_t6_cmd_review,
-    blocks.bck_gse_git_review_fix,  # S4 — with /gse:review
-    blocks.bck_gensem_sheet_testing_steps,
+    blocks.bck_gse_git_review_fix,
+    # PRACTICE-18 — Review Your Sprint (sheet « testing », steps 4-5, end = check)
+    blocks.bck_practice18_start,
+    blocks.bck_gensem_sheet_testing_review,
     blocks.bck_gensem_sheet_testing_check,
     # 11:45 — CCSET13 Measuring quality (theory 10 + solution 3 + E15 12 + debrief 5)
     blocks.bck_quality_title,

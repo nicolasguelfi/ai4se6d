@@ -19,4 +19,4 @@ _NOTES = [
 
 
 def build():
-    try_it("project_start", notes=_NOTES, mode="on your mini-project", next_line='The sheet follows.', zoom=125)
+    try_it("project_start", notes=_NOTES, mode="on your mini-project", zoom=125)

@@ -24,4 +24,4 @@ _NOTES = [
 
 
 def build():
-    try_it("testing", notes=_NOTES, mode="in opencode, on your CalcApp", zoom=125)
+    try_it("testing", practice=16, title="Try it: Your Test Strategy", notes=_NOTES, mode="in opencode, on your CalcApp", zoom=125)

@@ -23,4 +23,4 @@ _NOTES = [
 
 
 def build():
-    try_it("lessons", notes=_NOTES, mode="in groups, then on your own", next_line='The sheet follows.', zoom=125)
+    try_it("lessons", notes=_NOTES, mode="in groups, then on your own", zoom=125)

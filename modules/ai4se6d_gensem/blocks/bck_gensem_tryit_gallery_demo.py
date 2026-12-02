@@ -21,4 +21,4 @@ _NOTES = [
 
 
 def build():
-    try_it("gallery_demo", notes=_NOTES, mode="half of you present, half visit", next_line='The sheet follows.', zoom=125)
+    try_it("gallery_demo", notes=_NOTES, mode="half of you present, half visit", zoom=125)

@@ -375,6 +375,16 @@ from . import bck_vv_static_dynamic as bck_vv_static_dynamic
 from . import bck_vv_test_design as bck_vv_test_design
 from . import bck_vv_title as bck_vv_title
 
+from . import bck_practice11_start as bck_practice11_start
+from . import bck_practice11_end as bck_practice11_end
+from . import bck_practice15_start as bck_practice15_start
+from . import bck_practice15_end as bck_practice15_end
+from . import bck_practice16_end as bck_practice16_end
+from . import bck_practice17_start as bck_practice17_start
+from . import bck_practice17_end as bck_practice17_end
+from . import bck_practice18_start as bck_practice18_start
+from . import bck_gensem_sheet_testing_produce as bck_gensem_sheet_testing_produce
+from . import bck_gensem_sheet_testing_review as bck_gensem_sheet_testing_review
 registry: ProjectBlockRegistry
 __all__: list[str]
 

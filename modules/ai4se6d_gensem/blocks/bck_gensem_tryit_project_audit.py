@@ -25,4 +25,4 @@ _NOTES = [
 
 
 def build():
-    try_it("project_audit", notes=_NOTES, mode="on your mini-project", next_line='The recall and the sheet follow.', zoom=125)
+    try_it("project_audit", notes=_NOTES, mode="on your mini-project", zoom=125)

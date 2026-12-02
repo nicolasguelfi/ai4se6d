@@ -14,9 +14,10 @@ from streamtex import *
 from streamtex.enums import Tags as t, ListTypes as lt
 
 from shared_styles import Styles as s
-from exercise_sheets import NOTES, SHEETS
+from exercise_sheets import NOTES, PRACTICE, SHEETS
 
 _CYCLE = Style.create(s.project.titles.caption + s.center_txt, "sheet_cycle")
+_END = Style.create(s.project.titles.body + s.bold + s.project.colors.highlight + s.center_txt, "sheet_end")
 _HEADING = s.project.titles.heading
 _LABEL = Style.create(s.project.titles.table_label, "sheet_label")
 _TEXT = Style.create(s.project.titles.table_cell, "sheet_text")
@@ -62,7 +63,7 @@ def _row(label, content, first=1):
                 st_write(_TEXT, *_parts(content))
 
 
-def exercise_sheet(key, part="steps", zoom=58):
+def exercise_sheet(key, part="steps", zoom=58, steps=None, practice=None):
     """Render one part of the sheet ``key`` of SHEETS: "steps", "steps2" or "check".
 
     A dense sheet sets ``"split": n`` in SHEETS: "steps" then shows the goal and steps 1..n, and "steps2"
@@ -71,12 +72,15 @@ def exercise_sheet(key, part="steps", zoom=58):
     """
     sh = SHEETS[key]
     split = sh.get("split")
+    n = practice or PRACTICE[key]
     title = {"steps": sh["title"], "steps2": sh.get("title2", sh["title"] + " (continued)")}.get(
         part, sh["title"] + " — Check")
     label = f"Exercise sheet — {sh['title']}" + {"steps": "", "steps2": " (continued)"}.get(part, " (check)")
     with st_block(s.project.containers.page_fill_top):
         with st_zoom(zoom):
-            st_write(_CYCLE, f"{sh['cycle']} · {sh['duration']}", tag=t.div)  # no clock time on screen (j34s « heures=A »)
+            if part == "check":  # the end of the session, clearly visible (NG, j34s « fin=A »)
+                st_write(_END, f"End of PRACTICE-{n:02d} — laptops down, the lessons follow", tag=t.div)
+            st_write(_CYCLE, f"PRACTICE-{n:02d} · {sh['cycle']} · {sh['duration']}", tag=t.div)  # no clock time on screen (j34s « heures=A »)
             notes = NOTES.get(key, {}).get(part)
             if notes:  # the clock times stay with the trainer
                 notes = [*notes, ("Timetable (trainer only)", sh["time"])]
@@ -91,7 +95,12 @@ def exercise_sheet(key, part="steps", zoom=58):
                                          position="left", width="50vw")
             else:
                 st_write(_HEADING, title, tag=t.div, toc_lvl="+1", label=label)
-            if part == "steps":
+            if steps:  # a sheet cut across sessions: steps a..b only, numbering kept (j34t « decoupe=A »)
+                a, b = steps
+                if a == 1:
+                    _row("Goal", sh["goal"])
+                _row("Steps", sh["steps"][a - 1:b], first=a)
+            elif part == "steps":
                 _row("Goal", sh["goal"])
                 _row("Steps", sh["steps"][:split] if split else sh["steps"])
             elif part == "steps2":

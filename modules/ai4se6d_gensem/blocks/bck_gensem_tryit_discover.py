@@ -22,4 +22,4 @@ _NOTES = [
 
 
 def build():
-    try_it("discover", notes=_NOTES, mode="in opencode, on your CalcApp", next_line='Then: install GSE-One in your CalcApp (next slide), then the sheet.', zoom=125)
+    try_it("discover", notes=_NOTES, mode="in opencode, on your CalcApp", zoom=125)

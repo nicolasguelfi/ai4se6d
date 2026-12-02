@@ -654,3 +654,13 @@ NOTES = {
         ],
     },
 }
+
+
+# ── Practice sessions: one global number over the 6 days (NG, planche j34t « numeros=A », 2026-12-02) ──
+# Days 1-2 = PRACTICE-01..10. A session = a start slide (« Try it »), action slides only, an end slide.
+# Sheets that span several sessions (testing) give the number of the session that ends with their check.
+PRACTICE = {
+    "discover": 12, "plan": 13, "requirements": 14, "testing": 18, "quality": 19, "delivery": 20,
+    "project_card": 21, "project_start": 22, "sprint": 23, "model_comparison": 24, "deploy_calcapp": 25,
+    "deliver_freeze": 26, "project_audit": 27, "gallery_demo": 28, "lessons": 29,
+}

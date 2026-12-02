@@ -17,4 +17,4 @@ _NOTES = [
 
 
 def build():
-    try_it("project_card", notes=_NOTES, mode="on paper, then with your tutor", next_line='The sheet follows.', zoom=125)
+    try_it("project_card", notes=_NOTES, mode="on paper, then with your tutor", zoom=125)

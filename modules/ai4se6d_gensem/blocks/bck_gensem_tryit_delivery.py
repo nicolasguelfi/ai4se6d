@@ -17,4 +17,4 @@ _NOTES = [
 
 
 def build():
-    try_it("delivery", notes=_NOTES, mode="in opencode, on your CalcApp", next_line='The sheet follows.', zoom=125)
+    try_it("delivery", notes=_NOTES, mode="in opencode, on your CalcApp", zoom=125)
