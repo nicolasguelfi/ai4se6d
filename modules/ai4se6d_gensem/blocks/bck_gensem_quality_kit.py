@@ -25,8 +25,8 @@ _CHECK = (
     "npm run test:coverage       # the tests, then the coverage table"
 )
 
-_ASK = ("Check that this project has a CI workflow in .github/workflows and a test:coverage script, run the "
-        "tests with coverage, and show me the result.")
+_ASK = ("In my project ~/ai4se/calcapp, check that it has a continuous-integration workflow for GitHub and a "
+        "script that measures test coverage; then run the tests with coverage and show me the coverage table.")
 
 _NOTES = [
     ('Trainer action',
@@ -75,7 +75,7 @@ _NOTES = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(105):
+        with st_zoom(100):
             # title and « i » on the same line, Trainer action first (NG, planche j34a, 2026-11-28)
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():

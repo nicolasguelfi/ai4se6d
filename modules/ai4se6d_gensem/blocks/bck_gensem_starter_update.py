@@ -30,8 +30,9 @@ _CMD = (
     "npm ci && npm run test:run"
 )
 
-_ASK = ("Merge origin/main into main; if README.md conflicts, keep my version. Then run npm ci and npm run test:run "
-        "and show me the result.")
+_ASK = ("In my project ~/ai4se/calcapp, bring the latest updates of the course starter into my main branch; if "
+        "README.md conflicts, keep the README of my branch. Then reinstall the exact dependencies, run the tests and "
+        "tell me whether they all pass.")
 
 _NOTES = [
     ("Trainer action",

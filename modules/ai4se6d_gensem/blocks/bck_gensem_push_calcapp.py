@@ -19,7 +19,7 @@ _CMD = (
     "  && gh repo rename calcapp-day2 -R \"$r\" --yes   # old calcapp kept as calcapp-day2\n"
     "gh repo create calcapp --public --source=. --remote=mine\n"
     "git push mine --all && git push mine --tags\n"
-    "gh repo view --web"
+    "gh repo view --json url -q .url      # your repository address: copy it into your browser"
 )
 
 
@@ -48,8 +48,9 @@ _NOTES = [
      "--source=. = from the current folder; --remote=mine = the name of the new remote (origin stays the course starter)."),
     ("Command — git push mine --all && git push mine --tags",
      "Sends every branch, then every tag (v0.1 included) to the learner's own repository."),
-    ("Command — gh repo view --web",
-     "Opens the repository page in the browser: the address to send to the trainer."),
+    ("Command — gh repo view --json url -q .url",
+     "Prints the address of the repository (https://github.com/<your login>/calcapp) on every system: copy it into "
+     "your browser and send it to the trainer. Not --web: under Windows (WSL) it often fails to open a browser."),
 ]
 
 

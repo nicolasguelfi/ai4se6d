@@ -26,7 +26,7 @@ SHEETS = {
         "done_when": "`/gse-status` shows the project in Full mode, and the guardrail Gate (refusal + safe options) "
                      "is noted in the tracking sheet.",
         "midpoint": "14:15 — the profile questions are done.",
-        "if_stuck": "Your tutor window → restart from the tag `p3-start` → raise your hand.",
+        "if_stuck": "Your tutor window → restart from the tag `p3-start`: recipe in recovery.md « Restart from a recovery tag » (https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/recovery.md) → raise your hand.",
         "further": "Open `.gse/config.yaml`: which lifecycle mode and which git strategy did your choices set? Then run `/gse-health` and name its two weakest dimensions.",
         "debrief": "Which principles from this morning did you see: a Gate, a guardrail, the memory in files?",
     },
@@ -44,7 +44,7 @@ SHEETS = {
         ],
         "done_when": "`/gse-status` shows a validated plan of 2 or 3 tasks, and your change is noted in the tracking sheet.",
         "midpoint": None,
-        "if_stuck": "Your tutor window → restart from the tag `p3-start` → raise your hand.",
+        "if_stuck": "Your tutor window → restart from the tag `p3-start`: recipe in recovery.md « Restart from a recovery tag » (https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/recovery.md) → raise your hand.",
         "further": "Ask `/gse-plan` to fit the sprint in half the budget and see which task the agent defers; or evaluate a library first with `/gse-task --spike` (at most 3 points, not delivered) and compare its decision (DEC-) with the plan.",
         "debrief": "What did GSE-One's plan see that your `docs/plan.md` missed — and the other way round? "
                    "How many Gates did you accept as proposed? (After 3 in a row as a beginner, GSE-One shows a « Critical checkpoint » with your 3 most important recent decisions.)",
@@ -67,7 +67,7 @@ SHEETS = {
         "done_when": "`reqs.md` holds at least 3 functional requirements and 1 measurable non-functional one; "
                      "the design is validated; the links show in `/gse-status`.",
         "midpoint": "16:15 — the requirements are validated.",
-        "if_stuck": "Your tutor window → restart from the tag `p5-start` → raise your hand.",
+        "if_stuck": "Your tutor window → restart from the tag `p5-start`: recipe in recovery.md « Restart from a recovery tag » (https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/recovery.md) → raise your hand.",
         "further": "Before `/gse-reqs`, write one requirement yourself with Given / When / Then, then compare it with the agent's; at the design Gate, ask for the consequences of one choice now, in 3 months and in 1 year.",
         "debrief": "Which elicitation technique did the agent use? Which non-functional requirement was missing?",
     },
@@ -88,7 +88,7 @@ SHEETS = {
         "done_when": "Every task of the sprint is produced, the tests are green, `review.md` exists, and your triage is noted "
                      "with at least one reasoned refusal.",
         "midpoint": "10:05 — your test strategy is validated.",
-        "if_stuck": "Your tutor window → restart from the tag `p6-start` → raise your hand.",
+        "if_stuck": "Your tutor window → restart from the tag `p6-start`: recipe in recovery.md « Restart from a recovery tag » (https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/recovery.md) → raise your hand.",
         "further": "During `/gse-review`, classify the findings HIGH / MEDIUM / LOW and say which one you would fix first and why; ask the devil's advocate to challenge one assumption of the agent's own code.",
         "debrief": "What did the review find that you missed by hand on day 2? What do you fix first, what do you refuse?",
     },
@@ -127,7 +127,7 @@ SHEETS = {
         "done_when": "`/gse-deliver` has tagged v0.2; your lesson is in the capitalisation file; `/gse-resume` tells you "
                      "where you were.",
         "midpoint": "14:00 — the delivery is done.",
-        "if_stuck": "Your tutor window → restart from the tag `p7-start` → raise your hand.",
+        "if_stuck": "Your tutor window → restart from the tag `p7-start`: recipe in recovery.md « Restart from a recovery tag » (https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/recovery.md) → raise your hand.",
         "further": "Run `/gse-compound` and write one methodology feedback (axis 2: what GSE-One could do better), then `/gse-integrate --dry-run` to see where each lesson would be routed.",
         "debrief": "What did the agent keep as a lesson, and what would you have written? Did the health improve since this morning?",
     },
