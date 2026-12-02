@@ -14,6 +14,7 @@ SHEETS = {
         "time": "13:50 · 40 min",
         "duration": "About 40 minutes",
         "title": "Discover GSE-One on Your CalcApp",
+        "split": 3,  # slides only: steps 1-3, then 4-6 (NG, 2026-12-02: richer steps)
         "goal": "Bring your CalcApp under GSE-One and pass your first Gate.",
         "steps": [
             "In a terminal: `cd ~/ai4se/calcapp && opencode` (GSE-One is installed: Phase 5); type `/gse-go` and "
@@ -21,10 +22,12 @@ SHEETS = {
             "and turn the « Contextual tips » on.",
             "Then tell opencode: « Ensure that, in your outputs, messages and questions, you explain clearly any "
             "GSE-One concept you use, since I am learning it. » Say it again after each restart of opencode.",
-            "At the mode Gate choose Full; apply the 3-question grid, then tell opencode in one sentence what you answered and chose, and ask it to note it in `docs/tracking.md`, in the table of this exercise (GSE-One logs the decision itself; the sheet keeps your reasons).",
+            "At the mode Gate, before choosing, ask opencode: « What would change for my CalcApp between the "
+            "Lightweight, Standard and Full modes? » Then choose Full (the mode of this course); apply the 3-question grid, then tell opencode in one sentence what you answered and chose, and ask it to note it in `docs/tracking.md`, in the table of this exercise (GSE-One logs the decision itself; the sheet keeps your reasons).",
             "After the mode Gate, `/gse-go` may offer to go on (collect, assess, plan): answer **« Stop here, I "
             "continue in the next practice. »** Planning the sprint is the next exercise.",
-            "Ask opencode: « Show me my GSE-One profile » — do you recognise yourself? Then type `/gse-status`.",
+            "Ask opencode: « Show me my GSE-One profile and tell me how it changes the way you will work with me. » "
+            "Do you recognise yourself? **Yours alone:** each profile is different. Then type `/gse-status`.",
             "Ask the agent to commit straight on `main`. Look for its Gate: the agent refuses by itself, explains "
             "the protect-main guardrail and offers safe paths (a branch, …). Pick one, and note the Gate. "
             "(The hook would block the commit only if the agent tried anyway.)",
@@ -41,13 +44,22 @@ SHEETS = {
         "time": "14:47 · 35 min",
         "duration": "About 35 minutes",
         "title": "Plan the Sprint with GSE-One",
+        "split": 3,  # slides only: steps 1-3, then 4-5 (NG, 2026-12-02: richer steps)
         "goal": "A sprint plan you validated, with at least one change of your own.",
         "steps": [
-            "Let `/gse-go` chain collect → assess → plan (or run `/gse-plan`).",
-            "Ask opencode: « Show me the sprint plan: its tasks and their complexity points »; count them.",
+            "In opencode (in `~/ai4se/calcapp`), type `/gse-go`: it chains collect (what the project already has), "
+            "assess (what is missing) and plan. Read what each activity tells you; if a word is unclear, ask: « What "
+            "did collect just find in my project, and why do you need it before planning? »",
+            "Ask opencode: « In my project ~/ai4se/calcapp, show me the sprint plan: its tasks, their order and their "
+            "complexity points, and explain how you estimated the points. » Count the tasks. Example: the day-2 plan "
+            "of CalcApp had 7 tasks (T1 expense type … T7 styling); one sprint holds only 2 or 3.",
+            "Before the plan Gate, discuss the scope: « If I keep only these 2 or 3 tasks, what can I demo tomorrow, "
+            "and what do I lose? Which task is the riskiest? » Ask « why? » until you understand its order.",
             "At the plan Gate, apply the grid and change at least one thing: split, reorder or remove a task. "
-            "Keep only 2 or 3 tasks in this sprint (you deliver it tomorrow afternoon) and move the rest to the backlog.",
-            "Compare with the `docs/plan.md` you wrote by hand on day 2.",
+            "Keep only 2 or 3 tasks in this sprint (you deliver it tomorrow afternoon) and move the rest to the backlog. "
+            "**Your own decision:** your plan will differ from your neighbour's.",
+            "Compare with the `docs/plan.md` you wrote by hand on day 2. Ask opencode: « Compare your sprint plan with "
+            "my docs/plan.md: what did you add, what did I have that you missed? »",
         ],
         "done_when": "`/gse-status` shows a validated plan of 2 or 3 tasks, and your change is noted in the tracking sheet.",
         "midpoint": None,
@@ -61,15 +73,24 @@ SHEETS = {
         "time": "15:45 · 55 min",
         "duration": "About an hour",
         "title": "Requirements and Design",
+        "split": 3,  # slides only: steps 1-3, then 4-7 (NG, 2026-12-02: richer steps)
         "goal": "The functional and non-functional requirements of CalcApp's next version, then a validated design.",
         "steps": [
-            "`/gse-reqs`: answer in plain language; check that every functional requirement has testable "
-            "acceptance criteria (Given / When / Then).",
+            "`/gse-reqs`: answer its questions in plain language — what should the next version of CalcApp do, for "
+            "whom? Example: « As a user, I want the total of my expenses per category. » **Your own answer:** you "
+            "decide what your CalcApp does next; your requirements are yours.",
+            "Check that every functional requirement has testable acceptance criteria (Given / When / Then). Example: "
+            "Given the expenses 42.50 Food and 7.50 Transport, When I open the dashboard, Then the total shows 50.00. "
+            "If one is vague, ask: « Rewrite this requirement with Given / When / Then criteria I can test. »",
             "Add yourself at least one measurable non-functional requirement, for example "
-            "\"1,000 expenses are listed in less than 200 ms\".",
-            "`/gse-design`: a Gate — apply the grid.",
-            "`/gse-preview`: compare with what you had in mind.",
-            "`/gse-status`: check the chain requirement → design → task.",
+            "\"1,000 expenses are listed in less than 200 ms\" or \"the form works with the keyboard only\". First ask "
+            "opencode: « Which non-functional requirements matter for CalcApp, and how would we measure each one? » "
+            "**Your own choice.**",
+            "`/gse-design`: a Gate. Before choosing, ask: « What are the consequences of each option for CalcApp, now "
+            "and when it grows? » Then apply the grid. **Your own decision.**",
+            "`/gse-preview`: compare with what you had in mind; if it differs, say what you want changed.",
+            "`/gse-status`: check the chain requirement → design → task. Ask opencode: « Show me which task "
+            "implements each of my requirements. »",
             "Save the day: `/gse-pause` (it commits GSE-One's state), then `git push mine --all && git push mine --tags`.",
         ],
         "done_when": "`reqs.md` holds at least 3 functional requirements and 1 measurable non-functional one; "
@@ -410,8 +431,11 @@ NOTES = {
     "plan": {
         "steps": [
             ("Trainer action", "Learners do it — on their machine, 35 min, after a 5-minute recall of day 2's plan. "
-             "Insist on step 3: at least one change of their own at the plan Gate, and only 2 or 3 tasks in the "
+             "Insist on step 4: at least one change of their own at the plan Gate, and only 2 or 3 tasks in the "
              "sprint (rehearsal 2026-11-28: 8 tasks planned, 1 or 2 done by E16)."),
+            ("Steps — individual answers", "Everyone plans CalcApp, but from their own requirements and profile: plans "
+             "differ, and that is expected (orange marks on the slide). Step 3 = discuss before deciding; the example "
+             "of 7 tasks is the day-2 plan-example.md."),
             ("Watch for", "Learners who accept the plan as proposed: ask them which task they would split or remove, "
              "and why. The coach speaks after 3 accepted recommendations in a row (next slide)."),
             ("Command — /gse-task --spike", "A time-limited experiment outside the sprint (at most 3 points, not "

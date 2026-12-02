@@ -227,6 +227,7 @@ from . import bck_gensem_sheet_deploy_calcapp_check as bck_gensem_sheet_deploy_c
 from . import bck_gensem_sheet_deploy_calcapp_steps as bck_gensem_sheet_deploy_calcapp_steps
 from . import bck_gensem_sheet_discover_check as bck_gensem_sheet_discover_check
 from . import bck_gensem_sheet_discover_steps as bck_gensem_sheet_discover_steps
+from . import bck_gensem_sheet_discover_steps2 as bck_gensem_sheet_discover_steps2
 from . import bck_gensem_sheet_gallery_demo_check as bck_gensem_sheet_gallery_demo_check
 from . import bck_gensem_sheet_gallery_demo_steps as bck_gensem_sheet_gallery_demo_steps
 from . import bck_gensem_sheet_lessons_check as bck_gensem_sheet_lessons_check
@@ -235,6 +236,7 @@ from . import bck_gensem_sheet_model_comparison_check as bck_gensem_sheet_model_
 from . import bck_gensem_sheet_model_comparison_steps as bck_gensem_sheet_model_comparison_steps
 from . import bck_gensem_sheet_plan_check as bck_gensem_sheet_plan_check
 from . import bck_gensem_sheet_plan_steps as bck_gensem_sheet_plan_steps
+from . import bck_gensem_sheet_plan_steps2 as bck_gensem_sheet_plan_steps2
 from . import bck_gensem_sheet_project_audit_check as bck_gensem_sheet_project_audit_check
 from . import bck_gensem_sheet_project_audit_steps as bck_gensem_sheet_project_audit_steps
 from . import bck_gensem_sheet_project_card_check as bck_gensem_sheet_project_card_check
@@ -246,6 +248,7 @@ from . import bck_gensem_sheet_quality_check as bck_gensem_sheet_quality_check
 from . import bck_gensem_sheet_quality_steps as bck_gensem_sheet_quality_steps
 from . import bck_gensem_sheet_requirements_check as bck_gensem_sheet_requirements_check
 from . import bck_gensem_sheet_requirements_steps as bck_gensem_sheet_requirements_steps
+from . import bck_gensem_sheet_requirements_steps2 as bck_gensem_sheet_requirements_steps2
 from . import bck_gensem_sheet_sprint_check as bck_gensem_sheet_sprint_check
 from . import bck_gensem_sheet_sprint_steps as bck_gensem_sheet_sprint_steps
 from . import bck_gensem_sheet_testing_check as bck_gensem_sheet_testing_check

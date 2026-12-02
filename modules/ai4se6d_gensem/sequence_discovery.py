@@ -20,6 +20,7 @@ BLOCKS_DISCOVERY = [
     # PRACTICE-12 — Discover GSE-One (start, sheet, end = check)
     blocks.bck_gensem_tryit_discover,
     blocks.bck_gensem_sheet_discover_steps,
+    blocks.bck_gensem_sheet_discover_steps2,
     blocks.bck_gensem_sheet_discover_check,
     # theory for PRACTICE-13, before its start (NG, j34s « ordre=A »: no theory inside a session)
     blocks.bck_gensem_agile_to_gse,  # April agile bridge (NG, j34e « agile=A »)
@@ -29,6 +30,7 @@ BLOCKS_DISCOVERY = [
     # PRACTICE-13 — Plan the Sprint
     blocks.bck_gensem_tryit_plan,
     blocks.bck_gensem_sheet_plan_steps,
+    blocks.bck_gensem_sheet_plan_steps2,
     blocks.bck_gensem_sheet_plan_check,
     blocks.bck_gensem_gate_coach,  # lesson after the end: real case, the coach flags rubber-stamping (finding 7)
     # Break (15 min) — then the theory for PRACTICE-14
@@ -37,6 +39,7 @@ BLOCKS_DISCOVERY = [
     # PRACTICE-14 — Requirements and Design
     blocks.bck_gensem_tryit_requirements,
     blocks.bck_gensem_sheet_requirements_steps,
+    blocks.bck_gensem_sheet_requirements_steps2,
     blocks.bck_gensem_sheet_requirements_check,
     # 16:45 — Day close: quiz, laptops closed; the save is the last step of the E13 sheet (NG, j34g « j3pm=A »)
     blocks.bck_gensem_concepts_quiz,
