@@ -57,10 +57,11 @@ def build():
     with st_block(s.project.containers.page_fill_top):
         with st_zoom(98):
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
+                with h.cell(), st_zoom(82):  # the phase title: same size on the six phases
+                    st_write(bs.heading, "Phase 4 — Push CalcApp to GitHub", tag=t.div, toc_lvl="+1",
+                             label="Phase 4 — Push CalcApp to GitHub")
                 with h.cell():
-                    st_write(bs.heading, "Your CalcApp on GitHub", tag=t.div, toc_lvl="+1", label="Push CalcApp to GitHub")
-                with h.cell():
-                    st_hover_tooltip(title="Trainer notes — Your CalcApp on GitHub", entries=_NOTES,
+                    st_hover_tooltip(title="Trainer notes — Phase 4 — Push CalcApp to GitHub", entries=_NOTES,
                                      position="left", width="50vw")
             st_write(bs.body, "Your work goes to your own repository, pushed before each break and every evening.", tag=t.div)
             with st_zoom(150):

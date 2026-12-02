@@ -9,12 +9,13 @@ BLOCKS_DISCOVERY = [
     blocks.bck_gensem_modes_gps,  # April modes, GPS or map (NG, j34e « lifecycle=A »)
     blocks.bck_gensem_three_ways,  # April GSE-One vs VibeCoding, with day 2 (NG, j34e « vsvibe=A »)
     blocks.bck_gensem_tryit_discover,  # session opener (NG, j34d « pratique=A »)
-    blocks.bck_gensem_join_day3,  # joining on day 3: toolchain, check, CalcApp v0.1 (NG, 2026-12-02)
-    blocks.bck_gensem_restart_v01,  # no v0.1 on main yet? restart from p3-start — moved from the morning welcome (NG, j34g « j3am=A »)
-    blocks.bck_gensem_starter_update,  # tutor update + the starter fix — moved from the morning welcome (NG, j34g « j3am=A »)
-    blocks.bck_gensem_push_calcapp,  # moved from the morning welcome (NG, j34g « j3am=A »)
-    blocks.bck_gensem_install_calcapp,
-    blocks.bck_gensem_orientation_page,  # moved from the morning theory: open it before the first /gse-go (NG, 2026-12-01)
+    # Practice start in atomic numbered phases (NG, 2026-12-02): only Phases 1-2 may be skipped (« go to Phase N »)
+    blocks.bck_gensem_join_day3,  # Phase 1 — Install Your Toolchain (newcomers)
+    blocks.bck_gensem_restart_v01,  # Phase 2 — Start From a Clean CalcApp (newcomers, clean restart)
+    blocks.bck_gensem_starter_update,  # Phase 3 — Update Tutor and Starter (everyone)
+    blocks.bck_gensem_push_calcapp,  # Phase 4 — Push CalcApp to GitHub (everyone)
+    blocks.bck_gensem_install_calcapp,  # Phase 5 — Install GSE-One in CalcApp (everyone)
+    blocks.bck_gensem_orientation_page,  # Phase 6 — Open Your Orientation Page (everyone)
     blocks.bck_gensem_sheet_discover_steps,
     blocks.bck_gensem_sheet_discover_check,
     # 14:35 — E12 Plan the sprint: opener + recall 12 min, exercise 35 min (14:47), debrief 3 min

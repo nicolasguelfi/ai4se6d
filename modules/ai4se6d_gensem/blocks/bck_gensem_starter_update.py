@@ -36,8 +36,8 @@ _ASK = ("Merge origin/main into main; if README.md conflicts, keep my version. T
 _NOTES = [
     ("Trainer action",
      "Learners do it — on their machine, first step of the 13:30 session (NG, j34g « j3am=A »): the tutor update "
-     "and the tutor window for everyone, then the merge for everyone except those who just restarted from p3-start "
-     "(their restart already merged origin/main). Wait until all tests are green."),
+     "and the tutor window, then the merge: for everyone (after Phase 2 the merge has nothing to add and prints "
+     "« Already up to date »). Wait until all tests are green."),
     ("Why a fix: line",
      "On day 1 everyone cloned an older GSE-One into ~/ai4se/gensem. The course now uses v0.93.5 (it fixes the "
      "cleanup at /gse-deliver). setup-learner.sh never moves an existing clone, so tutor update checks the version "
@@ -85,7 +85,7 @@ _NOTES = [
      "copies of the tests in GSE-One's .worktrees/ folders, so each test counted several times."),
     ("Symbol — p3-start",
      "A git tag of the course starter: a ready-made CalcApp at the start of this afternoon. Learners who restarted "
-     "from it on the previous slide already have the fix."),
+     "from it in Phase 2 already have the fix."),
     ("Command — npm ci && npm run test:run",
      "Installs the libraries exactly at the versions of package-lock.json (ci = clean install), then runs the "
      "tests once (test:run, not the watch mode of npm test). Every test must pass."),
@@ -96,17 +96,16 @@ def build():
     with st_block(s.project.containers.page_fill_top):
         with st_zoom(93):
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
+                with h.cell(), st_zoom(86):  # the phase title: same size on the six phases
+                    st_write(bs.heading, "Phase 3 — Update Tutor and Starter", tag=t.div, toc_lvl="+1",
+                             label="Phase 3 — Update tutor and starter")
                 with h.cell():
-                    st_write(bs.heading, "Take the Starter's Last Fix", tag=t.div, toc_lvl="+1",
-                             label="Merge the starter fix")
-                with h.cell():
-                    st_hover_tooltip(title="Trainer notes — Take the Starter's Last Fix", entries=_NOTES,
+                    st_hover_tooltip(title="Trainer notes — Phase 3 — Update Tutor and Starter", entries=_NOTES,
                                      position="left", width="50vw")
             st_write(bs.body, "First your tutor, then the starter's fix (tests on Node 26, coverage counted once) "
                      "merged into your main:", tag=t.div)
             with st_zoom(150):
                 st_code(s.none, code=_CMD, language="bash", line_numbers=False)
             st_ask_opencode(_ASK, zoom=87)
-            st_write(bs.body, "Done when every test passes. Restarted from ", (bs.cmd, "p3-start"),
-                     "? Nothing to do: your restart already merged it.", tag=t.div)
-            st_write(bs.foot, "Then push everything to your own repository (next slide).", tag=t.div)
+            st_write(bs.body, "Done when every test passes. After Phase 2 the merge prints « Already up to date »: "
+                     "normal.", tag=t.div)
