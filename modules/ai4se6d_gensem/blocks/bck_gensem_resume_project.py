@@ -16,7 +16,7 @@ bs = BlockStyles
 
 _START = (
     "~/ai4se/ai4se-kit/tutor update     # in the tutor window\n"
-    "PROJECT=~/ai4se/my-project         # your project's folder\n"
+    "PROJECT=~/ai4se/miniproject        # your project's folder\n"
     'cd "$PROJECT"\n'
     "opencode\n"
     "/gse-resume                        # in opencode"
@@ -28,8 +28,8 @@ _NOTES = [
     ("Command — ~/ai4se/ai4se-kit/tutor update", "Downloads the latest version of the course kit (sheets, tutor "
      "pages), as at the start of every half-day. Run it in the tutor window (the terminal that shows the tutor), "
      "not in opencode."),
-    ("Command — PROJECT=~/ai4se/my-project", "Stores the folder of the learner's mini-project in a shell variable "
-     "named PROJECT (no spaces around =). my-project is the example name: a learner whose project has another "
+    ("Command — PROJECT=~/ai4se/miniproject", "Stores the folder of the learner's mini-project in a shell variable "
+     "named PROJECT (no spaces around =). miniproject is the folder created in PRACTICE-22; a learner whose project is in another "
      "folder writes that folder instead. The next lines then use \"$PROJECT\" and stay identical for everyone."),
     ("Command — cd \"$PROJECT\"", "Goes into that folder. The quotes keep the path in one piece if it contains "
      "spaces."),
