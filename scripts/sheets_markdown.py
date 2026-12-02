@@ -16,7 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "modules" / "shared-blocks"))
 
-from exercise_sheets import SHEETS  # noqa: E402
+from exercise_sheets import PRACTICE, REMEMBER, SHEETS  # noqa: E402
 
 
 def to_markdown(key: str) -> str:
@@ -39,6 +39,10 @@ def to_markdown(key: str) -> str:
     if sh.get("further"):
         lines += [f"**Going further:** {sh['further']}", ""]
     lines += [f"**Debrief:** {sh['debrief']}", ""]
+    nums = [16, 17, 18] if key == "testing" else [PRACTICE[key]]
+    rem = [line for n in nums if n in REMEMBER for line in REMEMBER[n][1]]
+    if rem:
+        lines += ["**What to remember:**", ""] + [f"- {line}" for line in rem] + [""]
     return "\n".join(lines)
 
 

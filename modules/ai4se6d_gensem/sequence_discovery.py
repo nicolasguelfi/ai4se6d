@@ -17,11 +17,13 @@ BLOCKS_DISCOVERY = [
     blocks.bck_gensem_install_calcapp,  # Phase 5 — Install GSE-One in CalcApp (everyone)
     blocks.bck_gensem_orientation_page,  # Phase 6 — Open Your Orientation Page (everyone)
     blocks.bck_practice11_end,
+    blocks.bck_practice11_remember,  # lessons after the end (NG, j34w)
     # PRACTICE-12 — Discover GSE-One (start, sheet, end = check)
     blocks.bck_gensem_tryit_discover,
     blocks.bck_gensem_sheet_discover_steps,
     blocks.bck_gensem_sheet_discover_steps2,
     blocks.bck_gensem_sheet_discover_check,
+    blocks.bck_practice12_remember,  # lessons after the end (NG, j34w)
     # theory for PRACTICE-13, before its start (NG, j34s « ordre=A »: no theory inside a session)
     blocks.bck_gensem_agile_to_gse,  # April agile bridge (NG, j34e « agile=A »)
     blocks.bck_gensem_gse_state,  # .gse/, /gse-status, /gse-backlog (NG, j34e « commands=A »)
@@ -33,6 +35,7 @@ BLOCKS_DISCOVERY = [
     blocks.bck_gensem_sheet_plan_steps2,
     blocks.bck_gensem_sheet_plan_check,
     blocks.bck_gensem_gate_coach,  # lesson after the end: real case, the coach flags rubber-stamping (finding 7)
+    blocks.bck_practice13_remember,  # lessons after the end (NG, j34w)
     # Break (15 min) — then the theory for PRACTICE-14
     blocks.bck_gensem_reqs_design_preview,  # April /gse-reqs, /gse-design, /gse-preview (NG, j34e « reqs=A »)
     blocks.bck_gensem_requirement_example,  # April FR/NFR examples, CalcApp (NG, j34e « reqs=A »)
@@ -41,6 +44,7 @@ BLOCKS_DISCOVERY = [
     blocks.bck_gensem_sheet_requirements_steps,
     blocks.bck_gensem_sheet_requirements_steps2,
     blocks.bck_gensem_sheet_requirements_check,
+    blocks.bck_practice14_remember,  # lessons after the end (NG, j34w)
     # 16:45 — Day close: quiz, laptops closed; the save is the last step of the E13 sheet (NG, j34g « j3pm=A »)
     blocks.bck_gensem_concepts_quiz,
     blocks.bck_gensem_concepts_quiz_answers,

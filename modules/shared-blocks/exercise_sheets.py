@@ -697,3 +697,67 @@ PRACTICE = {
     "project_card": 21, "project_start": 22, "sprint": 23, "model_comparison": 24, "deploy_calcapp": 25,
     "deliver_freeze": 26, "project_audit": 27, "gallery_demo": 28, "lessons": 29,
 }
+
+# ── « What to remember »: the lessons shown right after the end of each session (NG, planche j34w, 2026-12-02) ──
+# Keyed by PRACTICE number; slides via try_it.remember(n), syllabus via sheets_markdown.py.
+REMEMBER = {
+    11: ("Set Up CalcApp", [
+        "Your project lives in two places: your folder and your GitHub repository; push to keep them in step.",
+        "GSE-One is installed per project: its commands work only where you installed it.",
+        "The orientation page tells you where you are in the week, and what to do when the agent drifts.",
+    ]),
+    12: ("Discover GSE-One", [
+        "At a Gate, you decide: read the options with the 3 questions before you choose.",
+        "A guardrail protects main by itself: the agent refuses, explains, and offers a safe path.",
+        "GSE-One remembers in files (.gse/profile.yaml, status.yaml), not in the conversation.",
+    ]),
+    13: ("Plan the Sprint", [
+        "The plan is a contract you change at the Gate: split, reorder or remove.",
+        "A sprint holds 2 or 3 tasks; everything else waits in the backlog.",
+        "Accepting every proposal is not deciding: after 3 in a row, GSE-One stops you (Critical checkpoint).",
+    ]),
+    14: ("Requirements and Design", [
+        "Every requirement has Given / When / Then criteria that a test can check.",
+        "A non-functional requirement is measurable (200 ms, keyboard only), or it is a wish.",
+        "Requirement → design → task is a chain you can read in /gse-status.",
+    ]),
+    15: ("Resume Your Work", [
+        "/gse-pause and /gse-resume carry your work from one day to the next.",
+        "Every push runs your CI: the Actions tab is the project's heartbeat.",
+    ]),
+    16: ("Your Test Strategy", [
+        "Your strategy first, then compare with the agent's: you see what each of you misses.",
+        "Three levels: unit (one function), integration (parts together), acceptance (what the user checks).",
+        "Edge cases (0, -5, empty, 1,000 items) are where bugs live.",
+    ]),
+    17: ("Produce Your Tasks", [
+        "The acceptance test is written and seen red before any code.",
+        "A red test left for later blocks the delivery: fix it now.",
+        "Read what the agent produced; try it by hand in the browser.",
+    ]),
+    18: ("Review Your Sprint", [
+        "A review finds what you missed by hand: edge cases, security, types.",
+        "Some findings are wrong: refusing with a reason is part of the job.",
+        "Each finding gets a decision: fix, refuse, or keep as a known limit.",
+    ]),
+    19: ("Measure Your CalcApp", [
+        "Lint, coverage and CI are three different signals.",
+        "A high coverage is not a proof: a test can run code without checking its result.",
+        "Green tests can come with a red build: read the whole CI run.",
+    ]),
+    20: ("Deliver", [
+        "No delivery while a finding has no decision.",
+        "The merge strategy shapes the history of main: choose it and say why.",
+        "/gse-compound turns the sprint into lessons for the next one.",
+    ]),
+    21: ("Your Project Card", [
+        "One user, one problem, 2 to 4 requirements a test can check.",
+        "What is out of scope is written down: it goes to the backlog, not to the bin.",
+        "A demo of 5 to 7 minutes sets the size of the project.",
+    ]),
+    22: ("Start Your Mini-Project", [
+        "The same cycle as on CalcApp: Full mode, chosen at the Gate.",
+        "The .gse/ folder is committed: it is your project's memory, and what the trainer reads.",
+        "Save the day in both projects: /gse-pause, then push.",
+    ]),
+}

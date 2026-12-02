@@ -12,7 +12,7 @@ from streamtex import *
 from streamtex.enums import Tags as t
 
 from shared_styles import Styles as s
-from exercise_sheets import PRACTICE, SHEETS
+from exercise_sheets import PRACTICE, REMEMBER, SHEETS
 
 _HEADING = s.project.titles.heading
 _TIMER = Style.create(s.project.titles.stat + s.center_txt, "try_it_timer")
@@ -20,6 +20,7 @@ _BODY = Style.create(s.project.titles.body + s.center_txt, "try_it_body")
 _LABEL = s.project.titles.label
 _FOOT = Style.create(s.project.titles.caption + s.italic + s.center_txt, "try_it_foot")
 _END = Style.create(s.project.titles.stat + s.project.colors.highlight + s.center_txt, "practice_end")
+_REMEMBER = Style.create(s.project.titles.body, "practice_remember")
 _START_FOOT = ("Everything you need was shown before. Laptops open: the practice starts now, "
                "the lessons come after its end.")  # NG, j34s « pied=A »
 
@@ -78,3 +79,20 @@ def practice_end(n: int, title: str, done_when: str, *, next_line: str, zoom: in
             st_write(_BODY, (_LABEL, "Done when: "), done_when, tag=t.div)
             st_space("v", "4vh")
             st_write(_FOOT, next_line, tag=t.div)
+
+
+def remember(n: int, *, zoom: int = 110) -> None:
+    """« What to remember » slide, right after the end of PRACTICE-n (NG, planche j34w, 2026-12-02)."""
+    from streamtex.enums import ListTypes as lt
+    title, lines = REMEMBER[n]
+    head = f"PRACTICE-{n:02d} — What to Remember"
+    with st_block(s.project.containers.page_fill_top):
+        with st_zoom(zoom):
+            with st_zoom(60):  # title on one line
+                st_write(_HEADING, head, tag=t.div, toc_lvl="+1", label=head)
+            st_write(_FOOT, title, tag=t.div)
+            st_space("v", "5vh")
+            with st_list(l_style=_REMEMBER, li_style=_REMEMBER, list_type=lt.unordered) as li:
+                for line in lines:
+                    with li.item():
+                        st_write(_REMEMBER, line)

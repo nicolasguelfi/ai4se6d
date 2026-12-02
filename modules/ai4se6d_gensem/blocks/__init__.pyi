@@ -385,6 +385,18 @@ from . import bck_vv_test_design as bck_vv_test_design
 from . import bck_vv_title as bck_vv_title
 
 from . import bck_practice11_start as bck_practice11_start
+from . import bck_practice22_remember as bck_practice22_remember
+from . import bck_practice21_remember as bck_practice21_remember
+from . import bck_practice20_remember as bck_practice20_remember
+from . import bck_practice19_remember as bck_practice19_remember
+from . import bck_practice18_remember as bck_practice18_remember
+from . import bck_practice17_remember as bck_practice17_remember
+from . import bck_practice16_remember as bck_practice16_remember
+from . import bck_practice15_remember as bck_practice15_remember
+from . import bck_practice14_remember as bck_practice14_remember
+from . import bck_practice13_remember as bck_practice13_remember
+from . import bck_practice12_remember as bck_practice12_remember
+from . import bck_practice11_remember as bck_practice11_remember
 from . import bck_practice11_end as bck_practice11_end
 from . import bck_practice15_start as bck_practice15_start
 from . import bck_practice15_end as bck_practice15_end
