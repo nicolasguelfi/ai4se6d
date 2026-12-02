@@ -61,5 +61,6 @@ BLOCKS_QUALITY = [
     blocks.bck_gensem_tryit_quality,  # session opener (NG, j34d « pratique=A »)
     blocks.bck_gensem_sheet_quality_steps,
     blocks.bck_gensem_sheet_quality_steps2,
+    blocks.bck_gensem_sheet_quality_steps3,  # three slides: larger text (NG, 2026-12-02)
     blocks.bck_gensem_sheet_quality_check,
 ]

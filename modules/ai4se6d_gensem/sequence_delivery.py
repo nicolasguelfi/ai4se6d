@@ -18,6 +18,7 @@ BLOCKS_DELIVERY = [
     blocks.bck_gensem_tryit_delivery,  # session opener (NG, j34d « pratique=A »)
     blocks.bck_gensem_sheet_delivery_steps,
     blocks.bck_gensem_sheet_delivery_steps2,
+    blocks.bck_gensem_sheet_delivery_steps3,  # three slides: larger text (NG, 2026-12-02)
     blocks.bck_gensem_sheet_delivery_check,
     # 14:45 — Break (15 min)
     # 15:00 — CCSET15 Framing a project (theory 15 + solution 5), PRACTICE-21 (25 min), PRACTICE-22 (45 min)
@@ -34,7 +35,8 @@ BLOCKS_DELIVERY = [
     blocks.bck_project_advisor,  # the trainer as advisor, before the repository is created (NG, j34j « explain=A »)
     blocks.bck_gensem_tryit_project_start,  # session opener
     blocks.bck_gensem_sheet_project_start_steps,
-    blocks.bck_gensem_sheet_project_start_steps2,  # PRACTICE-22 split in two (NG, planche j34c « e18=couper »)
+    blocks.bck_gensem_sheet_project_start_steps2,  # PRACTICE-22, three slides (NG, j34c « e18=couper », then 2026-12-02)
+    blocks.bck_gensem_sheet_project_start_steps3,
     blocks.bck_gensem_sheet_project_start_check,
     # 16:30 — Push both repositories, debrief, quiz
     blocks.bck_gensem_practice_quiz,
