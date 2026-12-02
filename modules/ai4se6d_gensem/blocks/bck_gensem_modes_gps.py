@@ -24,7 +24,7 @@ ROWS = [
     ("Lifecycle", "produce → deliver", "plan → reqs → produce → deliver", "the whole lifecycle"),
     ("Git", "Direct commits", "One branch per task", "One worktree per task"),
     ("Review, capitalisation", "No", "No (a short integrity pass at delivery)", "Yes"),
-    ("In this course", "—", "Your mini-project (days 5-6)", "CalcApp (days 3-4)"),
+    ("In this course", "—", "—", "CalcApp (days 3-4) and your mini-project (days 5-6)"),
 ]
 
 _NOTES = [
