@@ -7,23 +7,44 @@ alomari-codequality2026 abstract."""
 # @guideline: maximize-viewport
 from streamtex import *
 from streamtex.bib import cite
-from streamtex.enums import Tags as t, ListTypes as lt
+from streamtex.enums import Tags as t
 from custom.styles import Styles as s
 from shared_widgets import st_hover_tooltip
+
+
+# NG, 2026-12-02: the content as a grid — two empty 5% outer margins, one colour per column (header fill, cell
+# fill, text colour): blue = what was studied, amber = what they found, green = the source.
+_COLS = "5% 27% 44% 18% 5%"
+_TONES = [("122, 184, 245", "#7AB8F5", "#CFE6FF", "blue"),
+          ("243, 156, 18", "#F39C12", "#FFE2B0", "amber"),
+          ("39, 174, 96", "#27AE60", "#BFF0D2", "green")]
+
+
+def _fill(rgb, hexa, alpha, border, key):
+    return Style.create(
+        Style(f"background-color: rgba({rgb}, {alpha}); border: {border}px solid {hexa}; border-radius: 12px; "
+              "padding: 2.6vh 1vw; box-sizing: border-box;", f"gs_test_fill_{key}")
+        + s.container.layouts.vertical_center_layout + s.center_txt,
+        f"gs_test_fill_{key}_c",
+    )
+
+
+def _fg(hexa, key):
+    return Style(f"color: {hexa};", f"gs_test_fg_{key}")
 
 
 class BlockStyles:
     """Testing slide styles."""
     heading = s.project.titles.heading
-    body = s.project.titles.body
-    keyword = s.project.titles.keyword
-    stat = s.project.titles.stat
-    stat_hero = Style.create(
-        s.project.colors.highlight + s.bold + s.Huge + s.center_txt,
-        "gs_test_hero",
-    )
-    hero_label = s.project.titles.body + s.center_txt
-    source = s.project.citation + s.large + s.center_txt
+    hdr = Style.create(s.project.titles.table_header + s.center_txt, "gs_test_th")
+    studied = Style.create(s.project.titles.table_label + _fg("#CFE6FF", "blue") + s.center_txt, "gs_test_studied")
+    found = Style.create(s.project.titles.table_cell + s.center_txt, "gs_test_found")
+    figure = Style.create(s.project.titles.table_label + _fg("#FFC861", "amber_fig"), "gs_test_figure")
+    source = Style.create(s.project.citation + s.project.titles.table_cell + _fg("#BFF0D2", "green") + s.center_txt,
+                          "gs_test_source")
+    header_cells = [s.none] + [_fill(rgb, hexa, 0.45, 3, f"h_{k}") for rgb, hexa, _, k in _TONES] + [s.none]
+    row_cells = [[s.none] + [_fill(rgb, hexa, alpha, 2, f"r{i}_{k}") for rgb, hexa, _, k in _TONES] + [s.none]
+                 for i, alpha in enumerate((0.16, 0.26))]
 
 bs = BlockStyles
 
@@ -33,7 +54,7 @@ _NOTES = [
      "testing, but their output still needs checking, and a process around the model makes it better."),
     ("102 studies", "Wang et al. (2024) surveyed 102 research studies that use large language models for software "
      "testing: writing tests, finding bugs, repairing them."),
-    ("LLM", "Large language model: the kind of model behind ChatGPT and coding agents (day 1)."),
+    ("LLM", "Large language model, the « language models » of the slide: the kind of model behind ChatGPT and coding agents (day 1)."),
     ("Refactoring", "Changing the structure of code without changing what it does, to make it easier to read and "
      "change."),
     ("Not yet reliable", "Alomari et al. (2026) reviewed the research on using LLMs to improve code quality; their "
@@ -56,41 +77,48 @@ _NOTES = [
 ]
 
 
+def _rows():
+    """The three findings (built at render time: cite() needs the bibliography)."""
+    return [
+        ("Language models used for testing",
+         ((bs.figure, "102"), " research studies surveyed: writing tests, finding and repairing bugs"),
+         cite("wang-llm-testing2025")),
+        ("Code refactored by an LLM",
+         ((bs.figure, "Not yet reliable"), ": run the tests after each refactoring"),
+         cite("alomari-codequality2026")),
+        ("FlowGen: GPT-3.5 agents following a development process",
+         ("About ", (bs.figure, "15%"), " more problems solved on the first try than GPT-3.5 alone; "
+          "fewer code smells"),
+         cite("soen101-2024")),
+    ]
+
+
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(90):
+        with st_zoom(90):  # the title keeps its size
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
                     st_write(bs.heading, "Testing in the GenAI Era", tag=t.div, toc_lvl="1")
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Testing in the GenAI Era", entries=_NOTES,
                                      position="left", width="60vw")
-        st_space("v", "2vh")
-
-        with st_block(s.center_txt):
-            st_write(bs.stat_hero, "102", tag=t.div)
-            st_write(bs.hero_label, "research studies on language models for software testing, surveyed")
-        st_space("v", "2vh")
-
-        with st_list(l_style=bs.body, li_style=bs.body, list_type=lt.unordered) as l:
-            with l.item():
-                st_write(
-                    bs.body,
-                    "Code refactored by an LLM (large language model) is ",
-                    (bs.stat, "not yet reliable"),
-                    " \u2014 ",
-                    cite("alomari-codequality2026"),
-                )
-            with l.item():
-                st_write(
-                    bs.body,
-                    (bs.keyword, "FlowGen"),
-                    ": GPT-3.5 agents that follow a development process solve about ",
-                    (bs.stat, "15%"),
-                    " more problems on the first try than GPT-3.5 alone; their design and code-review steps also "
-                    "cut code smells",
-                )
-
-        st_space("v", 2)
-        st_write(bs.source, cite("wang-llm-testing2025"))
-        st_write(bs.source, cite("soen101-2024"))
+        with st_zoom(102):  # content, tuned by measure (bottom <= 1000 px)
+            with st_grid(cols=_COLS, gap="0.6vw", cell_styles=bs.header_cells) as g:
+                with g.cell(): pass
+                for title, (_, _, light, key) in zip(("What was studied", "What they found", "Source"), _TONES):
+                    with g.cell():
+                        st_write(bs.hdr + _fg(light, key), title, tag=t.div)
+                with g.cell(): pass
+            st_space("v", "1vh")
+            rows = _rows()
+            cells = [style for i in range(len(rows)) for style in bs.row_cells[i % 2]]
+            with st_grid(cols=_COLS, gap="1.2vh 0.6vw", cell_styles=cells) as g:
+                for studied, found, source in rows:
+                    with g.cell(): pass
+                    with g.cell():
+                        st_write(bs.studied, studied, tag=t.div)
+                    with g.cell():
+                        st_write(bs.found, *found, tag=t.div)
+                    with g.cell():
+                        st_write(bs.source, source, tag=t.div)
+                    with g.cell(): pass
