@@ -32,6 +32,9 @@ def to_markdown(key: str) -> str:
         "",
     ]
     lines += [f"{i}. {step}" for i, step in enumerate(sh["steps"], 1)]
+    trainer = [line for part in ("steps", "steps2", "check") for line in sh.get("trainer", {}).get(part, [])]
+    if trainer:  # the trainer's actions, as on the slides
+        lines += ["", "**The trainer:**", ""] + [f"- {line}" for line in trainer]
     lines += ["", f"**Done when:** {sh['done_when']}", ""]
     if sh.get("midpoint"):
         lines += [f"**Mid-point:** {sh['midpoint']}", ""]

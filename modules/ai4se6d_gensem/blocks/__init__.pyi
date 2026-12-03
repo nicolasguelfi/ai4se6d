@@ -11,6 +11,7 @@ from streamtex import ProjectBlockRegistry
 from . import bck_closing_beyond as bck_closing_beyond
 from . import bck_closing_monday_plan as bck_closing_monday_plan
 from . import bck_closing_questionnaire as bck_closing_questionnaire
+from . import bck_closing_server_cleanup as bck_closing_server_cleanup
 from . import bck_closing_resources as bck_closing_resources
 from . import bck_delivery_maintenance as bck_delivery_maintenance
 from . import bck_delivery_merge_strategies as bck_delivery_merge_strategies
@@ -21,6 +22,7 @@ from . import bck_deploy_code_to_service as bck_deploy_code_to_service
 from . import bck_deploy_configuration as bck_deploy_configuration
 from . import bck_deploy_container_image as bck_deploy_container_image
 from . import bck_deploy_course_mode as bck_deploy_course_mode
+from . import bck_deploy_course_file as bck_deploy_course_file
 from . import bck_deploy_logs as bck_deploy_logs
 from . import bck_deploy_rollback as bck_deploy_rollback
 from . import bck_deploy_server as bck_deploy_server
@@ -227,6 +229,7 @@ from . import bck_gensem_sheet_delivery_steps2 as bck_gensem_sheet_delivery_step
 from . import bck_gensem_sheet_delivery_steps3 as bck_gensem_sheet_delivery_steps3
 from . import bck_gensem_sheet_deploy_calcapp_check as bck_gensem_sheet_deploy_calcapp_check
 from . import bck_gensem_sheet_deploy_calcapp_steps as bck_gensem_sheet_deploy_calcapp_steps
+from . import bck_gensem_sheet_deploy_calcapp_steps2 as bck_gensem_sheet_deploy_calcapp_steps2
 from . import bck_gensem_sheet_discover_check as bck_gensem_sheet_discover_check
 from . import bck_gensem_sheet_discover_steps as bck_gensem_sheet_discover_steps
 from . import bck_gensem_sheet_discover_steps2 as bck_gensem_sheet_discover_steps2

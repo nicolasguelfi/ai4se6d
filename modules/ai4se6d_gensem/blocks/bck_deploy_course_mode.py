@@ -56,7 +56,7 @@ _NOTES = [
     ("The waves", "One trainer and one server for the room: 5 learners at a time at the deployment table, 35-45 "
      "minutes each; the others go on with their sprint."),
     ("The course token", "The API token in .env.training lets anyone who has it change or delete every app on the "
-     "course Coolify, not only their own — hence the rule. The trainer revokes it at the end of the course and "
+     "course Coolify, not only their own, and even mount any folder of the server into an app — hence the rule. The trainer revokes it at the end of the course and "
      "removes the apps (/gse-deploy --training-reap)."),
     ("Source", "GSE-One spec, /gse-deploy (Learner role, --logs, --training-init, --training-reap); course rehearsal "
      "of 2026-11-21."),
@@ -76,6 +76,6 @@ def build():
             row_grid("22% 74%", header=[(bs.hdr, "Step"), (bs.hdr, "What you do")],
                      rows=[[(bs.lbl, name), (bs.txt, *_parts(what))] for name, what in ROWS])
             with st_block(s.project.containers.callout):
-                st_write(bs.warn, "The course token reaches every app on the server: deploy only your own. "
+                st_write(bs.warn, "The course token gives power over the whole server: deploy only your own app. "
                          "It is revoked, and every app removed, after the course.", tag=t.div)
             st_write(bs.foot, "Exercise « Deploy CalcApp » — the sheet follows.", tag=t.div)

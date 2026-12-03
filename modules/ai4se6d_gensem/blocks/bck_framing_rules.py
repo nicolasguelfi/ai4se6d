@@ -40,9 +40,10 @@ _NOTES = [
     ('Deployable technology · Dockerfile',
      'A technology that can run on a server, since day 5 is about deployment. Otherwise, bring your own Dockerfile: '
      'the recipe file that tells Docker how to build an image of your app (base system, dependencies, start command).'),
-    ('Private repository',
-     'On GitHub a private repository is visible only to the people you invite (here, also the trainer). Never put '
-     'client or employer code in a public one.'),
+    ('Public repository',
+     'The course server deploys from GitHub and cannot read a private repository, so the mini-project is public '
+     '(gh repo create miniproject --public). Client or employer code: never in a public repository; keep it private, '
+     'do not deploy it, and give the demo on the laptop. Server rules: syllabus/deploy-target.md.'),
     ('Demo on day 6',
      'Five to seven minutes: the problem, the product, one moment where GSE-One changed something (a Gate, a test '
      'that caught a bug, a finding), and one lesson learned.'),
@@ -68,7 +69,7 @@ def build():
                 ("One app", ["No multi-service infrastructure: one app"]),
                 ("Technology", ["A deployable technology, or your own Dockerfile"]),
                 ("Existing project", ["An existing project? One small change, with ", (bs.cmd, "/gse-go --adopt")]),
-                ("Repository", ["Private repository allowed: no client code on a public one"]),
+                ("Repository", ["Public, so the course server can deploy it; client or confidential code: not deployed, shown on your laptop"]),
             ]
             row_grid("6% 24% 70%", rows=[[(bs.num, str(i)), (bs.title, title), (bs.body, *desc)]
                                          for i, (title, desc) in enumerate(rows, 1)])

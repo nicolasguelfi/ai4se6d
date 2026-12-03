@@ -20,6 +20,7 @@ _CYCLE = Style.create(s.project.titles.caption + s.center_txt, "sheet_cycle")
 _END = Style.create(s.project.titles.body + s.bold + s.project.colors.highlight + s.center_txt, "sheet_end")
 _HEADING = s.project.titles.heading
 _LABEL = Style.create(s.project.titles.table_label, "sheet_label")
+_TRAINER = Style.create(s.project.titles.table_label + s.project.colors.highlight, "sheet_trainer_label")
 _TEXT = Style.create(s.project.titles.table_cell, "sheet_text")
 _CMD = Style.create(s.text.fonts.font_monospace + s.project.colors.accent, "sheet_cmd")
 _STRONG = Style.create(s.bold + s.project.colors.highlight, "sheet_strong")  # **x**: orange bold (NG, 2026-12-02)
@@ -46,10 +47,10 @@ def _parts(text):
     return out
 
 
-def _row(label, content, first=1):
+def _row(label, content, first=1, label_style=None):
     with st_grid(cols=_COLS, gap="6px") as g:
         with g.cell(), st_block(_LABEL_CELL):
-            st_write(_LABEL, label)
+            st_write(label_style or _LABEL, label)
         with g.cell(), st_block(_TEXT_CELL):
             if isinstance(content, list):
                 # numbering goes on across a split sheet (steps2): the list counter starts at ``first``
@@ -105,6 +106,9 @@ def exercise_sheet(key, part="steps", zoom=58, steps=None, practice=None):
                 _row("Steps", sh["steps"][:split] if split else sh["steps"])
             elif part == "steps2":
                 _row("Steps", sh["steps"][split:], first=split + 1)
+            trainer = sh.get("trainer", {}).get(part)
+            if trainer:  # the trainer's actions, visible on the slide (NG via ss2-ul-gse, 2026-12-03)
+                _row("Trainer", trainer, label_style=_TRAINER)
             else:
                 _row("Done when", sh["done_when"])
                 if sh.get("midpoint"):

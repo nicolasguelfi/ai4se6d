@@ -21,4 +21,5 @@ BLOCKS_GALLERY = [
     blocks.bck_closing_questionnaire,
     blocks.bck_closing_beyond,  # April « GSE-One everywhere », /gse-learn (NG, j34e « beyond=A »)
     blocks.bck_closing_resources,
+    blocks.bck_closing_server_cleanup,  # trainer, after the course (NG via ss2, 2026-12-03)
 ]

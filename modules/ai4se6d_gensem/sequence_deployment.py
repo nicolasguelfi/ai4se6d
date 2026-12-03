@@ -19,6 +19,7 @@ BLOCKS_DEPLOYMENT = [
     # 09:25 — CCSET16 How GSE-One solves it + course set-up (10 min)
     blocks.bck_gse_solution_deployment,
     blocks.bck_deploy_course_mode,
+    blocks.bck_deploy_course_file,  # 09:35 — the course file, before the waves (NG via ss2, 2026-12-03)
     # 09:35 — the sprint session opens: opener, resume (10 min)
     blocks.bck_project_sprint_loop,
     blocks.bck_gensem_tryit_sprint,  # session opener (NG, j34g « d56=A »)
@@ -33,7 +34,8 @@ BLOCKS_DEPLOYMENT = [
     # 10:45 — Break (15 min)
     # 11:00 — Sprint (PRACTICE-23); deployment waves 1 (11:00) and 2 (11:40) (PRACTICE-25)
     blocks.bck_gensem_tryit_deploy_calcapp,  # session opener (NG, j34g « d56=A »)
-    blocks.bck_gensem_sheet_deploy_calcapp_steps,  # PLACEHOLDER steps
+    blocks.bck_gensem_sheet_deploy_calcapp_steps,
+    blocks.bck_gensem_sheet_deploy_calcapp_steps2,  # your own project, on your own
     blocks.bck_gensem_sheet_deploy_calcapp_check,
     # 12:15 — Lunch
 ]

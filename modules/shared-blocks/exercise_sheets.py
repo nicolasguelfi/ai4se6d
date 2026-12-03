@@ -187,9 +187,12 @@ SHEETS = {
             "Pick a subject. **Yours alone:** professional or personal; an existing project is allowed if you reduce it to one small change. No idea yet? Ask opencode: « I have a day and a half to build a small app with GSE-One. Here are my interests and my work: … Propose three small project ideas, each with one user and one problem, and tell me which one I can really finish. »",
             "Fill one page: the user, the problem, 2 to 4 essential requirements, and what is out of scope (backlog). CalcApp as a card: the user is a student who shares a flat; the problem is that she does not know where her month's money goes; the requirements are to add an expense (amount > 0, a non-empty category), to see the list and the total (42.50 Food + 7.50 Transport → total 50.00), and to keep the expenses after a reload; out of scope are accounts, currencies and charts. **Your own card:** your user and your problem are yours, not CalcApp's.",
             "Add the technology (deployable, or with your own Dockerfile) and the 5-7 minute demo you will give. CalcApp: React + Vite + TypeScript; the demo adds two expenses, shows the total 50.00, reloads the page, shows one GSE-One Gate and tells one lesson. **Your own choice:** a technology you can make run and deploy by day 6.",
-            "Check your card against the mini-project rules: one app with no multi-service infrastructure, a deployable technology or your own Dockerfile, an existing project reduced to one small change, a demo of 5 to 7 minutes. Then discuss it with opencode: « Here is my project card: … I have a day and a half, in short sprints of about 3 complexity points. Does it have one user, one problem, 2 to 4 requirements a test can check, and one app? What would you cut or move to the backlog, and why? »",
+            "Check your card against the mini-project rules: one app with no multi-service infrastructure, a deployable technology or your own Dockerfile, an existing project reduced to one small change, a demo of 5 to 7 minutes. Then discuss it with opencode: « Read ~/ai4se/ai4se-kit/syllabus/deploy-target.md: my project must deploy on this course server (one container, ARM64, 512 MB). Here is my project card: … I have a day and a half, in short sprints of about 3 complexity points. Does my technology run on that server? Does it have one user, one problem, 2 to 4 requirements a test can check, and one app? What would you cut or move to the backlog, and why? »",
             "Ask « why? » at least once, until you understand its reasons. Then accept or refuse at least one of its suggestions and say why. **Your own decision:** an idea you cut is not lost: write it under « Out of scope », and it goes to the backlog in the next practice. Keep the card on paper: you create the project folder in the next practice.",
         ],
+        "trainer": {"steps2": [
+            "Walk around: a card with a technology that does not run in one container on ARM64 with 512 MB → « reduce » or change it (course server rules: `~/ai4se/ai4se-kit/syllabus/deploy-target.md`).",
+        ]},
         "done_when": "The card is written in the project repository (`docs/project.md`).",
         "midpoint": None,
         "if_stuck": "Your tutor window → ask your neighbour to read your card → raise your hand.",
@@ -205,14 +208,19 @@ SHEETS = {
         "title2": "Your Backlog and Your Card",  # title of the second slide (slides only)
         "goal": "Your mini-project started under GSE-One and validated by the trainer.",
         "steps": [
-            "Create your project folder and its GitHub repository: `mkdir -p ~/ai4se/miniproject && cd ~/ai4se/miniproject && git init`, then `gh repo create miniproject --private --source=. --remote=origin`. Invite the trainer to read it: on GitHub, Settings → Collaborators → add `nicolasguelfi`; send the repository address by a Teams direct message to the trainer or an e-mail to nicolas.guelfi@ros.lu. Existing project in a folder outside `~/ai4se`? Work in that folder, run `~/ai4se/ai4se-kit/tutor add \"$PWD\"` there (`$PWD` = the current folder), and type `/gse-go --adopt` instead of `/gse-go` in the next step.",
+            "Create your project folder and its GitHub repository: `mkdir -p ~/ai4se/miniproject && cd ~/ai4se/miniproject && git init`, then `echo .env >> .gitignore` (the course file you copy on day 5 must never reach GitHub) and `gh repo create miniproject --public --source=. --remote=origin` — public, because the course server deploys from GitHub and cannot read a private repository; client or confidential code is not deployed, you show it on your laptop. Send the repository address by a Teams direct message to the trainer or an e-mail to nicolas.guelfi@ros.lu. Existing project in a folder outside `~/ai4se`? Work in that folder, run `~/ai4se/ai4se-kit/tutor add \"$PWD\"` there (`$PWD` = the current folder), and type `/gse-go --adopt` instead of `/gse-go` in the next step.",
             "Install GSE-One with the Phase 5 command: `curl -fsSL https://raw.githubusercontent.com/nicolasguelfi/gensem/main/install.sh | GSE_PLATFORM=opencode sh`, then start `opencode` and type `/gse-go`; answer its profile questions as on CalcApp. As the folder is still empty, GSE-One first asks what you want to build: answer from your card (user, problem, 2 to 4 requirements, out of scope) and correct its reformulation before you confirm; it writes `docs/intent.md` and turns it into first backlog items. **Yours alone:** your project and your words; nobody else has the same intent.",
             "At the mode Gate, GSE-One may propose Lightweight (or even Micro) for a small project: choose Full, the cycle you ran on CalcApp. Before you choose, ask opencode: « In my project ~/ai4se/miniproject, why do you recommend this mode, and what would Full mode make me do in my first sprint that this mode would skip? » After the Gate, `/gse-go` offers to go on (collect, assess, plan): answer « Stop here, I continue in the next practice. » Your first sprint opens on day 5 with `/gse-plan --strategic`.",
-            "Check that the `.gse/` folder is committed: `git ls-files .gse` must list its files. If it lists nothing, ask opencode: « In my project ~/ai4se/miniproject, commit the `.gse/` folder and make sure `.gitignore` does not list it. » Never list `.gse/` in `.gitignore`: it is your project's memory, and what the trainer reads.",
+            "Check that the `.gse/` folder is committed: `git ls-files .gse` must list its files. If it lists nothing, ask opencode: « In my project ~/ai4se/miniproject, commit the `.gse/` folder and make sure `.gitignore` does not list it. » Never list `.gse/` in `.gitignore`: it is your project's memory, and what the trainer reads. Then copy the course server's rules into your project, so that GSE-One reads them in every later sprint: `mkdir -p docs && cp ~/ai4se/ai4se-kit/syllabus/deploy-target.md docs/ && git add docs/deploy-target.md && git commit -m \"docs: course server rules\"`.",
             "Put every extra idea in the backlog, not in the plan: `/gse-backlog add` followed by the idea (on CalcApp it would be `/gse-backlog add Export the expenses to a CSV file`), then `/gse-backlog` to see it in the pool. Not sure? Ask opencode: « Is this idea needed for my 5 to 7 minute demo, or can it wait in the backlog? Why? » **Your own decision:** your ideas come from the « out of scope » part of your card.",
             "Show your card to the trainer when the trainer calls you: « green » or « reduce ». **Your own decision:** on « reduce », choose the requirement you cut and move it to the backlog with `/gse-backlog add`. From now on the trainer may leave you advice as GitHub issues labelled `gse-advisor`: GSE-One shows them when you open your next sprint (`/gse-plan`), and you decide — accept, keep for later, or decline with a reason.",
             "Save the day: `/gse-pause` in each project, then push both — CalcApp: `cd ~/ai4se/calcapp && git push mine --all && git push mine --tags`; your mini-project: `cd ~/ai4se/miniproject && git push --all origin`.",
         ],
+        "trainer": {"steps2": [
+            "Collect every repository address (Teams direct message or e-mail).",
+            "Check each repository: `gh repo view <address> --json visibility` says `PUBLIC`, and its `.gitignore` lists `.env`.",
+            "Call each learner in turn and read their card: « green » or « reduce ».",
+        ]},
         "done_when": "`/gse-status` shows Full mode, the card is \"green\", the repository is pushed.",
         "midpoint": None,
         "if_stuck": "Your tutor window → raise your hand.",
@@ -271,21 +279,43 @@ SHEETS = {
         "cycle": "Deployment",
         "time": "Day 5 · waves of 5 learners, 11:00-14:45 · 35-45 min per wave",
         "duration": "About 40 minutes per wave",
+        "split": 6,  # slides only: CalcApp (1-6), then your own project (7-10) (NG via ss2, 2026-12-03)
         "title": "Deploy CalcApp",
+        "title2": "Deploy Your Own Project",  # title of the second slide (slides only)
         "goal": "CalcApp online at its own address, to learn the path before your project.",
         "steps": [
             "Before your wave, in `~/ai4se/calcapp` on `main`: make your own repository the one that gets deployed "
             "(`git remote rename origin starter`, then `git remote rename mine origin`), then `git push origin main`. "
             "The server builds what is on GitHub, not what is on your laptop.",
-            "At the deployment table, the trainer gives you the course file `.env.training`. Copy it into CalcApp as "
-            "`.env`, open it and set `DEPLOY_USER=` to your learner identifier (`v` + your number in the tracking "
-            "sheet, e.g. `v07`) — never your name: the address is public. `git status` must not list `.env`.",
+            "Your `.env` is ready since this morning (slide « Receive the Course File Now »). Check it: "
+            "`git status` does not list `.env`, and `grep -c '^DEPLOY_USER=v[0-9][0-9]$' .env` prints 1.",
             "In opencode: `/gse-deploy`, choose Learner. It checks `.env` and your remote, then builds and starts "
             "CalcApp (1-3 min). A warning about uncommitted `.gse/` files only: accept it.",
             "Open the address it gives (it starts with `https://calcapp-` followed by your identifier, e.g. `https://calcapp-v07.`) and do one calculation.",
             "`/gse-deploy --logs`: find your own visit in the log, then the other lines — who else is calling your app?",
             "Write your address in the tracking sheet.",
+            "Your own project, on your own, when it builds on your laptop: `cd ~/ai4se/miniproject`, then check that "
+            "the repository is public (`gh repo view --json visibility` says `PUBLIC`) and that `git check-ignore .env` "
+            "prints `.env`. The server rules are in `docs/deploy-target.md`: one container, ARM64, 512 MB.",
+            "Copy the course file and push: `cp ~/ai4se/calcapp/.env .env`, then `git push origin main`.",
+            "In opencode: `/gse-deploy`, role Learner. No Dockerfile? GSE-One proposes one and shows it: read it "
+            "before you accept. Your app keeps data? Run `~/ai4se/ai4se-kit/tutor data` once, after the first "
+            "successful deployment.",
+            "It failed? Read `/gse-deploy --logs` first (`--lines 300` for more), fix, push, `/gse-deploy` again. "
+            "It works? Write its address as « Live » in the tracking sheet and in your README.",
         ],
+        "trainer": {
+            "steps": [
+                "Welcome the wave of 5 at the deployment table.",
+                "Check each `.env`: `git status` does not list it, and `DEPLOY_USER` is v + two digits.",
+                "A failed deployment: read `/gse-deploy --logs` with the learner, then fix together.",
+                "Write each CalcApp address in the tracking sheet.",
+            ],
+            "steps2": [
+                "Help only once the learner has read `/gse-deploy --logs`.",
+                "Write each project address as « Live » in the tracking sheet.",
+            ],
+        },
         "done_when": "CalcApp answers at its HTTPS address, you found your own visit in its logs, and the address "
                      "is in the tracking sheet.",
         "midpoint": None,
@@ -554,14 +584,15 @@ NOTES = {
     },
     "project_start": {
         "steps": [
-            ("Trainer action", "Learners do it — on their machine, about 45 minutes. Slide 1 (steps 1-3): repository, GSE-One started, Full chosen. Slide 2 (steps 4-7): .gse/ committed, backlog, card shown, save. Collect every repository address (Teams direct message or e-mail); check private repositories invite nicolasguelfi."),
+            ("Trainer action", "Learners do it — on their machine, about 45 minutes. Slide 1 (steps 1-3): repository, GSE-One started, Full chosen. Slide 2 (steps 4-7): .gse/ committed, backlog, card shown, save. Collect every repository address (Teams direct message or e-mail); check each repository is public and its .gitignore lists .env."),
             ("Watch for", ".gse/ listed in .gitignore; extra ideas written into the plan instead of the backlog; a learner who accepts Lightweight or Micro at the mode Gate; a learner who lets /gse-go continue into collect/assess/plan; a folder outside ~/ai4se without tutor add; a card still « reduce »."),
             ("Full mode", "The complete GSE-One cycle used on CalcApp. For a small project /gse-go proposes Lightweight (plan → requirements → production → delivery); the learner chooses Full at that Gate, to practise the whole cycle on their own project. Check that /gse-status shows Full."),
             (".gse/ folder", "GSE-One's state of the project (config, profile, status, backlog, plan): its memory, and what the trainer reads."),
             ("gse-advisor issues", "GitHub issues the trainer may open with that label; /gse-plan shows them and the learner accepts, defers or declines each one."),
             ("Steps — the learner's own choices", "Individual (marked in orange): the project intent given to /gse-go (step 2, from the learner's own card), the ideas sent to the backlog (step 5, from the card's « out of scope »), and the requirement cut on « reduce » (step 6). Common to everyone (no marker): the folder ~/ai4se/miniproject (a fixed name so every command copies without change), the install command, choosing Full at the mode Gate, stopping /gse-go after the Gate, the .gse/ check and the save. The CalcApp example (/gse-backlog add Export the expenses to a CSV file) is only there to show the command's form: the learner's ideas are about their own project. Existing project outside ~/ai4se: tutor add + /gse-go --adopt (mini-project rules slide)."),
             ("What /gse-go does on an empty folder", "Checked in GSE-One src/activities/go.md: a greenfield folder (no source file, no docs/intent.md) starts Intent Capture — the agent asks what the user wants to build, reformulates, asks about users and boundaries, writes docs/intent.md (INT-001, committed) and seeds TASK items in the backlog. Then the mode Gate (Step 6): a tiny project may get Micro, a simple one Lightweight; the learner chooses Full. Full then starts COLLECT > ASSESS > PLAN, hence « Stop here »: the first sprint is opened on day 5 by /gse-plan --strategic (sheet « Your Mini-Project in Short Sprints »). If main has no commit, /gse-go makes a foundational commit itself (Step 2.7)."),
-            ("Command — gh repo create miniproject --private --source=. --remote=origin", "Creates the private GitHub repository miniproject and links the current folder to it under the name origin (the same command as for CalcApp on day 3, with --private and origin instead of --public and mine). gh auth login was done at installation step 6."),
+            ("Command — echo .env >> .gitignore", "Adds the line .env to .gitignore (git init does not create one), so the course file copied on day 5 for the deployment is never committed."),
+            ("Command — gh repo create miniproject --public --source=. --remote=origin", "Creates the public GitHub repository miniproject and links the current folder to it under the name origin (the same command as for CalcApp, with origin instead of mine). Public because the course server deploys from GitHub and cannot read a private repository (syllabus/deploy-target.md). gh auth login was done at installation step 6."),
             ("Command — git ls-files .gse", "Lists the files of .gse/ that git tracks. Empty output = the folder is not committed (often because .gitignore lists it): the learner asks opencode to commit it."),
             ("Command — /gse-backlog add …", "Adds an item to the pool (unassigned to any sprint); /gse-backlog without arguments shows the backlog grouped by sprint and pool."),
             ("Command — git push mine --all && git push mine --tags", "Sends every branch, then every tag, of CalcApp to the remote named mine (the learner's own copy on GitHub, created on day 3). The mini-project is pushed to origin."),
@@ -669,8 +700,8 @@ NOTES = {
     },
     "deploy_calcapp": {
         "steps": [
-            ("Trainer action", "Learners do it — at the deployment table, 5 per wave, 35-45 min. Hand out "
-             ".env.training on the spot; check each .env has DEPLOY_USER set and is not listed by git status."),
+            ("Trainer action", "Both do it — learners at the deployment table, 5 per wave, 35-45 min; the trainer's "
+             "actions are on the slide. The .env is ready since 09:35 (slide « Receive the Course File Now »)."),
             ("Command — git remote rename origin starter", "The trainer's starter repository, until now called origin, "
              "is renamed starter."),
             ("Command — git remote rename mine origin", "The learner's own GitHub repository (mine, since day 4) becomes "
@@ -685,6 +716,18 @@ NOTES = {
              "appears as a request line."),
             ("Watch for", "Uncommitted .gse/ files: a warning only, accept. A 503 page (« Service Unavailable »): the "
              "container is starting, wait one minute."),
+        ],
+        "steps2": [
+            ("Trainer action", "Learners do it — on their own, after their wave, when their project builds; the "
+             "trainer's actions are on the slide."),
+            ("Command — gh repo view --json visibility", "Prints the repository's visibility; the course server reads "
+             "only PUBLIC repositories."),
+            ("Command — git check-ignore .env", "Prints .env when .gitignore covers it; no output = the course file "
+             "would be committed: add .env to .gitignore first."),
+            ("Command — cp ~/ai4se/calcapp/.env .env", "The same course file and the same identifier as CalcApp; the "
+             "address becomes the project name, a dash, the identifier."),
+            ("Command — ~/ai4se/ai4se-kit/tutor data", "Run once in the project folder, after a first successful /gse-deploy: mounts the learner's own server folder (/srv/ai4se-data/<DEPLOY_USER>) as /data in the app, then redeploys it; what the app writes under /data survives redeployments. Run again: « Already done »."),
+            ("Own project — the server rules", "syllabus/deploy-target.md: public repository, one container from a Dockerfile, ARM64, one HTTP port with / answering 200, 512 MB and half a processor, no secret for the app, data under /data. The learner deploys alone; the trainer helps only after the log was read."),
         ],
         "check": [
             ("Trainer action", "Read and comment — « Done when » aloud; the deployment debrief is at 16:40."),
