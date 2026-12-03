@@ -173,7 +173,8 @@ SHEETS = {
                      "where you were.",
         "midpoint": "The delivery is done.",
         "if_stuck": "Your tutor window → restart from the tag `p7-start`: recipe in recovery.md « Restart from a recovery tag » (https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/recovery.md) → raise your hand.",
-        "further": "Finished early? Open a second sprint on CalcApp with one task only: `/gse-plan --strategic` (take one task from your backlog), then `/gse-reqs`, `/gse-tests --strategy`, `/gse-produce`, `/gse-review`. About 30 minutes; do not start a second task. When the trainer closes the practice: task finished → `/gse-deliver`; not finished → `/gse-pause`. Then `git push mine --all && git push mine --tags`.",
+        "further": "Finished early? Choose one. **Either** a mini sprint 2 on CalcApp, with one task only: `/gse-plan --strategic` (take one task from your backlog), then `/gse-reqs`, `/gse-tests --strategy`, `/gse-produce`, `/gse-review`. About 30 minutes; do not start a second task. When the trainer closes the practice: task finished → `/gse-deliver`; not finished → `/gse-pause`. Then `git push mine --all && git push mine --tags`. **Or** run `/gse-compound --axis methodology` and write one methodology feedback (axis 2: what GSE-One could do better), then `/gse-integrate --dry-run` to see where each lesson would be routed.",
+        "further_slide": True,  # « Going further » on its own slide, the check slide stays readable
         "debrief": "What did the agent keep as a lesson, and what would you have written? Did the health improve since this morning?",
     },
     "project_card": {
@@ -554,7 +555,6 @@ NOTES = {
              "(/gse-resume finds no checkpoint in a tag)."),
             ("Regression test", "An automated test that reproduces the defect and fails before the fix; /gse-fix writes it first, and it stays in the suite so the defect cannot come back."),
             ("Finding · known limit", "A finding is a problem found by the review (HIGH, MEDIUM or LOW). Accepting it as a known limit records a decision (DEC-) and lists it in the release notes."),
-            ("Going further — a mini sprint 2", "For fast learners: one task only, about 30 minutes, then stop when the trainer closes the practice. Finished → /gse-deliver (v0.3); not finished → /gse-pause, never « Deliver partial »: main only receives finished work, and main is deployed on day 5. /gse-plan --strategic opens sprint 2 from the backlog; /gse-reqs then /gse-tests --strategy come before /gse-produce (Hard guardrails)."),
             ('Command — /gse-fix', 'Fixes review findings on a fix branch; a code defect starts with a failing regression test.'),
             ('Command — /gse-deliver', 'Merges the sprint, tags the release (v0.2), writes the release notes, cleans the branches and closes the sprint; the merge strategy is a Gate.'),
             ('Command — /gse-compound', 'End-of-sprint capitalisation: the lessons on the project, the method and your competencies.'),
@@ -562,6 +562,12 @@ NOTES = {
             ('Command — /gse-pause, /exit, opencode, /gse-resume', '/gse-pause commits the work in progress and saves a checkpoint; /exit quits opencode; opencode (in ~/ai4se/calcapp) starts it again; /gse-resume reloads the checkpoint and tells you where you were.'),
             ("Steps — the learner's own choices", "Everyone works on CalcApp, but on their own requirements, their own review findings and their own triage (PRACTICE-18): the 2 findings fixed (step 1), the decision on each open finding (step 3), the merge strategy (step 4), the lesson added (step 5), the health scores (step 6) and the backlog idea (step 7) differ per learner — the orange « Your own … / Yours alone » marks say so. The CalcApp examples come from the day-2 plan and the testing sheet (amount 0 or -5 rejected by the validation T1) and from the CalcApp features (category; a filter by category is a plausible next idea, not a planned task). The opencode prompts ask for reasons, not commands: the learner decides, the agent explains."),
             ("Merge strategy Gate (step 4)", "deliver.md Step 2 proposes squash / merge / rebase per task into the sprint branch; Step 3 proposes merge --no-ff (default, keeps the sprint boundary) / squash / defer for the sprint into main. A « defer » keeps the sprint branch and does not merge into main: no v0.2 on main — steer learners away from it today."),
+        ],
+        "further": [
+            ("Trainer action", "Learners do it — only those who finished the sheet early; they choose one of the two options. Close the practice for everyone at the same moment."),
+            ("Going further — a mini sprint 2", "For fast learners: one task only, about 30 minutes, then stop when the trainer closes the practice. Finished → /gse-deliver (v0.3); not finished → /gse-pause, never « Deliver partial »: main only receives finished work, and main is deployed on day 5. /gse-plan --strategic opens sprint 2 from the backlog; /gse-reqs then /gse-tests --strategy come before /gse-produce (Hard guardrails)."),
+            ("Command — /gse-compound --axis methodology", "End-of-sprint capitalisation limited to axis 2, the method: what GSE-One could do better; the learner writes one feedback."),
+            ("Command — /gse-integrate --dry-run", "Shows where each lesson would be routed (project rules, feedback, docs/learning/) without changing anything."),
         ],
         "check": [
             ("Trainer action", "Read and comment — at 14:30, 15-minute debrief: one lesson kept by the agent against "

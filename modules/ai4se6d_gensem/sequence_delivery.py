@@ -19,6 +19,7 @@ BLOCKS_DELIVERY = [
     blocks.bck_gensem_sheet_delivery_steps,
     blocks.bck_gensem_sheet_delivery_steps2,
     blocks.bck_gensem_sheet_delivery_steps3,  # three slides: larger text (NG, 2026-12-02)
+    blocks.bck_gensem_sheet_delivery_further,  # Going further on its own slide (NG via WATCH, 2026-12-03)
     blocks.bck_gensem_sheet_delivery_check,
     blocks.bck_practice20_remember,  # lessons after the end (NG, j34w)
     # 14:45 — Break (15 min)

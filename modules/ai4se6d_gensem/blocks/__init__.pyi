@@ -26,6 +26,7 @@ from . import bck_deploy_course_file as bck_deploy_course_file
 from . import bck_gse_update_v0936 as bck_gse_update_v0936
 from . import bck_gse_update_v0936_install as bck_gse_update_v0936_install
 from . import bck_gse_solution_scope as bck_gse_solution_scope
+from . import bck_gensem_sheet_delivery_further as bck_gensem_sheet_delivery_further
 from . import bck_deploy_logs as bck_deploy_logs
 from . import bck_deploy_rollback as bck_deploy_rollback
 from . import bck_deploy_server as bck_deploy_server

@@ -74,9 +74,10 @@ def exercise_sheet(key, part="steps", zoom=58, steps=None, practice=None):
     sh = SHEETS[key]
     split = sh.get("split")
     n = practice or PRACTICE[key]
-    title = {"steps": sh["title"], "steps2": sh.get("title2", sh["title"] + " (continued)")}.get(
-        part, sh["title"] + " — Check")
-    label = f"Exercise sheet — {sh['title']}" + {"steps": "", "steps2": " (continued)"}.get(part, " (check)")
+    title = {"steps": sh["title"], "steps2": sh.get("title2", sh["title"] + " (continued)"),
+             "further": sh["title"] + " — Going Further"}.get(part, sh["title"] + " — Check")
+    label = f"Exercise sheet — {sh['title']}" + {"steps": "", "steps2": " (continued)",
+                                                  "further": " (going further)"}.get(part, " (check)")
     with st_block(s.project.containers.page_fill_top):
         with st_zoom(zoom):
             if part == "check":  # the end of the session, clearly visible (NG, j34s « fin=A »)
@@ -106,12 +107,14 @@ def exercise_sheet(key, part="steps", zoom=58, steps=None, practice=None):
                 _row("Steps", sh["steps"][:split] if split else sh["steps"])
             elif part == "steps2":
                 _row("Steps", sh["steps"][split:], first=split + 1)
+            elif part == "further":  # « Going further » on its own slide (NG via ss2-ul-stx-ai4se6d-WATCH, 2026-12-03)
+                _row("Going further", sh["further"])
             else:  # the check part: how the session ends
                 _row("Done when", sh["done_when"])
                 if sh.get("midpoint"):
                     _row("Mid-point", sh["midpoint"])
                 _row("If stuck", sh["if_stuck"])
-                if sh.get("further"):  # the fast learners' extra, from the April advanced level (j34e « levels=A »)
+                if sh.get("further") and not sh.get("further_slide"):  # the fast learners' extra, from the April advanced level (j34e « levels=A »)
                     _row("Going further", sh["further"])
                 _row("Debrief", sh["debrief"])
             trainer = sh.get("trainer", {}).get(part)
