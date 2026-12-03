@@ -37,6 +37,7 @@ BLOCKS_CONCEPTS = [
     # 10:06 — CCSET09 How GSE-One solves it (14 min, concept only, with Auto/Inform/Gate)
     blocks.bck_gensem_sdlc_title,  # GSE-One promo video
     blocks.bck_gse_solution_method,
+    blocks.bck_gse_solution_scope,  # agile, the contractual scope (NG « ok » via ss2-ul-gse-WATCH, 2026-12-03)
     blocks.bck_gensem_decision_tiers,  # April « Decisions » (NG, j34e, 2026-11-29)
     blocks.bck_gensem_gate_grid,
     blocks.bck_gensem_gate_practice,  # split from the Gate grid (NG via ss2-ul-gse, 2026-12-01)
