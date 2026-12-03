@@ -58,11 +58,12 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — " + _TITLE, entries=_NOTES, position="left",
                                      width="60vw")
+        with st_zoom(110):  # content, tuned by measure (bottom <= 1000 px); the title keeps its own zoom
             with st_block(s.project.containers.callout):
                 st_write(bs.callout, "Coverage counts the lines a test executed — not what it checked.", tag=t.div)
             with st_list(l_style=bs.body, li_style=bs.body, list_type=lt.unordered) as l:
                 with l.item(): st_write(bs.body, "A test with no assertion gives 100 % and proves nothing")
-                with l.item(): st_write(bs.body, "Files no test loads may not even appear in the table")
+                with l.item(): st_write(bs.body, "A file that no test uses is missing from the table — it does not show 0 % — so the total looks better than it is")
                 with l.item(): st_write(bs.body, "Low coverage is a warning; high coverage is not a proof")
                 with l.item(): st_write(bs.body, "Better check: break the code — does a test fail? (the mutant trick)")
             st_write(bs.source, cite("inozemtseva-coverage2014"), tag=t.div)
