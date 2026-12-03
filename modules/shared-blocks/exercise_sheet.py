@@ -81,7 +81,8 @@ def exercise_sheet(key, part="steps", zoom=58, steps=None, practice=None):
     with st_block(s.project.containers.page_fill_top):
         with st_zoom(zoom):
             if part == "check":  # the end of the session, clearly visible (NG, j34s « fin=A »)
-                st_write(_END, f"End of PRACTICE-{n:02d} — laptops down, the lessons follow", tag=t.div)
+                with st_zoom(min(100, round(7200 / zoom))):  # the end line stays on one line, whatever the sheet zoom
+                    st_write(_END, f"End of PRACTICE-{n:02d} — laptops down, the lessons follow", tag=t.div)
             st_write(_CYCLE, f"PRACTICE-{n:02d} · {sh['cycle']} · {sh['duration']}", tag=t.div)  # no clock time on screen (j34s « heures=A »)
             notes = NOTES.get(key, {}).get(part)
             if notes:  # the clock times stay with the trainer

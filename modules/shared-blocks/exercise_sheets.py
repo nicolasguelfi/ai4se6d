@@ -149,7 +149,7 @@ SHEETS = {
         "midpoint": None,
         "if_stuck": "No CI run? Your work is not pushed: `git push mine --all`. Then your tutor window → raise your hand.",
         "further": "In `/gse-health`, compare the test pass rate with the requirements coverage: which requirement has no test yet? Add it to the backlog with `/gse-backlog add \"test for REQ-00x\"`.",
-        "debrief": "What does coverage not tell you? Hint: a file no test loads is not even listed. "
+        "debrief": "What does coverage not tell you? Hint: a file that no test uses is missing from the table. "
                    "And are green tests a green build? (Each check sees a different thing.)",
     },
     "delivery": {
