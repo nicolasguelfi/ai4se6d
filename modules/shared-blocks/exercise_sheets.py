@@ -173,7 +173,7 @@ SHEETS = {
                      "where you were.",
         "midpoint": "The delivery is done.",
         "if_stuck": "Your tutor window → restart from the tag `p7-start`: recipe in recovery.md « Restart from a recovery tag » (https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/recovery.md) → raise your hand.",
-        "further": "Run `/gse-compound --axis methodology` and write one methodology feedback (axis 2: what GSE-One could do better), then `/gse-integrate --dry-run` to see where each lesson would be routed.",
+        "further": "Finished early? Open a second sprint on CalcApp with one task only: `/gse-plan --strategic` (take one task from your backlog), then `/gse-reqs`, `/gse-tests --strategy`, `/gse-produce`, `/gse-review`. About 30 minutes; do not start a second task. When the trainer closes the practice: task finished → `/gse-deliver`; not finished → `/gse-pause`. Then `git push mine --all && git push mine --tags`.",
         "debrief": "What did the agent keep as a lesson, and what would you have written? Did the health improve since this morning?",
     },
     "project_card": {
@@ -554,7 +554,7 @@ NOTES = {
              "(/gse-resume finds no checkpoint in a tag)."),
             ("Regression test", "An automated test that reproduces the defect and fails before the fix; /gse-fix writes it first, and it stays in the suite so the defect cannot come back."),
             ("Finding · known limit", "A finding is a problem found by the review (HIGH, MEDIUM or LOW). Accepting it as a known limit records a decision (DEC-) and lists it in the release notes."),
-            ("Command — /gse-integrate --dry-run", "Shows where each lesson would be routed (project rules, feedback, docs/learning/) without changing anything."),
+            ("Going further — a mini sprint 2", "For fast learners: one task only, about 30 minutes, then stop when the trainer closes the practice. Finished → /gse-deliver (v0.3); not finished → /gse-pause, never « Deliver partial »: main only receives finished work, and main is deployed on day 5. /gse-plan --strategic opens sprint 2 from the backlog; /gse-reqs then /gse-tests --strategy come before /gse-produce (Hard guardrails)."),
             ('Command — /gse-fix', 'Fixes review findings on a fix branch; a code defect starts with a failing regression test.'),
             ('Command — /gse-deliver', 'Merges the sprint, tags the release (v0.2), writes the release notes, cleans the branches and closes the sprint; the merge strategy is a Gate.'),
             ('Command — /gse-compound', 'End-of-sprint capitalisation: the lessons on the project, the method and your competencies.'),
