@@ -17,9 +17,9 @@ class BlockStyles:
 bs = BlockStyles
 
 ROWS = [
-    ("Merge commit", "every commit kept, plus a merge point", "full history, but noisy"),
-    ("Squash", "the branch becomes one commit", "clean main line, details lost"),
-    ("Rebase", "commits replayed on top of main", "linear history, rewritten commits"),
+    ("Every commit kept", "all the steps of the work stay, plus one point where it joined", "full history, but noisy"),
+    ("One step per task", "the whole branch becomes one step on main", "clean main line, details lost"),
+    ("A straight line", "the steps are redone on top of the latest main", "simple history, but the steps are rewritten"),
 ]
 
 _TITLE = "Bringing Work to Main"
@@ -28,6 +28,9 @@ _NOTES = [
      "Read and comment — nothing to type. The message: there are three honest ways to bring a finished branch into "
      "main; each one trades history detail against readability. In the exercise the learners choose one at the "
      "GSE-One Gate and must say why."),
+    ("Git names, for the trainer",
+     "Every commit kept = merge commit (git merge --no-ff); one step per task = squash; a straight line = rebase. "
+     "The GSE-One Gate prints the git names: tell the learners which is which."),
     ("main",
      "Reminder of day 2: main is the branch that holds the stable, delivered version of the project. Work is done on "
      "other branches, then brought into main."),
@@ -71,6 +74,6 @@ def build():
                     st_write(bs.heading, _TITLE, tag=t.div, toc_lvl="+1", label="Merge strategies")
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — " + _TITLE, entries=_NOTES, position="left", width="60vw")
-            row_grid("22% 40% 34%", header=[(bs.hdr, "Strategy"), (bs.hdr, "What happens"), (bs.hdr, "Trade-off")],
+            row_grid("22% 40% 34%", header=[(bs.hdr, "Option"), (bs.hdr, "What happens"), (bs.hdr, "Trade-off")],
                      rows=[[(bs.lbl, name), (bs.txt, what), (bs.txt, trade)] for name, what, trade in ROWS])
             st_write(bs.foot, "No right answer: choose, and say why.", tag=t.div)

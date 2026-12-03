@@ -44,6 +44,7 @@ _MSGS = [
 ]
 
 _NOTES = [
+    ("Git, for the trainer", 'In git: /gse-review reads git diff gse/sprint-01/integration...gse/sprint-01/feat/edit-expense; the fix joins the task branch with git merge --ff-only.'),
     ("Trainer action",
      "Read and comment — nothing to type: /gse-review and /gse-fix run these commands; you triage the findings."),
     ("The message",
@@ -108,12 +109,10 @@ _NOTES = [
 
 def _steps(kw):
     return [
-        ("1", ((kw, "/gse-review"), " reads what the task changed: ",
-               (kw, "git diff gse/sprint-01/integration...gse/sprint-01/feat/edit-expense"), ". Finding RVW-001.")),
-        ("2", ((kw, "/gse-fix"), ": a fix branch and folder from the task branch; msg3 reproduces the defect "
+        ("1", ((kw, "/gse-review"), " reads what the task changed since the sprint branch. Finding RVW-001.")),
+        ("2", ((kw, "/gse-fix"), ": a fix branch and its worktree from the task branch; msg3 reproduces the defect "
                "(red), msg4 fixes it (green).")),
-        ("3", ((kw, "git merge --ff-only"), " into the task branch; the fix folder and branch are deleted. The task "
-               "is ready to be delivered.")),
+        ("3", ("The fix joins the task branch; the fix worktree and branch are deleted. The task is ready to be delivered.",)),
     ]
 
 

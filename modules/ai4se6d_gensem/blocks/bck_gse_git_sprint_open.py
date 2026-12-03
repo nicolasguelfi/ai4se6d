@@ -41,6 +41,7 @@ _PLAN = [
 ]
 
 _NOTES = [
+    ("Git, for the trainer", 'Step 1 in git: git branch gse/sprint-01/integration main (no commit).'),
     ("Trainer action",
      "Read and comment — nothing to type: /gse-plan runs these git commands; you validate the plan at its Gate."),
     ("The message",
@@ -82,8 +83,7 @@ _NOTES = [
 
 def _steps(kw):
     return [
-        ("1", ("/gse-plan creates the sprint branch on main's last commit: ",
-               (kw, "git branch gse/sprint-01/integration main"), ". No commit.")),
+        ("1", ("/gse-plan creates the sprint branch on main's last commit, without a new commit: the main line of the sprint.",)),
         ("2", ("It writes one branch name into each task of the plan (table above). The branches are created "
                "later, one by one, by /gse-produce.",)),
     ]

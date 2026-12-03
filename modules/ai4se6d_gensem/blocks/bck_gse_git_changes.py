@@ -26,20 +26,21 @@ _TABLE_ZOOM = 66
 _ROWS = [
     ("Main line", ("mywork, then main at the end of the day.",),
      ("The sprint branch ", (bs.cmd, "gse/sprint-01/integration"), "; main only at delivery.")),
-    ("Where a task lives", ("A branch in your one folder: commit or stash, then git switch.",),
-     ("A branch and its own folder: ", (bs.cmd, ".worktrees/sprint-01-feat-edit-expense"), ".")),
+    ("Where a task lives", ("A branch in your one folder: save your work before you change branch.",),
+     ("A branch and its worktree — the task's own folder: ", (bs.cmd, ".worktrees/sprint-01-feat-edit-expense"), ".")),
     ("Test first", ("Unit test (red), code (green), maybe a refactor commit.",),
      ("The acceptance test of the REQ (red), then the code with its unit tests (green).",)),
-    ("When tasks are merged", ("Right after each task, by fast-forward.",),
+    ("When tasks are merged", ("Right after each task.",),
      ("Only at /gse-deliver, after review and fix.",)),
-    ("How they are merged", ("Fast-forward: git only moves the name.",),
-     ("Squash proposed (one commit per task) into the sprint; ", (bs.cmd, "merge --no-ff"), " into main.")),
+    ("How they are merged", ("main simply moves forward to your work.",),
+     ("Each task becomes one step of the sprint; the whole sprint becomes one delivery on main.",)),
     ("Safety net", ("None: you undo by hand.",),
-     ("A ", (bs.cmd, "gse-backup/…"), " tag before each merge or deletion, kept 30 days; a version tag.")),
+     ("A backup mark (", (bs.cmd, "gse-backup/…"), ") before each merge or deletion, kept 30 days; a version number.")),
     ("Who types git", ("You.",), ("The agent. You decide at each Gate.",)),
 ]
 
 _NOTES = [
+    ("Git, for the trainer", 'Day 2: commit or git stash, then git switch; tasks merged by fast-forward (git only moves the name). GSE-One: squash proposed (one commit per task) into the sprint branch, git merge --no-ff into main; gse-backup/… are git tags.'),
     ("Trainer action",
      "Read and comment — nothing to type. Start from what they did on day 2; the next slides draw each row."),
     ("The message",

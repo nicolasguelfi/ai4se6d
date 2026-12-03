@@ -40,6 +40,7 @@ _MSGS = [
 ]
 
 _NOTES = [
+    ("Git, for the trainer", 'Step 1 in git: git worktree add .worktrees/sprint-01-feat-edit-expense -b gse/sprint-01/feat/edit-expense gse/sprint-01/integration.'),
     ("Trainer action",
      "Read and comment — nothing to type: the agent runs every git command of this slide during /gse-produce."),
     ("The message",
@@ -108,8 +109,8 @@ _NOTES = [
 
 def _steps(kw):
     return [
-        ("1", ("The agent creates the branch from the sprint branch and its folder: ",
-               (kw, "git worktree add .worktrees/sprint-01-feat-edit-expense"), ".")),
+        ("1", ("The agent creates the task's branch from the sprint branch, and its worktree — the task's own folder: ",
+               (kw, ".worktrees/sprint-01-feat-edit-expense"), ".")),
         ("2", ("It writes the acceptance test of REQ-001 and runs it: it fails because the feature is missing. "
                "Commit msg1.",)),
         ("3", ("It writes the code and its unit tests without touching that test: it passes. Commit msg2, then the "

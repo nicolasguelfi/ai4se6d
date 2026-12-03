@@ -23,7 +23,7 @@ _L = ("l", TASK)
 
 _TITLE = "GSE-One Git · Tasks in Parallel"
 _N = 4
-_GRAPH_ZOOM = 50
+_GRAPH_ZOOM = 48
 # Columns: 0 = branch name, node i at 1 + 2i, line after node i at 2 + 2i
 _ROWS = [
     [("k", "gse/sprint-01/integration", INTEG), ("p", "v0.1", INTEG)] + [_E] * 6,
@@ -105,8 +105,8 @@ _NOTES = [
 
 def _steps(kw):
     return [
-        ("1", ("Each task of the plan: its branch from the sprint branch, its folder under .worktrees/, its test "
-               "then its code. See them with ", (kw, "git worktree list"), ".")),
+        ("1", ("Each task of the plan: its branch from the sprint branch, its worktree (its own folder under "
+               ".worktrees/), its test then its code. See them with ", (kw, "git worktree list"), ".")),
         ("2", ("A question before building? ", (kw, "/gse-task --spike"), ": a small experiment (max 3 points) "
                "that ends with a decision DEC-.")),
         ("3", ("Then its folder and its branch are deleted, a backup tag keeps the experiment: the spike is never "
@@ -127,4 +127,4 @@ def build():
         st_space("v", "1vh")
         legend(_MSGS, zoom=56)
         st_space("v", "1vh")
-        steps(_steps(bs.keyword), zoom=58)
+        steps(_steps(bs.keyword), zoom=55)

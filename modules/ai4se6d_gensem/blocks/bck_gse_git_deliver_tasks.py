@@ -42,6 +42,7 @@ _MSGS = [
 ]
 
 _NOTES = [
+    ("Git, for the trainer", "The Gate's options in git: squash (one commit per task, proposed), merge (every commit kept, plus a merge commit), rebase (a straight line, commits rewritten). The backup marks are git tags gse-backup/…."),
     ("Trainer action",
      "Read and comment. At the Gate, the learners choose the merge strategy for each task: say why squash is "
      "proposed, and that the other two are fine too."),
@@ -94,9 +95,9 @@ _NOTES = [
 def _steps(kw):
     return [
         ("1", ((kw, "/gse-deliver"), " checks each task: reviewed, tests green, no conflict predicted.")),
-        ("2", ("Before each merge, a backup tag on the sprint branch (tag1, tag2). Gate: ", (kw, "squash"),
-               " (proposed), merge or rebase.")),
-        ("3", ("Squash: each task becomes one commit on the sprint branch (msg2, msg3). main has not moved.",)),
+        ("2", ("Before each merge, a backup mark on the sprint branch (tag1, tag2). Gate: one step per task (proposed), "
+               "every commit kept, or a straight line.",)),
+        ("3", ("One step per task: each task becomes one commit on the sprint branch (msg2, msg3). main has not moved.",)),
     ]
 
 

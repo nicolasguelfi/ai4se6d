@@ -40,6 +40,7 @@ _MSGS = [
 ]
 
 _NOTES = [
+    ("Git, for the trainer", 'Step 3 in git: git merge --no-ff gse/quick/total-decimals into main, then git branch -d.'),
     ("Trainer action",
      "Read and comment — learners use it for a typo, a missing import, a one-line bug; never to squeeze a real task "
      "past the sprint."),
@@ -96,10 +97,9 @@ def _steps(kw):
     return [
         ("1", ((kw, "/gse-task --quick"), " checks the change is small: 1 point, one concern, nothing "
                "security-sensitive, no new library.")),
-        ("2", ("A branch from main, no folder: the change, its test and the backlog entry in one commit (msg2). "
+        ("2", ("A branch from main, no worktree: the change, its test and the backlog entry in one commit (msg2). "
                "All tests re-run green.",)),
-        ("3", ("One question, then ", (kw, "git merge --no-ff"), " into main (msg3) and the branch is deleted. "
-               "No tag.")),
+        ("3", ("One question, then the change joins main (msg3) and the branch is deleted. No tag.",)),
     ]
 
 

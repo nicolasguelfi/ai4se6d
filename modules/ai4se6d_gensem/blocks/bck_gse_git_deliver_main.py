@@ -43,6 +43,7 @@ _MSGS = [
 ]
 
 _NOTES = [
+    ("Git, for the trainer", "The Gate's options in git: merge --no-ff (proposed: a merge commit M keeps the sprint boundary), squash, defer. Step 2: git merge --no-ff gse/sprint-01/integration."),
     ("Trainer action",
      "Read and comment — the learners answer one Gate (merge, squash or defer) and check the version proposed."),
     ("The message",
@@ -90,8 +91,9 @@ _NOTES = [
 
 def _steps(kw):
     return [
-        ("1", ("The Gate: ", (kw, "merge --no-ff"), " (proposed), squash or defer; then a backup tag on main (tag3) just before the merge.")),
-        ("2", ((kw, "git merge --no-ff gse/sprint-01/integration"), ": the merge commit M (msg4) on main.")),
+        ("1", ("The Gate: the sprint as one visible delivery on main (proposed), one single step, or later; then a backup "
+               "mark on main (tag3) just before.",)),
+        ("2", ("The sprint joins main in one delivery commit, M (msg4).",)),
         ("3", ("The version tag on M: two new features = minor, so ", (kw, "v0.2"), ".")),
     ]
 

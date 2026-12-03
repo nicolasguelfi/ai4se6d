@@ -43,6 +43,7 @@ _MSGS = [
 ]
 
 _NOTES = [
+    ("Git, for the trainer", 'In git: per task git worktree remove, git tag …-deleted, git branch -D; undo = git checkout main && git reset --hard gse-backup/sprint-01-pre-main-merge; bring back = git checkout -b gse/sprint-01/feat/edit-expense gse-backup/sprint-01-feat-edit-expense-deleted.'),
     ("Trainer action",
      "Read and comment — nothing to type; show the two undo commands, they are the safety net of the whole cycle."),
     ("The message",
@@ -102,13 +103,11 @@ _NOTES = [
 
 def _steps(kw):
     return [
-        ("1", ("Per task: ", (kw, "git worktree remove"), " (the folder), then its backup tag, then ",
-               (kw, "git branch -D"), " (the name). Then the sprint branch.")),
-        ("2", ("Undo the delivery: ", (kw, "git checkout main && git reset --hard gse-backup/sprint-01-pre-main-merge"),
-               ".")),
-        ("3", ("Bring a branch back: ",
-               (kw, "git checkout -b gse/sprint-01/feat/edit-expense gse-backup/sprint-01-feat-edit-expense-deleted"),
-               ".")),
+        ("1", ("Per task: its worktree (the folder) is removed, a backup mark keeps its commits, then its branch is "
+               "deleted. Then the sprint branch.",)),
+        ("2", ("Undo the delivery: ask opencode « Put main back as it was before the delivery »; it uses the backup mark ",
+               (kw, "gse-backup/sprint-01-pre-main-merge"), ".")),
+        ("3", ("Bring a deleted task back: ask opencode « Restore the branch of TASK-001 from its backup mark ».",)),
     ]
 
 
