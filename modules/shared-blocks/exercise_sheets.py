@@ -772,7 +772,7 @@ REMEMBER = {
     ]),
     15: ("Resume Your Work", [
         "/gse-pause and /gse-resume carry your work from one day to the next.",
-        "Every push runs your CI: the Actions tab is the project's heartbeat.",
+        "Every push runs your CI on GitHub: gh run list shows each run, green or red.",
     ]),
     16: ("Your Test Strategy", [
         "Your strategy first, then compare with the agent's: you see what each of you misses.",

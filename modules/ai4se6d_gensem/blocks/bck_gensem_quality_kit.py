@@ -25,6 +25,11 @@ _CHECK = (
     "npm run test:coverage       # the tests, then the coverage table"
 )
 
+_RUNS = (
+    "gh run list --limit 5                              # your last 5 CI runs on GitHub\n"
+    "echo \"$(gh repo view --json url -q .url)/actions\"  # the link to their page on GitHub"
+)
+
 _ASK = ("In my project ~/ai4se/calcapp, check that it has a continuous-integration workflow for GitHub and a "
         "script that measures test coverage; then run the tests with coverage and show me the coverage table.")
 
@@ -64,6 +69,12 @@ _NOTES = [
     ('Build',
      'npm run build = tsc -b (the TypeScript compiler checks the types of every file) then vite build (packages the '
      'app for the browser). It can fail while the tests pass (slide « Green Tests, Red Build »).'),
+    ('Command — gh run list --limit 5',
+     'Lists the last 5 CI runs of the learner\'s repository on GitHub (gh targets it: gh repo set-default was run at '
+     'the set-up): ✓ green or X red, the branch, the commit message, when. No run = nothing pushed: git push mine --all.'),
+    ('Command — echo "$(gh repo view --json url -q .url)/actions"',
+     'gh repo view --json url -q .url prints the address of the learner\'s repository; $( … ) puts it in the line, '
+     'echo prints it followed by /actions: the page of GitHub Actions that lists every run and each step\'s output.'),
     ('Prompt — Or ask opencode',
      'The same check in one sentence for whoever prefers to let the agent type: it lists the workflow, runs '
      'npm run test:coverage and shows the table.'),
@@ -83,11 +94,15 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title='Trainer notes — The Quality Kit: Already There', entries=_NOTES,
                                      position="left", width="50vw")
+        with st_zoom(80):  # content, tuned by measure (bottom <= 1000 px); the title keeps its own zoom
             st_write(bs.body, "You merged it on day 2: every push already runs lint, tests with coverage and the "
                      "build on GitHub. Check it:", tag=t.div)
             with st_zoom(165):
                 st_code(s.none, code=_CHECK, language="bash", line_numbers=False)
             st_ask_opencode(_ASK, zoom=87)
-            st_write(bs.body, "Then open the Actions tab of your repository on GitHub: one CI run per push since day 3.",
-                     tag=t.div)
+            st_write(bs.body, "CI (continuous integration): after each push, GitHub runs your lint, tests and build on "
+                     "its own servers; each push = one run, green ✓ or red ✗. See your runs:", tag=t.div)
+            with st_zoom(165):
+                st_code(s.none, code=_RUNS, language="bash", line_numbers=False)
+            st_write(bs.body, "Open the link it prints: Cmd+click (macOS), Ctrl+click (Windows WSL, Ubuntu).", tag=t.div)
             st_write(bs.foot, "You read the results later this morning (exercise « Measure Your CalcApp »).", tag=t.div)
