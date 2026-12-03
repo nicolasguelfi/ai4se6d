@@ -106,10 +106,7 @@ def exercise_sheet(key, part="steps", zoom=58, steps=None, practice=None):
                 _row("Steps", sh["steps"][:split] if split else sh["steps"])
             elif part == "steps2":
                 _row("Steps", sh["steps"][split:], first=split + 1)
-            trainer = sh.get("trainer", {}).get(part)
-            if trainer:  # the trainer's actions, visible on the slide (NG via ss2-ul-gse, 2026-12-03)
-                _row("Trainer", trainer, label_style=_TRAINER)
-            else:
+            else:  # the check part: how the session ends
                 _row("Done when", sh["done_when"])
                 if sh.get("midpoint"):
                     _row("Mid-point", sh["midpoint"])
@@ -117,3 +114,6 @@ def exercise_sheet(key, part="steps", zoom=58, steps=None, practice=None):
                 if sh.get("further"):  # the fast learners' extra, from the April advanced level (j34e « levels=A »)
                     _row("Going further", sh["further"])
                 _row("Debrief", sh["debrief"])
+            trainer = sh.get("trainer", {}).get(part)
+            if trainer:  # the trainer's actions, visible on the slide (NG via ss2-ul-gse, 2026-12-03)
+                _row("Trainer", trainer, label_style=_TRAINER)
