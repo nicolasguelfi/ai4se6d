@@ -8,7 +8,7 @@ worktree removed, backup tag, git branch -D — never merged). Example: CalcApp 
 from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
-from git_graph import INTEG, SIDE, TASK, cols, draw, legend, steps
+from git_graph import INTEG, SIDE, TASK, cols, draw, legend
 from shared_widgets import st_hover_tooltip
 
 
@@ -16,14 +16,16 @@ class BlockStyles:
     """GSE-One git graph slide styles."""
     heading = s.project.titles.heading
     keyword = s.project.titles.keyword
+    line = Style.create(s.project.titles.body + s.center_txt + s.bold, "gse_git_side_line")
 bs = BlockStyles
 
 _E = (".",)
 _L = ("l", TASK)
 
-_TITLE = "GSE-One Git · Tasks in Parallel"
+_TITLE = "GSE-One Git · Tasks Side by Side"  # not « in parallel »: GSE-One produces them one after the other (NG, 2026-12-03)
 _N = 4
-_GRAPH_ZOOM = 48
+_GRAPH_ZOOM = 51
+_LEGEND_ZOOM = 60
 # Columns: 0 = branch name, node i at 1 + 2i, line after node i at 2 + 2i
 _ROWS = [
     [("k", "gse/sprint-01/integration", INTEG), ("p", "v0.1", INTEG)] + [_E] * 6,
@@ -109,8 +111,8 @@ def _steps(kw):
                ".worktrees/), its test then its code. See them with ", (kw, "git worktree list"), ".")),
         ("2", ("A question before building? ", (kw, "/gse-task --spike"), ": a small experiment (max 3 points) "
                "that ends with a decision DEC-.")),
-        ("3", ("Then its folder and its branch are deleted, a backup tag keeps the experiment: the spike is never "
-               "merged.",)),
+        ("3", ("Then its worktree and its branch are deleted, a backup mark keeps the experiment: the spike is "
+               "never merged.",)),
     ]
 
 
@@ -122,9 +124,9 @@ def build():
                 st_write(bs.heading, _TITLE, tag=t.div, toc_lvl="+1")
             with h.cell():
                 st_hover_tooltip(title="Trainer notes — " + _TITLE, entries=_NOTES, position="left", width="50vw")
+        st_write(bs.line, "Each task waits in its own worktree; GSE-One produces them one after the other.",
+                 tag=t.div)
         st_space("v", "1vh")
         draw(cols(_N, label="3.4fr"), _ROWS, zoom=_GRAPH_ZOOM)
         st_space("v", "1vh")
-        legend(_MSGS, zoom=56)
-        st_space("v", "1vh")
-        steps(_steps(bs.keyword), zoom=55)
+        legend(_MSGS, zoom=_LEGEND_ZOOM)  # the steps are on the next slide (bck_gse_git_parallel_steps)

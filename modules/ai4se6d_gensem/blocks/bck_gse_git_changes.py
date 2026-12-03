@@ -63,7 +63,7 @@ _NOTES = [
      "receives the whole sprint once, at delivery."),
     ("Folder .worktrees/…",
      "A worktree: a second working folder of the same repository, checked out on another branch. Each task gets "
-     "one, so several tasks can be open at once without git switch (slides One Task and Tasks in Parallel)."),
+     "one, so several tasks can be open at once without git switch (slides One Task and Tasks Side by Side)."),
     ("stash (day 2)",
      "Reminder: git stash puts uncommitted changes aside so that git switch can change branch; git stash pop "
      "brings them back. Not needed when each task has its own folder."),

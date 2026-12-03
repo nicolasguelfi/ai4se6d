@@ -44,6 +44,7 @@ BLOCKS_QUALITY = [
     blocks.bck_gse_git_sprint_open,
     blocks.bck_gse_git_one_task,
     blocks.bck_gse_git_parallel,
+    blocks.bck_gse_git_parallel_steps,  # split from the graph slide (NG via WATCH, 2026-12-03)
     # PRACTICE-17 — Produce Your Tasks (sheet « testing », step 3)
     blocks.bck_practice17_start,
     blocks.bck_gensem_sheet_testing_produce,
