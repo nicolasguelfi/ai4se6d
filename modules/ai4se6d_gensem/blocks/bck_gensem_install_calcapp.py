@@ -42,7 +42,7 @@ _NOTES = [
     ("Symbol — curl -fsSL", "-f fails on an HTTP error instead of running an error page; -s silent; -S still shows "
      "errors; -L follows redirections."),
     ("Rescue — the rehearsed version",
-     "Rehearsed with GSE-One v0.93.6 (2026-12-03); the check accepts v0.93.5 or newer. If the latest release misbehaves, install the rehearsed one: curl -fsSL https://raw.githubusercontent.com/nicolasguelfi/gensem/v0.93.6/install.sh | GSE_PLATFORM=opencode GSE_VERSION=v0.93.6 sh"),
+     "Rehearsed with GSE-One v0.93.6 (2026-12-03); the check accepts v0.93.6 or newer. If the latest release misbehaves, install the rehearsed one: curl -fsSL https://raw.githubusercontent.com/nicolasguelfi/gensem/v0.93.6/install.sh | GSE_PLATFORM=opencode GSE_VERSION=v0.93.6 sh"),
     ("Command — cp … tracking-sheet.md docs/tracking.md",
      "Copies the course tracking sheet into your project as docs/tracking.md (cp source destination). You fill it in at each Gate and exercise of days 3-4; it goes into the install commit, and the trainer reads it on GitHub."),
     ("Command — git add . && git commit",
