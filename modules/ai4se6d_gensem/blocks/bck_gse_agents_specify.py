@@ -41,5 +41,5 @@ def build():
         with st_zoom(80):  # content, tuned by measure (bottom <= 1000 px)
             catalog_grid('22% 25% 43%', ['Agent', 'File', 'Role'], ROWS)
             st_space("v", "1vh")
-            st_write(bs.foot, 'Guide § 5 · all files: https://github.com/nicolasguelfi/gensem/tree/v0.93.5/gse-one/src/agents', tag=t.div,
-                     link='https://github.com/nicolasguelfi/gensem/tree/v0.93.5/gse-one/src/agents')
+            st_write(bs.foot, 'Guide § 5 · all files: https://github.com/nicolasguelfi/gensem/tree/main/gse-one/src/agents', tag=t.div,
+                     link='https://github.com/nicolasguelfi/gensem/tree/main/gse-one/src/agents')

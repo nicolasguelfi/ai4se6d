@@ -27,7 +27,7 @@ _NOTES = [
     ('Trainer action',
      "Read and comment — nothing to type. One minute on the day's plan, then the welcome: tutor update, /gse-resume, the quality kit."),
     ('Start of the day',
-     'Learners run ~/ai4se/ai4se-kit/tutor update (and any fix: line it prints), open the tutor window in a second terminal, then cd ~/ai4se/calcapp && opencode and /gse-resume.'),
+     'Learners update GSE-One to v0.93.6 (slide « Update GSE-One (v0.93.6) »: tutor update and its fix: line, the install in CalcApp, check-learner.sh), open the tutor window in a second terminal, then cd ~/ai4se/calcapp && opencode and /gse-resume.'),
     ('Close the Loop',
      'Day 3 opened the sprint (requirements, design, plan). Day 4 closes it: test, measure, deliver, keep the '
      'lessons — then the same cycle starts again on each learner\'s own mini-project.'),

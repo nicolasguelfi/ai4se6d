@@ -44,8 +44,9 @@ _NOTES = [
      "choice and why. Each entry has an identifier DEC- followed by a number (DEC-005, …), so a commit or a design "
      "can point to the decision behind it."),
     ("Guardrails", "Protections against actions with serious consequences. Soft warns (« you skip the tests: I mark "
-     "the feature untested »). Hard blocks until you give a reason; that « Override » is recorded as a decision. "
-     "Emergency never yields."),
+     "the feature untested »). Hard blocks until you give a reason; that « Override — proceed anyway » is recorded as a decision (DEC-). "
+     "Emergency never yields: the agent refuses, with no override; a user who still wants it runs it outside the "
+     "agent (GSE-One v0.93.6)."),
     ("Force push, secret in git, destroyed data", "Force push: overwriting the shared history of a branch, which can "
      "erase other people's commits. A secret in git: a password or API key committed, so readable by anyone with "
      "the repository, for ever. Destroyed data: deleting a database, files or infrastructure."),

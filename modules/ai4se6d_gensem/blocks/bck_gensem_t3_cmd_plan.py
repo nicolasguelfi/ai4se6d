@@ -29,7 +29,7 @@ class BlockStyles:
 bs = BlockStyles
 
 _LEVELS = [
-    ("Project", "Roadmap over several sprints", "Gate"),
+    ("Project", "Backlog: goals, ordered work", "Gate"),
     ("Sprint", "Tasks + complexity budget", "Gate"),
     ("Task", "How to build one task", "Inform"),
     ("Micro", "Step order inside one command", "Auto"),
@@ -43,13 +43,13 @@ _NOTES = [
      "(--strategic: picks tasks from the backlog pool, may create new ones, writes .gse/plan.yaml, creates the "
      "sprint branch and names each task's branch, created later by /gse-produce), otherwise it re-plans the "
      "current one (--tactical: reorders, adjusts the scope, refines the plan)."),
-    ("4 levels", "Project = the roadmap over several sprints; Sprint = what is delivered this sprint and its budget; "
+    ("4 levels", "Project = the project backlog: goals in docs/intent.md, ordered work in .gse/backlog.yaml (GSE-One plans one sprint at a time, never a sequence of sprints); Sprint = what is delivered this sprint and its budget; "
      "Task = how one task is built; Micro = the order of the small steps inside one command. Planning is not a "
      "phase: it can happen at any level, at any time (GSE-One principle P5, « Planning at every level »)."),
     ("Approval — Gate, Inform, Auto", "Reminder of this morning's decision tiers. Gate = the agent shows the "
      "options and waits for you; Inform = it decides and tells you why in one line; Auto = it decides and only logs "
      "it. Sprint creation is a Gate; later updates of the sprint plan are automatic."),
-    ("Roadmap", "The list of the big goals over the next sprints, in order — kept in the project backlog."),
+    ("Project backlog", "The goals of the project (docs/intent.md) and the work to do, in order (.gse/backlog.yaml). The next sprint is chosen from it at /gse-plan --strategic, calibrated by the pace of the previous sprint."),
     ("Complexity budget", "Reminder of the previous slide: each task costs complexity points; the sprint has a "
      "maximum (GSE-One principle P10). Warning at 80%, Gate at 100%."),
     ("The plan line — one living file", "The sprint plan is not a separate document to maintain by hand: it is "
@@ -69,7 +69,7 @@ _NOTES = [
      "slide « Your Trainer as Advisor »."),
     ("Source", "GSE-One spec P5 (planning levels, re-planning triggers, planning debt), P10 (complexity budget), "
      "§12.3 (external advisor tickets); gse-one/src/activities/plan.md (Step 0.4) and the orchestrator's plan "
-     "coherence checks, v0.93.5."),
+     "coherence checks; planning-at-every-level.md, v0.93.6."),
 ]
 
 

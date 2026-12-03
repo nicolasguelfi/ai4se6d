@@ -37,5 +37,5 @@ def build():
         with st_zoom(87):  # content, tuned by measure (bottom <= 1000 px)
             catalog_grid('22% 23% 45%', ['Principle', 'File', 'What you see'], ROWS)
             st_space("v", "1vh")
-            st_write(bs.foot, 'Guide § 6 · all files: https://github.com/nicolasguelfi/gensem/tree/v0.93.5/gse-one/src/principles', tag=t.div,
-                     link='https://github.com/nicolasguelfi/gensem/tree/v0.93.5/gse-one/src/principles')
+            st_write(bs.foot, 'Guide § 6 · all files: https://github.com/nicolasguelfi/gensem/tree/main/gse-one/src/principles', tag=t.div,
+                     link='https://github.com/nicolasguelfi/gensem/tree/main/gse-one/src/principles')
