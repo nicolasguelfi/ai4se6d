@@ -25,7 +25,7 @@ _NOTES = [
     ('Trainer action', 'Read and comment — nothing to type. One minute per slide: read the « What you see » column aloud, ask who already met it on day 3. Learners keep the guide open (https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/gse-guide.md) for the exercises of the day.'),
     ('Findings', 'Each reviewer writes RVW-NNN entries with its perspective and a severity; CRITICAL only by escalation, when a claim marked Verified turns out false (P15).'),
     ('Step 0 checks', 'The checks written at the start of each skill (for example: is the sprint frozen?). The model applies them; the hooks are code and act without it.'),
-    ('Source', 'Kit syllabus/gse-guide.md (commit 0dd4089), checked against GSE-One v0.93.5'),
+    ('Source', 'Kit syllabus/gse-guide.md (commit 0dd4089), checked against GSE-One v0.93.6'),
 ]
 
 

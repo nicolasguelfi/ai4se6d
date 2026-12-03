@@ -24,7 +24,7 @@ ROWS = [
 _NOTES = [
     ('Trainer action', 'Read and comment — nothing to type. One minute per slide: read the « What you see » column aloud, ask who already met it on day 3. Learners keep the guide open (https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/gse-guide.md) for the exercises of the day.'),
     ('/gse-produce by mode', 'Full (git.strategy worktree): a feature branch in its own worktree; Lightweight (branch-only): a feature branch, no worktree; Micro (none): no branch. The acceptance test comes first when testing.strategy resolves to ATDD: a code task that traces a REQ with Given / When / Then criteria, never in Micro (produce.md Step 3.1 — Acceptance Test First).'),
-    ('Source', 'Kit syllabus/gse-guide.md (commit 0dd4089), checked against GSE-One v0.93.5'),
+    ('Source', 'Kit syllabus/gse-guide.md (commit 0dd4089), checked against GSE-One v0.93.6'),
 ]
 
 

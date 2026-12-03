@@ -16,8 +16,8 @@ bs = BlockStyles
 _NOTES = [
     ('Trainer action', "Read and comment — section title, nothing to type. Announce the series that opens day 4: the 16 principles, then the agents, then the commands, straight from the kit's guide (§ 6, § 5, § 4). The day then goes on with the exercise cycles."),
     ('Why now', "On day 3 learners used GSE-One; now they can name what they saw: the Gates, the agent's confidence, the guardrails, the budget. The rest of day 4 applies them."),
-    ('Where it lives', 'Kit syllabus/gse-guide.md § 6; files on GitHub at https://github.com/nicolasguelfi/gensem/tree/main/gse-one/src/principles (GSE-One v0.93.5). The spec (§ 2 — Core Principles) gives the full text, with longer titles.'),
-    ('Source', 'Kit syllabus/gse-guide.md (commit 0dd4089), checked against GSE-One v0.93.5'),
+    ('Where it lives', 'Kit syllabus/gse-guide.md § 6; files on GitHub at https://github.com/nicolasguelfi/gensem/tree/main/gse-one/src/principles (GSE-One v0.93.6). The spec (§ 2 — Core Principles) gives the full text, with longer titles.'),
+    ('Source', 'Kit syllabus/gse-guide.md (commit 0dd4089), checked against GSE-One v0.93.6'),
 ]
 
 

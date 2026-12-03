@@ -22,7 +22,7 @@ ROWS = [
 _NOTES = [
     ('Trainer action', 'Read and comment — nothing to type. One minute per slide: read the « What you see » column aloud, ask who already met it on day 3. Learners keep the guide open (https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/gse-guide.md) for the exercises of the day.'),
     ('Coach', 'A GSE-One agent that watches the collaboration (8 axes: pedagogy, velocity, engagement…) and gives advice; on day 3 it flagged Gates accepted without discussion.'),
-    ('Source', 'Kit syllabus/gse-guide.md (commit 0dd4089), checked against GSE-One v0.93.5'),
+    ('Source', 'Kit syllabus/gse-guide.md (commit 0dd4089), checked against GSE-One v0.93.6'),
 ]
 
 

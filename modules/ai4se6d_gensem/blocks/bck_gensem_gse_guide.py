@@ -33,7 +33,7 @@ _NOTES = [
      "and keep it next to the orientation page until day 6; they use it during the exercises of days 3-4 and in "
      "their project on days 5-6."),
     ("Why this guide", "The slides show the method; the guide lists every part of the GSE-One plugin and says where "
-     "the full text is. It is checked against GSE-One v0.93.5, the version the course installs."),
+     "the full text is. It is checked against GSE-One v0.93.6, the version the course installs."),
     ("§ 8 — What the plugin installs", "Category by category: AGENTS.md (the orchestrator, read on every request), "
      "the 24 skills and commands, the specialised agents, the hooks file (plain code: blocks a commit on main and "
      "a force push), 29 templates, 5 scripts, 3 reference notes, the permissions in opencode.json. Key line: code "
@@ -47,7 +47,7 @@ _NOTES = [
     ("Where it lives", "On GitHub at "
      "https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/gse-guide.md (the address on the slide). The "
      "tutor window reads the kit too."),
-    ("Source", "Kit syllabus/gse-guide.md (commit 79ea5fd); GSE-One v0.93.5: INSTALL-OPENCODE.md § 3, "
+    ("Source", "Kit syllabus/gse-guide.md (commit 79ea5fd); GSE-One v0.93.6: INSTALL-OPENCODE.md § 3, "
      "plugins/gse-guardrails.ts, orchestrator « Context Architecture »."),
 ]
 

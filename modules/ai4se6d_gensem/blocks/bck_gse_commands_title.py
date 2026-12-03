@@ -16,8 +16,8 @@ bs = BlockStyles
 _NOTES = [
     ('Trainer action', 'Read and comment — section title, nothing to type. First the commands in the order of a sprint, then those you can type at any time. Then the exercise cycles of the day start.'),
     ('Command and skill', "In opencode each activity is the command /gse-<name>; typing it loads the skill's instructions into the agent's context."),
-    ('Where it lives', 'Kit syllabus/gse-guide.md § 4; files on GitHub at https://github.com/nicolasguelfi/gensem/tree/main/gse-one/src/activities (GSE-One v0.93.5). Each file has the same skeleton: options, prerequisites, a Workflow with numbered steps.'),
-    ('Source', 'Kit syllabus/gse-guide.md (commit 0dd4089), checked against GSE-One v0.93.5'),
+    ('Where it lives', 'Kit syllabus/gse-guide.md § 4; files on GitHub at https://github.com/nicolasguelfi/gensem/tree/main/gse-one/src/activities (GSE-One v0.93.6). Each file has the same skeleton: options, prerequisites, a Workflow with numbered steps.'),
+    ('Source', 'Kit syllabus/gse-guide.md (commit 0dd4089), checked against GSE-One v0.93.6'),
 ]
 
 

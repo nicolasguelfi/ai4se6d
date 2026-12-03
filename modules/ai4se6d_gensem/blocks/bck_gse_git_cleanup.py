@@ -69,7 +69,7 @@ _NOTES = [
      "still open in a folder. 3. git branch -D gse/sprint-01/feat/edit-expense — -D (forced) because a squashed task "
      "branch is not « merged » for git; the tag keeps its commits. Then git branch -d gse/sprint-01/integration "
      "(merged into main by M: -d is enough)."),
-    ("Fixed in GSE-One v0.93.5",
+    ("Fixed in GSE-One release v0.93.5",
      "Up to v0.93.4, deliver.md Step 5 ran git branch -d before git worktree remove, and -d after a squash: git "
      "refused both. Corrected in v0.93.5: worktree remove, then the -deleted tag, then git branch -d after merge or "
      "rebase, -D after squash (same for the sprint branch if it is squashed into main)."),

@@ -17,8 +17,8 @@ _NOTES = [
     ('Trainer action', 'Read and comment — section title, nothing to type. The agents in the order the learners meet them.'),
     ('Sub-agent', 'A separate session the coding agent starts with its own instructions and a fresh context, without the conversation history; it works on its own and returns a report.'),
     ('Who runs as a sub-agent', "/gse-review: one per perspective, in parallel, read-only, plus the devil's advocate (another model preferred). /gse-tests: the test-strategist. /gse-reqs: the requirements-analyst; /gse-design: the security-auditor; /gse-preview: the ux-advocate. /gse-produce: one generic sub-agent per task, one after the other. /gse-compound: one isolated sub-agent."),
-    ('Where it lives', 'Kit syllabus/gse-guide.md § 5; files on GitHub at https://github.com/nicolasguelfi/gensem/tree/main/gse-one/src/agents (GSE-One v0.93.5). gse-orchestrator-lite.md (for Codex) is left out: not used in the course.'),
-    ('Source', 'Kit syllabus/gse-guide.md (commit 0dd4089), checked against GSE-One v0.93.5'),
+    ('Where it lives', 'Kit syllabus/gse-guide.md § 5; files on GitHub at https://github.com/nicolasguelfi/gensem/tree/main/gse-one/src/agents (GSE-One v0.93.6). gse-orchestrator-lite.md (for Codex) is left out: not used in the course.'),
+    ('Source', 'Kit syllabus/gse-guide.md (commit 0dd4089), checked against GSE-One v0.93.6'),
 ]
 
 
