@@ -9,9 +9,9 @@ bs = BlockStyles
 
 _NOTES = [
     ('Trainer action', 'Read and comment — 30 seconds: /gse-resume, then the Actions tab (next slide).'),
-    ('Timing', '09:15 (trainer only).'),
+    ('Timing', '09:20, right after the GSE-One update (trainer only).'),
 ]
 
 
 def build():
-    practice_start(15, 'Resume Your Work', 'GSE-One picks up where you stopped yesterday, and you check that your CI runs.', duration='About 5 minutes', mode='in opencode, on your CalcApp', notes=_NOTES)
+    practice_start(15, 'Resume Your Work', 'In opencode, type /gse-resume: GSE-One picks up where you stopped yesterday; then check that your CI runs.', duration='About 5 minutes', mode='in opencode, on your CalcApp', notes=_NOTES)

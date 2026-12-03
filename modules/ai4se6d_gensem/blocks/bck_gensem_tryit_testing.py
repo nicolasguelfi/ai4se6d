@@ -9,10 +9,10 @@ bs = BlockStyles
 
 _NOTES = [
     ("Trainer action", "Read and comment — 30 seconds: the duration, the mode and the goal; the session starts now."),
-    ("Timing", "09:15: this opener and the recall 10 min (commands, GSE-One in git), exercise 80 min, break, 30 min, debrief 15 min."),
+    ("Timing", "09:25: this opener and the recall 10 min (commands, GSE-One in git), exercise 80 min, break, 30 min, debrief 15 min."),
     ("Test strategy", "Before any test is written: which levels (unit = one function; integration = several parts "
      "together; acceptance = the requirement seen by the user, its Given / When / Then acceptance criteria) and which edge cases "
-     "(empty list, amount 0, negative value…). Learners write theirs on paper, then compare with /gse-tests."),
+     "(empty list, amount 0, negative value…). Learners write theirs on paper, then compare with /gse-tests --strategy. Production and review are PRACTICE-17 and 18."),
     ("Production", "/gse-produce, task by task: the acceptance test first, seen failing, then the code and its unit "
      "tests (next slides: GSE-One in git)."),
     ("Review", "/gse-review: several reviewer sub-agents read what each task changed and list findings, sorted HIGH, "
@@ -24,4 +24,5 @@ _NOTES = [
 
 
 def build():
-    try_it("testing", practice=16, title="Try it: Your Test Strategy", notes=_NOTES, mode="in opencode, on your CalcApp", zoom=125)
+    try_it("testing", practice=16, title="Try it: Your Test Strategy", notes=_NOTES, duration="About 30 minutes",
+           goal="Your own test strategy, compared with GSE-One's.", mode="in opencode, on your CalcApp", zoom=125)

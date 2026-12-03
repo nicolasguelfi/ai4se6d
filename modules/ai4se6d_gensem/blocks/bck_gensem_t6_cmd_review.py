@@ -39,8 +39,9 @@ _NOTES = [
      "sprint's changes: the difference between the sprint branch and the task branch (git diff), not the whole "
      "project. Tests must have run first, otherwise it stops and asks."),
     ("7 reviewers = 7 sub-agents", "Each point of view is a separate helper agent with its own fresh context, "
-     "launched together when the tool allows it (in opencode since version 2.3, in the background). They read "
-     "only, change no file, and report; GSE-One waits for all 7 reports, then writes review.md alone."),
+     "read only and change no file: the first 6 reviewers are launched together (ux-advocate only for apps with a "
+     "UI); GSE-One waits for their reports, merges them into review.md, then runs the devil's advocate in a fresh "
+     "context."),
     ("requirements-analyst", "Is each change linked to a requirement (REQ-…)? Which requirement has no test? Any "
      "change nobody asked for (scope creep)? Are the acceptance criteria met?"),
     ("architect", "Does the code follow the design decisions (DES-…) and keep the modules well separated?"),

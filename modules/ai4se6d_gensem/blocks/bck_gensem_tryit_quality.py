@@ -12,10 +12,10 @@ _NOTES = [
     ("Timing", "11:45: theory 10, GSE-One 3, this opener inside the exercise, exercise 12 min (11:58), debrief 5."),
     ("Three measures", "The lint count (npm run lint), the coverage percentage (npm run test:coverage) and the "
      "colour of the last CI (continuous integration) run on GitHub; then /gse-health for comparison."),
-    ("Quality kit", "ci.yml and the test:coverage script, merged from the starter on day 2 and checked at 09:00 "
+    ("Quality kit", "ci.yml and the test:coverage script, merged from the starter on day 2 and checked at 09:20 "
      "(slide « The Quality Kit: Already There »)."),
     ("Tracking sheet", "Each learner writes the three numbers and the CI colour there; they are compared with "
-     "/gse-health after delivery, this afternoon."),
+     "/gse-health in step 6."),
 ]
 
 

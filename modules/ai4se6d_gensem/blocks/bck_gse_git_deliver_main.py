@@ -63,7 +63,7 @@ _NOTES = [
      "refactoring. Two new features → minor → v0.2. Annotated tag: it has its own message."),
     ("Undo the delivery",
      "git checkout main && git reset --hard gse-backup/sprint-01-pre-main-merge puts main back where it was before "
-     "M (tag class 3, kept 30 days). Also offered by the post-delivery Gate (Rollback)."),
+     "M (tag class 3, kept 30 days). Also offered as « Rollback » if a configured post-tag hook fails."),
     ("No remote yet?",
      "At the first delivery, if the project has no remote, the agent asks once whether to set one up (GitHub, "
      "GitLab) to protect the work against a disk failure. It never pushes on its own."),
@@ -90,7 +90,7 @@ _NOTES = [
 
 def _steps(kw):
     return [
-        ("1", ("Backup tag on main (tag3), then the Gate: ", (kw, "merge --no-ff"), " (proposed), squash or defer.")),
+        ("1", ("The Gate: ", (kw, "merge --no-ff"), " (proposed), squash or defer; then a backup tag on main (tag3) just before the merge.")),
         ("2", ((kw, "git merge --no-ff gse/sprint-01/integration"), ": the merge commit M (msg4) on main.")),
         ("3", ("The version tag on M: two new features = minor, so ", (kw, "v0.2"), ".")),
     ]

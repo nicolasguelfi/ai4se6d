@@ -86,7 +86,8 @@ _NOTES = [
     ("Command — /gse-review",
      "Reviews every produced task of the sprint: several reviewer sub-agents (code quality, requirements, "
      "security…), each with a fresh context, read the diff, then the devil's advocate; it writes review.md and "
-     "stops at a Gate to triage."),
+     "recommends /gse-fix; you triage at /gse-fix (fix plan, then « Fix now / Accept the risk » for each HIGH "
+     "finding left open)."),
     ("Command — /gse-fix",
      "Fixes the accepted findings, each in its own branch and folder: regression test first, then the fix, then "
      "merge back into the task branch."),

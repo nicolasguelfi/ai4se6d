@@ -51,8 +51,9 @@ _NOTES = [
     ("Trainer action",
      "Read and comment — nothing to type: the agent creates every branch and folder of this slide."),
     ("The message",
-     "Each task has its own branch AND its own folder (worktree), so several tasks can be produced at once without "
-     "git switch and without mixing files. The sprint branch still does not move. A spike is an experiment: its "
+     "Each task has its own branch AND its own folder (worktree), so several tasks can stay open side by side "
+     "without git switch and without mixing files; GSE-One still produces them one after the other (parallel "
+     "production is not supported). The sprint branch still does not move. A spike is an experiment: its "
      "code is thrown away, only its decision (DEC-) is kept."),
     ("Read the graph",
      "Amber = the sprint branch, still on v0.1. Green = two tasks of the plan, each with its acceptance test (msg1, "
@@ -60,8 +61,9 @@ _NOTES = [
      "commit (msg5), then the branch is deleted — never merged."),
     ("Why worktrees",
      "On day 2, git switch changed the files of your one folder, so you had to commit or stash first. With one "
-     "folder per task, nothing has to be put aside: each folder keeps its branch. The agent can even give each task "
-     "to a separate sub-agent (produce.md: « Agent tool with isolation: worktree »)."),
+     "folder per task, nothing has to be put aside: each folder keeps its branch, so several tasks can stay open "
+     "side by side without git switch; GSE-One still produces them one after the other (parallel production is "
+     "not supported)."),
     ("The spike (/gse-task --spike)",
      "A question to answer before building, e.g. « which chart library for the monthly summary? ». Rules: at most 3 "
      "complexity points; no REQ and no test first (the question is the requirement, the experiment is the test); it "

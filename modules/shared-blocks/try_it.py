@@ -25,7 +25,7 @@ _START_FOOT = ("Everything you need was shown before. Laptops open: the practice
 
 
 def try_it(key: str, *, notes, mode: str = "in opencode, on your CalcApp", next_line: str = "",
-           zoom: int = 100, title: str = "", duration: str = "", practice: int = 0) -> None:
+           zoom: int = 100, title: str = "", duration: str = "", practice: int = 0, goal: str = "") -> None:
     """Render the opener of the practice session that uses the sheet ``key`` of SHEETS."""
     from shared_widgets import st_hover_tooltip
     sh = SHEETS[key]
@@ -41,7 +41,7 @@ def try_it(key: str, *, notes, mode: str = "in opencode, on your CalcApp", next_
             st_space("v", "4vh")
             st_write(_TIMER, f"{duration or sh['duration']} — {mode}", tag=t.div)  # an order of magnitude, no clock time
             st_space("v", "3vh")
-            st_write(_BODY, (_LABEL, "Goal: "), sh["goal"], tag=t.div)
+            st_write(_BODY, (_LABEL, "Goal: "), goal or sh["goal"], tag=t.div)  # goal: the opener of one part only
             st_space("v", "4vh")
             st_write(_FOOT, next_line or _START_FOOT, tag=t.div)
 

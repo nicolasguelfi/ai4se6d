@@ -30,7 +30,7 @@ _ASK = ("In my project ~/ai4se/calcapp, check that it has a continuous-integrati
 
 _NOTES = [
     ('Trainer action',
-     'Learners do it — on their machine, at 09:00, in ~/ai4se/calcapp. Everyone checks now: ci.yml is listed and '
+     'Learners do it — on their machine, at 09:20, in ~/ai4se/calcapp. Everyone checks now: ci.yml is listed and '
      'the coverage table prints. Then they open the Actions tab of their own repository on GitHub: one CI run '
      'per push since day 3.'),
     ('Why « check », not « install »',

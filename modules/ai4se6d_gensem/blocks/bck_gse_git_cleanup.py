@@ -64,9 +64,9 @@ _NOTES = [
      "A tag (a fixed name on one commit) that GSE-One puts before every risky step, named gse-backup/…, so that the "
      "step can be undone."),
     ("Order of the cleanup, per task",
-     "1. git tag gse-backup/sprint-01-feat-edit-expense-deleted (taken at the start of /gse-deliver, Step 0). "
-     "2. git worktree remove .worktrees/sprint-01-feat-edit-expense — FIRST, because git refuses to delete a branch "
-     "still open in a folder. 3. git branch -D gse/sprint-01/feat/edit-expense — -D (forced) because a squashed task "
+     "1. git worktree remove .worktrees/sprint-01-feat-edit-expense — FIRST, because git refuses to delete a branch "
+     "still open in a folder. 2. git tag gse-backup/sprint-01-feat-edit-expense-deleted (keeps the task's commits). "
+     "3. git branch -D gse/sprint-01/feat/edit-expense — -D (forced) because a squashed task "
      "branch is not « merged » for git; the tag keeps its commits. Then git branch -d gse/sprint-01/integration "
      "(merged into main by M: -d is enough)."),
     ("Fixed in GSE-One release v0.93.5",
@@ -102,7 +102,7 @@ _NOTES = [
 
 def _steps(kw):
     return [
-        ("1", ("Per task: its backup tag, then ", (kw, "git worktree remove"), " (the folder), then ",
+        ("1", ("Per task: ", (kw, "git worktree remove"), " (the folder), then its backup tag, then ",
                (kw, "git branch -D"), " (the name). Then the sprint branch.")),
         ("2", ("Undo the delivery: ", (kw, "git checkout main && git reset --hard gse-backup/sprint-01-pre-main-merge"),
                ".")),

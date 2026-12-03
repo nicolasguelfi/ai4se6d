@@ -20,7 +20,7 @@ bs = BlockStyles
 
 _NOTES = [
     ("Trainer action", "Read and comment — nothing to type yet. Learners run /gse-produce in the exercise « Test "
-     "Strategy, Production, Review », step 3, once per task of the sprint: point at the acceptance test committed "
+     "Strategy, Production, Review », steps 6-8, once per task of the sprint: point at the acceptance test committed "
      "failing (commit gse(…/test)) before the code — is it their requirement?"),
     ("Command — /gse-produce", "Builds one task of the sprint plan (the next one by priority, or --task followed by "
      "its id): creates its branch and folder, writes the test then the code, commits, runs the tests and saves "

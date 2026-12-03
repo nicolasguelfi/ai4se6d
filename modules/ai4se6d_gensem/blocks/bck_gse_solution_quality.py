@@ -16,7 +16,7 @@ _NOTES = [
      'form). Same command.'),
     ('Command — /gse-health',
      'Reads the project\'s files (backlog, test evidence, review findings, git) and prints a dashboard: one score '
-     'from 0 to 10 per dimension, an overall score, and an alert under 7. It changes nothing.'),
+     'from 0 to 10 per dimension, an overall score, and an alert under 7. It does not touch the code; it saves its scores in .gse/status.yaml and docs/health-history.yaml.'),
     ('8 dimensions',
      'requirements coverage, test pass rate, design debt, review findings, complexity budget, traceability, git '
      'hygiene, AI integrity (next entries).'),

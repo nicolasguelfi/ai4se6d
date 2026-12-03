@@ -113,13 +113,13 @@ SHEETS = {
             "Find the requirement you test first. Ask opencode: « In my project ~/ai4se/calcapp, show me the first task of my sprint, the requirement it implements and its acceptance criteria. » **Yours alone:** you wrote your requirements yesterday; your neighbour's may differ.",
             "On paper, 5 lines: your test strategy for this requirement. Which levels? Unit = one function alone (e.g. the total of 42.50 and 7.50 is 50.00); integration = parts together (e.g. the form saves an expense and the list shows it); acceptance = what the user checks (the Given / When / Then of your requirement). Which edge cases? (e.g. an amount of 0 or -5, an empty category, 1,000 expenses.) **Your own answer:** there is no single right strategy.",
             "Before `/gse-tests`, discuss your strategy with opencode: « Here is my test strategy for this requirement: … What would you add or remove, and why? Which edge case matters most for CalcApp? » Ask « why? » at least once, until you understand its reasons.",
-            "`/gse-tests`: compare its strategy with yours — levels, edge cases, number of tests. Accept or refuse at least one point and say why. **Your own decision:** note it in the tracking sheet.",
-            "After `/gse-tests`, GSE-One may offer to start producing: answer **« Stop here, I continue in the next practice. »**",
+            "`/gse-tests --strategy`: compare its strategy with yours — levels, edge cases, number of tests — and read its three reasons and the alternative it rejected (Rationale / Alternative considered in `docs/sprints/sprint-01/test-strategy.md`). It asks nothing: to refuse a point, tell opencode, and say why. **Your own decision:** note it in the tracking sheet.",
+            "After `/gse-tests --strategy`, GSE-One may offer to start producing: answer **« Stop here, I continue in the next practice. »**",
             "`/gse-produce`, once for each task of your sprint (2 or 3). Before any code, it writes the acceptance test, shows it failing and commits it alone (commit `gse(…/test)`): read it — is it the Given / When / Then of your requirement? (e.g. « Given an amount of 0, when I save, then the expense is refused ».) If it is not, tell opencode before it writes the code: it never changes that test silently. **Yours alone:** your tasks and your tests are not your neighbour's.",
             "After each task, read its summary: how many tests pass? Then follow the manual testing procedure it gives you in the browser (e.g. add 42.50 Food and 7.50 Transport: the total shows 50.00). Ask opencode: « In my project ~/ai4se/calcapp, why did the acceptance test of this task fail before the code and pass after? What would we have missed without it? » A red test left for later blocks the delivery: fix it now.",
-            "When your tasks are produced, GSE-One may offer the review: answer **« Stop here, I continue in the next practice. »**",
+            "When your tasks are produced, GSE-One may offer visual tests (`/gse-tests --visual`) or the review: answer **« Stop here, I continue in the next practice. »**",
             "Part 2 (after the break): `/gse-review`. It checks what your sprint changed from several points of view (requirements, design, code, security, tests, user experience, then a devil's advocate) and writes its findings, ranked HIGH / MEDIUM / LOW, in `docs/sprints/sprint-01/review.md`. Then ask opencode: « Show me the 3 most severe findings of the review, and for each one, why it is that severe for CalcApp. » **Yours alone:** your findings depend on your own code.",
-            "Do you agree with the triage? For each of the 3 findings, decide: fix it, refuse it, or keep it as a known limit. Before refusing, discuss with opencode: « I think this finding is wrong, or not worth fixing, because … Convince me otherwise, or tell me what I am missing. » Refuse at least one finding, with a written reason. **Your own decision:** note it in the tracking sheet; a task with a HIGH or MEDIUM finding goes to `/gse-fix` before delivery.",
+            "Do you agree with the triage? For each of the 3 findings, decide: fix it, refuse it, or keep it as a known limit. Before refusing, discuss with opencode: « I think this finding is wrong, or not worth fixing, because … Convince me otherwise, or tell me what I am missing. » Refuse at least one finding, with a written reason. **Your own decision:** note it in the tracking sheet; a task with a HIGH or MEDIUM finding goes to `/gse-fix` before delivery. Also tell opencode your refusal and its reason: at `/gse-fix` you take it out of the fix plan, or choose « Accept the risk » for a HIGH finding (recorded as a DEC- in `.gse/decisions.md`).",
             "After your triage, GSE-One may offer to fix or to deliver: answer **« Stop here, I continue in the next practice. »**",
         ],
         "done_when": "Every task of the sprint is produced, the tests are green, `review.md` exists, and your triage is noted "
@@ -137,9 +137,9 @@ SHEETS = {
         "title": "Measure Your CalcApp",
         "goal": "Three measures of the quality of your code (the quality kit was checked this morning).",
         "steps": [
-            "Open a second terminal and type `cd ~/ai4se/calcapp` (opencode keeps the first one). `npm run lint`: how many problems? **Yours alone:** the count depends on the code your agent wrote for your requirements; zero is possible.",
-            "`npm run test:coverage`: which percentage? Which source files are missing from the table, and why? (e.g. if no test imports `ExpenseForm.tsx`, it does not show 0 %: it is not listed at all.) **Your own answer:** your table differs from your neighbour's.",
-            "Back in opencode (first terminal), reason about what coverage hides: « In my project ~/ai4se/calcapp, which source files does no test load, and which test runs the total computation without checking its result (for example, that 42.50 Food + 7.50 Transport gives 50.00)? » Ask « why? » at least once, until you understand why a high percentage is not a proof.",
+            "Open a second terminal (opencode keeps the first one): `cd ~/ai4se/calcapp/.worktrees/<your first task's folder>` (`git worktree list` shows it: the sprint code lives there until `/gse-deliver`), then `npm run lint`: how many problems? **Yours alone:** the count depends on the code your agent wrote for your requirements; zero is possible.",
+            "In the same folder, `npm run test:coverage`: which percentage? Which source files are missing from the table, and why? (e.g. if no test imports `ExpenseForm.tsx`, it does not show 0 %: it is not listed at all.) **Your own answer:** your table differs from your neighbour's.",
+            "Back in opencode (first terminal), reason about what coverage hides: « In my project ~/ai4se/calcapp, including the task folders under .worktrees/, which source files does no test load, and which test runs the total computation without checking its result (for example, that 42.50 Food + 7.50 Transport gives 50.00)? » Ask « why? » at least once, until you understand why a high percentage is not a proof.",
             "In the second terminal, `gh run list --limit 3`: your last CI runs, ✓ green or X red. Then `gh run view` and pick the last run: which steps ran? **Yours alone:** the colour depends on your last push.",
             "If your last run is red, or if you wonder why the CI checks more than the tests, ask opencode: « In my project ~/ai4se/calcapp, my last CI run on GitHub is green / red: explain which checks it runs and how the tests can be green while the build is red. »",
             "Back in opencode: `/gse-health`; compare with your three numbers. Its scores (0 to 10 per dimension) come from what GSE-One recorded — tests, review findings, git — not from lint or coverage. Ask: « Which of my health scores reflects my lint count, my coverage percentage and my CI colour, and which of these measures does it not see at all? »",
@@ -149,7 +149,7 @@ SHEETS = {
         "done_when": "The three numbers and the CI colour are in the tracking sheet (ask opencode to note them in `docs/tracking.md`).",
         "midpoint": None,
         "if_stuck": "No CI run? Your work is not pushed: `git push mine --all`. Then your tutor window → raise your hand.",
-        "further": "In `/gse-health`, compare the test pass rate with the requirements coverage: which requirement has no test yet? Add it to the backlog with `/gse-backlog`.",
+        "further": "In `/gse-health`, compare the test pass rate with the requirements coverage: which requirement has no test yet? Add it to the backlog with `/gse-backlog add \"test for REQ-00x\"`.",
         "debrief": "What does coverage not tell you? Hint: a file no test loads is not even listed. "
                    "And are green tests a green build? (Each check sees a different thing.)",
     },
@@ -163,8 +163,8 @@ SHEETS = {
         "steps": [
             "Choose the 2 findings you fix first. Ask opencode: « In my project ~/ai4se/calcapp, list the review findings of my sprint that are still open, with their severity, and tell me which two you would fix first and why. » **Your own choice:** your review and your triage of this morning are not your neighbour's.",
             "`/gse-fix`: at its first Gate (the fix plan), keep only your 2 findings. Regression test first: read the test it commits alone (commit `gse(…/test)`) and check that it fails for the reason of the finding (e.g. an amount of -5 is accepted and saved). Then ask opencode: « Why did you write the test before the fix, and what does this test protect CalcApp from in the next sprints? »",
-            "Every finding still open needs a decision: fix it, refuse it, or accept it as a known limit (GSE-One records each decision). `/gse-deliver` refuses a task that still has open findings with no decision. Before deciding, ask opencode: « In my project ~/ai4se/calcapp, for each review finding still open, what would a CalcApp user see if I delivered with it? » **Your own decision:** for each finding, one sentence of reason.",
-            "`/gse-deliver`: it first shows a map of its steps, then stops at Gates. At the merge strategy Gate, ask opencode: « What would the history of main look like with a merge commit, and with a squash, for my sprint? » Then choose. **Your own decision:** justify your choice in one sentence and note it in the tracking sheet.",
+            "A task whose findings you did not fix stays « fixing », and `/gse-deliver` stops on it. Either run `/gse-fix` on it, or choose « Override — deliver anyway » and give a one-sentence reason (recorded as a DEC-, listed in the release notes). A HIGH finding left open needs « Accept the risk » (also a DEC-). Before deciding, ask opencode: « In my project ~/ai4se/calcapp, for each review finding still open, what would a CalcApp user see if I delivered with it? » **Your own decision:** for each finding, one sentence of reason.",
+            "`/gse-deliver --dry-run` first: read the merge plan (nothing changes). Then `/gse-deliver`: it shows a map of its steps, then stops at Gates. It asks the merge strategy once per task (into the sprint branch), then once for the sprint into main. Before the main one, ask opencode: « What would the history of main look like with a merge commit, and with a squash, for my sprint? » Then choose (not « defer »: no v0.2). **Your own decision:** justify your choice in one sentence and note it in the tracking sheet.",
             "`/gse-compound`: read the lessons it captured in the capitalisation file (`compound.md`) and ask opencode: « Which lessons did you keep from my sprint, and on what evidence? » **Yours alone:** add one lesson of your own — what you would do differently next sprint (e.g. « write the edge cases, such as an amount of 0, before `/gse-tests` »).",
             "`/gse-health`: compare with the numbers you noted this morning in the tracking sheet. Ask opencode: « Compared with this morning, which health dimension changed most, and which of today's actions explains it? » **Your own answer:** your scores are not your neighbour's.",
             "Continuity: note an idea with `/gse-backlog` (ask opencode to add it to the pool, e.g. « filter the expenses by category »); **Yours alone:** the idea. Then `/gse-pause`, `/exit`, `opencode` (in `~/ai4se/calcapp`), `/gse-resume`: does it tell you where you were? If it offers to go on: answer **« Stop here, I continue in the next practice. »**",
@@ -173,7 +173,7 @@ SHEETS = {
                      "where you were.",
         "midpoint": "The delivery is done.",
         "if_stuck": "Your tutor window → restart from the tag `p7-start`: recipe in recovery.md « Restart from a recovery tag » (https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/recovery.md) → raise your hand.",
-        "further": "Run `/gse-compound` and write one methodology feedback (axis 2: what GSE-One could do better), then `/gse-integrate --dry-run` to see where each lesson would be routed.",
+        "further": "Run `/gse-compound --axis methodology` and write one methodology feedback (axis 2: what GSE-One could do better), then `/gse-integrate --dry-run` to see where each lesson would be routed.",
         "debrief": "What did the agent keep as a lesson, and what would you have written? Did the health improve since this morning?",
     },
     "project_card": {
@@ -289,8 +289,8 @@ SHEETS = {
             "The server builds what is on GitHub, not what is on your laptop.",
             "Your `.env` is ready since this morning (slide « Receive the Course File Now »). Check it: "
             "`git status` does not list `.env`, and `grep -c '^DEPLOY_USER=v[0-9][0-9]$' .env` prints 1.",
-            "In opencode: `/gse-deploy`, choose Learner. It checks `.env` and your remote, then builds and starts "
-            "CalcApp (1-3 min). A warning about uncommitted `.gse/` files only: accept it.",
+            "In opencode: `/gse-deploy`. It says « Training mode detected » (no role question: your `.env` is already set), "
+            "checks your git state and remote, then builds and starts CalcApp (1-3 min). A warning about uncommitted `.gse/` files only: accept it.",
             "Open the address it gives (it starts with `https://calcapp-` followed by your identifier, e.g. `https://calcapp-v07.`) and do one calculation.",
             "`/gse-deploy --logs`: find your own visit in the log, then the other lines — who else is calling your app?",
             "Write your address in the tracking sheet.",
@@ -298,7 +298,7 @@ SHEETS = {
             "the repository is public (`gh repo view --json visibility` says `PUBLIC`) and that `git check-ignore .env` "
             "prints `.env`. The server rules are in `docs/deploy-target.md`: one container, ARM64, 512 MB.",
             "Copy the course file and push: `cp ~/ai4se/calcapp/.env .env`, then `git push origin main`.",
-            "In opencode: `/gse-deploy`, role Learner. No Dockerfile? GSE-One proposes one and shows it: read it "
+            "In opencode: `/gse-deploy` (« Training mode detected », no role question). No Dockerfile? GSE-One proposes one and shows it: read it "
             "before you accept. Your app keeps data? Run `~/ai4se/ai4se-kit/tutor data` once, after the first "
             "successful deployment.",
             "It failed? Read `/gse-deploy --logs` first (`--lines 300` for more), fix, push, `/gse-deploy` again. "
@@ -547,8 +547,8 @@ NOTES = {
     },
     "delivery": {
         "steps": [
-            ("Trainer action", "Learners do it — on their machine, 60 min. Mid-point 14:00: the delivery is done. Step 4: the merge strategy is a Gate — ask for the reason, not only the choice. Step 2: check the regression test is committed alone (gse(…/test)) and seen failing before the patch."),
-            ("Watch for", "/gse-fix shows its fix plan as a Gate (Step 1 of fix.md): the learner keeps only 2 findings there, no RVW- number to type. /gse-deliver stops on any finding still open with no decision (Gate « Wait / Deliver partial / Override / Discuss »): that is expected, not a bug. Answer Wait, then decide each finding (fix, refuse, known limit). Deliver partial does not help here: the tasks are already merged into integration. Rehearsal 2026-11-28: decisions 3 min, then the delivery 3 min, v0.2 tagged."),
+            ("Trainer action", "Learners do it — on their machine, 60 min. Mid-point 14:00: the delivery is done. Step 4: the merge strategy is a Gate — ask for the reason, not only the choice. Step 2: check the regression test is committed alone (gse(…/test)) and seen failing before the patch. After a p7-start restart, missing worktree folders at cleanup are expected: git worktree prune clears them."),
+            ("Watch for", "/gse-fix shows its fix plan as a Gate (Step 1 of fix.md): the learner keeps only 2 findings there, no RVW- number to type. /gse-deliver stops on any finding still open with no decision (Gate « Wait / Deliver partial / Override / Discuss »): that is expected, not a bug. Answer « Override — deliver anyway » with a one-sentence reason for a task you knowingly leave with findings, or Wait and run /gse-fix on it. Deliver partial would leave that task out of v0.2. Rehearsal 2026-11-28: decisions 3 min, then the delivery 3 min, v0.2 tagged."),
             ("Behind?", "Restart from p7-start (sprint produced and reviewed): recovery.md recipe — main on the tag, the "
              "sprint branches from the p7-branch/* tags, your .gse/profile.yaml copied back, then /gse-go "
              "(/gse-resume finds no checkpoint in a tag)."),
@@ -708,9 +708,9 @@ NOTES = {
              "origin: Coolify clones origin."),
             ("Command — git push origin main", "Sends main to the learner's repository: the server builds what is on "
              "GitHub."),
-            ("DEPLOY_USER", "The variable of .env that names the learner's apps on the server (v07…); /gse-deploy refuses "
-             "to start while it holds the placeholder."),
-            ("Command — /gse-deploy, role Learner", "Checks .env, DEPLOY_USER and the GitHub remote, then builds, starts, "
+            ("DEPLOY_USER", "The variable of .env that names the learner's apps on the server (v07…). /gse-deploy does not "
+             "check it once it is set: the grep check of step 2 is the guard."),
+            ("Command — /gse-deploy", "Says « Training mode detected » (no role question: .env is already set), checks the git state and the GitHub remote, then builds, starts, "
              "sets HTTPS and waits for the health check."),
             ("Command — /gse-deploy --logs", "The last 100 lines of the app's runtime log; the learner's own visit "
              "appears as a request line."),
@@ -795,7 +795,7 @@ REMEMBER = {
         "Green tests can come with a red build: read the whole CI run.",
     ]),
     20: ("Deliver", [
-        "No delivery while a finding has no decision.",
+        "No delivery over a serious (HIGH) finding, or an unfixed task, without your recorded decision.",
         "The merge strategy shapes the history of main: choose it and say why.",
         "/gse-compound turns the sprint into lessons for the next one.",
     ]),
