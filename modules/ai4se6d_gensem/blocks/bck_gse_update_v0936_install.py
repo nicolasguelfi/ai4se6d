@@ -38,8 +38,11 @@ _RESCUES = [
 ]
 
 _NOTES = [
-    ("Trainer action", "Learners do it — walk around: cat .opencode/VERSION prints 0.93.6 and every check line is "
-     "green. Then /gse-resume (PRACTICE-15)."),
+    ("Trainer action", "Learners do it — walk around: cat .opencode/VERSION prints 0.93.6, every check line is "
+     "green, and /gse-go shows the sprint state and a next step, with no error. Then PRACTICE-15."),
+    ("Command — /gse-go", "Typed in opencode after the restart: GSE-One reads the project state (.gse/) with the new "
+     "version and proposes the next step. Nothing to migrate: the rehearsal kept .gse/ byte-identical, and status, "
+     "pause, plan and deliver --dry-run worked on a CalcApp with a delivered sprint."),
     ("Why a branch", "The install changes 10 files that git tracks (.opencode/… and AGENTS.md, committed on day 3). "
      "GSE-One blocks a commit on main unless it only holds its own bookkeeping, and .opencode is not: the change "
      "goes on a branch, then is merged — the same gesture as the day-3 install."),
@@ -85,6 +88,7 @@ def build():
                 st_code(s.none, code=_CMD, language="bash", line_numbers=False)
             st_write(bs.body, "Done when ", (bs.accent, "0.93.6"), " is printed and every check line is green. Then "
                      "reopen: ", (bs.accent, "~/ai4se/ai4se-kit/tutor"), " in a second terminal, ",
-                     (bs.accent, "opencode"), " in this one.", tag=t.div)
+                     (bs.accent, "opencode"), " in this one, and type ", (bs.accent, "/gse-go"),
+                     ": it reads your CalcApp's state with the new version and proposes the next step.", tag=t.div)
             st_space("v", "1vh")
             rescues(_RESCUES, code_zoom=165)
