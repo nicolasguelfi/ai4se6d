@@ -1,6 +1,6 @@
-"""Slide — Update GSE-One (v0.93.6): what each learner does and what the trainer does (day 4, 09:15, when the
-laptops open; NG via ss2-ul-gse, 2026-12-03 evening: the slides follow GSE-One v0.93.6, « the slides must contain
-everything: learner AND trainer actions »). Steps to be confirmed by ss2-ul-gse after the evening rehearsal."""
+"""Slide — Update GSE-One (v0.93.6), part 1: quit, kit, clean git status (day 4, 09:15, when the laptops open;
+part 2 = bck_gse_update_v0936_install; NG via ss2-ul-gse, 2026-12-03 evening: the slides follow GSE-One v0.93.6, « the slides must contain
+everything: learner AND trainer actions »). Steps rehearsed by ss2-ul-gse, 2026-12-03 evening."""
 # @guideline: minimalist-visual + maximize-viewport
 from streamtex import *
 from streamtex.enums import Tags as t, ListTypes as lt
@@ -36,10 +36,8 @@ bs = BlockStyles
 _TRAINER = [
     ["Announce the update and why: GSE-One v0.93.6 corrects the method for the mini-project (an Emergency "
      "guardrail is refused, with no override; one format for the decision journal; one sprint planned at a time)."],
-    ["Walk around: on each laptop, ", (bs.cmd, "sh ~/ai4se/ai4se-kit/check-learner.sh"), " shows every line green."],
-    ["A learner still red: in ", (bs.cmd, "~/ai4se/calcapp"), ", the rehearsed version: ",
-     (bs.cmd, "curl -fsSL https://raw.githubusercontent.com/nicolasguelfi/gensem/v0.93.6/install.sh | "
-              "GSE_PLATFORM=opencode GSE_VERSION=v0.93.6 sh")],
+    ["Walk around: before the install (next slide), ", (bs.cmd, "git status"), " in ", (bs.cmd, "~/ai4se/calcapp"),
+     " prints « nothing to commit »."],
     ["Mini-projects installed from today get v0.93.6 by themselves: nothing to do for them."],
 ]
 _LEARNER = [
@@ -47,16 +45,14 @@ _LEARNER = [
     ["Update the kit: ", (bs.cmd, "~/ai4se/ai4se-kit/tutor update")],
     ["It prints a ", (bs.cmd, "fix:"), " line for GSE-One? Copy that line and run it as printed (it replaces the "
      "reading copy ", (bs.cmd, "~/ai4se/gensem"), " used by the tutor)."],
-    ["Update GSE-One in your CalcApp: ", (bs.cmd, "cd ~/ai4se/calcapp && curl -fsSL "
-     "https://raw.githubusercontent.com/nicolasguelfi/gensem/main/install.sh | GSE_PLATFORM=opencode sh")],
-    ["Check: ", (bs.cmd, "sh ~/ai4se/ai4se-kit/check-learner.sh"), " — every line green."],
-    ["Reopen: ", (bs.cmd, "~/ai4se/ai4se-kit/tutor"), " in a second terminal, then ",
-     (bs.cmd, "cd ~/ai4se/calcapp && opencode"), "."],
+    ["Check that nothing is pending in your CalcApp: ", (bs.cmd, "cd ~/ai4se/calcapp && git status"),
+     " prints « nothing to commit ». Otherwise commit your work first, or put it aside with ", (bs.cmd, "git stash"),
+     "."],
 ]
 
 _NOTES = [
     ("Trainer action", "Both do it — the trainer column is the trainer's, the learner column the learners'. "
-     "First thing when the laptops open, before /gse-resume. About 5 minutes."),
+     "First thing when the laptops open, before /gse-resume. About 10 minutes with the next slide."),
     ("What changes in v0.93.6", "Emergency guardrails are absolute: the agent refuses, with no override; a user "
      "who still wants the action runs it outside the agent (dedicated commands such as /gse-deploy --destroy keep "
      "their own confirmation). A Hard stop's exit is « Override — proceed anyway », with a one-sentence reason "
@@ -65,25 +61,24 @@ _NOTES = [
      ".gse/backlog.yaml); GSE-One plans one sprint at a time."),
     ("Why quit opencode first", "opencode reads the GSE-One files when it starts: it sees the new version only "
      "after a restart."),
+    ("Why a clean git status", "The install changes files that git tracks (.opencode/, AGENTS.md); they are "
+     "committed on their own on the next slide. Uncommitted work before switching branch is a Hard guardrail."),
     ("Command — /exit", "Typed in opencode (and in the tutor window, which is also opencode): quits it."),
     ("Command — ~/ai4se/ai4se-kit/tutor update", "Downloads the latest course kit with git pull, then checks the "
      "reading copy of GSE-One (~/ai4se/gensem); if it is old, it prints a fix: line with the right path."),
     ("The fix: line", "rm -rf of the reading copy ~/ai4se/gensem, then setup-learner.sh, which clones it again. "
      "Copy and run it as printed; no fix: line = nothing to do."),
-    ("Command — cd ~/ai4se/calcapp && curl … | GSE_PLATFORM=opencode sh", "Goes into CalcApp, downloads the "
-     "install script of GSE-One (main = the latest release) and runs it for opencode: it replaces the GSE-One "
-     "files of the project. The project's state (.gse/) and your code stay as they are."),
-    ("Command — sh ~/ai4se/ai4se-kit/check-learner.sh", "Checks the set-up line by line (opencode, key, kit, "
-     "GSE-One version, tutor, git, gh): ✓ green or ✗ red with the fix."),
-    ("Command — ~/ai4se/ai4se-kit/tutor", "Opens the tutor window: opencode in read-only mode on the course kit."),
-    ("Command — the rehearsed version (trainer)", "The same install, pinned with GSE_VERSION=v0.93.6, the version "
-     "rehearsed by the trainers: it goes back to a known state if the latest release misbehaves."),
+    ("Command — cd ~/ai4se/calcapp && git status", "Goes into CalcApp and lists the files changed since the last "
+     "commit; « nothing to commit, working tree clean » = ready."),
+    ("Command — git stash", "Puts the uncommitted changes aside; git stash pop brings them back after the update."),
     ("No « Or ask opencode » here", "opencode is closed during the update: every step is typed in the terminal."),
-    ("Source", "ss2-ul-gse, 2026-12-03 evening (steps to be confirmed after the rehearsal); GSE-One v0.93.6."),
+    ("Source", "ss2-ul-gse, 2026-12-03 evening: rehearsal of the reinstall v0.93.5 → v0.93.6 on a CalcApp with "
+     "sprint 1 delivered (.gse/ byte-identical, code untouched)."),
 ]
 
 
-def _column(g, i, items):
+def column(g, i, items):
+    """One ordered list in a coloured cell; i = 0 trainer, 1 learner (also used by part 2)."""
     with g.cell():
         with st_list(l_style=bs.txt[i], li_style=bs.txt[i], list_type=lt.ordered) as lst:
             for item in items:
@@ -101,7 +96,7 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Update GSE-One (v0.93.6)", entries=_NOTES,
                                      position="left", width="60vw")
-        with st_zoom(65):  # content, tuned by measure (bottom <= 1000 px)
+        with st_zoom(78):  # content, tuned by measure (bottom <= 1000 px)
             cols = "5% calc(38% - 0.3vw) calc(52% - 0.3vw) 5%"
             with st_grid(cols=cols, gap="0.6vw", cell_styles=bs.hdr_cells) as g:
                 with g.cell():
@@ -115,7 +110,7 @@ def build():
             with st_grid(cols=cols, gap="0.6vw", cell_styles=bs.body_cells) as g:
                 with g.cell():
                     pass
-                _column(g, 0, _TRAINER)
-                _column(g, 1, _LEARNER)
+                column(g, 0, _TRAINER)
+                column(g, 1, _LEARNER)
                 with g.cell():
                     pass

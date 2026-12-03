@@ -24,6 +24,7 @@ BLOCKS_QUALITY = [
     blocks.bck_gse_commands_anytime_more,  # GSE-One guide series, day 4 opening (NG via ss2, 2026-12-02)
     # 09:15 — PRACTICE-16-18 session goes on: recall + commands (10 min), PRACTICE-16-18 (80 min, break, 30 min), debrief (15 min)
     blocks.bck_gse_update_v0936,  # laptops open: GSE-One v0.93.6, learner and trainer actions (NG via ss2, 2026-12-03)
+    blocks.bck_gse_update_v0936_install,  # part 2: install on a branch, merge, checks (ss2-ul-gse rehearsal, 2026-12-03)
     blocks.bck_gensem_t2_cmd_pause_resume,  # theory: /gse-pause + /gse-resume
     # PRACTICE-15 — Resume Your Work (NG, planche j34t « decoupe=A », 2026-12-02)
     blocks.bck_practice15_start,
