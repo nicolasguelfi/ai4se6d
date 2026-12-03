@@ -9,4 +9,4 @@ bs = BlockStyles
 
 
 def build():
-    practice_end(16, 'Your Test Strategy', 'your 5-line strategy is written and compared with /gse-tests.', next_line='Next: how GSE-One produces a task, then you produce yours.')
+    practice_end(16, 'Your Test Strategy', 'GSE-One proposed the test strategy of your sprint; you questioned it and decided.', next_line='Next: how GSE-One produces a task, then you produce yours.')

@@ -1,4 +1,4 @@
-"""Section — CCSET12 in practice: Your Strategy, Then GSE-One (edition 2)."""
+"""Section — CCSET12 in practice: GSE-One Proposes, You Decide (edition 2; NG via WATCH, 2026-12-03: learners react)."""
 # @guideline: maximize-viewport
 from streamtex import *
 from streamtex.enums import Tags as t
@@ -16,7 +16,7 @@ bs = BlockStyles
 
 _NOTES = [
     ('Trainer action',
-     "Read and comment — section title, nothing to type. Recall yesterday's verification and validation course in one sentence (verification vs validation), then announce PRACTICE-16-18: the strategy on paper first, then GSE-One."),
+     "Read and comment — section title, nothing to type. Recall yesterday's verification and validation course in one sentence (verification vs validation), then announce PRACTICE-16-18: GSE-One proposes the test strategy, you question it and decide."),
 ]
 
 
@@ -26,8 +26,8 @@ def build():
         # title and « i » on the same line, Trainer action first (NG, planche j34a, 2026-11-28)
         with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
             with h.cell():
-                st_write(bs.title, "Your Strategy, Then GSE-One", tag=t.div, toc_lvl="1", label="In practice — Your Strategy, Then GSE-One")
+                st_write(bs.title, "GSE-One Proposes, You Decide", tag=t.div, toc_lvl="1", label="In practice — GSE-One Proposes, You Decide")
             with h.cell():
-                st_hover_tooltip(title='Trainer notes — Your Strategy, Then GSE-One', entries=_NOTES,
+                st_hover_tooltip(title='Trainer notes — GSE-One Proposes, You Decide', entries=_NOTES,
                                  position="left", width="50vw")
         st_write(bs.sub, "Exercise: test strategy, production, review", tag=t.div)

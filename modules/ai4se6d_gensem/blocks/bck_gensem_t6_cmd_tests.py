@@ -35,8 +35,8 @@ _TEST_TYPES = [
 
 _NOTES = [
     ("Trainer action", "Read and comment — nothing to type yet. In the exercise « Test Strategy, Production, "
-     "Review » the learners first write their 5-line test strategy on paper (step 2), then run /gse-tests --strategy "
-     "and compare; to refuse a point, they tell opencode why."),
+     "Review » the learners run /gse-tests --strategy (step 2), ask "
+     "opencode to explain its levels and its edge cases, then decide; to refuse a point, they tell opencode why."),
     ("Command — /gse-tests", "Manages the whole testing life: the strategy (which types, how many of each, what "
      "first), the setup (finds or installs the test tool, e.g. Vitest for CalcApp), writing the tests, running "
      "them and keeping the evidence. The strategy goes to docs/sprints/sprint-NN/test-strategy.md; each test gets "
