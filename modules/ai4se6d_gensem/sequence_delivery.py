@@ -33,6 +33,7 @@ BLOCKS_DELIVERY = [
     blocks.bck_gensem_tryit_project_card,  # session opener
     blocks.bck_gensem_sheet_project_card_steps,
     blocks.bck_gensem_sheet_project_card_steps2,
+    blocks.bck_gensem_sheet_project_card_steps3,  # steps 4-5: rule check, decide (NG via ss2, 2026-12-04)
     blocks.bck_gensem_sheet_project_card_check,
     blocks.bck_practice21_remember,  # lessons after the end (NG, j34w)
     blocks.bck_project_advisor,  # the trainer as advisor, before the repository is created (NG, j34j « explain=A »)

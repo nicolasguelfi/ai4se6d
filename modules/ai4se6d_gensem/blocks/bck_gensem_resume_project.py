@@ -29,7 +29,7 @@ _NOTES = [
      "pages), as at the start of every half-day. Run it in the tutor window (the terminal that shows the tutor), "
      "not in opencode."),
     ("Command — PROJECT=~/ai4se/miniproject", "Stores the folder of the learner's mini-project in a shell variable "
-     "named PROJECT (no spaces around =). miniproject is the folder created in PRACTICE-22; a learner whose project is in another "
+     "named PROJECT (no spaces around =). miniproject is the folder created in PRACTICE-21 (the card) and made a repository in PRACTICE-22; a learner whose project is in another "
      "folder writes that folder instead. The next lines then use \"$PROJECT\" and stay identical for everyone."),
     ("Command — cd \"$PROJECT\"", "Goes into that folder. The quotes keep the path in one piece if it contains "
      "spaces."),
