@@ -31,6 +31,7 @@ BLOCKS_DELIVERY = [
     blocks.bck_framing_ideas,
     blocks.bck_gse_solution_framing,
     blocks.bck_gensem_tryit_project_card,  # session opener
+    blocks.bck_gse_update_v0937,  # update the kit (card template) and GSE-One v0.93.7 in CalcApp (NG via ss2, 2026-12-04)
     blocks.bck_gensem_sheet_project_card_steps,
     blocks.bck_gensem_sheet_project_card_steps2,
     blocks.bck_gensem_sheet_project_card_steps3,  # steps 4-5: rule check, decide (NG via ss2, 2026-12-04)
