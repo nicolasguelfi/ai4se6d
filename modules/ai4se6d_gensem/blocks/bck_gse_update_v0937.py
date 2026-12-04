@@ -1,6 +1,6 @@
 """Slide — Update the kit and GSE-One (v0.93.7) in CalcApp, right after « Try it: Your Project Card » (day 4,
 PRACTICE-21). NG via ss2-ul-gse, 2026-12-04: one slide, learners only, no « if ». Same gesture as the rehearsed
-v0.93.6 update (bck_gse_update_v0936_install): the install goes on a branch, then is merged into main. The mini-project
+v0.93.6 update (bck_gse_update_v0936 and _install): the install goes on a branch, then is merged into main. The mini-project
 gets v0.93.7 at its own install in PRACTICE-22. Styles come from bck_gse_update_v0936."""
 # @guideline: minimalist-visual + maximize-viewport
 from streamtex import *
@@ -16,6 +16,7 @@ bs = BlockStyles
 
 _CMD = (
     "~/ai4se/ai4se-kit/tutor update\n"
+    "rm -rf ~/ai4se/gensem && sh ~/ai4se/ai4se-kit/setup-learner.sh\n"
     "cd ~/ai4se/calcapp\n"
     "git switch -C chore/gse-one-0937 main\n"
     "curl -fsSL https://raw.githubusercontent.com/nicolasguelfi/gensem/v0.93.7/install.sh \\\n"
@@ -40,6 +41,8 @@ _NOTES = [
      "opencode reads the GSE-One files when it starts, so it sees v0.93.7 only after a restart."),
     ("Command — ~/ai4se/ai4se-kit/tutor update", "Downloads the latest course kit with git pull; it also brings the "
      "project card template used in this practice (syllabus/project-card-template.md)."),
+    ("Command — rm -rf ~/ai4se/gensem && sh ~/ai4se/ai4se-kit/setup-learner.sh", "Deletes the old reading copy of "
+     "GSE-One that the tutor reads (v0.93.6), then setup-learner.sh clones v0.93.7 again (the kit now pins v0.93.7)."),
     ("Command — git switch -C chore/gse-one-0937 main", "Creates the branch chore/gse-one-0937 from main and moves onto "
      "it; -C resets it if a first try already created it, so the block can be run again as is."),
     ("Command — curl -fsSL …/v0.93.7/install.sh | GSE_PLATFORM=opencode GSE_VERSION=v0.93.7 sh", "Downloads the "
@@ -66,9 +69,9 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Update the Kit and GSE-One (v0.93.7)", entries=_NOTES,
                                      position="left", width="60vw")
-        with st_zoom(106):  # content, tuned by measure (bottom <= 1000 px)
+        with st_zoom(90):  # content, tuned by measure (bottom <= 1000 px)
             st_write(bs.step, (bs.num, "1. "), "In opencode, type ", (bs.accent, "/gse-pause"), ", then ",
-                     (bs.accent, "/exit"), ".", tag=t.div)
+                     (bs.accent, "/exit"), ". In the tutor window, type ", (bs.accent, "/exit"), ".", tag=t.div)
             st_space("v", "1.5vh")
             st_write(bs.step, (bs.num, "2. "), "Copy the whole block into the terminal and run it:", tag=t.div)
             with st_zoom(148):  # readable in the room; longest line on one line
@@ -76,4 +79,5 @@ def build():
             st_write(bs.step, (bs.num, "3. "), "Check: the terminal shows ", (bs.accent, "0.93.7"),
                      " and only green lines.", tag=t.div)
             st_space("v", "1.5vh")
-            st_write(bs.step, (bs.num, "4. "), "Go to the next slide: your project card.", tag=t.div)
+            st_write(bs.step, (bs.num, "4. "), "Open the tutor in a second terminal: ",
+                     (bs.accent, "~/ai4se/ai4se-kit/tutor"), ". Then go to the next slide: your project card.", tag=t.div)
