@@ -65,8 +65,9 @@ def practice_start(n: int, title: str, goal: str, *, duration: str, mode: str, n
             st_write(_FOOT, _START_FOOT, tag=t.div)
 
 
-def practice_end(n: int, title: str, done_when: str, *, next_line: str, zoom: int = 125) -> None:
-    """End slide of a practice session that has no check slide (NG, j34s « fin=A », j34t « decoupe=A »)."""
+def practice_end(n: int, title: str, done_when: str, *, next_line: str, zoom: int = 125, extra=None) -> None:
+    """End slide of a practice session that has no check slide (NG, j34s « fin=A », j34t « decoupe=A »).
+    extra: optional callable rendered after « Done when » (e.g. a document to read, NG 2026-12-04)."""
     head = f"End of PRACTICE-{n:02d} — {title}"
     with st_block(s.project.containers.page_fill_top):
         with st_zoom(zoom):
@@ -77,6 +78,9 @@ def practice_end(n: int, title: str, done_when: str, *, next_line: str, zoom: in
             st_space("v", "4vh")
             st_write(_BODY, (_LABEL, "Done when: "), done_when, tag=t.div)
             st_space("v", "4vh")
+            if extra:
+                extra()
+                st_space("v", "4vh")
             st_write(_FOOT, next_line, tag=t.div)
 
 
