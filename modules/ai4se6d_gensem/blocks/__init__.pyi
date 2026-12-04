@@ -265,6 +265,7 @@ from . import bck_gensem_sheet_requirements_steps as bck_gensem_sheet_requiremen
 from . import bck_gensem_sheet_requirements_steps2 as bck_gensem_sheet_requirements_steps2
 from . import bck_gensem_sheet_sprint_check as bck_gensem_sheet_sprint_check
 from . import bck_gensem_sheet_sprint_steps as bck_gensem_sheet_sprint_steps
+from . import bck_gensem_sheet_sprint_steps2 as bck_gensem_sheet_sprint_steps2
 from . import bck_gensem_sheet_testing_check as bck_gensem_sheet_testing_check
 from . import bck_gensem_sheet_testing_steps as bck_gensem_sheet_testing_steps
 from . import bck_gensem_sota_takeaway as bck_gensem_sota_takeaway

@@ -229,14 +229,15 @@ SHEETS = {
         "cycle": "All topics, on your mini-project (Full mode)",
         "time": "Day 5 · 09:45 → day 6 · 11:30",
         "duration": "A day and a half, in short sprints",
+        "split": 3,  # slides only: plan, requirements, cycle · then gates, deliver, day 5, day 6 (2026-12-04)
         "title": "Your Mini-Project in Short Sprints",
         "goal": "Apply the cycle you learned on CalcApp, on your own, in Full mode — in short sprints that may each deliver only some artefacts, with your trainer as advisor.",
         "steps": [
-            "Each sprint is small — about 3 complexity points, one to two hours. `/gse-plan --strategic` opens it: first your trainer's advice (GitHub issues labelled `gse-advisor`) — decide each one with the 3-question grid: accept, keep for later, or decline with a reason; then choose the tasks. What does not fit goes to the backlog (`/gse-backlog`).",
-            "First sprint: `/gse-reqs` — 2 to 5 requirements with Given / When / Then acceptance criteria, at least one of them a measurable non-functional requirement (sheet « Compare Two Models »: you run it on two models). In later sprints, `/gse-reqs` again only for new requirements.",
+            "Each sprint is small — about 3 complexity points, one to two hours. `/gse-plan --strategic` opens it: first your trainer's advice (GitHub issues labelled `gse-advisor`) — decide each one with the 3-question grid: accept, keep for later, or decline with a reason; then choose the tasks: the plan also proposes again the tasks that the last sprint did not deliver, and shows `alignment.md` (does every requirement still have its test?). What does not fit goes to the backlog (`/gse-backlog`).",
+            "First sprint: `/gse-reqs` — 2 to 5 requirements with Given / When / Then acceptance criteria, at least one of them a measurable non-functional requirement (sheet « Compare Two Models »: you run it on two models). Your requirements stay from one sprint to the next. In later sprints, run `/gse-reqs` only for a new or changed requirement: GSE-One first looks for an existing requirement on the same feature, and at the approval Gate it proposes to add, modify or replace it — you decide.",
             "Then the rest of the cycle, as on CalcApp: `/gse-design` if a task needs an architecture choice, `/gse-tests` (the test strategy), `/gse-produce` task by task (its branch, its acceptance test first, seen failing, then the code), `/gse-review`, and `/gse-fix` if the review finds HIGH or MEDIUM problems. A short sprint may stop earlier: the first one often delivers only the plan and the requirements.",
             "At every Gate, the 3-question grid: at least one change or one refusal per activity, in the tracking sheet.",
-            "`/gse-deliver` closes the sprint: the finished tasks go to `main` (an unfinished task: « Deliver partial », the next `/gse-plan` offers it again); `/gse-compound` writes down its lessons. Push (`git push --all origin`), then open the next sprint.",
+            "`/gse-deliver` closes the sprint: the finished tasks go to `main` (an unfinished task: « Deliver partial », the next `/gse-plan` offers it again); `/gse-compound` writes down its lessons, prepares the folder of the next sprint and writes `alignment.md`, which the next `/gse-plan` shows. Push (`git push --all origin`), then open the next sprint.",
             "Day 5, late afternoon: show your plan, requirements and deliveries to the trainer, one by one. When the trainer calls it, deliver your current sprint; then `/gse-pause` and push.",
             "Day 6 morning: the next sprints; the last one holds the empty-shell hunt and the README, then the delivery (sheet « Deliver, Then Freeze »).",
         ],

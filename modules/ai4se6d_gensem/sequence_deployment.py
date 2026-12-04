@@ -26,6 +26,7 @@ BLOCKS_DEPLOYMENT = [
     blocks.bck_gensem_resume_project,  # moved from 09:00 into the session (NG, j34g « d56=A »)
     # 09:45 — the plan, then the requirements on two models (PRACTICE-24) (60 min)
     blocks.bck_gensem_sheet_sprint_steps,
+    blocks.bck_gensem_sheet_sprint_steps2,  # steps 4-7 (split, 2026-12-04)
     blocks.bck_gensem_sheet_sprint_check,
     blocks.bck_gensem_tryit_model_comparison,  # session opener (NG, j34g « d56=A »)
     blocks.bck_gensem_sheet_model_comparison_steps,
