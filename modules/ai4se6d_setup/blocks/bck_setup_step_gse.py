@@ -33,7 +33,7 @@ _NOTES = [
      "GSE-One is installed now, and the course uses this install until day 6. No new GSE-One release is published "
      "during the course (NG, j34e « versionkit=A »)."),
     ("Rescue — the rehearsed version",
-     "Rehearsed with GSE-One v0.93.6 (2026-12-03); the check accepts v0.93.6 or newer. If the latest release misbehaves, install the rehearsed one: curl -fsSL https://raw.githubusercontent.com/nicolasguelfi/gensem/v0.93.6/install.sh | GSE_PLATFORM=opencode GSE_VERSION=v0.93.6 sh"),
+     "Course version: GSE-One v0.93.7 (kit pin, 2026-12-04); the check accepts v0.93.7 or newer. If the latest release misbehaves, install the course version: curl -fsSL https://raw.githubusercontent.com/nicolasguelfi/gensem/v0.93.7/install.sh | GSE_PLATFORM=opencode GSE_VERSION=v0.93.7 sh"),
     ("Why a test folder",
      "GSE-One installs into a project folder: ~/ai4se/gse-check is only there to check that the install works."),
     ("Order matters",

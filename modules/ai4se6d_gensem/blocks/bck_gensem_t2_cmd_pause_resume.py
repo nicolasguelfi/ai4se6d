@@ -43,7 +43,7 @@ _NOTES = [
      "command, for example « Continue producing TASK-003 » or « Ready for review »."),
     ("Why it matters", "The agent forgets everything when the session closes; the files do not. Pause and resume "
      "turn a closed laptop into a 30-second restart instead of a re-explanation."),
-    ("Source", "gse-one/src/activities/pause.md and resume.md; templates/checkpoint.yaml (GSE-One v0.93.6)."),
+    ("Source", "gse-one/src/activities/pause.md and resume.md; templates/checkpoint.yaml (GSE-One v0.93.7)."),
 ]
 
 

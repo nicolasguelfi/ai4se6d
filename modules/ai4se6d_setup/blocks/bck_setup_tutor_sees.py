@@ -27,7 +27,7 @@ _NOTES = [
      "The list is in ~/.config/ai4se/tutor-paths. Default: ~/ai4se, all the course repos. Add a folder of yours "
      "with « tutor add »."),
     ("Its material",
-     "The course syllabus and the GSE-One v0.93.6 docs: it cites a syllabus sheet or a GSE-One section."),
+     "The course syllabus and the GSE-One v0.93.7 docs: it cites a syllabus sheet or a GSE-One section."),
     ("Never",
      "Your secrets: .env files, keys, ~/.ssh, the opencode credentials."),
     ("Read-only",

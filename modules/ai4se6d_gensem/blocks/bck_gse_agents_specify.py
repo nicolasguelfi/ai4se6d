@@ -26,7 +26,7 @@ _NOTES = [
     ('Trainer action', 'Read and comment — nothing to type. One minute per slide: read the « What you see » column aloud, ask who already met it on day 3. Learners keep the guide open (https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/gse-guide.md) for the exercises of the day.'),
     ('In brackets', 'The activities where the agent works, e.g. (design, review).'),
     ('Orchestrator', 'On opencode it is AGENTS.md, read on every request: it is the session itself, not a sub-agent.'),
-    ('Source', 'Kit syllabus/gse-guide.md (commit 0dd4089), checked against GSE-One v0.93.6'),
+    ('Source', 'Kit syllabus/gse-guide.md (commit 0dd4089), checked against GSE-One v0.93.7'),
 ]
 
 

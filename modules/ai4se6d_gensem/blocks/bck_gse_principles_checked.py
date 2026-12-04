@@ -22,7 +22,7 @@ ROWS = [
 
 _NOTES = [
     ('Trainer action', 'Read and comment — nothing to type. One minute per slide: read the « What you see » column aloud, ask who already met it on day 3. Learners keep the guide open (https://github.com/nicolasguelfi/ai4se-kit/blob/main/syllabus/gse-guide.md) for the exercises of the day.'),
-    ('P13 — the exhaustive list', 'hooks.md, GSE-One v0.93.6: 4 actions are code, 7 are instructions applied by the model.'),
+    ('P13 — the exhaustive list', 'hooks.md, GSE-One v0.93.7: 4 actions are code, 7 are instructions applied by the model.'),
     ('P13 code — 4 actions', 'In the opencode plugin .opencode/plugins/gse-guardrails.ts; they act whatever the model decides.'),
     ('Code 1 · Protect main', 'Before a git commit on main: blocked, except a record-only commit (only GSE-One bookkeeping: .gse/, docs/sprints/…), the first commit, or protection switched off in .gse/config.yaml.'),
     ('Code 2 · Block force-push', 'Before git push -f / --force / --force-with-lease: blocked, no override.'),
@@ -36,9 +36,9 @@ _NOTES = [
     ('Instruction 5 · Dependency tracking', 'A new library during /gse-produce: complexity cost logged.'),
     ('Instruction 6 · Risk escalation', 'A risky condition: the agent stops and asks a formal question (Gate).'),
     ('Instruction 7 · Process discipline', 'At each phase change, the next lifecycle step is the default.'),
-    ('Emergency — no override', 'The agent never performs the action; a user who still wants it runs it themselves, outside the agent. A dedicated command (/gse-deploy --destroy, --training-reap) keeps its own Gate and typed confirmation. Force push = -f, --force or --force-with-lease (guardrails.md, v0.93.6).'),
+    ('Emergency — no override', 'The agent never performs the action; a user who still wants it runs it themselves, outside the agent. A dedicated command (/gse-deploy --destroy, --training-reap) keeps its own Gate and typed confirmation. Force push = -f, --force or --force-with-lease (guardrails.md, v0.93.7).'),
     ("Devil's advocate", "A reviewer agent that runs in a fresh context, if possible with another model, and hunts unverified claims in the agent's own work."),
-    ('Source', 'Kit syllabus/gse-guide.md (commit 80716ca), checked against GSE-One v0.93.6'),
+    ('Source', 'Kit syllabus/gse-guide.md (commit 80716ca), checked against GSE-One v0.93.7'),
 ]
 
 
