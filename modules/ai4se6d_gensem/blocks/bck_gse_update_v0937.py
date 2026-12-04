@@ -1,17 +1,21 @@
 """Slide — Update the kit and GSE-One (v0.93.7) in CalcApp, right after « Try it: Your Project Card » (day 4,
 PRACTICE-21). NG via ss2-ul-gse, 2026-12-04: one slide, learners only, no « if ». Same gesture as the rehearsed
 v0.93.6 update (bck_gse_update_v0936 and _install): the install goes on a branch, then is merged into main. The mini-project
-gets v0.93.7 at its own install in PRACTICE-22. Styles come from bck_gse_update_v0936."""
+gets v0.93.7 at its own install in PRACTICE-22. The v0.93.6 slides were deleted on 2026-12-04 (git history)."""
 # @guideline: minimalist-visual + maximize-viewport
 from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
 from shared_widgets import st_hover_tooltip
-from blocks.bck_gse_update_v0936 import BlockStyles as _Part1
 
 
-class BlockStyles(_Part1):
-    """Same styles as the v0.93.6 update slides."""
+class BlockStyles:
+    """Update styles: numbered step lines and a large code block."""
+    heading = s.project.titles.heading
+    step = Style.create(s.project.titles.body + Style("text-align: left; hyphens: none;", "gseup_step_al"),
+                        "gseup_step")
+    num = Style.create(s.bold + s.project.colors.highlight, "gseup_num")
+    accent = Style.create(s.text.fonts.font_monospace + s.project.colors.accent, "gseup_accent")
 bs = BlockStyles
 
 _CMD = (
