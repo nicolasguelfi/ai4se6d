@@ -29,7 +29,7 @@ def build():
                     entries=[
                         ("Purpose", "Guardrails keep the AI agent within the planned scope as governance -- no silent scope expansion (P6). There is no file-by-file real-time blocking."),
                         ("Rendez-vous", "Strategy is checked before production; scope is reconciled deterministically after, at activity closure -- via git diff against the approved plan."),
-                        ("Testing", "The test strategy is configurable (auto / tdd / test-after) -- TDD is an option, not a rule. The canonical test run happens after production."),
+                        ("Testing", "testing.strategy: auto | atdd | test-after. By default (auto) each code task starts with its acceptance test: written, seen failing and committed before the code (produce Step 3.1). The full test run comes after production."),
                     ],
                     position="left", width="50vw",
                 )
