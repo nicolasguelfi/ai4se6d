@@ -21,7 +21,7 @@ _CARD = (
     "<the commands to install and start it>\n"
     "\n"
     "## Live\n"
-    "<the address — CalcApp's if this project is not deployed>\n"
+    "<the address, if you deployed it (appendix); otherwise: shown on my laptop>\n"
     "\n"
     "## Known limits\n"
     "- <what does not work yet; each empty shell you kept>\n"
@@ -40,8 +40,8 @@ _NOTES = [
      "brackets included: e.g. the first line becomes « # BudgetBuddy »."),
     ("Run it", "The exact commands a visitor types to install and start the app, copied from a terminal where they "
      "worked (e.g. npm install, then npm run dev)."),
-    ("Live", "The address where the app runs on the Internet. If the mini-project is not deployed, the learner writes "
-     "the address of their deployed CalcApp instead."),
+    ("Live", "The address where the app runs on the Internet, when the learner deployed it (optional appendix); "
+     "otherwise the README says the app is shown on the laptop."),
     ("Known limits", "What does not work yet, including every empty shell kept (a part that looks done but does "
      "nothing). Said by the author, a limit is honesty; found by a visitor, it is a bug."),
     ("Ethics and compliance", "One line per question of the project audit (AI Act, licences, secrets, personal data); the learner "

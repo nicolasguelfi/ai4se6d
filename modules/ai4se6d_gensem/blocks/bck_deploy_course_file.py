@@ -1,4 +1,4 @@
-"""Slide — Receive the course file before your wave: what the trainer does and what each learner does
+"""Slide — Receive the course file (optional deployment appendix, NG board d56a, 2026-12-09): what the trainer does and what each learner does
 (day 5, 09:35; NG via ss2-ul-gse, 2026-12-03: « the slides must contain everything: learner AND trainer actions »)."""
 # @guideline: minimalist-visual + maximize-viewport
 from streamtex import *
@@ -38,7 +38,7 @@ bs = BlockStyles
 _TRAINER = [
     ["Before the session: copy ", (bs.cmd, ".env.training"), " to a file named ", (bs.cmd, "env-training.txt"),
      " (some mail and chat apps hide files whose name starts with a dot)."],
-    ["Send ", (bs.cmd, "env-training.txt"), " as a private Teams message to each learner, all 8 at the same time — "
+    ["Send ", (bs.cmd, "env-training.txt"), " as a private Teams message to each learner who reaches the appendix — "
      "never in a group channel, a repository or a slide."],
     ["Walk around: ", (bs.cmd, "git status"), " does not list ", (bs.cmd, ".env"), ", and ", (bs.cmd, "DEPLOY_USER"),
      " is v + two digits."],
@@ -57,7 +57,7 @@ _LEARNER = [
 
 _NOTES = [
     ("Trainer action", "Both do it — the trainer column is the trainer's, the learner column the learners'. Send the "
-     "file at 09:35, then walk around while the sprint starts; each wave then starts directly with /gse-deploy."),
+     "file when a learner reaches the appendix, then check the two lines of the learner column with them."),
     ("Why env-training.txt", "Some mail and chat apps hide or refuse a file whose name starts with a dot; the copy "
      "under a plain name arrives intact. The learners paste its text, so the name does not matter on their side."),
     ("Why nano and copy-paste", "On Windows (WSL) the Downloads folder is under /mnt/c/Users/<name>/Downloads, a path "
@@ -87,10 +87,10 @@ def build():
         with st_zoom(100):  # title on one line, its own zoom
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
-                    st_write(bs.heading, "Receive the Course File Now", tag=t.div, toc_lvl="+1",
+                    st_write(bs.heading, "Receive the Course File", tag=t.div, toc_lvl="+1",
                              label="Receive the course file")
                 with h.cell():
-                    st_hover_tooltip(title="Trainer notes — Receive the Course File Now", entries=_NOTES,
+                    st_hover_tooltip(title="Trainer notes — Receive the Course File", entries=_NOTES,
                                      position="left", width="60vw")
         with st_zoom(70):  # content, tuned by measure (bottom <= 1000 px)
             cols = "5% calc(45% - 0.3vw) calc(45% - 0.3vw) 5%"

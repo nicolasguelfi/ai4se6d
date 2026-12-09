@@ -1,4 +1,5 @@
-"""Slide — practice-session opener for the sheet "deploy_calcapp", days 5-6 (NG, j34g « d56=A », 2026-11-29)."""
+"""Slide — opener of the optional deployment appendix, sheet "deploy_calcapp" (NG, board d56a, 2026-12-09: deployment
+becomes an appendix for the learners who reach it; their own project first, CalcApp as a fallback)."""
 # @guideline: minimalist-visual + maximize-viewport
 from try_it import try_it
 
@@ -8,16 +9,17 @@ class BlockStyles:
 bs = BlockStyles
 
 _NOTES = [
-    ("Trainer action", "Read and comment — 30 seconds: the duration, the mode and the goal; the session starts now."),
-    ("Timing", "Waves at 11:00, 11:40, 13:15 and 14:00; the others go on with their sprint."),
-    ("Waves of 5 learners", "One server, one trainer: 5 learners at a time sit at the deployment table, receive the "
-     "course file .env.training and run /gse-deploy. The tracking sheet says who is in which wave."),
-    ("On CalcApp", "Learners deploy CalcApp, the course app of days 3-4 (its Dockerfile is ready and tested), to "
-     "learn the path before deploying their own project."),
-    ("Its own address", "Each learner's CalcApp gets a public HTTPS address built from the learner identifier "
+    ("Trainer action", "Read and comment with each learner who reaches the appendix — the goal and the mode; then "
+     "give them the course file (next slides)."),
+    ("Optional", "Only for learners who delivered an increment of their project; the others keep sprinting. No "
+     "fixed time, no waves (NG, 2026-12-09)."),
+    ("Your project first", "A project started from one of the two course stacks deploys with the stack's Dockerfile "
+     "as it is. CalcApp (days 3-4, Dockerfile ready and tested) is the fallback to learn the path when the project "
+     "does not build yet."),
+    ("Its own address", "Each app gets a public HTTPS address: the project name, a dash, the learner identifier "
      "(e.g. v07), never a name."),
 ]
 
 
 def build():
-    try_it("deploy_calcapp", notes=_NOTES, mode="in waves of 5 learners, on CalcApp", zoom=125)
+    try_it("deploy_calcapp", notes=_NOTES, mode="optional, on your own, on your project", zoom=104)

@@ -23,10 +23,12 @@ bs = BlockStyles
 
 KIT = "~/ai4se/ai4se-kit"
 PROJECT = "~/ai4se/miniproject"
-# (label, stack name for `tutor stack`, local check) — one entry per course stack
+STARTERS = f"{KIT}/starters"
+# (label, stack name for `tutor stack`, starter folder, local check) — one entry per course stack; the other
+# slides of the stack (choose, existing project) import this list
 STACKS = [
-    ("TypeScript", "ts", "npm install && npm run test:run"),
-    ("Python", "py", "uv sync && uv run pytest"),
+    ("TypeScript", "ts", "webapp-ts", "npm install && npm run test:run"),
+    ("Python", "py", "webapp-py", "uv sync && uv run pytest"),
 ]
 
 _OPEN = f"cd {PROJECT} && {KIT}/tutor update && {KIT}/tutor stack"
@@ -73,9 +75,9 @@ def build():
             st_write(bs.step, "1. In a terminal, open your project and list the stacks:", tag=t.div)
             with st_zoom(165):
                 st_code(s.none, code=_OPEN, language="bash", line_numbers=False)
-            st_write(bs.step, "2. Install the stack of your card, then check that its tests pass:", tag=t.div)
+            st_write(bs.step, "2. Install the stack you chose, then check that its tests pass:", tag=t.div)
             with st_grid(cols="1fr 1fr", gap="24px") as g:
-                for label, name, check in STACKS:
+                for label, name, _folder, check in STACKS:
                     with g.cell():
                         st_write(bs.label, label, tag=t.div)
                         with st_zoom(165):

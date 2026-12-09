@@ -275,54 +275,42 @@ SHEETS = {
     },
     "deploy_calcapp": {
         "cycle": "Deployment",
-        "time": "Day 5 · waves of 5 learners, 11:00-14:45 · 35-45 min per wave",
-        "duration": "About 40 minutes per wave",
-        "split": 6,  # slides only: CalcApp (1-6), then your own project (7-10) (NG via ss2, 2026-12-03)
-        "title": "Deploy CalcApp",
-        "title2": "Deploy Your Own Project",  # title of the second slide (slides only)
-        "goal": "CalcApp online at its own address, to learn the path before your project.",
+        "time": "Optional appendix · when you have delivered an increment",
+        "duration": "About 30 minutes",
+        "split": 4,  # slides only: your project (1-4), then CalcApp as a fallback (5-10) (NG board d56a, 2026-12-09)
+        "title": "Deploy Your Project",
+        "title2": "Fallback: Deploy CalcApp",  # title of the second slide (slides only)
+        "goal": "Your project online at its own address — optional, once you have delivered an increment.",
         "steps": [
-            "Before your wave, in `~/ai4se/calcapp` on `main`: make your own repository the one that gets deployed "
-            "(`git remote rename origin starter`, then `git remote rename mine origin`), then `git push origin main`. "
-            "The server builds what is on GitHub, not what is on your laptop.",
-            "Your `.env` is ready since this morning (slide « Receive the Course File Now »). Check it: "
-            "`git status` does not list `.env`, and `grep -c '^DEPLOY_USER=v[0-9][0-9]$' .env` prints 1.",
-            "In opencode: `/gse-deploy`. It says « Training mode detected » (no role question: your `.env` is already set), "
-            "checks your git state and remote, then builds and starts CalcApp (1-3 min). A warning about uncommitted `.gse/` files only: accept it.",
-            "Open the address it gives (it starts with `https://calcapp-` followed by your identifier, e.g. `https://calcapp-v07.`) and do one calculation.",
-            "`/gse-deploy --logs`: find your own visit in the log, then the other lines — who else is calling your app?",
-            "Write your address in the tracking sheet.",
-            "Your own project, on your own, when it builds on your laptop: `cd ~/ai4se/miniproject`, then check that "
-            "the repository is public (`gh repo view --json visibility` says `PUBLIC`) and that `git check-ignore .env` "
-            "prints `.env`. The server rules are in `~/ai4se/ai4se-kit/syllabus/deploy-target.md`: one container, ARM64, 512 MB.",
-            "Copy the course file and push: `cp ~/ai4se/calcapp/.env .env`, then `git push origin main`.",
+            "In your project: `cd ~/ai4se/miniproject`, then check that the repository is public (`gh repo view --json "
+            "visibility` says `PUBLIC`) and that `git check-ignore .env` prints `.env`. The server rules are in "
+            "`~/ai4se/ai4se-kit/syllabus/deploy-target.md`: one container, ARM64, 512 MB.",
+            "Copy the course file into your project and push: `cp ~/ai4se/calcapp/.env .env`, then `git push origin main`.",
             "In opencode: `/gse-deploy` (« Training mode detected », no role question). It uses the Dockerfile of your stack, "
             "as it is. After the first successful deployment, run `~/ai4se/ai4se-kit/tutor data` once: your app's "
             "database is then kept on the server. Open the address 2-3 minutes after each deployment and reload the "
             "page: right after a deployment, the old version still answers.",
             "It failed? Read `/gse-deploy --logs` first (`--lines 300` for more), fix, push, `/gse-deploy` again. "
             "It works? Write its address as « Live » in the tracking sheet and in your README.",
+            "Your project does not build yet? Learn the path on CalcApp: in `~/ai4se/calcapp` on `main`, make your own "
+            "repository the one that gets deployed (`git remote rename origin starter`, then `git remote rename mine origin`), "
+            "then `git push origin main`. The server builds what is on GitHub, not what is on your laptop.",
+            "Check the course file in CalcApp (slide « Receive the Course File »): "
+            "`git status` does not list `.env`, and `grep -c '^DEPLOY_USER=v[0-9][0-9]$' .env` prints 1.",
+            "In opencode: `/gse-deploy`. It says « Training mode detected » (no role question: your `.env` is already set), "
+            "checks your git state and remote, then builds and starts CalcApp (1-3 min). A warning about uncommitted `.gse/` files only: accept it.",
+            "Open the address it gives (it starts with `https://calcapp-` followed by your identifier, e.g. `https://calcapp-v07.`) and do one calculation.",
+            "`/gse-deploy --logs`: find your own visit in the log, then the other lines — who else is calling your app?",
+            "Write your address in the tracking sheet.",
         ],
-        "trainer": {
-            "steps": [
-                "Welcome the wave of 5 at the deployment table.",
-                "Check each `.env`: `git status` does not list it, and `DEPLOY_USER` is v + two digits.",
-                "A failed deployment: read `/gse-deploy --logs` with the learner, then fix together.",
-                "Write each CalcApp address in the tracking sheet.",
-            ],
-            "steps2": [
-                "Help only once the learner has read `/gse-deploy --logs`.",
-                "Write each project address as « Live » in the tracking sheet.",
-            ],
-        },
-        "done_when": "CalcApp answers at its HTTPS address, you found your own visit in its logs, and the address "
-                     "is in the tracking sheet.",
+        "done_when": "Your project (or CalcApp) answers at its HTTPS address, you found your own visit in its logs, "
+                     "and the address is in the tracking sheet.",
         "midpoint": None,
-        "if_stuck": "The build failed? Run `npm run test:run && npm run build` on your laptop: the server runs the same "
-                    "steps. Fix, push, run `/gse-deploy` again (it reuses your app). A 503 page (« Service Unavailable »): the container is "
-                    "starting, wait one minute. Then the trainer, at the deployment table.",
-        "debrief": "At the end of the day, debrief of the deployment: what got stuck, where you read your logs, and what the robots in "
-                   "your log were looking for.",
+        "if_stuck": "The build failed? Run your stack's tests and build on your laptop (STACK.md lists them): the "
+                    "server runs the same steps. Fix, push, run `/gse-deploy` again (it reuses your app). A 503 page "
+                    "(« Service Unavailable »): the container is starting, wait one minute. Then raise your hand.",
+        "debrief": "In your final review: what got stuck, where you read your logs, and what the robots in your log "
+                   "were looking for.",
     },
     # ── Day 6 ───────────────────────────────────────────────────────────────
     "deliver_freeze": {
@@ -334,7 +322,7 @@ SHEETS = {
         "steps": [
             "First, the last task of your last sprint, through GSE-One like any other (on its task branch): hunt the "
             "empty shells (`git grep -n -E \"NotImplemented|TODO|FIXME\"`, click every button, run your demo); write the "
-            "README project card (pitch, how to run it, live address — CalcApp's if not deployed, \"Known limits\", "
+            "README project card (pitch, how to run it, live address if deployed (appendix), \"Known limits\", "
             "an \"Ethics and compliance\" section: AI in the app? Personal data, licences, secrets — one line each).",
             "When the trainer calls it, `/gse-deliver` of your last sprint, after its `/gse-review`: a HIGH finding stops the merge until you "
             "decide (fix it, or accept the risk as a recorded decision). Choose the merge strategy at the Gate.",
@@ -610,8 +598,21 @@ NOTES = {
     },
     "deploy_calcapp": {
         "steps": [
-            ("Trainer action", "Both do it — learners at the deployment table, 5 per wave, 35-45 min; the trainer's "
-             "actions are on the slide. The .env is ready since 09:35 (slide « Receive the Course File Now »)."),
+            ("Trainer action", "Learners do it — optional appendix, once they delivered an increment. Give the course "
+             "file first (previous slide); help only once the learner has read /gse-deploy --logs; write each project "
+             "address as « Live » in the tracking sheet (NG board d56a, 2026-12-09)."),
+            ("Command — gh repo view --json visibility", "Prints the repository's visibility; the course server reads "
+             "only PUBLIC repositories."),
+            ("Command — git check-ignore .env", "Prints .env when .gitignore covers it; no output = the course file "
+             "would be committed: add .env to .gitignore first."),
+            ("Command — cp ~/ai4se/calcapp/.env .env", "The same course file and the same identifier as CalcApp; the "
+             "address becomes the project name, a dash, the identifier."),
+            ("Command — ~/ai4se/ai4se-kit/tutor data", "Run once in the project folder, after a first successful /gse-deploy: mounts the learner's own server folder (/srv/ai4se-data/<DEPLOY_USER>) as /data in the app, then redeploys it; what the app writes under /data survives redeployments. Run again: « Already done »."),
+            ("Own project — the server rules", "syllabus/deploy-target.md: public repository, one container from a Dockerfile, ARM64, one HTTP port with / answering 200, 512 MB and half a processor, no secret for the app, data under /data. The learner deploys alone; the trainer helps only after the log was read."),
+        ],
+        "steps2": [
+            ("Trainer action", "Learners do it — only when their project does not build yet: CalcApp teaches the path. "
+             "The .env is in CalcApp (slide « Receive the Course File »)."),
             ("Command — git remote rename origin starter", "The trainer's starter repository, until now called origin, "
              "is renamed starter."),
             ("Command — git remote rename mine origin", "The learner's own GitHub repository (mine, since day 4) becomes "
@@ -626,18 +627,6 @@ NOTES = {
              "appears as a request line."),
             ("Watch for", "Uncommitted .gse/ files: a warning only, accept. A 503 page (« Service Unavailable »): the "
              "container is starting, wait one minute."),
-        ],
-        "steps2": [
-            ("Trainer action", "Learners do it — on their own, after their wave, when their project builds; the "
-             "trainer's actions are on the slide."),
-            ("Command — gh repo view --json visibility", "Prints the repository's visibility; the course server reads "
-             "only PUBLIC repositories."),
-            ("Command — git check-ignore .env", "Prints .env when .gitignore covers it; no output = the course file "
-             "would be committed: add .env to .gitignore first."),
-            ("Command — cp ~/ai4se/calcapp/.env .env", "The same course file and the same identifier as CalcApp; the "
-             "address becomes the project name, a dash, the identifier."),
-            ("Command — ~/ai4se/ai4se-kit/tutor data", "Run once in the project folder, after a first successful /gse-deploy: mounts the learner's own server folder (/srv/ai4se-data/<DEPLOY_USER>) as /data in the app, then redeploys it; what the app writes under /data survives redeployments. Run again: « Already done »."),
-            ("Own project — the server rules", "syllabus/deploy-target.md: public repository, one container from a Dockerfile, ARM64, one HTTP port with / answering 200, 512 MB and half a processor, no secret for the app, data under /data. The learner deploys alone; the trainer helps only after the log was read."),
         ],
         "check": [
             ("Trainer action", "Read and comment — « Done when » aloud; the deployment debrief is at 16:40."),

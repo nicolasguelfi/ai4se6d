@@ -1,0 +1,15 @@
+"""Slide sequence — optional appendix at the very end of the book: deploy your project (PRACTICE-25), for the
+learners who delivered an increment (NG, board d56a, 2026-12-09: « fichier=annexe, annexe=fin, calcapp=projet »).
+The deployment theory (CCSET16) stays on day 5 in the morning (sequence_deployment.py).
+"""
+import blocks
+
+BLOCKS_APPENDIX = [
+    blocks.bck_appendix_deploy_title,
+    blocks.bck_gensem_tryit_deploy_calcapp,  # opener: optional, on your own, your project first
+    blocks.bck_deploy_course_mode,
+    blocks.bck_deploy_course_file,
+    blocks.bck_gensem_sheet_deploy_calcapp_steps,   # your project (steps 1-4)
+    blocks.bck_gensem_sheet_deploy_calcapp_steps2,  # fallback: CalcApp (steps 5-10)
+    blocks.bck_gensem_sheet_deploy_calcapp_check,
+]

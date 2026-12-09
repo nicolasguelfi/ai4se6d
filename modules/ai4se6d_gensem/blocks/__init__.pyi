@@ -8,6 +8,7 @@ from streamtex import BlockImportError as BlockImportError
 from streamtex import BlockNotFoundError as BlockNotFoundError
 from streamtex import ProjectBlockRegistry
 
+from . import bck_appendix_deploy_title as bck_appendix_deploy_title
 from . import bck_closing_beyond as bck_closing_beyond
 from . import bck_closing_discussion as bck_closing_discussion
 from . import bck_closing_questionnaire as bck_closing_questionnaire
@@ -367,6 +368,8 @@ from . import bck_project_readme_card as bck_project_readme_card
 from . import bck_project_resume_sprint as bck_project_resume_sprint
 from . import bck_project_save_day as bck_project_save_day
 from . import bck_project_sprint_rule as bck_project_sprint_rule
+from . import bck_project_stack_choose as bck_project_stack_choose
+from . import bck_project_stack_existing as bck_project_stack_existing
 from . import bck_project_stack_start as bck_project_stack_start
 from . import bck_quality_continuous_integration as bck_quality_continuous_integration
 from . import bck_quality_coverage_limits as bck_quality_coverage_limits

@@ -1,4 +1,4 @@
-"""Slide — Day 5 afternoon: sprints at each learner's pace, last deployment waves, day review (NG, 2026-12-09)."""
+"""Slide — Day 5 afternoon: sprints at each learner's pace, deployment as an optional appendix, day review (NG, 2026-12-09)."""
 # @guideline: minimalist-visual + maximize-viewport
 from streamtex import *
 from streamtex.enums import Tags as t
@@ -16,7 +16,7 @@ class BlockStyles:
 bs = BlockStyles
 
 ROWS = [
-    ("1", "Your sprints go on, at your own pace: 3 points, deliver, push · the last CalcApp deployment groups"),
+    ("1", "Your sprints go on, at your own pace: 3 points, deliver, push · deploying: optional appendix"),
     ("2", "Break"),
     ("3", "Your sprints go on"),
     ("4", "Deliver your current sprint, then save your day: /gse-pause, push"),
@@ -25,12 +25,12 @@ ROWS = [
 
 _NOTES = [
     ("Trainer action", "Read and comment — 1 minute at 13:15, nothing to type. The message: the afternoon is the "
-     "learners' sprints, each at their own pace; the last groups deploy CalcApp; sprints until 16:00, then the day "
+     "learners' sprints, each at their own pace; those who delivered an increment may open the deployment appendix; sprints until 16:00, then the day "
      "review. Times for you only: break 15:00-15:15; at 15:50 ask everyone to deliver, save and push."),
     ("Sprint", "The learner's mini-project in Full mode, in short sprints: plan, requirements, then the rest of "
      "the cycle as on CalcApp; a sprint may deliver only some artefacts."),
-    ("Deployment waves 3 and 4", "The last two groups of 5 learners at the deployment table (sheet « Deploy "
-     "CalcApp »). After wave 4, every learner has had a turn."),
+    ("Deployment appendix", "Optional, at the end of the book: give the course file to each learner who arrives "
+     "there, then help only once they have read /gse-deploy --logs."),
     ("Deliver your current sprint", "Before the day review, everyone runs /gse-deliver: the finished tasks go to main with a version "
      "tag. An unfinished task: « Deliver partial », it comes back in the next sprint tomorrow. Then save and push: "
      "tonight you read the pushed projects (advisor.py) and leave your gse-advisor tickets for tomorrow's first sprint."),

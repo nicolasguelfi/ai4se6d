@@ -21,8 +21,9 @@ _NOTES = [
     ("From the server to the live address", "The six phases: Setup, Provision (create the server), Secure (firewall, "
      "SSH hardening), Install Coolify, Configure DNS (the domain name and its certificate), Deploy Application."),
     ("Dockerfile only if absent", "When the project has no Dockerfile, GSE-One proposes one from a template that "
-     "matches the project type and shows it for approval before writing it. An existing Dockerfile — CalcApp's — is "
-     "never replaced."),
+     "matches the project type and shows it for approval before writing it. An existing Dockerfile — CalcApp's, or "
+     "the one of each course stack (TypeScript or Python) — is never replaced: the mini-projects deploy with their "
+     "stack's Dockerfile as it is."),
     ("File — .gse/deploy.json", "GSE-One's deployment state: the phases completed, the server, the deployed apps. On a "
      "re-run, completed phases are skipped, so an interrupted deployment resumes where it stopped."),
     ("Checks the app answers", "After the deployment, it calls the app's address until it answers (health check) "

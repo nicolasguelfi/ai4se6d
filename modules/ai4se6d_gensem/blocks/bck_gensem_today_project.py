@@ -18,8 +18,9 @@ bs = BlockStyles
 
 ROWS = [
     ("1", "Theory", "Deployment: from code to a service (about 30 minutes)"),
-    ("2", "Exercises", "Your sprints of 3 points: the plan, then the requirements on two models"),
-    ("3", "Exercises", "Your sprints go on, at your own pace; deploy CalcApp when your group is called"),
+    ("2", "Exercises", "Choose your stack and start from it; then your sprints of 3 points: the plan, the "
+     "requirements on two models"),
+    ("3", "Exercises", "Your sprints go on, at your own pace; deploying is an optional appendix"),
     ("4", "Exercise", "Deliver your sprint, save your day and push"),
     ("5", "Review", "Your day review: each participant, about 7 minutes"),
 ]
@@ -37,8 +38,9 @@ _NOTES = [
      "with the trainer's advice and closed with a delivery."),
     ("Requirements on two models", "The same /gse-reqs instruction given to two AI models; learners compare the two "
      "results with a grid and keep the better one (exercise « Compare Two Models »)."),
-    ("Deployment waves", "One server and one trainer for the whole room: learners deploy CalcApp 5 at a time, at "
-     "11:00, 11:40, 13:15 and 14:00, at the deployment table. The others go on with their sprint."),
+    ("Stacks and appendix", "Every mini-project starts from one of the two course stacks (TypeScript or Python, "
+     "SQLite), chosen after a comparison in opencode; an existing project keeps its technology. Deploying is an "
+     "optional appendix at the end of the book, for learners who delivered an increment (NG, board d56a, 2026-12-09)."),
     ("Rhythm, not milestones", "Learners go at different speeds (NG, 2026-12-09): no common step to reach. Each "
      "sprint is 3 complexity points, then /gse-deliver and push; after each push you read the repository and may "
      "leave gse-advisor issues (slide « Your Rhythm: 3 Points, Deliver, Push »). Sprints until 16:00."),

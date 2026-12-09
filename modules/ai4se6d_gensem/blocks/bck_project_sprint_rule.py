@@ -74,3 +74,5 @@ def build():
             st_write(bs.foot, "After each push, your trainer reads your project and can leave advice. "
                      "You see it when you open a later sprint: you accept it, keep it for later, or decline it.",
                      tag=t.div)
+            st_write(bs.foot, "Delivered an increment? Deploying it is optional: « Appendix — Deploy Your Project », "
+                     "at the end of the book.", tag=t.div)

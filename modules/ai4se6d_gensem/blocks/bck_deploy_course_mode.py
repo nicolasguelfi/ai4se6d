@@ -23,16 +23,16 @@ class BlockStyles:
 bs = BlockStyles
 
 ROWS = [
-    ("Your repository", "Your own CalcApp repository becomes `origin`; push `main` — the server builds what is on GitHub"),
-    ("Your identifier", "`v` + your number in the tracking sheet (e.g. `v07`) → your address starts with `calcapp-v07.`"),
-    ("The course file", "`.env.training` from the trainer → `.env` in CalcApp; ignored by git, never committed"),
+    ("Your repository", "Your project's repository on GitHub, public; push `main` — the server builds what is on GitHub"),
+    ("Your identifier", "`v` + your number in the tracking sheet (e.g. `v07`) → your address starts with your project's name, a dash, `v07`"),
+    ("The course file", "`.env.training` from the trainer → `.env` in CalcApp, then copied into your project; ignored by git, never committed"),
     ("The command", "`/gse-deploy`, role Learner: checks, build, start, HTTPS, health check (1-3 min)"),
     ("Your logs", "`/gse-deploy --logs` (last 100 lines; `--lines 300` for more)"),
-    ("The waves", "5 learners at the deployment table: 11:00 · 11:40 · 13:15 · 14:00"),
+    ("When", "Optional: once you have delivered an increment of your project; ask the trainer for the course file"),
 ]
 
 _NOTES = [
-    ("Trainer action", "Read and comment — nothing to type yet: learners do it at their wave, with the sheet that "
+    ("Trainer action", "Read and comment with each learner who reaches the appendix — nothing to type yet: the sheet "
      "follows. The message: one shared server, one course file, one command; and the course token is powerful, so "
      "deploy only your own app."),
     ("origin", "The default name git gives to the remote repository a project pushes to. Today the learner's own "
@@ -53,8 +53,8 @@ _NOTES = [
     ("Command — /gse-deploy --logs", "Shows the last 100 lines of the app's runtime log (what the app printed, the "
      "requests received). Learners have no Coolify dashboard: this is their only view of the logs."),
     ("Option — --lines 300", "Shows 300 lines instead of 100: /gse-deploy --logs --lines 300."),
-    ("The waves", "One trainer and one server for the room: 5 learners at a time at the deployment table, 35-45 "
-     "minutes each; the others go on with their sprint."),
+    ("When", "No waves since 2026-12-09 (NG): deployment is an optional appendix for the learners who delivered an "
+     "increment; the trainer gives the course file to each of them when they arrive."),
     ("The course token", "The API token in .env.training lets anyone who has it change or delete every app on the "
      "course Coolify, not only their own, and even mount any folder of the server into an app — hence the rule. The trainer revokes it at the end of the course and "
      "removes the apps (/gse-deploy --training-reap)."),
