@@ -296,9 +296,9 @@ SHEETS = {
             "the repository is public (`gh repo view --json visibility` says `PUBLIC`) and that `git check-ignore .env` "
             "prints `.env`. The server rules are in `docs/deploy-target.md`: one container, ARM64, 512 MB.",
             "Copy the course file and push: `cp ~/ai4se/calcapp/.env .env`, then `git push origin main`.",
-            "In opencode: `/gse-deploy` (« Training mode detected », no role question). No Dockerfile? GSE-One proposes one and shows it: read it "
-            "before you accept. Your app keeps data? Run `~/ai4se/ai4se-kit/tutor data` once, after the first "
-            "successful deployment.",
+            "In opencode: `/gse-deploy` (« Training mode detected », no role question). It uses the Dockerfile of your stack, "
+            "as it is. After the first successful deployment, run `~/ai4se/ai4se-kit/tutor data` once: your app's "
+            "database is then kept on the server.",
             "It failed? Read `/gse-deploy --logs` first (`--lines 300` for more), fix, push, `/gse-deploy` again. "
             "It works? Write its address as « Live » in the tracking sheet and in your README.",
         ],

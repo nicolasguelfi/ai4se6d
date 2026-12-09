@@ -1,0 +1,84 @@
+"""Slide — Day 5, before the first sprint: install the starter of one of the two course stacks into the mini-project
+(NG, 2026-12-09: two stacks only, TypeScript or Python with SQLite, deployable with no deployment skill; « c'était ce
+que j'ai fait l'année passée et ça a bien fonctionné »).
+
+Commands confirmed by ss2-ul-gse (kit): `tutor stack` lists the stacks found under starters/*/stack.json; `tutor stack
+<name>` copies that starter into the current folder, never overwrites a file, never writes into docs/, .gse/,
+.opencode/, .git/, AGENTS.md or .env; the app name comes from the folder name. Agent guide: STACK.md at the root.
+"""
+# @guideline: maximize-viewport
+from streamtex import *
+from streamtex.enums import Tags as t
+from custom.styles import Styles as s
+from shared_widgets import st_hover_tooltip
+
+
+class BlockStyles:
+    """Stack start styles."""
+    heading = s.project.titles.heading
+    step = Style.create(s.project.titles.body + s.bold + s.project.colors.primary, "stack_start_step")
+    label = Style.create(s.project.titles.label + s.center_txt, "stack_start_label")
+    foot = Style.create(s.project.titles.caption + s.italic + s.center_txt, "stack_start_foot")
+bs = BlockStyles
+
+KIT = "~/ai4se/ai4se-kit"
+PROJECT = "~/ai4se/miniproject"
+# (label, stack name for `tutor stack`, local check) — one entry per course stack
+STACKS = [
+    ("TypeScript", "ts", "npm install && npm test"),
+    ("Python", "py", "uv sync && uv run pytest"),
+]
+
+_OPEN = f"cd {PROJECT} && {KIT}/tutor update && {KIT}/tutor stack"
+_SAVE = 'git add . && git commit -m "chore: start from the course stack" && git push origin main'
+_PROMPT = "Read STACK.md and follow it for every change."
+
+_NOTES = [
+    ("Trainer action", "Learners do it — on their machine, before their first sprint, about 10 minutes. Check that "
+     "each learner picks the stack written on their card; a card with another technology moves to one of the two "
+     "now (NG, 2026-12-09)."),
+    ("The two course stacks", "TypeScript: Vite + React pages and a small Node server with its API, SQLite. Python: "
+     "FastAPI with its pages and API, SQLite. Each starter already has its tests, its Dockerfile and its data "
+     "folder: /gse-deploy uses that Dockerfile as it is."),
+    ("Command — tutor stack", "Without a name: lists the stacks of the kit. With a name: copies that starter into "
+     "the current folder. It never overwrites a file and never touches docs/, .gse/, .opencode/, AGENTS.md or "
+     ".env; it prints what it copied and what it skipped. The app takes the name of the folder."),
+    ("Data", "The app keeps its data in a SQLite file in the folder given by DATA_DIR: ./data on the laptop "
+     "(ignored by git), /data on the server after `tutor data`."),
+    ("Check that it runs", "TypeScript: npm install, then the tests (Vitest). Python: uv sync, then the tests "
+     "(pytest). Green tests before the first sprint."),
+    ("STACK.md", "The guide of the stack for the agent, at the root of the project: structure, where to add a "
+     "table, a route, a page and a test, how to run and deploy. The prompt makes opencode follow it."),
+    ("Node version", "The TypeScript stack uses Node's built-in SQLite: Node 22.13 or newer. The kit's check "
+     "reports an older Node."),
+]
+
+
+def build():
+    with st_block(s.project.containers.page_fill_top):
+        with st_zoom(74):
+            with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
+                with h.cell():
+                    st_write(bs.heading, "Start From Your Stack", tag=t.div, toc_lvl="+1", label="Your stack")
+                with h.cell():
+                    st_hover_tooltip(title="Trainer notes — Start From Your Stack", entries=_NOTES,
+                                     position="left", width="60vw")
+        with st_zoom(80):  # tuned by measure (bottom <= 1000 px)
+            st_write(bs.step, "1. In a terminal, open your project and list the stacks:", tag=t.div)
+            with st_zoom(165):
+                st_code(s.none, code=_OPEN, language="bash", line_numbers=False)
+            st_write(bs.step, "2. Install the stack of your card, then check that its tests pass:", tag=t.div)
+            with st_grid(cols="1fr 1fr", gap="24px") as g:
+                for label, name, check in STACKS:
+                    with g.cell():
+                        st_write(bs.label, label, tag=t.div)
+                        with st_zoom(165):
+                            st_code(s.none, code=f"{KIT}/tutor stack {name}\n{check}", language="bash",
+                                    line_numbers=False)
+            st_write(bs.step, "3. Save it:", tag=t.div)
+            with st_zoom(165):
+                st_code(s.none, code=_SAVE, language="bash", line_numbers=False)
+            st_write(bs.step, "4. In opencode, type:", tag=t.div)
+            with st_zoom(165):
+                st_code(s.none, code=_PROMPT, language="text", line_numbers=False)
+            st_write(bs.foot, "Your stack already has its tests, its data folder and its Dockerfile.", tag=t.div)
