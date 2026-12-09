@@ -59,7 +59,7 @@ _OBJECTIVES = [
     ("Day 4", "Measure quality instead of trusting the agent's word",
      "lint, tests and CI give a green/red signal you can check"),
     ("Days 5-6", "Ship and present a mini-project",
-     "scope, milestones, deployment, gallery demo"),
+     "scope, short sprints, deployment, demo and final review"),
 ]
 
 _NOTES = [
