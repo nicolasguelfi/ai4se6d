@@ -36,7 +36,7 @@ _NOTES = [
     ("Full mode", "The complete GSE-One cycle, the one used on CalcApp. For a small project /gse-go usually proposes "
      "Lightweight (a shorter cycle without design, tests, review or capitalisation); in this course the learner "
      "chooses Full at that Gate, to practise the whole cycle once more on their own work."),
-    ("Short sprints", "About 3 complexity points each, one to two hours. A short sprint does not have to produce "
+    ("Short sprints", "3 complexity points each (budget set once, next slide), one to two hours. A short sprint does not have to produce "
      "everything: the first one may deliver only the plan and the requirements, a later one a single feature with "
      "its tests. Aim at 2 to 3 points if a sprint drags on: the full cycle takes longer than Lightweight."),
     ("Command — /gse-plan", "Opens the sprint: tasks sized in complexity points, ordered, written to the sprint "
@@ -60,9 +60,9 @@ _NOTES = [
      "this sprint."),
     ("Gate and the 3-question grid", "A Gate is a decision GSE-One asks the user to take. The grid of day 3: Do I "
      "understand what is proposed? What do I lose if it is wrong? Would I have chosen differently?"),
-    ("Milestones", "Fixed checkpoints: day 5, 15:15 to 16:15, plan and requirements validated by the trainer; "
-     "16:15, deliver the current sprint; day 6, 11:30, the final delivery; 12:00, the freeze (no more changes "
-     "before the presentations)."),
+    ("No milestones", "Learners go at different speeds (NG, 2026-12-09): the common points are times, not "
+     "steps — day 5, sprints until 16:00, then the day review; day 6, the closure at 15:00 (last delivery, tag "
+     "demo, push), then the demo and the final review."),
     ("Source", "GSE-One spec §13.2 (Full mode) and §14 (LC02, [FIX] only on HIGH or MEDIUM findings); the "
      "orchestrator's rules for skipping design and preview."),
 ]
@@ -88,9 +88,9 @@ def build():
                 st_space("v", "1vh")
             with st_list(l_style=bs.body, li_style=bs.body, list_type=lt.unordered) as l:
                 with l.item(): st_write(bs.body, "The same cycle as CalcApp; design and fix only when needed")
-                with l.item(): st_write(bs.body, "Short sprints of about 3 points: a sprint may deliver only some "
+                with l.item(): st_write(bs.body, "Short sprints of 3 points: a sprint may deliver only some "
                                         "artefacts, for example the plan and the requirements")
                 with l.item(): st_write(bs.body, "Every extra idea goes to ", (bs.inline, "/gse-backlog"),
                                         "; the 3-question grid at every Gate; push after each delivery")
-                with l.item(): st_write(bs.body, (bs.label, "Milestones"), ": day 5 15:15 plan and requirements "
-                                        "validated · day 6 11:30 final delivery · 12:00 freeze")
+                with l.item(): st_write(bs.body, (bs.label, "Your pace"), ": no common step to reach; the day "
+                                        "ends with your review, and on day 6 with the closure and your demo")

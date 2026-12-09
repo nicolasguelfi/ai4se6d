@@ -22,6 +22,7 @@ BLOCKS_DEPLOYMENT = [
     blocks.bck_deploy_course_file,  # 09:35 — the course file, before the waves (NG via ss2, 2026-12-03)
     # 09:35 — the sprint session opens: opener, resume (10 min)
     blocks.bck_project_sprint_loop,
+    blocks.bck_project_sprint_rule,  # 3 points, deliver, push; advisor tickets (NG, 2026-12-09)
     blocks.bck_gensem_tryit_sprint,  # session opener (NG, j34g « d56=A »)
     blocks.bck_gensem_resume_project,  # moved from 09:00 into the session (NG, j34g « d56=A »)
     # 09:45 — the plan, then the requirements on two models (PRACTICE-24) (60 min)

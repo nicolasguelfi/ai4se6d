@@ -22,8 +22,8 @@ _SAVE = (
 _ASK = "Run /gse-pause, then push every branch of this project to origin, and show me the result."
 
 _NOTES = [
-    ("Trainer action", "Learners do it — on their machine, 16:30, last step of the afternoon session. Wait until "
-     "everyone sees the push succeed, then laptops closed for the debrief."),
+    ("Trainer action", "Learners do it — on their machine, just before the day review (about 15:50, after /gse-deliver). "
+     "Wait until everyone sees the push succeed, then the day review starts."),
     ("Command — /gse-pause", "Typed in opencode, in the mini-project. Commits the work in progress and GSE-One's "
      "state (plan, requirements, decisions) and saves a checkpoint that /gse-resume reloads tomorrow morning."),
     ("Why /gse-pause first", "It commits GSE-One's state; pushed after, nothing of the day stays on the laptop."),
@@ -44,8 +44,8 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Save Your Day", entries=_NOTES,
                                      position="left", width="50vw")
-            st_write(bs.body, "Last step of the session, before the debrief:", tag=t.div)
+            st_write(bs.body, "Last step before your day review:", tag=t.div)
             with st_zoom(150):
                 st_code(s.none, code=_SAVE, language="bash", line_numbers=False)
             st_ask_opencode(_ASK, zoom=87)
-            st_write(bs.foot, "Then laptops closed: the debrief.", tag=t.div)
+            st_write(bs.foot, "Then your day review.", tag=t.div)

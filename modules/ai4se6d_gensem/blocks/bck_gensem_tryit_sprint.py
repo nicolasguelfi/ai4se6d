@@ -11,13 +11,13 @@ _NOTES = [
     ("Trainer action", "Read and comment — 30 seconds: the duration, the mode and the goal; the session starts now."),
     ("Timing", "09:35: this opener and the resume 10 min (tutor update, /gse-resume), then the sprint from 09:45."),
     ("Mini-project", "The learner's own small application, framed on day 4 with a project card and started in "
-     "GSE-One; presented in the gallery on day 6."),
+     "GSE-One; presented in the final demo on day 6."),
     ("Full mode", "The complete GSE-One cycle, as on CalcApp: plan, requirements, design if needed, tests, "
      "production, review, fix if needed, delivery, capitalisation (previous slide). A short sprint may deliver only "
      "some artefacts, for example the plan and the requirements."),
     ("Sprint", "A period of work with a plan at the start and a delivery at the end, bounded by complexity points, "
-     "not by time. Short sprints here (about 3 points, one to two hours): often 4 to 8 per project from now to "
-     "tomorrow 11:30. Each /gse-plan --strategic first shows the trainer's advice (gse-advisor issues) left since "
+     "not by time. Short sprints here (3 points, one to two hours), each one delivered and pushed: often 4 to 8 per "
+     "project until the closure on day 6, at each learner's pace. Each /gse-plan --strategic first shows the trainer's advice (gse-advisor issues) left since "
      "the last sprint."),
     ("In opencode", "Reminder: the coding agent used since day 1; GSE-One's /gse-… commands are typed in it."),
 ]

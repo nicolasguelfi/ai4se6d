@@ -1,18 +1,16 @@
-"""Slide sequence — day 5 afternoon (13:15-17:00): sprint, waves 3-4, milestone, debrief.
+"""Slide sequence — day 5 afternoon (13:15-17:00): sprints at each learner's pace, last deployment waves, day review.
 
-Timetable: docs/plans/2026-11-10-012-six-days-cycles-plan.html (validated by NG, 2026-11-10).
+Timetable: docs/plans/2026-11-10-012-six-days-cycles-plan.html (validated by NG, 2026-11-10), changed by NG on
+2026-12-09: no milestone; sprints of 3 points + push until 16:00, then each participant's day review (8 participants).
 """
 import blocks
 
 BLOCKS_SPRINT = [
-    # 13:15 — Sprint (PRACTICE-23); deployment waves 3 (13:15) and 4 (14:00) (PRACTICE-25)
+    # 13:15 — Sprints (PRACTICE-23) at each learner's pace; the last deployment waves (PRACTICE-25)
     blocks.bck_project_afternoon,
-    # 15:00 — Break (15 min)
-    # 15:15 — Sprints; the trainer validates plans and requirements, one by one (milestone)
-    blocks.bck_project_milestone,
-    # 16:15 — Deliver the current sprint (/gse-deliver, « Deliver partial » for an unfinished task) (NG, j34j « during=A »)
-    # 16:30 — Save the day (/gse-pause, push), last step of the session (NG, j34g « d56=A »)
+    # 15:00 — Break (15 min) · 15:15 — Sprints go on
+    # 15:50 — Deliver the current sprint (/gse-deliver, « Deliver partial »), then /gse-pause and push
     blocks.bck_project_save_day,
-    # 16:40 — Debrief, laptops closed
-    blocks.bck_project_day_debrief,
+    # 16:00 — Day review, each participant about 7 minutes (NG, 2026-12-09)
+    blocks.bck_project_day_review,
 ]

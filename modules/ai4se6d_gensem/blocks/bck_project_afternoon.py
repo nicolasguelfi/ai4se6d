@@ -1,4 +1,4 @@
-"""Slide — Day 5 afternoon: sprint, deployment waves 3-4, milestone validation on the fly (edition 2)."""
+"""Slide — Day 5 afternoon: sprints at each learner's pace, last deployment waves, day review (NG, 2026-12-09)."""
 # @guideline: minimalist-visual + maximize-viewport
 from streamtex import *
 from streamtex.enums import Tags as t
@@ -16,31 +16,29 @@ class BlockStyles:
 bs = BlockStyles
 
 ROWS = [
-    ("13:15", "Sprint · deployment waves 3 (13:15) and 4 (14:00)"),
-    ("15:00", "Break"),
-    ("15:15", "Sprints · the milestone, one by one; 16:15 deliver your current sprint"),
-    ("16:30", "Save the day: /gse-pause, push"),
-    ("16:40", "Debrief, laptops closed: the milestone, the deployment"),
+    ("1", "Your sprints go on, at your own pace: 3 points, deliver, push · the last CalcApp deployment groups"),
+    ("2", "Break"),
+    ("3", "Your sprints go on"),
+    ("4", "Deliver your current sprint, then save your day: /gse-pause, push"),
+    ("5", "Your day review: each participant, about 7 minutes"),
 ]
 
 _NOTES = [
     ("Trainer action", "Read and comment — 1 minute at 13:15, nothing to type. The message: the afternoon is the "
-     "learners' sprint; waves 3 and 4 deploy CalcApp; from 15:15 each learner shows the plan and requirements, "
-     "one by one, while the others keep working."),
+     "learners' sprints, each at their own pace; the last groups deploy CalcApp; sprints until 16:00, then the day "
+     "review. Times for you only: break 15:00-15:15; at 15:50 ask everyone to deliver, save and push."),
     ("Sprint", "The learner's mini-project in Full mode, in short sprints: plan, requirements, then the rest of "
      "the cycle as on CalcApp; a sprint may deliver only some artefacts."),
     ("Deployment waves 3 and 4", "The last two groups of 5 learners at the deployment table (sheet « Deploy "
      "CalcApp »). After wave 4, every learner has had a turn."),
-    ("Validates plans and requirements", "The day-5 milestone, two minutes per learner (checklist on the next "
-     "slide). A learner not validated cuts the plan before going on."),
-    ("16:15 deliver your current sprint", "Everyone runs /gse-deliver: the finished tasks go to main with a version "
+    ("Deliver your current sprint", "Before the day review, everyone runs /gse-deliver: the finished tasks go to main with a version "
      "tag. An unfinished task: « Deliver partial », it comes back in the next sprint tomorrow. Then save and push: "
      "tonight you read the pushed projects (advisor.py) and leave your gse-advisor tickets for tomorrow's first sprint."),
     ("Command — /gse-pause", "Typed in opencode: GSE-One commits its state and saves a checkpoint that /gse-resume "
      "reloads tomorrow morning."),
     ("Push", "git push --all origin: every branch of the mini-project goes to the learner's GitHub repository."),
-    ("Debrief, laptops closed", "A discussion on the milestone and the deployment (questions on the "
-     "« Day 5 Debrief » slide)."),
+    ("Day review", "16:00-17:00, each participant about 7 minutes, with the questions of the slide « Your Day "
+     "Review »."),
 ]
 
 
@@ -53,5 +51,5 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Day 5 Afternoon", entries=_NOTES,
                                      position="left", width="60vw")
-            row_grid("16% 80%", header=[(bs.hdr, "Time"), (bs.hdr, "What")],
+            row_grid("16% 80%", header=[(bs.hdr, "Order"), (bs.hdr, "What")],
                      rows=[[(bs.lbl, time), (bs.txt, what)] for time, what in ROWS])

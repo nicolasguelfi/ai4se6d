@@ -46,8 +46,8 @@ _NOTES = [
     ("Command — /gse-plan --strategic", "Opens the next sprint (--strategic makes sure a new sprint is opened after "
      "yesterday's delivery). First the advisor tickets (GitHub issues labelled gse-advisor) in one grouped question: "
      "accept into the sprint, keep in the pool, decline with a reason; then the unfinished tasks of the last sprint "
-     "(include, return to the pool, discard); then about 3 complexity points. The last sprint of the morning holds "
-     "the empty-shell hunt and the README from 11:00."),
+     "(include, return to the pool, discard); then 3 complexity points. The last sprint before the closure (15:00) "
+     "holds the empty-shell hunt and the README."),
     ("Expected answer", "/gse-resume says which sprint was delivered and where the work stopped; /gse-plan lists the "
      "trainer's advice. No /gse-pause yesterday evening? /gse-status still shows the state of the project."),
     ("Source", "GSE-One spec §3.1 (/gse:resume, /gse:pause, /gse:status); ai4se-kit tutor (update, add)."),

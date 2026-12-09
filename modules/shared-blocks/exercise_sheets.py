@@ -227,26 +227,26 @@ SHEETS = {
     # ── Day 5 ───────────────────────────────────────────────────────────────
     "sprint": {
         "cycle": "All topics, on your mini-project (Full mode)",
-        "time": "Day 5 · 09:45 → day 6 · 11:30",
+        "time": "Day 5 · 09:45 → day 6 · closure",
         "duration": "A day and a half, in short sprints",
         "split": 3,  # slides only: plan, requirements, cycle · then gates, deliver, day 5, day 6 (2026-12-04)
         "title": "Your Mini-Project in Short Sprints",
         "goal": "Apply the cycle you learned on CalcApp, on your own, in Full mode — in short sprints that may each deliver only some artefacts, with your trainer as advisor.",
         "steps": [
-            "Each sprint is small — about 3 complexity points, one to two hours. `/gse-plan --strategic` opens it: first your trainer's advice (GitHub issues labelled `gse-advisor`) — decide each one with the 3-question grid: accept, keep for later, or decline with a reason; then choose the tasks: the plan also proposes again the tasks that the last sprint did not deliver, and shows `alignment.md` (does every requirement still have its test?). What does not fit goes to the backlog (`/gse-backlog`).",
+            "Each sprint is small — 3 complexity points, one to two hours. Once, before your first sprint, type in opencode: « Set my sprint budget to 3 complexity points in .gse/config.yaml. » (the default is 10). `/gse-plan --strategic` opens each sprint: first your trainer's advice (GitHub issues labelled `gse-advisor`) — decide each one with the 3-question grid: accept, keep for later, or decline with a reason; then choose the tasks: the plan also proposes again the tasks that the last sprint did not deliver, and shows `alignment.md` (does every requirement still have its test?). What does not fit goes to the backlog (`/gse-backlog`).",
             "First sprint: `/gse-reqs` — 2 to 5 requirements with Given / When / Then acceptance criteria, at least one of them a measurable non-functional requirement (sheet « Compare Two Models »: you run it on two models). Your requirements stay from one sprint to the next. In later sprints, run `/gse-reqs` only for a new or changed requirement: GSE-One first looks for an existing requirement on the same feature, and at the approval Gate it proposes to add, modify or replace it — you decide.",
             "Then the rest of the cycle, as on CalcApp: `/gse-design` if a task needs an architecture choice, `/gse-tests` (the test strategy), `/gse-produce` task by task (its branch, its acceptance test first, seen failing, then the code), `/gse-review`, and `/gse-fix` if the review finds HIGH or MEDIUM problems. A short sprint may stop earlier: the first one often delivers only the plan and the requirements.",
             "At every Gate, the 3-question grid: at least one change or one refusal per activity, in the tracking sheet.",
-            "`/gse-deliver` closes the sprint: the finished tasks go to `main` (an unfinished task: « Deliver partial », the next `/gse-plan` offers it again); `/gse-compound` writes down its lessons, prepares the folder of the next sprint and writes `alignment.md`, which the next `/gse-plan` shows. Push (`git push --all origin`), then open the next sprint.",
-            "Day 5, late afternoon: show your plan, requirements and deliveries to the trainer, one by one. When the trainer calls it, deliver your current sprint; then `/gse-pause` and push.",
-            "Day 6 morning: the next sprints; the last one holds the empty-shell hunt and the README, then the delivery (sheet « Deliver, Then Freeze »).",
+            "`/gse-deliver` closes the sprint: the finished tasks go to `main` (an unfinished task: « Deliver partial », the next `/gse-plan` offers it again); `/gse-compound` writes down its lessons, prepares the folder of the next sprint and writes `alignment.md`, which the next `/gse-plan` shows. Push (`git push --all origin`): your trainer reads your project and can leave advice, which you see when you open a later sprint. Then open the next sprint, at your own pace.",
+            "Day 5, before the day review: deliver your current sprint (an unfinished task: « Deliver partial »), then `/gse-pause` and push. Then your day review: about 7 minutes, 4 or 5 questions of the slide « Your Day Review ».",
+            "Day 6: the same rhythm until the closure; the last sprint holds the empty-shell hunt and the README, then the delivery (sheet « Deliver, Then Freeze »).",
         ],
-        "done_when": "End of day 5: every sprint of the day delivered on `main`, plan and requirements seen by the trainer. "
-                     "Day 6, late morning: your last sprint delivered on `main`.",
-        "midpoint": "Day 5, end of the morning — the plan is validated and the requirements are written.",
+        "done_when": "Every sprint delivered on `main` and pushed. End of day 5: your day review given. "
+                     "Day 6, at the closure: your last sprint delivered on `main`.",
+        "midpoint": "Day 5, the day review — what works, what is still open, your first sprint of day 6.",
         "if_stuck": "Your tutor window (project outside `~/ai4se`? in its folder, `~/ai4se/ai4se-kit/tutor add \"$PWD\"`) → "
                     "your orientation page, \"When the agent drifts\" → raise your hand. No recovery tag: the project is yours.",
-        "debrief": "End of day 5: how many sprints did you deliver? Which advice did you accept, keep or decline, and why?",
+        "debrief": "Your day review (day 5) and your final review (day 6): how many sprints did you deliver? Which advice did you accept, keep or decline, and why?",
     },
     "model_comparison": {
         "cycle": "Driving an agent and requirements elicitation",
@@ -326,20 +326,20 @@ SHEETS = {
     # ── Day 6 ───────────────────────────────────────────────────────────────
     "deliver_freeze": {
         "cycle": "Code review, living documentation, delivery",
-        "time": "Day 6 · 11:30 · 45 min",
-        "duration": "About 45 minutes",
+        "time": "Day 6 · before the closure · 30 min",
+        "duration": "About 30 minutes",
         "title": "Deliver, Then Freeze",
         "goal": "A version you can present, honest about its limits.",
         "steps": [
             "First, the last task of your last sprint, through GSE-One like any other (on its task branch): hunt the "
             "empty shells (`git grep -n -E \"NotImplemented|TODO|FIXME\"`, click every button, run your demo); write the "
             "README project card (pitch, how to run it, live address — CalcApp's if not deployed, \"Known limits\", "
-            "an \"Ethics and compliance\" placeholder, filled in by the audit of sheet « Audit Your Project »).",
+            "an \"Ethics and compliance\" section: AI in the app? Personal data, licences, secrets — one line each).",
             "When the trainer calls it, `/gse-deliver` of your last sprint, after its `/gse-review`: a HIGH finding stops the merge until you "
             "decide (fix it, or accept the risk as a recorded decision). Choose the merge strategy at the Gate.",
             "Push the delivery, then mark it as the demo version (a tag, not a commit): `git push origin main --tags`, "
             "`git tag demo main`, `git push origin demo`.",
-            "Then the freeze: no more change to the app's code. Rehearse your demo, step by step.",
+            "This is the closure. Then the freeze: no more change to the app's code. Your demo and final review follow (slide « Your Demo and Final Review »).",
             "A limit found after the delivery? Say it yourself in the demo; it becomes the first task of the next sprint.",
         ],
         "done_when": "The tag `demo` is on GitHub, on the delivered commit, and its README shows the project card and the known limits.",
@@ -616,17 +616,17 @@ NOTES = {
     },
     "deliver_freeze": {
         "steps": [
-            ("Trainer action", "Learners do it — on their mini-project, 11:30-12:15. Walk around: at 12:00 everyone has the tag demo on GitHub, then stops changing code."),
+            ("Trainer action", "Learners do it — on their mini-project, the last half hour before the closure (15:00). Walk around: at 15:00 everyone has the tag demo on GitHub, then stops changing code; the demos start."),
             ("Empty shells", "Parts that look done but do nothing: a button without action, a function raising NotImplemented, a TODO or FIXME left by the agent."),
             ("Command — git grep -n -E \"NotImplemented|TODO|FIXME\"", "Searches the tracked files for any of the three words (-E: the | means « or »; -n: line numbers). Each hit is a candidate empty shell."),
             ("Review before delivery", "In Full mode /gse-deliver refuses to merge before /gse-review: the review (several reviewers plus a devil's advocate that checks the agent's own work) lists findings by severity."),
             ("HIGH finding", "The most serious level. It stops the merge until the learner decides: fix it, or accept the risk, recorded as a decision and listed in the known limits."),
             ("Merge strategy", "How the task branches join main, chosen at a Gate: squash (one commit per task), merge (keeps every commit) or rebase (replays the commits in a line)."),
-            ("Commands — git push origin main --tags · git tag demo main · git push origin demo", "Push main and its release tag; put a tag named demo on the delivered commit; push that tag. The demo runs from it this afternoon."),
-            ("Freeze", "From 12:00 no more change to the app's code: only rehearsal. A late change is the classic way to break a demo."),
+            ("Commands — git push origin main --tags · git tag demo main · git push origin demo", "Push main and its release tag; put a tag named demo on the delivered commit; push that tag. The demo runs from it after the closure."),
+            ("Freeze", "From the closure (15:00) no more change to the app's code. A late change is the classic way to break a demo."),
         ],
         "check": [
-            ("Trainer action", "Read and comment — at 12:15 read « Done when » aloud, then the debrief question."),
+            ("Trainer action", "Read and comment — at 15:00 read « Done when » aloud; the debrief question comes back in the final reviews."),
             ("Sprint freeze", "After /gse-deliver the sprint is closed: GSE-One will not add tasks to it; /gse-task or /gse-plan opens the next one."),
         ],
     },
@@ -665,8 +665,8 @@ NOTES = {
     },
     "sprint": {
         "steps": [
-            ("Trainer action", "Learners do it — short sprints from 09:45 today to 11:30 tomorrow. Walk around; at 12:15 (mid-point) every plan is validated and the requirements are written; 15:15-16:15 the milestone, one by one; 16:15 everyone delivers the current sprint. Advise whenever you want: a gse-advisor ticket is read when the learner opens the next sprint, usually within the hour (ai4se-kit/trainer/ADVISOR-MANUAL.md)."),
-            ("Short sprints", "A GSE-One sprint is bounded by complexity points, not by time. About 3 points is one to two hours of work: each project goes through several sprints (often 4 to 8), each one planned, produced and delivered — the full loop, many times, and a fresh reading of the advice each time."),
+            ("Trainer action", "Learners do it — sprints of 3 points from 09:45 today to the closure tomorrow (15:00), each at their own pace, each delivered and pushed: no common step to reach (NG, 2026-12-09). After each push, run Claude on the repository and leave advice as gse-advisor issues: the learner is already in the next sprint and reads it when the sprint after opens. 15:50 today: everyone delivers, /gse-pause, push; 16:00-17:00 the day review, about 7 minutes each (8 participants)."),
+            ("Short sprints", "A GSE-One sprint is bounded by complexity points, not by time. 3 points (complexity.budget_per_sprint: 3, set by the learner's prompt of step 1; the default is 10) is one to two hours of work: each project goes through several sprints (often 4 to 8), each one planned, produced and delivered — the full loop, many times, and a fresh reading of the advice each time."),
             ("Advisor tickets at /gse-plan", "The first step of /gse-plan --strategic lists the open gse-advisor issues not yet handled and asks ONE grouped question: Accept into this sprint / Keep in the pool / Decline (one-line reason). Check that each learner decides with the 3-question grid and writes it in the tracking sheet; a reasoned refusal is a good answer."),
             ("Command — /gse-plan --strategic", "Opens a new sprint: advisor tickets, unfinished tasks of the previous sprint (carryover), then the pool; tasks sized in complexity points; ends with a Gate where the learner changes or accepts the plan. --strategic makes sure a new sprint is opened after a delivery."),
             ("Command — /gse-backlog", "Puts an idea in the backlog, the list of work for later, outside the sprint."),
@@ -674,14 +674,14 @@ NOTES = {
             ("Measurable non-functional requirement", "A quality with a number: « the result appears in under 1 second ». « Fast » is not measurable."),
             ("Command — /gse-produce", "Produces one task: its own branch, the acceptance test first (seen failing), then the code, then the tests run."),
             ("Command — /gse-tests · /gse-review · /gse-fix · /gse-compound", "As on CalcApp: the test strategy before the code; the review after it; the fix only for HIGH or MEDIUM findings; the lessons of the sprint written down after delivery. /gse-design is added only when a task needs an architecture choice."),
-            ("A short sprint, some artefacts", "Full mode does not mean a big sprint: about 3 points, and a sprint may deliver only the plan and the requirements, or one feature with its tests. Aim at 2 to 3 points if sprints drag on."),
+            ("A short sprint, some artefacts", "Full mode does not mean a big sprint: 3 points, and a sprint may deliver only the plan and the requirements, or one feature with its tests. Aim at 2 to 3 points if sprints drag on."),
             ("Command — /gse-deliver, « Deliver partial »", "Merges the finished tasks into main, tags the version, closes the sprint. An unfinished task stops it with a Gate: « Deliver partial » delivers the rest; the next /gse-plan offers the unfinished task again (carryover)."),
             ("Command — git push --all origin", "Sends every branch to the learner's GitHub repository — after each delivery and every evening: the trainer reads only what is pushed."),
-            ("Command — /gse-pause", "Saves GSE-One's state and a checkpoint at 16:30; /gse-resume reloads it tomorrow."),
+            ("Command — /gse-pause", "Saves GSE-One's state and a checkpoint before the day review; /gse-resume reloads it tomorrow."),
         ],
         "check": [
-            ("Trainer action", "Read and comment — « Done when » aloud; the debrief questions come back at 16:40."),
-            ("Debrief — expected answers", "Two to four sprints delivered today; an advice accepted, kept or declined, with its reason; a Gate changed — a task split or removed, a requirement reworded."),
+            ("Trainer action", "Read and comment — « Done when » aloud; the questions come back in the day review at 16:00."),
+            ("Day review — expected answers", "Two to four sprints delivered today; an advice accepted, kept or declined, with its reason; a Gate changed — a task split or removed, a requirement reworded."),
         ],
     },
     "model_comparison": {

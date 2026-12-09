@@ -27,13 +27,13 @@ _CARD = (
     "- <what does not work yet; each empty shell you kept>\n"
     "\n"
     "## Ethics and compliance\n"
-    "<written at 12:15, in the project audit>"
+    "<AI in the app? Personal data, licences, secrets: one line each>"
 )
 
 _NOTES = [
     ("Trainer action", "Read and comment — nothing to type now; learners write this card in the last task of their "
-     "sprint, from 11:00, through GSE-One like any other task (on its task branch). At 13:45 the trainer opens each "
-     "README on GitHub."),
+     "last sprint, before the closure, through GSE-One like any other task (on its task branch). After the closure "
+     "the trainer opens each README on GitHub."),
     ("README", "README.md, the Markdown file at the root of the repository that GitHub shows on the project's "
      "page. Markdown: plain text where # makes a title and ## a section title, - a bullet."),
     ("Angle brackets", "Each part between angle brackets is an instruction to replace with the learner's own text, "
@@ -44,8 +44,8 @@ _NOTES = [
      "the address of their deployed CalcApp instead."),
     ("Known limits", "What does not work yet, including every empty shell kept (a part that looks done but does "
      "nothing). Said by the author, a limit is honesty; found by a visitor, it is a bug."),
-    ("Ethics and compliance", "A placeholder now; filled at 12:15 in the project audit (AI Act, licences, secrets, "
-     "personal data)."),
+    ("Ethics and compliance", "One line per question of the project audit (AI Act, licences, secrets, personal data); the learner "
+     "comes back to it in the final review. « Not sure, because… » is a valid line."),
 ]
 
 
@@ -59,7 +59,7 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — README: Your Project Card", entries=_NOTES,
                                      position="left", width="60vw")
-            st_write(bs.body, "The last task of your sprint, from 11:00. What a visitor reads first — and what the trainer checks at 13:45.", tag=t.div)
+            st_write(bs.body, "The last task of your last sprint, before the closure. What a visitor reads first.", tag=t.div)
             with st_zoom(120):
                 st_code(s.none, code=_CARD, language="markdown", line_numbers=False)
             st_write(bs.foot, "Saying your limits yourself is part of the delivery.", tag=t.div)

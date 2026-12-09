@@ -9,6 +9,7 @@ from streamtex import BlockNotFoundError as BlockNotFoundError
 from streamtex import ProjectBlockRegistry
 
 from . import bck_closing_beyond as bck_closing_beyond
+from . import bck_closing_discussion as bck_closing_discussion
 from . import bck_closing_monday_plan as bck_closing_monday_plan
 from . import bck_closing_questionnaire as bck_closing_questionnaire
 from . import bck_closing_server_cleanup as bck_closing_server_cleanup
@@ -372,6 +373,8 @@ from . import bck_nfr_tradeoffs as bck_nfr_tradeoffs
 from . import bck_nfr_versus_functional as bck_nfr_versus_functional
 from . import bck_project_afternoon as bck_project_afternoon
 from . import bck_project_day_debrief as bck_project_day_debrief
+from . import bck_project_day_review as bck_project_day_review
+from . import bck_project_final_review as bck_project_final_review
 from . import bck_project_finish_line as bck_project_finish_line
 from . import bck_project_lightweight_loop as bck_project_lightweight_loop
 from . import bck_project_milestone as bck_project_milestone
@@ -379,6 +382,7 @@ from . import bck_project_model_grid as bck_project_model_grid
 from . import bck_project_readme_card as bck_project_readme_card
 from . import bck_project_resume_sprint as bck_project_resume_sprint
 from . import bck_project_save_day as bck_project_save_day
+from . import bck_project_sprint_rule as bck_project_sprint_rule
 from . import bck_quality_continuous_integration as bck_quality_continuous_integration
 from . import bck_quality_coverage_limits as bck_quality_coverage_limits
 from . import bck_quality_green_tests_red_build as bck_quality_green_tests_red_build

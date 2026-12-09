@@ -17,12 +17,11 @@ class BlockStyles:
 bs = BlockStyles
 
 ROWS = [
-    ("09:05", "Theory", "Deployment: from code to a service"),
-    ("09:45", "Exercises", "Short sprints: your trainer's advice, the plan, then the requirements on two models"),
-    ("11:00", "Exercises", "The sprint goes on; deployment waves 1 and 2 (CalcApp)"),
-    ("13:15", "Exercises", "The sprint goes on; waves 3 and 4"),
-    ("15:15", "Milestone", "The trainer validates your plan and requirements; 16:15 deliver your current sprint"),
-    ("16:30", "Exercise", "Save the day; then the debrief: the milestone and the deployment"),
+    ("1", "Theory", "Deployment: from code to a service (about 30 minutes)"),
+    ("2", "Exercises", "Your sprints of 3 points: the plan, then the requirements on two models"),
+    ("3", "Exercises", "Your sprints go on, at your own pace; deploy CalcApp when your group is called"),
+    ("4", "Exercise", "Deliver your sprint, save your day and push"),
+    ("5", "Review", "Your day review: each participant, about 7 minutes"),
 ]
 
 _NOTES = [
@@ -34,14 +33,17 @@ _NOTES = [
     ("Service", "An application that runs for its users without you: on a server, at an address, restarted when it "
      "crashes."),
     ("Sprint", "A short, fixed period of work with a plan at the start and a delivery at the end (Scrum's word, seen "
-     "on day 3). Here short sprints on the mini-project framed on day 4 (about 3 points each), each opened "
+     "on day 3). Here short sprints on the mini-project framed on day 4 (3 points each), each opened "
      "with the trainer's advice and closed with a delivery."),
     ("Requirements on two models", "The same /gse-reqs instruction given to two AI models; learners compare the two "
      "results with a grid and keep the better one (exercise « Compare Two Models »)."),
     ("Deployment waves", "One server and one trainer for the whole room: learners deploy CalcApp 5 at a time, at "
      "11:00, 11:40, 13:15 and 14:00, at the deployment table. The others go on with their sprint."),
-    ("Milestone", "A fixed checkpoint: between 15:15 and 16:30 the trainer validates each learner's plan and "
-     "requirements, two minutes each (the « Milestone » slide lists what is checked)."),
+    ("Rhythm, not milestones", "Learners go at different speeds (NG, 2026-12-09): no common step to reach. Each "
+     "sprint is 3 complexity points, then /gse-deliver and push; after each push you read the repository and may "
+     "leave gse-advisor issues (slide « Your Rhythm: 3 Points, Deliver, Push »). Sprints until 16:00."),
+    ("Day review", "16:00-17:00: each participant reviews the day, about 7 minutes (8 participants), choosing 4 or 5 "
+     "questions of the slide « Your Day Review »."),
     ("Save the day", "/gse-pause (GSE-One writes its state and commits it), then git push: nothing of the day stays "
      "only on the laptop."),
 ]
@@ -56,6 +58,6 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Day 5 — Your Sprint Starts", entries=_NOTES,
                                      position="left", width="60vw")
-            row_grid("14% 20% 62%", header=[(bs.hdr, "Time"), (bs.hdr, "Part"), (bs.hdr, "Topic")],
+            row_grid("14% 20% 62%", header=[(bs.hdr, "Order"), (bs.hdr, "Part"), (bs.hdr, "Topic")],
                      rows=[[(bs.lbl, time), (bs.lbl, cycle), (bs.txt, topic)] for time, cycle, topic in ROWS])
             st_write(bs.foot, "One new topic today (deployment); the rest of the time is your project.", tag=t.div)

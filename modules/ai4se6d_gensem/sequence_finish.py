@@ -1,5 +1,7 @@
-"""Slide sequence — day 6 morning (09:00-12:45): finish the sprint (README = its last task, from 11:00),
-deliver, tag demo and freeze (PRACTICE-26), audit (PRACTICE-27).
+"""Slide sequence — day 6 morning and early afternoon (09:00-15:00): the last sprints at each learner's pace, the
+last task (empty shells, README), then the closure at 15:00: deliver, tag demo, push (PRACTICE-26).
+Changed by NG on 2026-12-09: the project audit (PRACTICE-27) leaves the sequence; it becomes one line of the README
+and one point of the final review.
 
 Timetable: docs/plans/2026-11-10-012-six-days-cycles-plan.html (validated by NG, 2026-11-10).
 """
@@ -10,19 +12,12 @@ BLOCKS_FINISH = [
     blocks.bck_gensem_today_finish,
     blocks.bck_gensem_tryit_sprint_finish,  # session opener (NG, j34g « d56=A »)
     blocks.bck_project_resume_sprint,  # tutor update, /gse-resume (NG, j34g « d56=A »)
-    # 09:15 — Short sprints (PRACTICE-23): /gse-plan --strategic with the advisor tickets, then the sprints (75 min, break 10:30, 45 min)
+    # 09:15 — Sprints of 3 points + push (PRACTICE-23), advisor tickets first; break 10:30; lunch 12:45-13:45
     blocks.bck_project_finish_line,
-    # 11:00 — the last task of the sprint: empty shells, README project card (PRACTICE-26, step 1)
+    # about 14:00 — the last task of the last sprint: empty shells, README project card (PRACTICE-26, step 1)
     blocks.bck_project_readme_card,
-    # 11:30 — PRACTICE-26 Deliver, tag demo (11:30), then freeze = demo rehearsal (12:00) (45 min)
+    # 14:30-15:00 — PRACTICE-26 Deliver, tag demo, push = the closure at 15:00; then the freeze
     blocks.bck_gensem_tryit_deliver_freeze,  # session opener (NG, j34g « d56=A »)
     blocks.bck_gensem_sheet_deliver_freeze_steps,
     blocks.bck_gensem_sheet_deliver_freeze_check,
-    # 12:15 — PRACTICE-27 Audit your project: cycle CCSET03 applied (30 min)
-    blocks.bck_gensem_tryit_project_audit,  # session opener (NG, j34g « d56=A »)
-    blocks.bck_ethics_recall,
-    blocks.bck_gensem_sheet_project_audit_steps,
-    blocks.bck_ethics_readme_section,
-    blocks.bck_gensem_sheet_project_audit_check,
-    # 12:45 — Lunch
 ]

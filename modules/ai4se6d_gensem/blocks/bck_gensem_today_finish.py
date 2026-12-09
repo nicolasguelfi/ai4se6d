@@ -1,4 +1,4 @@
-"""Slide — Day 6 agenda: finish, deliver, audit, gallery, lessons, closing (edition 2)."""
+"""Slide — Day 6 agenda: last sprints, closure at 15:00, demo and final review, discussion, questionnaire (NG, 2026-12-09)."""
 # @guideline: minimalist-visual + maximize-viewport
 from streamtex import *
 from streamtex.enums import Tags as t
@@ -17,20 +17,19 @@ class BlockStyles:
 bs = BlockStyles
 
 ROWS = [
-    ("09:15", "Exercise", "Your last sprints: your trainer's advice first; from 11:00: empty shells, README"),
-    ("11:30", "Exercise", "Deliver, tag the demo version; 12:00 code freeze: rehearse your demo"),
-    ("12:15", "Exercise", "Audit your project: EU AI Act, licences, secrets, personal data"),
-    ("13:45", "Exercise", "Prepare your demo; gallery in two rotations (14:00, 14:45)"),
-    ("15:45", "Exercise", "Lessons learned; your Monday-morning plan"),
-    ("16:35", "Closing", "Final questionnaire, certificates, resources"),
+    ("1", "Exercise", "Your last sprints, at your own pace: 3 points, deliver, push"),
+    ("2", "Exercise", "The last task: empty shells and README"),
+    ("3", "Closure", "Deliver, tag the demo version, push: after it, no more change"),
+    ("4", "Review", "Your demo and final review: each participant, about 11 minutes"),
+    ("5", "Closing", "Open discussion on the training (15 minutes), then the questionnaire (15 minutes)"),
 ]
 
 _NOTES = [
     ("Trainer action", "Read and comment — nothing to type. One minute on the shape of the day: this morning the "
-     "learners finish and deliver their mini-project, then check it; this afternoon they show it and look back. "
+     "learners run their last sprints at their own pace until the closure at 15:00; then they show it and look back. "
      "The message: today, finishing beats starting."),
-    ("Sprint", "A short period of work (about 3 complexity points) opened with /gse-plan and closed with a delivery; "
-     "the learners run several since day 5, in Full mode. The last one ends at 11:30 with the final delivery."),
+    ("Sprint", "A short period of work (3 complexity points) opened with /gse-plan and closed with a delivery; "
+     "the learners run several since day 5, in Full mode. The last one ends at the closure (15:00) with the final delivery."),
     ("Empty shells", "Parts of the app that look finished but do nothing: a button without action, a function that "
      "only raises NotImplemented, a TODO left by the agent. Coding agents produce them often; the learners hunt "
      "them before the delivery."),
@@ -40,15 +39,15 @@ _NOTES = [
      "CalcApp)."),
     ("Tag the demo version", "A git tag is a fixed name on one commit, like the restart tags of CalcApp this week. The "
      "learners put the tag demo on the delivered commit, so the afternoon demo runs exactly that version."),
-    ("Code freeze", "From 12:00, no more change to the app's code: the learners only rehearse their demo. A late "
+    ("Code freeze", "From the closure (15:00), no more change to the app's code: the demos start. A late "
      "change is the classic way to break a demo."),
     ("EU AI Act", "The European Union's regulation on artificial intelligence (2024), seen on day 1: risk levels "
-     "and transparency. With licences, secrets and personal data, it is the 12:15 project audit."),
-    ("Gallery", "Like an art gallery: half of the room stays at their laptop and demonstrates, the other half "
-     "walks from project to project; then they swap (14:00 and 14:45)."),
-    ("Lessons learned · Monday-morning plan", "Keep / change / drop in groups, then each learner writes one "
-     "concrete change to start at work on Monday."),
-    ("Closing", "Final questionnaire (15 min), certificates of attendance, what the learners keep after the course."),
+     "and transparency. With licences, secrets and personal data, it is one line of the README and one point of "
+     "the final review."),
+    ("Demo and final review", "From 15:00, in plenary, 8 participants, about 11 minutes each (6 min demo, 4 min "
+     "review, 1 min to change screens); keep / change / drop and the Monday-morning plan are points of the review."),
+    ("Closing", "16:30 open discussion on the training (15 min), 16:45 the evaluation questionnaire (15 min), then "
+     "certificates and resources."),
 ]
 
 
@@ -62,6 +61,6 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Day 6 — Finish, Show, Look Back", entries=_NOTES,
                                      position="left", width="60vw")
-            row_grid("14% 16% 66%", header=[(bs.hdr, "Time"), (bs.hdr, "Part"), (bs.hdr, "Topic")],
+            row_grid("14% 16% 66%", header=[(bs.hdr, "Order"), (bs.hdr, "Part"), (bs.hdr, "Topic")],
                      rows=[[(bs.lbl, time), (bs.lbl, sheet), (bs.txt, topic)] for time, sheet, topic in ROWS])
-            st_write(bs.foot, "This morning: finish, deliver, audit. This afternoon: show, look back.", tag=t.div)
+            st_write(bs.foot, "Finish first; then show and look back.", tag=t.div)
