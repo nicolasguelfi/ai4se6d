@@ -10,7 +10,6 @@ from streamtex import ProjectBlockRegistry
 
 from . import bck_closing_beyond as bck_closing_beyond
 from . import bck_closing_discussion as bck_closing_discussion
-from . import bck_closing_monday_plan as bck_closing_monday_plan
 from . import bck_closing_questionnaire as bck_closing_questionnaire
 from . import bck_closing_server_cleanup as bck_closing_server_cleanup
 from . import bck_closing_resources as bck_closing_resources
@@ -44,15 +43,11 @@ from . import bck_elicitation_our_words as bck_elicitation_our_words
 from . import bck_elicitation_user_stories as bck_elicitation_user_stories
 from . import bck_elicitation_with_ai as bck_elicitation_with_ai
 from . import bck_elicitation_ai_watch as bck_elicitation_ai_watch
-from . import bck_ethics_readme_section as bck_ethics_readme_section
-from . import bck_ethics_recall as bck_ethics_recall
 from . import bck_framing_challenge as bck_framing_challenge
 from . import bck_framing_ideas as bck_framing_ideas
 from . import bck_framing_rules as bck_framing_rules
 from . import bck_framing_scope as bck_framing_scope
 from . import bck_framing_title as bck_framing_title
-from . import bck_gallery_how as bck_gallery_how
-from . import bck_gallery_visitor_grid as bck_gallery_visitor_grid
 from . import bck_gensem_afternoon_title as bck_gensem_afternoon_title
 from . import bck_gensem_agile_to_gse as bck_gensem_agile_to_gse
 from . import bck_gensem_analysts_view as bck_gensem_analysts_view
@@ -238,17 +233,11 @@ from . import bck_gensem_sheet_deploy_calcapp_steps2 as bck_gensem_sheet_deploy_
 from . import bck_gensem_sheet_discover_check as bck_gensem_sheet_discover_check
 from . import bck_gensem_sheet_discover_steps as bck_gensem_sheet_discover_steps
 from . import bck_gensem_sheet_discover_steps2 as bck_gensem_sheet_discover_steps2
-from . import bck_gensem_sheet_gallery_demo_check as bck_gensem_sheet_gallery_demo_check
-from . import bck_gensem_sheet_gallery_demo_steps as bck_gensem_sheet_gallery_demo_steps
-from . import bck_gensem_sheet_lessons_check as bck_gensem_sheet_lessons_check
-from . import bck_gensem_sheet_lessons_steps as bck_gensem_sheet_lessons_steps
 from . import bck_gensem_sheet_model_comparison_check as bck_gensem_sheet_model_comparison_check
 from . import bck_gensem_sheet_model_comparison_steps as bck_gensem_sheet_model_comparison_steps
 from . import bck_gensem_sheet_plan_check as bck_gensem_sheet_plan_check
 from . import bck_gensem_sheet_plan_steps as bck_gensem_sheet_plan_steps
 from . import bck_gensem_sheet_plan_steps2 as bck_gensem_sheet_plan_steps2
-from . import bck_gensem_sheet_project_audit_check as bck_gensem_sheet_project_audit_check
-from . import bck_gensem_sheet_project_audit_steps as bck_gensem_sheet_project_audit_steps
 from . import bck_gensem_sheet_project_card_check as bck_gensem_sheet_project_card_check
 from . import bck_gensem_sheet_project_card_steps as bck_gensem_sheet_project_card_steps
 from . import bck_gensem_sheet_project_card_steps2 as bck_gensem_sheet_project_card_steps2
@@ -335,11 +324,8 @@ from . import bck_gensem_tryit_deliver_freeze as bck_gensem_tryit_deliver_freeze
 from . import bck_gensem_tryit_delivery as bck_gensem_tryit_delivery
 from . import bck_gensem_tryit_deploy_calcapp as bck_gensem_tryit_deploy_calcapp
 from . import bck_gensem_tryit_discover as bck_gensem_tryit_discover
-from . import bck_gensem_tryit_gallery_demo as bck_gensem_tryit_gallery_demo
-from . import bck_gensem_tryit_lessons as bck_gensem_tryit_lessons
 from . import bck_gensem_tryit_model_comparison as bck_gensem_tryit_model_comparison
 from . import bck_gensem_tryit_plan as bck_gensem_tryit_plan
-from . import bck_gensem_tryit_project_audit as bck_gensem_tryit_project_audit
 from . import bck_gensem_tryit_project_card as bck_gensem_tryit_project_card
 from . import bck_gensem_tryit_project_start as bck_gensem_tryit_project_start
 from . import bck_gensem_tryit_quality as bck_gensem_tryit_quality
@@ -372,12 +358,10 @@ from . import bck_nfr_title as bck_nfr_title
 from . import bck_nfr_tradeoffs as bck_nfr_tradeoffs
 from . import bck_nfr_versus_functional as bck_nfr_versus_functional
 from . import bck_project_afternoon as bck_project_afternoon
-from . import bck_project_day_debrief as bck_project_day_debrief
 from . import bck_project_day_review as bck_project_day_review
 from . import bck_project_final_review as bck_project_final_review
 from . import bck_project_finish_line as bck_project_finish_line
 from . import bck_project_lightweight_loop as bck_project_lightweight_loop
-from . import bck_project_milestone as bck_project_milestone
 from . import bck_project_model_grid as bck_project_model_grid
 from . import bck_project_readme_card as bck_project_readme_card
 from . import bck_project_resume_sprint as bck_project_resume_sprint
