@@ -28,6 +28,7 @@ BLOCKS_DEPLOYMENT = [
     blocks.bck_project_stack_choose,
     blocks.bck_project_stack_start,
     blocks.bck_project_stack_existing,  # existing projects keep their technology
+    blocks.bck_project_commands_file,  # every command in order, one Markdown file to download (NG, 2026-12-09)
     # 09:45 — the plan, then the requirements on two models (PRACTICE-24) (60 min)
     blocks.bck_gensem_sheet_sprint_steps,
     blocks.bck_gensem_sheet_sprint_steps2,  # steps 4-7 (split, 2026-12-04)

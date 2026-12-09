@@ -359,6 +359,7 @@ from . import bck_nfr_title as bck_nfr_title
 from . import bck_nfr_tradeoffs as bck_nfr_tradeoffs
 from . import bck_nfr_versus_functional as bck_nfr_versus_functional
 from . import bck_project_afternoon as bck_project_afternoon
+from . import bck_project_commands_file as bck_project_commands_file
 from . import bck_project_day_review as bck_project_day_review
 from . import bck_project_final_review as bck_project_final_review
 from . import bck_project_finish_line as bck_project_finish_line
