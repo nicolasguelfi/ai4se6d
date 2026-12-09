@@ -11,6 +11,7 @@ from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
 from shared_widgets import st_hover_tooltip
+from two_ways import code, manual, step, where
 from blocks.bck_project_stack_start import KIT, PROJECT
 
 CALCAPP = "~/ai4se/calcapp"
@@ -26,6 +27,9 @@ class BlockStyles:
 bs = BlockStyles
 
 _CMD = "\n".join([f"{KIT}/tutor update"] + [f"cd {p} && {KIT}/tutor gse" for p in PROJECTS])
+_OPEN = f"cd {PROJECT} && opencode"
+_PROMPT = (f"Run {KIT}/tutor update. Then run {KIT}/tutor gse in each of these folders: "
+           + ", ".join(PROJECTS) + ". Show me what each command printed.")
 
 _NOTES = [
     ("Trainer action", "Learners do it — first thing of the day, in a terminal, about 3 minutes. Walk around: each "
@@ -36,8 +40,9 @@ _NOTES = [
      "opencode, refreshes the tutor's reading copy, and commits only the GSE-One files (.opencode, AGENTS.md, "
      "opencode.json, .gse/registry): the learner's own work is not touched. Already at that version: nothing to "
      "do. It refuses a folder that is not the root of a git repository."),
-    ("opencode", "opencode reads the GSE-One files when it starts: a learner who had it open types /exit and starts "
-     "it again. In the normal flow opencode is started later, on the slide « Resume »."),
+    ("opencode", "opencode reads the GSE-One files when it starts: that is why step 3 ends with /exit; the slide "
+     "« Back to Your Project » starts it again after the theory. Opencode first: the prompt makes the agent run the "
+     "same commands as the manual variant."),
     ("Both projects", "CalcApp (days 3-4) and the mini-project (days 4-6) get the same version, so the commands "
      "learned on CalcApp behave the same on the mini-project."),
 ]
@@ -53,12 +58,13 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Update the Kit and GSE-One", entries=_NOTES,
                                      position="left", width="55vw")
-        with st_zoom(95):  # tuned by measure (bottom <= 1000 px)
-            st_write(bs.step, "In a terminal, copy and run this block:", tag=t.div)
-            with st_zoom(165):
-                st_code(s.none, code=_CMD, language="bash", line_numbers=False)
-            st_space("v", "3vh")
-            st_write(bs.step, "Each project says « already at … » or shows a commit « chore: GSE-One … ».",
-                     tag=t.div)
-            st_space("v", "3vh")
-            st_write(bs.foot, "Then the theory; you open opencode later, on the slide « Resume ».", tag=t.div)
+        with st_zoom(82):  # tuned by measure (bottom <= 1000 px)
+            where("You are in a terminal: opencode is not open yet.")
+            step("1. Start opencode in your project:")
+            code(_OPEN, language="bash")
+            step("2. In opencode, type:")
+            code(_PROMPT)
+            step("3. Each project says « already at … » or shows a commit « chore: GSE-One … ». Then type /exit: "
+                 "opencode reads GSE-One again at its next start (slide « Back to Your Project »).")
+            manual([("say", "You are in a terminal. Run this block, then go on with the theory:"),
+                    ("code", _CMD)], zoom=88)

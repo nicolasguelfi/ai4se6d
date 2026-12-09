@@ -27,6 +27,7 @@ BLOCKS_DEPLOYMENT = [
     # 09:45 — the stack: compare in opencode, install, tests green (15 min) (NG, board d56a, 2026-12-09)
     blocks.bck_project_stack_choose,
     blocks.bck_project_stack_start,
+    blocks.bck_project_stack_start_manual,  # the whole terminal path (opencode first, NG 2026-12-09)
     blocks.bck_project_stack_existing,  # existing projects keep their technology
     blocks.bck_project_commands_file,  # every command in order, one Markdown file to download (NG, 2026-12-09)
     # 09:45 — the plan, then the requirements on two models (PRACTICE-24) (60 min)

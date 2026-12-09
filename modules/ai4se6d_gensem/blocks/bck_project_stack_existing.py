@@ -70,6 +70,8 @@ def build():
                     st_hover_tooltip(title="Trainer notes — Existing Project: Keep Your Technology",
                                      entries=_NOTES, position="left", width="60vw")
         with st_zoom(82):  # tuned by measure (bottom <= 1000 px)
+            st_write(bs.foot, "You are in opencode, in your existing project (slide « Back to Your Project »).",
+                     tag=t.div)
             st_write(bs.body, "For a project you already had before the course: you do not install a stack.",
                      tag=t.div)
             st_space("v", "1vh")

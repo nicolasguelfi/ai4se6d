@@ -11,6 +11,7 @@ from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
 from shared_widgets import st_hover_tooltip
+from two_ways import code, per_stack, step, where
 
 
 class BlockStyles:
@@ -31,7 +32,6 @@ STACKS = [
     ("Python", "py", "webapp-py", "uv sync && uv run pytest"),
 ]
 
-_OPEN = f"cd {PROJECT} && {KIT}/tutor update && {KIT}/tutor stack"
 _SAVE = 'git add . && git commit -m "chore: start from the course stack" && git push origin main'
 _PROMPT = "Read STACK.md and follow it for every change."
 
@@ -47,6 +47,9 @@ _NOTES = [
      ".env; it prints what it copied and what it skipped. The app takes the name of the folder."),
     ("Data", "The app keeps its data in a SQLite file in the folder given by DATA_DIR: ./data on the laptop "
      "(ignored by git), /data on the server after `tutor data`."),
+    ("Opencode first", "The prompt makes opencode run the same commands as the manual variant; git push asks the "
+     "learner's approval (opencode permission « ask »). The manual variant leaves opencode with /exit and starts it "
+     "again at the end, so the path stays in one terminal."),
     ("Check that it runs", "TypeScript: npm install, then the tests once (npm run test:run — not npm test, which "
      "starts Vitest in watch mode and never returns). Python: uv sync, then the tests (pytest). Green tests before "
      "the first sprint."),
@@ -62,6 +65,17 @@ _NOTES = [
 ]
 
 
+def _install_prompt(stack) -> str:
+    _label, name, _folder, check = stack
+    return (f"In {PROJECT}, run {KIT}/tutor stack {name}, then {check}. When every test passes, commit all the "
+            f"files with the message \"chore: start from the course stack\" and push main. Show me the result.")
+
+
+def _manual_lines(stack) -> str:
+    _label, name, _folder, check = stack
+    return "\n".join([f"cd {PROJECT} && {KIT}/tutor stack {name}", check, _SAVE, "opencode"])
+
+
 def build():
     with st_block(s.project.containers.page_fill_top):
         with st_zoom(74):
@@ -71,22 +85,11 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Start From Your Stack", entries=_NOTES,
                                      position="left", width="60vw")
-        with st_zoom(80):  # tuned by measure (bottom <= 1000 px)
-            st_write(bs.step, "1. In a terminal, open your project and list the stacks:", tag=t.div)
-            with st_zoom(165):
-                st_code(s.none, code=_OPEN, language="bash", line_numbers=False)
-            st_write(bs.step, "2. Install the stack you chose, then check that its tests pass:", tag=t.div)
-            with st_grid(cols="1fr 1fr", gap="24px") as g:
-                for label, name, _folder, check in STACKS:
-                    with g.cell():
-                        st_write(bs.label, label, tag=t.div)
-                        with st_zoom(165):
-                            st_code(s.none, code=f"{KIT}/tutor stack {name}\n{check}", language="bash",
-                                    line_numbers=False)
-            st_write(bs.step, "3. Save it:", tag=t.div)
-            with st_zoom(165):
-                st_code(s.none, code=_SAVE, language="bash", line_numbers=False)
-            st_write(bs.step, "4. In opencode, type:", tag=t.div)
-            with st_zoom(165):
-                st_code(s.none, code=_PROMPT, language="text", line_numbers=False)
-            st_write(bs.foot, "Your stack already has its tests, its data folder and its Dockerfile.", tag=t.div)
+        with st_zoom(92):  # tuned by measure (bottom <= 1000 px)
+            where("You are in opencode, in your project (slide « Choose Your Stack »).")
+            step("1. Ask opencode to install the stack you chose, test it, then save it:")
+            per_stack(STACKS, _install_prompt, zoom=112)
+            step("2. Then type:")
+            code(_PROMPT, zoom=125)
+            st_space("v", "2vh")
+            st_write(bs.foot, "Prefer the terminal? The next slide gives the whole manual path.", tag=t.div)

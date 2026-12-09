@@ -370,9 +370,11 @@ from . import bck_project_resume_sprint as bck_project_resume_sprint
 from . import bck_project_save_day as bck_project_save_day
 from . import bck_project_sprint_rule as bck_project_sprint_rule
 from . import bck_project_stack_adapt as bck_project_stack_adapt
+from . import bck_project_stack_adapt_manual as bck_project_stack_adapt_manual
 from . import bck_project_stack_choose as bck_project_stack_choose
 from . import bck_project_stack_existing as bck_project_stack_existing
 from . import bck_project_stack_start as bck_project_stack_start
+from . import bck_project_stack_start_manual as bck_project_stack_start_manual
 from . import bck_project_update_day5 as bck_project_update_day5
 from . import bck_quality_continuous_integration as bck_quality_continuous_integration
 from . import bck_quality_coverage_limits as bck_quality_coverage_limits

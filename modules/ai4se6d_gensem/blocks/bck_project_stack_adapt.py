@@ -7,6 +7,7 @@ from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
 from shared_widgets import st_hover_tooltip
+from two_ways import code, per_stack, step, where
 from blocks.bck_project_stack_start import STACKS
 from blocks.bck_project_stack_existing import _PROMPT, _adapt, _check
 
@@ -44,21 +45,14 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Existing Project: Adapt to a Stack", entries=_NOTES,
                                      position="left", width="60vw")
-        with st_zoom(86):  # tuned by measure (bottom <= 1000 px)
-            st_write(bs.step, "1. In a terminal, in your project folder (your project's language):", tag=t.div)
-            with st_grid(cols="1fr 1fr", gap="24px") as g:
-                for label, name, _folder, _cmd in STACKS:
-                    with g.cell():
-                        st_write(bs.label, label, tag=t.div)
-                        with st_zoom(130):
-                            st_code(s.none, code=_adapt(name), language="bash", line_numbers=False)
-            st_write(bs.step, "2. In opencode, type:", tag=t.div)
-            with st_zoom(130):
-                st_code(s.none, code=_PROMPT, language="text", line_numbers=False)
-            st_write(bs.step, "3. Check, in the terminal:", tag=t.div)
-            with st_grid(cols="1fr 1fr", gap="24px") as g:
-                for _label, name, _folder, _cmd in STACKS:
-                    with g.cell():
-                        with st_zoom(130):
-                            st_code(s.none, code=_check(name), language="bash", line_numbers=False)
-            st_write(bs.foot, "« met »: your project deploys like the others, with the next slides.", tag=t.div)
+        with st_zoom(88):  # tuned by measure (bottom <= 1000 px)
+            where("You are in opencode, in your existing project.")
+            step("1. Ask opencode to add the deployment layer of your project's language:")
+            per_stack(STACKS, lambda st_: f"Run {_adapt(st_[1])} in this project and show me what it printed.",
+                      zoom=115)
+            step("2. Then type:")
+            code(_PROMPT, zoom=115)
+            step("3. Then check, until it says « met »:")
+            per_stack(STACKS, lambda st_: f"Run {_check(st_[1])} and show me the result.", zoom=115)
+            st_space("v", "2vh")
+            st_write(bs.foot, "Prefer the terminal? The next slide gives the whole manual path.", tag=t.div)

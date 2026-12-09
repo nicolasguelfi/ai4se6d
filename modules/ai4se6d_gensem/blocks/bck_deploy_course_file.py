@@ -48,7 +48,8 @@ _TRAINER = [
 _LEARNER = [
     ["In Teams, open the trainer's private message and the file ", (bs.cmd, "env-training.txt"),
      "; select all its text and copy it."],
-    ["In your terminal (never in opencode): ", (bs.cmd, "nano ~/ai4se/calcapp/.env")],
+    ["Open a second terminal (opencode stays open; this file never goes through opencode): ",
+     (bs.cmd, "nano ~/ai4se/calcapp/.env")],
     ["Paste. On the line ", (bs.cmd, "DEPLOY_USER="), ", write v + your number in the tracking sheet (e.g. ",
      (bs.cmd, "DEPLOY_USER=v07"), "). Save: Ctrl+O, Enter, then Ctrl+X."],
     ["Check: ", (bs.cmd, "cd ~/ai4se/calcapp && git status"), " does not list ", (bs.cmd, ".env"), "; then ",

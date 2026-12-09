@@ -42,7 +42,8 @@ def build():
                     st_hover_tooltip(title="Trainer notes — Choose Your Stack", entries=_NOTES,
                                      position="left", width="60vw")
         with st_zoom(95):  # tuned by measure (bottom <= 1000 px)
-            st_write(bs.step, "1. In opencode, ask for a comparison of the two course stacks:", tag=t.div)
+            st_write(bs.foot, "You are in opencode, in your project (slide « Back to Your Project »).", tag=t.div)
+            st_write(bs.step, "1. Ask opencode for a comparison of the two course stacks:", tag=t.div)
             with st_zoom(140):
                 st_code(s.none, code=_PROMPT, language="text", line_numbers=False)
             st_space("v", "2vh")

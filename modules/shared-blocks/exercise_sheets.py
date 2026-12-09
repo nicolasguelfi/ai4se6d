@@ -282,21 +282,28 @@ SHEETS = {
         "title2": "Fallback: Deploy CalcApp",  # title of the second slide (slides only)
         "goal": "Your project online at its own address — optional, once you have delivered an increment.",
         "steps": [
-            "In your project: `cd ~/ai4se/miniproject`, then check that the repository is public (`gh repo view --json "
-            "visibility` says `PUBLIC`) and that `git check-ignore .env` prints `.env`. The server rules are in "
-            "`~/ai4se/ai4se-kit/syllabus/deploy-target.md`: one container, ARM64, 512 MB.",
-            "Copy the course file into your project and push: `cp ~/ai4se/calcapp/.env .env`, then `git push origin main`.",
+            "In opencode, in your project: « Check that this repository is public on GitHub and that .env is ignored "
+            "by git. Show me the proof. » Manual variant, in a second terminal: `cd ~/ai4se/miniproject`, then "
+            "`gh repo view --json visibility` says `PUBLIC` and `git check-ignore .env` prints `.env`. The server rules "
+            "are in `~/ai4se/ai4se-kit/syllabus/deploy-target.md`: one container, ARM64, 512 MB.",
+            "Copy the course file into your project — in a second terminal only, this file never goes through opencode: "
+            "`cp ~/ai4se/calcapp/.env ~/ai4se/miniproject/.env`. Then in opencode: « Push main to origin and show me "
+            "the result. » (manual variant, in the second terminal: `cd ~/ai4se/miniproject && git push origin main`).",
             "In opencode: `/gse-deploy` (« Training mode detected », no role question). It uses the Dockerfile of your stack, "
-            "as it is. After the first successful deployment, run `~/ai4se/ai4se-kit/tutor data` once: your app's "
-            "database is then kept on the server. Open the address 2-3 minutes after each deployment and reload the "
+            "as it is. After the first successful deployment, once: « Run ~/ai4se/ai4se-kit/tutor data in this project "
+            "and show me the result. » (manual variant, in the second terminal: `cd ~/ai4se/miniproject && "
+            "~/ai4se/ai4se-kit/tutor data`): your app's database is then kept on the server. Open the address 2-3 minutes after each deployment and reload the "
             "page: right after a deployment, the old version still answers.",
-            "It failed? Read `/gse-deploy --logs` first (`--lines 300` for more), fix, push, `/gse-deploy` again. "
+            "It failed? In opencode: `/gse-deploy --logs` first (`--lines 300` for more), fix, « Push main to origin "
+            "and show me the result. », then `/gse-deploy` again. "
             "It works? Write its address as « Live » in the tracking sheet and in your README.",
-            "Your project does not build yet? Learn the path on CalcApp: in `~/ai4se/calcapp` on `main`, make your own "
-            "repository the one that gets deployed (`git remote rename origin starter`, then `git remote rename mine origin`), "
-            "then `git push origin main`. The server builds what is on GitHub, not what is on your laptop.",
-            "Check the course file in CalcApp (slide « Receive the Course File »): "
-            "`git status` does not list `.env`, and `grep -c '^DEPLOY_USER=v[0-9][0-9]$' .env` prints 1.",
+            "Your project does not build yet? Learn the path on CalcApp. In a terminal: `/exit` opencode if it is open, "
+            "then `cd ~/ai4se/calcapp && opencode`. In opencode: « On main, rename the git remote origin to starter and "
+            "the remote mine to origin, then push main to origin. Show me the result. » Manual variant, in a second "
+            "terminal: `cd ~/ai4se/calcapp && git switch main && git remote rename origin starter && git remote rename "
+            "mine origin && git push origin main`. The server builds what is on GitHub, not what is on your laptop.",
+            "Check the course file in CalcApp (slide « Receive the Course File »), in the second terminal only: "
+            "`cd ~/ai4se/calcapp && git status` does not list `.env`, and `grep -c '^DEPLOY_USER=v[0-9][0-9]$' .env` prints 1.",
             "In opencode: `/gse-deploy`. It says « Training mode detected » (no role question: your `.env` is already set), "
             "checks your git state and remote, then builds and starts CalcApp (1-3 min). A warning about uncommitted `.gse/` files only: accept it.",
             "Open the address it gives (it starts with `https://calcapp-` followed by your identifier, e.g. `https://calcapp-v07.`) and do one calculation.",
@@ -326,8 +333,9 @@ SHEETS = {
             "an \"Ethics and compliance\" section: AI in the app? Personal data, licences, secrets — one line each).",
             "When the trainer calls it, `/gse-deliver` of your last sprint, after its `/gse-review`: a HIGH finding stops the merge until you "
             "decide (fix it, or accept the risk as a recorded decision). Choose the merge strategy at the Gate.",
-            "Push the delivery, then mark it as the demo version (a tag, not a commit): `git push origin main --tags`, "
-            "`git tag demo main`, `git push origin demo`.",
+            "Push the delivery, then mark it as the demo version (a tag, not a commit). In opencode: « Push main with "
+            "its tags to origin, then create the tag demo on main and push it. Show me the result. » Manual variant, in a "
+            "second terminal: `cd ~/ai4se/miniproject && git push origin main --tags && git tag demo main && git push origin demo`.",
             "This is the closure. Then the freeze: no more change to the app's code. Your demo and final review follow (slide « Your Demo and Final Review »).",
             "A limit found after the delivery? Say it yourself in the demo; it becomes the first task of the next sprint.",
         ],

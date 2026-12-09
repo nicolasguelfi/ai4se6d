@@ -4,7 +4,8 @@
 The file is built at run time from the template static/docs/mini-project-commands.md: every path, stack, command
 and prompt comes from the variables of the stack and update slides (single source), so changing a variable there
 changes the file too. Tokens: @KIT@ @PROJECT@ @CALCAPP@ @CHOOSE_PROMPT@ @INSTALL_BLOCKS@ @REQUIREMENTS@
-@ADAPT_BLOCKS@ @CHECK_BLOCKS@."""
+@ADAPT_BLOCKS@ @CHECK_BLOCKS@ @INSTALL_PROMPTS@ @INSTALL_MANUAL@ @ADAPT_PROMPTS@ @CHECK_PROMPTS@
+@UPDATE_PROMPT@ @UPDATE_MANUAL@ @OPEN@."""
 # @guideline: minimalist-visual + maximize-viewport
 from pathlib import Path
 
@@ -13,10 +14,10 @@ from streamtex import *
 from streamtex.enums import Tags as t, ListTypes as lt
 from custom.styles import Styles as s
 from shared_widgets import st_hover_tooltip
-from blocks.bck_project_stack_start import KIT, PROJECT, STACKS, _SAVE
+from blocks.bck_project_stack_start import KIT, PROJECT, STACKS, _install_prompt, _manual_lines
 from blocks.bck_project_stack_choose import _PROMPT as _CHOOSE
 from blocks.bck_project_stack_existing import _adapt, _check, _requirement
-from blocks.bck_project_update_day5 import CALCAPP
+from blocks.bck_project_update_day5 import CALCAPP, _CMD as _UPDATE_MANUAL, _OPEN, _PROMPT as _UPDATE_PROMPT
 
 TEMPLATE = Path(__file__).resolve().parent.parent / "static" / "docs" / "mini-project-commands.md"
 FILE_NAME = "mini-project-commands.md"
@@ -42,12 +43,17 @@ def markdown() -> str:
     """The downloadable file: the template with every token replaced by the slides' variables."""
     text = TEMPLATE.read_text(encoding="utf-8")
     tokens = {
-        "@INSTALL_BLOCKS@": _per_stack(lambda name, _label, check: "\n".join(
-            [f"cd {PROJECT} && {KIT}/tutor stack {name}", check, _SAVE])),
+        "@INSTALL_PROMPTS@": _per_stack(lambda name, label, check: _install_prompt((label, name, None, check))),
+        "@INSTALL_MANUAL@": _per_stack(lambda name, label, check: _manual_lines((label, name, None, check))),
         "@REQUIREMENTS@": _per_stack(lambda name, label, _c: _requirement(name, label)),
+        "@ADAPT_PROMPTS@": _per_stack(lambda name, _label, _c: f"Run {_adapt(name)} in this project and show me what it printed."),
+        "@CHECK_PROMPTS@": _per_stack(lambda name, _label, _c: f"Run {_check(name)} and show me the result."),
         "@ADAPT_BLOCKS@": _per_stack(lambda name, _label, _c: _adapt(name)),
         "@CHECK_BLOCKS@": _per_stack(lambda name, _label, _c: _check(name)),
+        "@UPDATE_PROMPT@": _UPDATE_PROMPT,
+        "@UPDATE_MANUAL@": _UPDATE_MANUAL,
         "@CHOOSE_PROMPT@": _CHOOSE,
+        "@OPEN@": _OPEN,
         "@CALCAPP@": CALCAPP,
         "@PROJECT@": PROJECT,
         "@KIT@": KIT,
