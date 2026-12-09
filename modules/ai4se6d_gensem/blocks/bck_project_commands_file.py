@@ -16,7 +16,7 @@ from custom.styles import Styles as s
 from shared_widgets import st_hover_tooltip
 from blocks.bck_project_stack_start import KIT, PROJECT, STACKS, _PROMPT as _STACK_PROMPT, _install_prompt, _manual_lines
 from blocks.bck_project_sprint_rule import _BUDGET, _PUSH_PROMPT
-from blocks.bck_project_stack_choose import _PROMPT as _CHOOSE
+from blocks.bck_project_stack_choose import _CARD_MANUAL, _CARD_PROMPT, _PROMPT as _CHOOSE
 from blocks.bck_project_stack_existing import _PROMPT as _ADAPT_PROMPT, _adapt, _check, _requirement
 from blocks.bck_project_update_day5 import CALCAPP, _CMD as _UPDATE_MANUAL, _OPEN, _PROMPT as _UPDATE_PROMPT
 
@@ -58,6 +58,8 @@ def markdown() -> str:
         "@BUDGET@": _BUDGET,
         "@UPDATE_MANUAL@": _UPDATE_MANUAL,
         "@CHOOSE_PROMPT@": _CHOOSE,
+        "@CARD_PROMPT@": _CARD_PROMPT,
+        "@CARD_MANUAL@": _CARD_MANUAL,
         "@OPEN@": _OPEN,
         "@CALCAPP@": CALCAPP,
         "@PROJECT@": PROJECT,

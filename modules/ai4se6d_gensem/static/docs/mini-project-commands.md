@@ -41,6 +41,19 @@ Each project says « already at … » or shows a commit « chore: GSE-One … �
 
 ---
 
+## 1b. Your project card in your project — everyone
+
+You are in opencode, in your project.
+
+**O**
+```
+@CARD_PROMPT@
+```
+Manual variant — **T**, in a second terminal, in your project's folder (opencode stays open):
+```
+@CARD_MANUAL@
+```
+
 ## 2. Choose your path
 
 - **New project** (most of you): go to **2a**.

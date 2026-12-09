@@ -33,7 +33,8 @@ STACKS = [
 ]
 
 _SAVE = 'git add . && git commit -m "chore: start from the course stack" && git push origin main'
-_PROMPT = 'Read "STACK.md" and follow it for every change.'
+_PROMPT = ('Read "STACK.md" and follow it for every change. My project is described in "docs/project.md": the '
+           "example of the starter is only a model.")
 
 _NOTES = [
     ("Trainer action", "Learners do it — on their machine, before their first sprint, about 10 minutes. Check that "

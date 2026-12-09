@@ -6,7 +6,8 @@ from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
 from shared_widgets import st_hover_tooltip
-from blocks.bck_project_stack_start import STACKS, STARTERS
+from two_ways import code, manual, step, where
+from blocks.bck_project_stack_start import PROJECT, STACKS, STARTERS
 
 
 class BlockStyles:
@@ -20,9 +21,19 @@ _GUIDES = " and ".join(f'"{STARTERS}/{folder}/STACK.md"' for _label, _name, fold
 _PROMPT = (f'Read "docs/project.md" and the guides of the course stacks: {_GUIDES}. '
            "Which stack fits my project best, and why? Give me the main reason against the other one too.")
 
+CARD = "docs/project.md"
+CARD_SOURCE = f"{PROJECT}/{CARD}"  # where the card was written on day 4 (sheet « Your Project Card »)
+_CARD_PROMPT = (f'Check that "{CARD}" exists in this project. If it is missing, copy it from "{CARD_SOURCE}". '
+                f'Commit it with the message "docs: add my project card" if it is new, then show me its headings.')
+_CARD_MANUAL = (f"mkdir -p docs && cp -n {CARD_SOURCE} {CARD} && git add {CARD} && "
+                'git commit -m "docs: add my project card"')
+
 _NOTES = [
     ("Trainer action", "Learners do it — in opencode, about 5 minutes, before installing a stack. Walk around: the "
      "learner decides and can say why; following the agent without a reason is not a decision."),
+    ("Your card first", "The card was written on day 4 in ~/ai4se/miniproject/docs/project.md. A learner who works "
+     "in an existing project's folder does not have it there: step 1 copies it (cp -n never overwrites a card that "
+     "is already there) and commits it, so the comparison, /gse-reqs and the sprints can read it."),
     ("Why compare", "The card was written on day 4 before the two stacks existed: its « Technology » line may be a "
      "guess. The comparison uses the card (user, problem, requirements) and the two guides of the stacks."),
     ("STACK.md", "The guide of each stack, in the kit: structure, data, tests, how to run and deploy. The same file "
@@ -41,13 +52,13 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Choose Your Stack", entries=_NOTES,
                                      position="left", width="60vw")
-        with st_zoom(95):  # tuned by measure (bottom <= 1000 px)
-            st_write(bs.foot, "You are in opencode, in your project (slide « Back to Your Project »).", tag=t.div)
-            st_write(bs.step, "1. Ask opencode for a comparison of the two course stacks:", tag=t.div)
-            with st_zoom(140):
-                st_code(s.none, code=_PROMPT, language="text", line_numbers=False)
-            st_space("v", "2vh")
-            st_write(bs.step, "2. Read the answer. Decide yourself, and write your choice and its reason in your "
-                     "tracking sheet.", tag=t.div)
-            st_space("v", "3vh")
+        with st_zoom(86):  # tuned by measure (bottom <= 1000 px)
+            where("You are in opencode, in your project (slide « Back to Your Project »).")
+            step("1. Make sure your project card is in your project:")
+            code(_CARD_PROMPT, zoom=120)
+            step("2. Ask opencode for a comparison of the two course stacks:")
+            code(_PROMPT, zoom=120)
+            step("3. Read the answer. Decide yourself, and write your choice and its reason in your tracking sheet.")
+            manual([("say", "Step 1 in a second terminal, in your project's folder (opencode stays open):"),
+                    ("code", _CARD_MANUAL)], title="Manual variant of step 1 — in a terminal", zoom=78)
             st_write(bs.foot, "Your project then starts from the stack you chose: next slide.", tag=t.div)
