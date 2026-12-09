@@ -74,4 +74,4 @@ def build():
             row_grid("6% 24% 70%", rows=[[(bs.num, str(i)), (bs.title, title), (bs.body, *desc)]
                                          for i, (title, desc) in enumerate(rows, 1)])
             st_space("v", "1vh")
-            st_write(bs.foot, "Demo on day 6: problem, product, one GSE-One moment, one lesson — 5 to 7 minutes.", tag=t.div)
+            st_write(bs.foot, "Demo on day 6: problem, product, one GSE-One moment, then your review — about 11 minutes.", tag=t.div)
