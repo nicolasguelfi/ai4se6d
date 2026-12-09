@@ -25,7 +25,7 @@ KIT = "~/ai4se/ai4se-kit"
 PROJECT = "~/ai4se/miniproject"
 # (label, stack name for `tutor stack`, local check) — one entry per course stack
 STACKS = [
-    ("TypeScript", "ts", "npm install && npm test"),
+    ("TypeScript", "ts", "npm install && npm run test:run"),
     ("Python", "py", "uv sync && uv run pytest"),
 ]
 
@@ -45,12 +45,18 @@ _NOTES = [
      ".env; it prints what it copied and what it skipped. The app takes the name of the folder."),
     ("Data", "The app keeps its data in a SQLite file in the folder given by DATA_DIR: ./data on the laptop "
      "(ignored by git), /data on the server after `tutor data`."),
-    ("Check that it runs", "TypeScript: npm install, then the tests (Vitest). Python: uv sync, then the tests "
-     "(pytest). Green tests before the first sprint."),
+    ("Check that it runs", "TypeScript: npm install, then the tests once (npm run test:run — not npm test, which "
+     "starts Vitest in watch mode and never returns). Python: uv sync, then the tests (pytest). Green tests before "
+     "the first sprint."),
     ("STACK.md", "The guide of the stack for the agent, at the root of the project: structure, where to add a "
      "table, a route, a page and a test, how to run and deploy. The prompt makes opencode follow it."),
-    ("Node version", "The TypeScript stack uses Node's built-in SQLite: Node 22.13 or newer. The kit's check "
-     "reports an older Node."),
+    ("Tool versions", "tutor stack checks the tools the stack needs (TypeScript: Node 22.13 or newer, for its "
+     "built-in SQLite; Python: uv) and prints a WARNING with the upgrade command for the learner's system. The "
+     "learner runs that command, opens a new terminal, then runs step 2 again."),
+    (".gitignore", "tutor stack adds node_modules/, dist/, data/, .venv/ and .env.* to the project's .gitignore, "
+     "so « git add . » stages only the project files."),
+    ("Database name", "Each app writes its own file in DATA_DIR, named after the app: all the apps of one learner "
+     "share the same /data folder on the server."),
 ]
 
 
