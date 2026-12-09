@@ -7,6 +7,7 @@ import blocks
 BLOCKS_APPENDIX = [
     blocks.bck_appendix_deploy_title,
     blocks.bck_gensem_tryit_deploy_calcapp,  # opener: optional, on your own, your project first
+    blocks.bck_project_stack_adapt,  # existing projects only: --adapt, prompt, --check (kit 979bc2b)
     blocks.bck_deploy_course_mode,
     blocks.bck_deploy_course_file,
     blocks.bck_gensem_sheet_deploy_calcapp_steps,   # your project (steps 1-4)
