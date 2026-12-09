@@ -24,4 +24,4 @@ _NOTES = [
 
 
 def build():
-    try_it("sprint", notes=_NOTES, mode="in opencode, on your mini-project", next_line='First: back to your project (next slide), then the sheet.', duration="Short sprints, today and tomorrow morning", zoom=112)
+    try_it("sprint", notes=_NOTES, mode="in opencode, on your mini-project", next_line='First: your path to the first sprint (next slide), then each slide in order.', duration="Short sprints, today and tomorrow morning", zoom=95)

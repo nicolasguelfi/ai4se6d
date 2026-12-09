@@ -12,6 +12,7 @@ BLOCKS_FINISH = [
     blocks.bck_gensem_today_finish,
     blocks.bck_gensem_tryit_sprint_finish,  # session opener (NG, j34g « d56=A »)
     blocks.bck_project_resume_sprint,  # tutor update, /gse-resume (NG, j34g « d56=A »)
+    blocks.bck_project_resume_sprint_manual,  # its whole terminal path (split, NG 2026-12-09)
     # 09:15 — Sprints of 3 points + push (PRACTICE-23), advisor tickets first; break 10:30; lunch 12:45-13:45
     blocks.bck_project_finish_line,
     # about 14:00 — the last task of the last sprint: empty shells, README project card (PRACTICE-26, step 1)

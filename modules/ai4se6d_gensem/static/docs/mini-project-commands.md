@@ -9,13 +9,13 @@ says @PROJECT@.
 
 ---
 
-## 0. Update the kit and GSE-One — day 5, first thing
+## 0. Update the kit and GSE-One — day 5, first thing, everyone
 
-You are in a terminal; opencode is not open yet.
+**Before you start:** you are in a terminal; opencode is not open yet.
 
 **T**
 ```
-@OPEN@
+@UPDATE_OPEN@
 ```
 **O**
 ```
@@ -28,24 +28,30 @@ Each project says « already at … » or shows a commit « chore: GSE-One … �
 @UPDATE_MANUAL@
 ```
 
-## 1. Open your project — day 5, after the theory
+## 1. Back to your project — everyone
 
-**T**
+**Before you start:** step 0 done; your card `docs/project.md` exists (day 4, Practice 21); your project has its
+GitHub repository and GSE-One in Full mode (day 4, Practice 22, steps 1 to 3).
+
+**T** — your mini-project of day 4:
 ```
 @OPEN@
+```
+**T** — a project you already had: go to its folder, then:
+```
+@KIT@/tutor add "$PWD" && opencode
 ```
 **O**
 ```
 /gse-resume
 ```
+It must say « Full mode ». It does not? Day 4, Practice 22, steps 1 to 3, then come back here.
 
----
+## 2. Is your card ready? — everyone
 
-## 1b. Your project card in your project — everyone
+**Before you start:** you are in opencode, in your project, and `/gse-resume` says « Full mode » (step 1).
 
-You are in opencode, in your project.
-
-**O**
+**O** — your card in your project:
 ```
 @CARD_PROMPT@
 ```
@@ -53,15 +59,34 @@ Manual variant — **T**, in a second terminal, in your project's folder (openco
 ```
 @CARD_MANUAL@
 ```
+**O** — check your card:
+```
+@TEST_PROMPT@
+```
+- It says « @READY@ »: a new project → **4a**; a project you already had → **4b**.
+- It says « @NOT_READY@ »: → **3**.
 
-## 2. Choose your path
+## 3. Finish your card — only after « @NOT_READY@ »
 
-- **New project** (most of you): go to **2a**.
-- **A project you already had before the course**: go to **2b**.
+**Before you start:** you are in opencode, in your project, and the check of step 2 said « @NOT_READY@ ».
 
-### 2a. New project — choose and install your stack
+**O**
+```
+@SPARRING_PROMPT@
+```
+**O** — when every missing point is written:
+```
+@INTENT_PROMPT@
+```
+Manual variant of the commit — **T**, in a second terminal: `@INTENT_MANUAL@`
 
-You are in opencode, in your project.
+Then check your card again: step 2, until it says « @READY@ ».
+
+## 4. Your stack
+
+### 4a. New project — choose and install your stack
+
+**Before you start:** you are in opencode, in your project, and the check of your card said « @READY@ ».
 
 **O** — ask for a comparison, then decide yourself and write your choice in the tracking sheet:
 ```
@@ -88,22 +113,34 @@ You are in opencode, in your project.
 @STACK_PROMPT@
 ```
 
-### 2b. Existing project — keep your technology
+### 4b. A project you already had — keep your technology
 
-You are in opencode, in your existing project. Project outside ~/ai4se? Once, in a second terminal, in your
-project's folder: **T** `@KIT@/tutor add "$PWD"`.
+**Before you start:** you are in opencode, in your project, and the check of your card said « @READY@ ».
 
-At your first `/gse-reqs` (step 3), add the requirement of your project's language:
+Note the requirement of your project's language; you add it at your first `/gse-reqs`, in your first sprint:
 
 @REQUIREMENTS@
 
 Your project is in another language (Java, PHP…)? You show it on your laptop in your demo.
 
+## 5. Collect and assess — everyone, once, before your first sprint
+
+**Before you start:** a new project: your stack is installed, tested and pushed (4a); a project you already had:
+you noted its requirement (4b).
+
+**O**
+```
+@COLLECT@
+@ASSESS@
+```
+Answer the questions of `@ASSESS@`. These are GSE-One commands: opencode only.
+
 ---
 
-## 3. Your sprints — until the day review (day 5), until the closure (day 6)
+## 6. Your sprints — until the day review (day 5), until the closure (day 6)
 
-You are in opencode, in your project.
+**Before you start:** your first sprint: `@ASSESS@` is done (step 5); a later sprint: the previous sprint is
+delivered and pushed.
 
 **O** — once, before your first sprint:
 ```
@@ -134,33 +171,44 @@ cd @PROJECT@ && git push --all origin
 ```
 Then open the next sprint. Go at your own pace.
 
-## 4. Day 5, before the day review
+## 7. Day 5, before the day review — everyone
+
+**Before you start:** you are in opencode, in your project, and your sprint is delivered with `/gse-deliver`
+(« Deliver partial » for an unfinished task).
 
 **O**
 ```
-/gse-deliver
 /gse-pause
 @PUSH_PROMPT@
 ```
 Manual variant of the push — **T**, in a second terminal: `cd @PROJECT@ && git push --all origin`
 
-## 5. Day 6, first thing in the morning
+## 8. Day 6, first thing in the morning — everyone
 
-You are in a terminal.
+**Before you start:** you are in a terminal, opencode is not open yet; your project has had at least its first
+sprint (otherwise: steps 1 to 6 first).
 
-**T**
+**T** — your mini-project (a project you already had: go to its folder, then `@KIT@/tutor add "$PWD" && opencode`):
 ```
-@KIT@/tutor update
 @OPEN@
 ```
 **O**
 ```
+@DAY6_UPDATE_PROMPT@
+```
+Manual variant — **T**, in a second terminal: `@KIT@/tutor update`
+
+**O**, one line at a time:
+```
 /gse-resume
 /gse-plan --strategic
 ```
-Then your sprints (step 3).
+Then your sprints (step 6).
 
-## 6. The closure — day 6, before the demos
+## 9. The closure — day 6, before the demos — everyone
+
+**Before you start:** your last sprint is open in opencode (step 8); its other tasks are finished or in the
+backlog.
 
 The last task of your last sprint: hunt the empty shells and write the README. Then:
 
@@ -179,12 +227,12 @@ From now on, no change to the code: your demo runs this version.
 
 ## Appendix — put your project online (optional)
 
-For when you have delivered an increment. Not deploying? Nothing to type: your README says the app is shown
-on your laptop.
+For those who want their project online, once an increment is delivered and pushed (step 6). Not deploying?
+Nothing to type: your README says the app is shown on your laptop.
 
 ### A. Receive the course file — terminal only
 
-This file never goes through opencode. Your trainer sends you `env-training.txt` in a private Teams message.
+**Before you start:** your folder `@CALCAPP@` exists. This file never goes through opencode. Your trainer sends you `env-training.txt` in a private Teams message.
 Copy all its text. **T**, in a second terminal (opencode stays open):
 ```
 nano @CALCAPP@/.env
@@ -192,9 +240,10 @@ nano @CALCAPP@/.env
 Paste. On the line `DEPLOY_USER=`, write v + your number in the tracking sheet (e.g. `DEPLOY_USER=v07`).
 Save: Ctrl+O, Enter, then Ctrl+X. Never commit it.
 
-### B. Existing project only — adapt it to a stack first
+### B. A project you already had only — adapt it to a stack first
 
-You are in opencode, in your existing project.
+**Before you start:** you are in opencode, in the project you already had, and an increment is delivered and
+pushed (step 6).
 
 **O** — the line of your project's language:
 
@@ -220,7 +269,8 @@ You are in opencode, in your existing project.
 
 ### C. Deploy
 
-You are in opencode, in your project.
+**Before you start:** you are in opencode, in your project; a new project uses a course stack (4a), a project you
+already had says « met » (B); the course file is in `@CALCAPP@/.env` (A).
 
 **O**
 ```

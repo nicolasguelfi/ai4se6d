@@ -11,7 +11,7 @@ from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
 from shared_widgets import st_hover_tooltip
-from two_ways import code, manual, step, where
+from two_ways import before, code, step, who
 from blocks.bck_project_stack_start import KIT, PROJECT
 
 CALCAPP = "~/ai4se/calcapp"
@@ -28,6 +28,7 @@ bs = BlockStyles
 
 _CMD = "\n".join([f"{KIT}/tutor update"] + [f"cd {p} && {KIT}/tutor gse" for p in PROJECTS])
 _OPEN = f"cd {PROJECT} && opencode"
+_UPDATE_OPEN = f"cd {CALCAPP} && opencode"  # CalcApp exists for everyone since day 2; the mini-project may not (d56b)
 _PROMPT = (f'Run "{KIT}/tutor update". Then run "{KIT}/tutor gse" in each of these folders: '
            + ", ".join(f'"{p}"' for p in PROJECTS) + ". Show me what each command printed.")
 
@@ -45,6 +46,9 @@ _NOTES = [
      "same commands as the manual variant."),
     ("Both projects", "CalcApp (days 3-4) and the mini-project (days 4-6) get the same version, so the commands "
      "learned on CalcApp behave the same on the mini-project."),
+    ("No mini-project folder", "A learner absent on day 4 has no ~/ai4se/miniproject: tutor gse says the folder is "
+     "missing, which is expected. Practice 22 (slide « Your Path to the First Sprint », step 0) installs GSE-One "
+     "there. opencode is started in CalcApp for that reason: that folder exists for everyone."),
 ]
 
 
@@ -58,13 +62,16 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Update the Kit and GSE-One", entries=_NOTES,
                                      position="left", width="55vw")
-        with st_zoom(82):  # tuned by measure (bottom <= 1000 px)
-            where("You are in a terminal: opencode is not open yet.")
-            step("1. Start opencode in your project:")
-            code(_OPEN, language="bash")
+        with st_zoom(80):  # tuned by measure (bottom <= 1000 px)
+            who("everyone.")
+            before([("You are in a terminal; opencode is not open yet.",
+                     "In opencode, type /exit: you are back in the terminal.")])
+            step("1. Start opencode in CalcApp:")
+            code(_UPDATE_OPEN, language="bash")
             step("2. In opencode, type:")
             code(_PROMPT)
-            step("3. Each project says « already at … » or shows a commit « chore: GSE-One … ». Then type /exit: "
-                 "opencode reads GSE-One again at its next start (slide « Back to Your Project »).")
-            manual([("say", "You are in a terminal. Run this block, then go on with the theory:"),
-                    ("code", _CMD)], zoom=88)
+            step("3. Each project says « already at … » or shows a commit « chore: GSE-One … »; a folder you do not "
+                 "have yet is reported missing (slide « Your Path to the First Sprint » says what to do). Then type "
+                 "/exit: opencode reads GSE-One again at its next start.")
+            st_space("v", "2vh")
+            st_write(bs.foot, "Prefer the terminal? The next slide gives the whole manual path.", tag=t.div)

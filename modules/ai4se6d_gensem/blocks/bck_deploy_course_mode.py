@@ -10,6 +10,7 @@ from custom.styles import Styles as s
 from row_grid import row_grid
 from exercise_sheet import _parts  # backticks → monospace, as in the sheets
 from shared_widgets import st_hover_tooltip
+from two_ways import info, who
 
 
 class BlockStyles:
@@ -73,9 +74,11 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — How We Deploy in This Course", entries=_NOTES,
                                      position="left", width="60vw")
+            info("how deployment works in this course; nothing to type on this slide.")
+            who("those who want their project online (optional).")
             row_grid("22% 74%", header=[(bs.hdr, "Step"), (bs.hdr, "What you do")],
                      rows=[[(bs.lbl, name), (bs.txt, *_parts(what))] for name, what in ROWS])
             with st_block(s.project.containers.callout):
                 st_write(bs.warn, "The course token gives power over the whole server: deploy only your own app. "
                          "It is revoked, and every app removed, after the course.", tag=t.div)
-            st_write(bs.foot, "Exercise « Deploy CalcApp » — the sheet follows.", tag=t.div)
+            st_write(bs.foot, "Next: the slide « Receive the Course File », then the sheet « Deploy Your Project ».", tag=t.div)

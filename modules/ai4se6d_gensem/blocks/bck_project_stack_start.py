@@ -11,7 +11,7 @@ from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
 from shared_widgets import st_hover_tooltip
-from two_ways import code, per_stack, step, where
+from two_ways import before, code, per_stack, step, who
 
 
 class BlockStyles:
@@ -87,11 +87,13 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Start From Your Stack", entries=_NOTES,
                                      position="left", width="60vw")
-        with st_zoom(92):  # tuned by measure (bottom <= 1000 px)
-            where("You are in opencode, in your project (slide « Choose Your Stack »).")
+        with st_zoom(86):  # tuned by measure (bottom <= 1000 px)
+            who("a new project.")
+            before([("You are in opencode, in your project, and you chose your stack.", "Slide « Choose Your Stack ».")])
             step("1. Ask opencode to install the stack you chose, test it, then save it:")
             per_stack(STACKS, _install_prompt, zoom=112)
             step("2. Then type:")
             code(_PROMPT, zoom=125)
             st_space("v", "2vh")
-            st_write(bs.foot, "Prefer the terminal? The next slide gives the whole manual path.", tag=t.div)
+            st_write(bs.foot, "Prefer the terminal? The next slide gives the whole manual path. "
+                     "Then: slide « Collect and Assess ».", tag=t.div)

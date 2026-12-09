@@ -5,6 +5,7 @@ from streamtex import *
 from streamtex.enums import Tags as t, ListTypes as lt
 from custom.styles import Styles as s
 from shared_widgets import st_hover_tooltip
+from two_ways import before, who
 
 
 # Grid design (NG, 2026-12-02): two empty 5% margins; one colour per column — blue = the trainer, green = the
@@ -57,7 +58,7 @@ _LEARNER = [
 ]
 
 _NOTES = [
-    ("Trainer action", "Both do it — the trainer column is the trainer's, the learner column the learners'. Send the "
+    ("Trainer action", "Both do it — this slide is the learners' side, the next slide the trainer's side. Send the "
      "file when a learner reaches the appendix, then check the two lines of the learner column with them."),
     ("Why env-training.txt", "Some mail and chat apps hide or refuse a file whose name starts with a dot; the copy "
      "under a plain name arrives intact. The learners paste its text, so the name does not matter on their side."),
@@ -83,32 +84,41 @@ def _column(g, i, items):
                     st_write(bs.txt[i], *item)
 
 
-def build():
+def render(part: str = "learner") -> None:
+    """One column per slide (split 2026-12-09, NG: « deux slides si la compression est trop grande »): « learner » =
+    who, step 0, the learner's commands and the warning; « trainer » = the trainer's actions, on the next slide."""
+    learner = part == "learner"
+    title = "Receive the Course File" + ("" if learner else " — Trainer")
+    i, head, items = (1, "Learner — one command at a time", _LEARNER) if learner else (0, "Trainer", _TRAINER)
     with st_block(s.project.containers.page_fill_top):
         with st_zoom(100):  # title on one line, its own zoom
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
-                    st_write(bs.heading, "Receive the Course File", tag=t.div, toc_lvl="+1",
-                             label="Receive the course file")
+                    st_write(bs.heading, title, tag=t.div, toc_lvl="+1", label=title[0] + title[1:].lower())
                 with h.cell():
-                    st_hover_tooltip(title="Trainer notes — Receive the Course File", entries=_NOTES,
+                    st_hover_tooltip(title=f"Trainer notes — {title}", entries=_NOTES,
                                      position="left", width="60vw")
-        with st_zoom(70):  # content, tuned by measure (bottom <= 1000 px)
-            cols = "5% calc(45% - 0.3vw) calc(45% - 0.3vw) 5%"
-            with st_grid(cols=cols, gap="0.6vw", cell_styles=bs.hdr_cells) as g:
+        with st_zoom(63):  # content, tuned by measure (bottom <= 1000 px)
+            if learner:
+                who("those who deploy, once.")
+                before([("Your trainer sent you « env-training.txt » in a private Teams message.",
+                         "Tell your trainer your number in the tracking sheet; they send it."),
+                        ("Your folder « ~/ai4se/calcapp » exists.", "Ask your trainer: it is set up with you.")])
+            else:
+                who("the trainer: what happens on the trainer's side of the previous slide.")
+            cols = "5% 90% 5%"
+            with st_grid(cols=cols, gap="0.6vw", cell_styles=[s.none, bs.hdr_cells[i + 1], s.none]) as g:
                 with g.cell():
                     pass
-                for i, head in enumerate(("Trainer", "Learner — one command at a time")):
-                    with g.cell():
-                        st_write(bs.hdr[i], head, tag=t.div)
+                with g.cell():
+                    st_write(bs.hdr[i], head, tag=t.div)
                 with g.cell():
                     pass
             st_space("v", "1.2vh")
-            with st_grid(cols=cols, gap="0.6vw", cell_styles=bs.body_cells) as g:
+            with st_grid(cols=cols, gap="0.6vw", cell_styles=[s.none, bs.body_cells[i + 1], s.none]) as g:
                 with g.cell():
                     pass
-                _column(g, 0, _TRAINER)
-                _column(g, 1, _LEARNER)
+                _column(g, i, items)
                 with g.cell():
                     pass
             st_space("v", "1.5vh")
@@ -120,3 +130,7 @@ def build():
                              "change every app on the server. It is revoked after the course.", tag=t.div)
                 with g.cell():
                     pass
+
+
+def build():
+    render("learner")

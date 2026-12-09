@@ -6,6 +6,7 @@ from streamtex import *
 from streamtex.enums import Tags as t, ListTypes as lt
 from custom.styles import Styles as s
 from shared_widgets import st_hover_tooltip
+from two_ways import before, who
 
 
 class BlockStyles:
@@ -55,7 +56,7 @@ _NOTES = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(74):  # tuned by measure (bottom <= 1000 px)
+        with st_zoom(68):  # tuned by measure (bottom <= 1000 px)
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
                     st_write(bs.heading, "Your Demo and Final Review", tag=t.div, toc_lvl="+1",
@@ -63,8 +64,10 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Your Demo and Final Review", entries=_NOTES,
                                      position="left", width="60vw")
-            st_write(bs.body, "Each participant, about 11 minutes: a demo of about 6 minutes, then a review of "
-                     "about 4 minutes.", tag=t.div)
+            who("each participant in turn: about 11 minutes, a demo of about 6 minutes, then a review of about 4 "
+                "minutes.")
+            before([("Your demo version is delivered, tagged « demo » and pushed.",
+                     "Sheet « Deliver, Then Freeze », then come back here.")])
             st_space("v", "1vh")
             with st_grid(cols="40% 60%", gap="24px", cell_styles=bs.card) as g:
                 with g.cell():

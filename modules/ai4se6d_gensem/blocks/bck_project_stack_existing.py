@@ -8,7 +8,9 @@ from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
 from shared_widgets import st_hover_tooltip
+from two_ways import before, who
 from blocks.bck_project_stack_start import KIT, STACKS
+from blocks.bck_project_card_ready import READY
 
 
 class BlockStyles:
@@ -69,14 +71,12 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Existing Project: Keep Your Technology",
                                      entries=_NOTES, position="left", width="60vw")
-        with st_zoom(82):  # tuned by measure (bottom <= 1000 px)
-            st_write(bs.foot, "You are in opencode, in your existing project (slide « Back to Your Project »).",
-                     tag=t.div)
-            st_write(bs.body, "For a project you already had before the course: you do not install a stack.",
-                     tag=t.div)
-            st_space("v", "1vh")
-            st_write(bs.step, "Now, at your first /gse-reqs, add this requirement (your project's language):",
-                     tag=t.div)
+        with st_zoom(75):  # tuned by measure (bottom <= 1000 px)
+            who("a project you already had before the course. You keep its technology: you do not install a stack.")
+            before([(f"You are in opencode, in your project, and the check of your card said « {READY} ».",
+                     "Slide « Is Your Card Ready? ».")])
+            st_write(bs.step, "1. Note the requirement of your project's language; you add it at your first "
+                     "/gse-reqs, in your first sprint:", tag=t.div)
             with st_grid(cols="1fr 1fr", gap="24px") as g:
                 for label, name, _folder, _cmd in STACKS:
                     with g.cell():
@@ -84,7 +84,8 @@ def build():
                         with st_zoom(135):
                             st_code(s.none, code=_requirement(name, label), language="text", line_numbers=False)
             st_space("v", "3vh")
-            st_write(bs.body, "Later, to deploy it: the slide « Existing Project: Adapt to a Stack », in the "
-                     "appendix at the end of the book.", tag=t.div)
+            st_write(bs.step, "2. Next: slide « Collect and Assess ».", tag=t.div)
             st_space("v", "2vh")
-            st_write(bs.foot, "Another language? You show your project on your laptop in your demo.", tag=t.div)
+            st_write(bs.body, "Later, to deploy it: the slide « Existing Project: Adapt to a Stack », in the "
+                     "appendix at the end of the book. Another language (Java, PHP…): you show your project on your "
+                     "laptop in your demo.", tag=t.div)

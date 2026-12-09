@@ -4,6 +4,7 @@ from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
 from shared_widgets import st_hover_tooltip
+from two_ways import before, who
 
 
 class BlockStyles:
@@ -59,7 +60,8 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — README: Your Project Card", entries=_NOTES,
                                      position="left", width="60vw")
-            st_write(bs.body, "The last task of your last sprint, before the closure. What a visitor reads first.", tag=t.div)
+            who("everyone: the last task of your last sprint, before the closure. What a visitor reads first.")
+            before([("Your last sprint is open in opencode.", "Slide « Back to Your Project: Next Sprint ».")])
             with st_zoom(120):
                 st_code(s.none, code=_CARD, language="markdown", line_numbers=False)
             st_write(bs.foot, "Saying your limits yourself is part of the delivery.", tag=t.div)

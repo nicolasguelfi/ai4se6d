@@ -207,7 +207,7 @@ SHEETS = {
         "steps": [
             "In the terminal where opencode runs, type `/exit`. Then turn your project folder (created in the previous practice, it holds your card) into a git repository and create its GitHub repository: `mkdir -p ~/ai4se/miniproject && cd ~/ai4se/miniproject && git init`, then `echo .env >> .gitignore` (the course file you copy on day 5 must never reach GitHub) and `gh repo create miniproject --public --source=. --remote=origin` — public, because the course server deploys from GitHub and cannot read a private repository; client or confidential code is not deployed, you show it on your laptop. Send the repository address by a Teams direct message to the trainer or an e-mail to nicolas.guelfi@ros.lu. Existing project in a folder outside `~/ai4se`? Work in that folder, run `~/ai4se/ai4se-kit/tutor add \"$PWD\"` there (`$PWD` = the current folder), and type `/gse-go --adopt` instead of `/gse-go` in the next step.",
             "Install GSE-One with the Phase 5 command: `curl -fsSL https://raw.githubusercontent.com/nicolasguelfi/gensem/main/install.sh | GSE_PLATFORM=opencode sh`, then start `opencode` and type `/gse-go`; answer its profile questions as on CalcApp. As the folder has no code yet, GSE-One first asks what you want to build: answer « Read docs/project.md: it is my project card. » and correct its reformulation before you confirm; it writes `docs/intent.md` and turns it into first backlog items. Check that `docs/intent.md` takes the user, the problem and the requirements of your card. **Yours alone:** your project and your words; nobody else has the same intent.",
-            "At the mode Gate, GSE-One recommends Lightweight for a small project: choose option 2, « Use Full instead », the cycle you ran on CalcApp. Before you choose, ask opencode: « In my project ~/ai4se/miniproject, why do you recommend this mode, and what would Full mode make me do in my first sprint that this mode would skip? » After the Gate, `/gse-go` offers to go on (collect, assess, plan): answer « Stop here, I continue in the next practice. » Your first sprint opens on day 5 with `/gse-plan --strategic`.",
+            "At the mode Gate, GSE-One recommends Lightweight for a small project: choose option 2, « Use Full instead », the cycle you ran on CalcApp. Before you choose, ask opencode: « In my project ~/ai4se/miniproject, why do you recommend this mode, and what would Full mode make me do in my first sprint that this mode would skip? » After the Gate, `/gse-go` offers to go on (collect, assess, plan): answer « Stop here, I continue in the next practice. » Day 5 continues with `/gse-collect` and `/gse-assess`, then your first sprint opens with `/gse-plan --strategic`.",
             "Check that the `.gse/` folder is committed: `git ls-files .gse` must list its files. If it lists nothing, ask opencode: « In my project ~/ai4se/miniproject, commit the `.gse/` folder and make sure `.gitignore` does not list it. » Never list `.gse/` in `.gitignore`: it is your project's memory, and what the trainer reads. Then copy the course server's rules into your project, so that GSE-One reads them in every later sprint: `mkdir -p docs && cp ~/ai4se/ai4se-kit/syllabus/deploy-target.md docs/ && git add docs/deploy-target.md && git commit -m \"docs: course server rules\"`.",
             "Put every extra idea in the backlog, not in the plan: `/gse-backlog add` followed by the idea (on CalcApp it would be `/gse-backlog add Export the expenses to a CSV file`), then `/gse-backlog` to see it in the pool. Not sure? Ask opencode: « Is this idea needed for my demo of about 6 minutes, or can it wait in the backlog? Why? » **Your own decision:** your ideas come from the « out of scope » part of your card.",
             "Show your card to the trainer when the trainer calls you: « green » or « reduce ». **Your own decision:** on « reduce », choose the requirement you cut and move it to the backlog with `/gse-backlog add`. From now on the trainer may leave you advice as GitHub issues labelled `gse-advisor`: GSE-One shows them when you open your next sprint (`/gse-plan`), and you decide — accept, keep for later, or decline with a reason.",
@@ -229,9 +229,11 @@ SHEETS = {
         "cycle": "All topics, on your mini-project (Full mode)",
         "time": "Day 5 · 09:45 → day 6 · closure",
         "duration": "A day and a half, in short sprints",
-        "split": 3,  # slides only: plan, requirements, cycle · then gates, deliver, day 5, day 6 (2026-12-04)
+        "split": 2,  # slides only: plan, requirements · then cycle, gates, deliver, day 5, day 6 (2026-12-04; step 0 row, d56b)
         "title": "Your Mini-Project in Short Sprints",
         "goal": "Apply the cycle you learned on CalcApp, on your own, in Full mode — in short sprints that may each deliver only some artefacts, with your trainer as advisor.",
+        "who": 'Everyone, on your own project: a new project or a project you already had.',  # NG, board d56b, 2026-12-09: who the sheet is for
+        "before": 'Your first sprint: the slides from « Your Path to the First Sprint » to « Your Rhythm: 3 Points per Sprint » are done: `/gse-assess` is done and you are in opencode, in your project. A later sprint: the previous sprint is delivered with `/gse-deliver` and pushed. Day 6: the slide « Back to Your Project: Next Sprint » first.',  # step 0: the state step 1 assumes, and how to reach it
         "steps": [
             "Each sprint is small — 3 complexity points, one to two hours. Once, before your first sprint, type in opencode: « Set my sprint budget to 3 complexity points in \".gse/config.yaml\". » (the default is 10). `/gse-plan --strategic` opens each sprint: first your trainer's advice (GitHub issues labelled `gse-advisor`) — decide each one with the 3-question grid: accept, keep for later, or decline with a reason; then choose the tasks: the plan also proposes again the tasks that the last sprint did not deliver, and shows `alignment.md` (does every requirement still have its test?). What does not fit goes to the backlog (`/gse-backlog`).",
             "First sprint: `/gse-reqs` — 2 to 5 requirements with Given / When / Then acceptance criteria, at least one of them a measurable non-functional requirement (optional: appendix « Compare Two Models », the same instruction on two models). Your requirements stay from one sprint to the next. In later sprints, run `/gse-reqs` only for a new or changed requirement: GSE-One first looks for an existing requirement on the same feature, and at the approval Gate it proposes to add, modify or replace it — you decide.",
@@ -254,6 +256,8 @@ SHEETS = {
         "duration": "About 45 minutes",
         "title": "Compare Two Models",
         "goal": "Keep the better version of your requirements, by giving the same instruction to two models.",
+        "who": 'Optional: those who want to compare two models, during their first sprint.',  # NG, board d56b, 2026-12-09: who the sheet is for
+        "before": 'You are in opencode, in your project; `/gse-plan --strategic` of your first sprint is done and `/gse-reqs` is not (sheet « Your Mini-Project in Short Sprints », step 2).',  # step 0: the state step 1 assumes, and how to reach it
         "steps": [
             "After `/gse-plan`, copy your project next to it, for the second model: `cp -R . \"../$(basename \"$PWD\")-model-b\"`.",
             "Model A, in your project — the course model `openrouter/deepseek/deepseek-v4.1-flash`: run `/gse-reqs` "
@@ -281,6 +285,8 @@ SHEETS = {
         "title": "Deploy Your Project",
         "title2": "Fallback: Deploy CalcApp",  # title of the second slide (slides only)
         "goal": "Your project online at its own address — optional, once you have delivered an increment.",
+        "who": 'Optional: those who want their project online. A project you already had first adapts to a stack (slide « Existing Project: Adapt to a Stack »).',  # NG, board d56b, 2026-12-09: who the sheet is for
+        "before": 'An increment is delivered with `/gse-deliver` and pushed (slide « Your Rhythm: Deliver, Then Push »); a new project uses one of the two course stacks (slide « Start From Your Stack »); the course file is in `~/ai4se/calcapp/.env` (slide « Receive the Course File »).',  # step 0: the state step 1 assumes, and how to reach it
         "steps": [
             "In opencode, in your project: « Check that this repository is public on GitHub and that \".env\" is ignored "
             "by git. Show me the proof. » Manual variant, in a second terminal: `cd ~/ai4se/miniproject`, then "
@@ -326,6 +332,8 @@ SHEETS = {
         "duration": "About 30 minutes",
         "title": "Deliver, Then Freeze",
         "goal": "A version you can present, honest about its limits.",
+        "who": 'Everyone.',  # NG, board d56b, 2026-12-09: who the sheet is for
+        "before": 'Your last sprint is open in opencode (slide « Back to Your Project: Next Sprint »), and its other tasks are finished or moved to the backlog (slide « Before the Closure: Finish, Do Not Start »).',  # step 0: the state step 1 assumes, and how to reach it
         "steps": [
             "First, the last task of your last sprint, through GSE-One like any other (on its task branch): hunt the "
             "empty shells (`git grep -n -E \"NotImplemented|TODO|FIXME\"`, click every button, run your demo); write the "

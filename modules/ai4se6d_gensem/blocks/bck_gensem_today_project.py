@@ -42,7 +42,7 @@ _NOTES = [
      "optional appendix at the end of the book, for learners who delivered an increment (NG, board d56a, 2026-12-09)."),
     ("Rhythm, not milestones", "Learners go at different speeds (NG, 2026-12-09): no common step to reach. Each "
      "sprint is 3 complexity points, then /gse-deliver and push; after each push you read the repository and may "
-     "leave gse-advisor issues (slide « Your Rhythm: 3 Points, Deliver, Push »). Sprints until 16:00."),
+     "leave gse-advisor issues (slides « Your Rhythm »). Sprints until 16:00."),
     ("Day review", "16:00-17:00: each participant reviews the day, about 7 minutes (8 participants), choosing 4 or 5 "
      "questions of the slide « Your Day Review »."),
     ("Save the day", "/gse-pause (GSE-One writes its state and commits it), then git push: nothing of the day stays "

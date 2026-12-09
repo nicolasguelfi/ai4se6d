@@ -8,7 +8,8 @@ import blocks
 BLOCKS_DEPLOYMENT = [
     # 09:00 — Agenda, laptops closed (5 min) (NG, j34g « d56=A »)
     blocks.bck_gensem_today_project,
-    blocks.bck_project_update_day5,  # kit + GSE-One (kit pin) in each project, one block (NG, board d56a, 2026-12-09)
+    blocks.bck_project_update_day5,
+    blocks.bck_project_update_day5_manual,  # its whole terminal path (split, NG 2026-12-09)  # kit + GSE-One (kit pin) in each project, one block (NG, board d56a, 2026-12-09)
     # 09:05 — CCSET16 Deployment (theory 20 min)
     blocks.bck_deploy_title,
     blocks.bck_deploy_code_to_service,
@@ -22,17 +23,24 @@ BLOCKS_DEPLOYMENT = [
     # 09:35 — the sprint session opens: opener, resume (10 min)
     # Chapter « Your Mini-Project » (NG, 2026-12-09: « Deployment » stops at the GSE-One solution slide)
     blocks.bck_project_chapter_title,
-    blocks.bck_project_sprint_loop,
-    blocks.bck_project_sprint_rule,  # 3 points, deliver, push; advisor tickets (NG, 2026-12-09)
+    # the path from the state of day 4 to the first sprint; every slide has its step 0 (NG, board d56b, 2026-12-09)
     blocks.bck_gensem_tryit_sprint,  # session opener (NG, j34g « d56=A »)
-    blocks.bck_gensem_resume_project,  # moved from 09:00 into the session (NG, j34g « d56=A »)
-    # 09:45 — the stack: compare in opencode, install, tests green (15 min) (NG, board d56a, 2026-12-09)
-    blocks.bck_project_stack_choose,
+    blocks.bck_project_day5_path,  # information: who, preconditions (step 0)
+    blocks.bck_project_day5_path_order,  # information: the slides in order (split, NG 2026-12-09)
+    blocks.bck_project_commands_file,  # every command in order, one Markdown file to download (NG, 2026-12-09)
+    blocks.bck_gensem_resume_project,  # /gse-resume, Full mode (late learners: Practice 22)
+    blocks.bck_project_card_import,  # the card in the project (copied when missing)
+    blocks.bck_project_card_ready,  # READY / NOT READY check (d56b « carte=test »)
+    blocks.bck_project_card_finish,  # only after NOT READY
+    blocks.bck_project_stack_choose,  # READY, new project: compare in opencode, decide (board d56a)
     blocks.bck_project_stack_start,
     blocks.bck_project_stack_start_manual,  # the whole terminal path (opencode first, NG 2026-12-09)
-    blocks.bck_project_stack_existing,  # existing projects keep their technology
-    blocks.bck_project_commands_file,  # every command in order, one Markdown file to download (NG, 2026-12-09)
-    # 10:00 — the first sprint (PRACTICE-23); requirements on two models = optional appendix (PRACTICE-26)
+    blocks.bck_project_stack_existing,  # READY, existing project: keeps its technology
+    blocks.bck_project_collect_assess,  # LC01 COLLECT > ASSESS before the first plan (d56b « collect=oui »)
+    blocks.bck_project_sprint_loop,  # information: how each sprint runs (d56b « info=apres »)
+    blocks.bck_project_sprint_rule,  # 3 points, open each sprint; advisor tickets (NG, 2026-12-09)
+    blocks.bck_project_sprint_close,  # deliver, push, next sprint (split, NG 2026-12-09)
+    # the first sprint (PRACTICE-23); requirements on two models = optional appendix
     blocks.bck_gensem_sheet_sprint_steps,
     blocks.bck_gensem_sheet_sprint_steps2,  # steps 4-7 (split, 2026-12-04)
     blocks.bck_gensem_sheet_sprint_check,

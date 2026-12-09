@@ -18,7 +18,9 @@ BLOCKS_APPENDIX = [
     blocks.bck_project_stack_adapt_manual,  # its whole terminal path
     blocks.bck_deploy_course_mode,
     blocks.bck_deploy_course_file,
-    blocks.bck_gensem_sheet_deploy_calcapp_steps,   # your project (steps 1-4)
+    blocks.bck_deploy_course_file_trainer,  # the trainer's side (split, NG 2026-12-09)
+    blocks.bck_gensem_sheet_deploy_calcapp_steps,   # your project (steps 1-2, who, step 0)
+    blocks.bck_gensem_sheet_deploy_calcapp_steps1b,  # your project (steps 3-4)
     blocks.bck_gensem_sheet_deploy_calcapp_steps2,  # fallback: CalcApp (steps 5-10)
     blocks.bck_gensem_sheet_deploy_calcapp_check,
 ]

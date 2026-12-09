@@ -3,7 +3,8 @@ doit être d'abord faisable à l'intérieur d'opencode […] prompt plus command
 processus doit être séquentiel […] redonner les processus alternatifs en entier »; QCM « Prompts, puis variante
 entière »).
 
-A slide says where the learner is (`where`), gives numbered steps with copyable prompts or commands (`step`,
+A slide says who it is for (`who`) and its step 0 (`before`: the state step 1 assumes, and how to reach it), or
+that it is information only (`info`); it says where the learner is (`where`), gives numbered steps with copyable prompts or commands (`step`,
 `code`, `per_stack`), then the whole manual path in one full-width block (`manual`), from start to end.
 """
 from streamtex import Style, st_block, st_code, st_grid, st_space, st_write, st_zoom
@@ -20,7 +21,30 @@ class TwoWaysStyles:
     manual_head = Style.create(s.project.titles.label, "twoways_manual_head")
     manual_say = Style.create(s.project.titles.body, "twoways_manual_say")
     foot = Style.create(s.project.titles.caption + s.italic + s.center_txt, "twoways_foot")
+    who = Style.create(s.project.titles.body + s.project.colors.accent, "twoways_who")
+    who_label = Style.create(s.bold, "twoways_who_label")
+    before = Style.create(s.project.titles.body, "twoways_before")
+    not_yet = Style.create(s.bold + s.italic + s.project.colors.highlight, "twoways_not_yet")
 ts = TwoWaysStyles
+
+
+def who(text: str) -> None:
+    """Who the slide is for (« For: everyone. ») — first line under the title (NG, board d56b, 2026-12-09)."""
+    st_write(ts.who, (ts.who_label, "For: "), text, tag=t.div)
+
+
+def info(text: str) -> None:
+    """A slide of general information, said as such at its top: nothing to type on it (NG, board d56b)."""
+    st_write(ts.who, (ts.who_label, "Information: "), text, tag=t.div)
+
+
+def before(items) -> None:
+    """Step 0 — the state step 1 assumes, and how to reach it (NG, board d56b, 2026-12-09: « tu dois toujours insérer
+    une ZERO lorsque la première étape suppose un état spécifique […] des préconditions »).
+    items: (state, how) pairs; how says what to do when the state is not reached yet (a slide, a practice)."""
+    step("0. Before you start, check:")
+    for state, how in items:
+        st_write(ts.before, "• ", state, (ts.not_yet, "  Not yet? "), how, tag=t.div)
 
 
 def where(text: str) -> None:

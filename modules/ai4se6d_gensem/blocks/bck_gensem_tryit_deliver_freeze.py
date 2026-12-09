@@ -26,4 +26,4 @@ _NOTES = [
 
 
 def build():
-    try_it("deliver_freeze", notes=_NOTES, mode="in opencode, on your mini-project", zoom=125)
+    try_it("deliver_freeze", notes=_NOTES, mode="in opencode, on your mini-project", zoom=113)

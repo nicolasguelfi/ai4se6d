@@ -5,7 +5,7 @@ from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
 from shared_widgets import st_hover_tooltip
-from two_ways import manual, where
+from two_ways import before, manual, who
 from blocks.bck_project_stack_start import STACKS
 from blocks.bck_project_stack_existing import _PROMPT, _adapt, _check
 
@@ -31,8 +31,10 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Adapt to a Stack — Manual Variant",
                                      entries=_NOTES, position="left", width="50vw")
-        with st_zoom(78):  # tuned by measure (bottom <= 1000 px)
-            where("You are in opencode, in your existing project.")
+        with st_zoom(68):  # tuned by measure (bottom <= 1000 px)
+            who("a project you already had, to deploy it, for those who prefer the terminal.")
+            before([("You are in opencode, in the project you already had, and an increment is delivered and pushed.",
+                     "Slide « Your Rhythm: Deliver, Then Push ».")])
             manual([
                 ("say", "1. Open a second terminal (opencode stays open in the first one), go to your project "
                         "folder, then run the line of your project's language:"),

@@ -42,6 +42,9 @@ def try_it(key: str, *, notes, mode: str = "in opencode, on your CalcApp", next_
             st_write(_TIMER, f"{duration or sh['duration']} — {mode}", tag=t.div)  # an order of magnitude, no clock time
             st_space("v", "3vh")
             st_write(_BODY, (_LABEL, "Goal: "), goal or sh["goal"], tag=t.div)  # goal: the opener of one part only
+            if sh.get("who"):  # who the practice is for (NG, board d56b, 2026-12-09)
+                st_space("v", "2vh")
+                st_write(_BODY, (_LABEL, "For: "), sh["who"], tag=t.div)
             st_space("v", "4vh")
             st_write(_FOOT, next_line or _START_FOOT, tag=t.div)
 

@@ -64,6 +64,15 @@ def _row(label, content, first=1, label_style=None):
                 st_write(_TEXT, *_parts(content))
 
 
+def _preconditions(sh):
+    """Who the sheet is for, and step 0: the state step 1 assumes, with how to reach it (NG, board d56b, 2026-12-09:
+    « tu dois toujours insérer une ZERO lorsque la première étape suppose un état spécifique »)."""
+    if sh.get("who"):
+        _row("For", sh["who"])
+    if sh.get("before"):
+        _row("0. Before you start", sh["before"])
+
+
 def exercise_sheet(key, part="steps", zoom=58, steps=None, practice=None):
     """Render one part of the sheet ``key`` of SHEETS: "steps", "steps2" or "check".
 
@@ -102,9 +111,11 @@ def exercise_sheet(key, part="steps", zoom=58, steps=None, practice=None):
                 a, b = steps
                 if a == 1:
                     _row("Goal", sh["goal"])
+                    _preconditions(sh)
                 _row("Steps", sh["steps"][a - 1:b], first=a)
             elif part == "steps":
                 _row("Goal", sh["goal"])
+                _preconditions(sh)
                 _row("Steps", sh["steps"][:split] if split else sh["steps"])
             elif part == "steps2":
                 _row("Steps", sh["steps"][split:], first=split + 1)

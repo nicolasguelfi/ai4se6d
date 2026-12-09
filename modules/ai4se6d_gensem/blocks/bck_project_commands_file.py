@@ -5,7 +5,8 @@ The file is built at run time from the template static/docs/mini-project-command
 and prompt comes from the variables of the stack and update slides (single source), so changing a variable there
 changes the file too. Tokens: @KIT@ @PROJECT@ @CALCAPP@ @CHOOSE_PROMPT@ @INSTALL_BLOCKS@ @REQUIREMENTS@
 @ADAPT_BLOCKS@ @CHECK_BLOCKS@ @INSTALL_PROMPTS@ @INSTALL_MANUAL@ @ADAPT_PROMPTS@ @CHECK_PROMPTS@
-@UPDATE_PROMPT@ @UPDATE_MANUAL@ @OPEN@."""
+@UPDATE_PROMPT@ @UPDATE_MANUAL@ @OPEN@ @UPDATE_OPEN@ @TEST_PROMPT@ @SPARRING_PROMPT@ @INTENT_PROMPT@
+@INTENT_MANUAL@ @DAY6_UPDATE_PROMPT@ @READY@ @NOT_READY@ @COLLECT@ @ASSESS@ (NG, board d56b: the path of day 5 with its step 0)."""
 # @guideline: minimalist-visual + maximize-viewport
 from pathlib import Path
 
@@ -16,9 +17,13 @@ from custom.styles import Styles as s
 from shared_widgets import st_hover_tooltip
 from blocks.bck_project_stack_start import KIT, PROJECT, STACKS, _PROMPT as _STACK_PROMPT, _install_prompt, _manual_lines
 from blocks.bck_project_sprint_rule import _BUDGET, _PUSH_PROMPT
-from blocks.bck_project_stack_choose import _CARD_MANUAL, _CARD_PROMPT, _PROMPT as _CHOOSE
+from blocks.bck_project_stack_choose import _PROMPT as _CHOOSE
+from blocks.bck_project_card_ready import NOT_READY, READY, _CARD_MANUAL, _CARD_PROMPT, _TEST
+from blocks.bck_project_card_finish import _INTENT, _MANUAL as _INTENT_MANUAL, _SPARRING
+from blocks.bck_project_collect_assess import ASSESS, COLLECT
+from blocks.bck_project_resume_sprint import _UPDATE_PROMPT as _DAY6_UPDATE_PROMPT
 from blocks.bck_project_stack_existing import _PROMPT as _ADAPT_PROMPT, _adapt, _check, _requirement
-from blocks.bck_project_update_day5 import CALCAPP, _CMD as _UPDATE_MANUAL, _OPEN, _PROMPT as _UPDATE_PROMPT
+from blocks.bck_project_update_day5 import CALCAPP, _CMD as _UPDATE_MANUAL, _OPEN, _PROMPT as _UPDATE_PROMPT, _UPDATE_OPEN
 
 TEMPLATE = Path(__file__).resolve().parent.parent / "static" / "docs" / "mini-project-commands.md"
 FILE_NAME = "mini-project-commands.md"
@@ -51,6 +56,7 @@ def markdown() -> str:
         "@CHECK_PROMPTS@": _per_stack(lambda name, _label, _c: f'Run "{_check(name)}" and show me the result.'),
         "@ADAPT_BLOCKS@": _per_stack(lambda name, _label, _c: _adapt(name)),
         "@CHECK_BLOCKS@": _per_stack(lambda name, _label, _c: _check(name)),
+        "@DAY6_UPDATE_PROMPT@": _DAY6_UPDATE_PROMPT,
         "@UPDATE_PROMPT@": _UPDATE_PROMPT,
         "@STACK_PROMPT@": _STACK_PROMPT,
         "@ADAPT_PROMPT@": _ADAPT_PROMPT,
@@ -60,6 +66,15 @@ def markdown() -> str:
         "@CHOOSE_PROMPT@": _CHOOSE,
         "@CARD_PROMPT@": _CARD_PROMPT,
         "@CARD_MANUAL@": _CARD_MANUAL,
+        "@TEST_PROMPT@": _TEST,
+        "@SPARRING_PROMPT@": _SPARRING,
+        "@INTENT_PROMPT@": _INTENT,
+        "@INTENT_MANUAL@": _INTENT_MANUAL,
+        "@NOT_READY@": NOT_READY,  # before @READY@: « NOT READY » holds « READY »
+        "@READY@": READY,
+        "@COLLECT@": COLLECT,
+        "@ASSESS@": ASSESS,
+        "@UPDATE_OPEN@": _UPDATE_OPEN,
         "@OPEN@": _OPEN,
         "@CALCAPP@": CALCAPP,
         "@PROJECT@": PROJECT,

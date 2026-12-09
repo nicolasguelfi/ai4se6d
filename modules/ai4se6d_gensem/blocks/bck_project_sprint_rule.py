@@ -10,7 +10,7 @@ from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
 from shared_widgets import st_hover_tooltip
-from two_ways import code, manual, step, where
+from two_ways import before, code, step, who
 from blocks.bck_project_stack_start import PROJECT
 
 
@@ -27,6 +27,8 @@ _SPRINT = "/gse-plan --strategic"
 _DELIVER = "/gse-deliver"
 _PUSH_PROMPT = 'Push every branch of this project to "origin" and show me the result.'
 _PUSH = f"cd {PROJECT} && git push --all origin"
+RULE_TITLE = "Your Rhythm: 3 Points per Sprint"
+CLOSE_TITLE = "Your Rhythm: Deliver, Then Push"  # bck_project_sprint_close (split, NG 2026-12-09)
 
 _NOTES = [
     ("Trainer action", "Read and comment — nothing to type now; learners apply it until the day review (day 5) and "
@@ -54,26 +56,21 @@ def build():
         with st_zoom(72):
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
-                    st_write(bs.heading, "Your Rhythm: 3 Points, Deliver, Push", tag=t.div, toc_lvl="+1",
-                             label="Sprint rhythm")
+                    st_write(bs.heading, RULE_TITLE, tag=t.div, toc_lvl="+1", label="Sprint rhythm")
                 with h.cell():
-                    st_hover_tooltip(title="Trainer notes — Your Rhythm: 3 Points, Deliver, Push", entries=_NOTES,
-                                     position="left", width="60vw")
-        with st_zoom(70):  # tuned by measure (bottom <= 1000 px)
-            where("Everything happens in opencode, in your project.")
+                    st_hover_tooltip(title=f"Trainer notes — {RULE_TITLE}", entries=_NOTES, position="left",
+                                     width="55vw")
+        with st_zoom(78):  # tuned by measure (bottom <= 1000 px)
+            who("everyone.")
+            before([("Your first sprint: you are in opencode, in your project, and /gse-assess is done.",
+                     "Slide « Collect and Assess »."),
+                    ("A later sprint: the previous sprint is delivered and pushed.",
+                     f"Slide « {CLOSE_TITLE} ».")])
             step("1. Once, before your first sprint, type:")
             code(_BUDGET)
-            step("2. Open each sprint, then run the cycle:")
+            step("2. Open each sprint, then run the cycle of the sheet « Your Mini-Project in Short Sprints »:")
             code(_SPRINT, language="bash")
-            step("3. Close each sprint:")
-            code(_DELIVER, language="bash")
-            step("4. Push, then open the next sprint (step 2), at your own pace:")
-            code(_PUSH_PROMPT)
-            manual([("say", "Step 4 in a second terminal (opencode stays open in the first one):"),
-                    ("code", _PUSH)], title="Manual variant of step 4 — in a terminal", zoom=80)
-            st_space("v", "1vh")
+            st_space("v", "2vh")
             st_write(bs.foot, "After each push, your trainer reads your project and can leave advice. "
                      "You see it when you open a later sprint: you accept it, keep it for later, or decline it.",
                      tag=t.div)
-            st_write(bs.foot, "Delivered an increment? Deploying it is optional: « Appendix — Deploy Your Project », "
-                     "at the end of the book.", tag=t.div)

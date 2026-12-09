@@ -5,6 +5,7 @@ from streamtex.enums import Tags as t
 from custom.styles import Styles as s
 from row_grid import row_grid
 from shared_widgets import st_hover_tooltip
+from two_ways import info, who
 
 
 class BlockStyles:
@@ -52,8 +53,10 @@ def build():
                     st_hover_tooltip(title="Trainer notes — Before the Closure: Finish, Do Not Start", entries=_NOTES,
                                      position="left", width="60vw")
 
-        with st_zoom(84):  # tuned by measure (bottom <= 1000 px)
-            st_space("v", "2vh")
+        with st_zoom(72):  # tuned by measure (bottom <= 1000 px)
+            info("apply it in your last sprints, until the closure; nothing to type now.")
+            who("everyone.")
+            st_space("v", "1vh")
             rows = [
                 ("Finish current", ["Finish the task in progress; start a new one only if it fits"]),
                 ("Last task", ["Hunt the empty shells (what looks done but does nothing), write the README "

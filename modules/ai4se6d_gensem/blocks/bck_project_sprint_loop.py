@@ -11,6 +11,7 @@ from streamtex import *
 from streamtex.enums import Tags as t, ListTypes as lt
 from custom.styles import Styles as s
 from shared_widgets import st_hover_tooltip
+from two_ways import info
 
 
 class BlockStyles:
@@ -70,7 +71,7 @@ _NOTES = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(90):  # tuned by measure (bottom <= 1000 px)
+        with st_zoom(80):  # tuned by measure (bottom <= 1000 px)
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
                     st_write(bs.heading, "Your Sprint, in Full Mode", tag=t.div, toc_lvl="+1",
@@ -78,6 +79,7 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Your Sprint, in Full Mode", entries=_NOTES,
                                      position="left", width="60vw")
+            info("how each sprint runs. You start your first sprint on the next slide.")
             for row in (STEPS[:5], STEPS[5:]):
                 with st_grid(cols=f"repeat({len(row)}, 1fr)", gap="10px",
                              cell_styles=s.project.containers.table_normal_cell) as g:

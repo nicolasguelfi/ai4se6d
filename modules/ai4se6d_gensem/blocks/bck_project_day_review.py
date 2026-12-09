@@ -6,6 +6,7 @@ from streamtex import *
 from streamtex.enums import Tags as t, ListTypes as lt
 from custom.styles import Styles as s
 from shared_widgets import st_hover_tooltip
+from two_ways import before, who
 
 
 class BlockStyles:
@@ -53,14 +54,16 @@ _NOTES = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(84):  # tuned by measure (bottom <= 1000 px)
+        with st_zoom(74):  # tuned by measure (bottom <= 1000 px)
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
                     st_write(bs.heading, "Your Day Review", tag=t.div, toc_lvl="+1", label="Day review")
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Your Day Review", entries=_NOTES,
                                      position="left", width="60vw")
-            st_write(bs.body, "Each participant, about 7 minutes. Choose 4 or 5 questions:", tag=t.div)
+            who("each participant in turn, in the room, laptop open on the app.")
+            before([("Your day is saved and pushed.", "Slide « Save Your Day ».")])
+            st_write(bs.body, "About 7 minutes each. Choose 4 or 5 questions:", tag=t.div)
             st_space("v", "1vh")
             with st_grid(cols="repeat(auto-fit, minmax(460px, 1fr))", gap="24px", cell_styles=bs.card) as g:
                 for title, items in (("Your project", _PRODUCT), ("You and the AI", _AI)):
@@ -70,5 +73,3 @@ def build():
                             for it in items:
                                 with l.item():
                                     st_write(bs.item, it)
-            st_space("v", "1vh")
-            st_write(bs.foot, "Before your review: deliver your sprint, then save and push your day.", tag=t.div)

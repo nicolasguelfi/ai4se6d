@@ -28,9 +28,12 @@ def to_markdown(key: str) -> str:
         "",
         f"**Goal:** {sh['goal']}",
         "",
-        "**Steps:**",
-        "",
     ]
+    if sh.get("who"):  # who the sheet is for, and step 0 (NG, board d56b, 2026-12-09)
+        lines += [f"**For:** {sh['who']}", ""]
+    if sh.get("before"):
+        lines += [f"**0. Before you start:** {sh['before']}", ""]
+    lines += ["**Steps:**", ""]
     lines += [f"{i}. {step}" for i, step in enumerate(sh["steps"], 1)]
     trainer = [line for part in ("steps", "steps2", "check") for line in sh.get("trainer", {}).get(part, [])]
     if trainer:  # the trainer's actions, as on the slides

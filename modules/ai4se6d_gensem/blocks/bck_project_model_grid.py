@@ -5,6 +5,7 @@ from streamtex.enums import Tags as t
 from custom.styles import Styles as s
 from row_grid import row_grid
 from shared_widgets import st_hover_tooltip
+from two_ways import info, who
 
 
 class BlockStyles:
@@ -69,6 +70,8 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Two Models, One Grid", entries=_NOTES,
                                      position="left", width="60vw")
+            info("the grid you fill in the sheet « Compare Two Models ».")
+            who("those who compare two models (optional).")
             row_grid("44% 26% 26%", header=[(bs.hdr, "Point of comparison"), (bs.hdr, "Model A (course)"), (bs.hdr, "Model B (backup)")],
                      rows=[[(bs.lbl, point), (bs.txt, "…"), (bs.txt, "…")] for point in POINTS])
             with st_block(s.project.containers.callout):
