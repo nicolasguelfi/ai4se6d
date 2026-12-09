@@ -234,7 +234,7 @@ SHEETS = {
         "goal": "Apply the cycle you learned on CalcApp, on your own, in Full mode — in short sprints that may each deliver only some artefacts, with your trainer as advisor.",
         "steps": [
             "Each sprint is small — 3 complexity points, one to two hours. Once, before your first sprint, type in opencode: « Set my sprint budget to 3 complexity points in \".gse/config.yaml\". » (the default is 10). `/gse-plan --strategic` opens each sprint: first your trainer's advice (GitHub issues labelled `gse-advisor`) — decide each one with the 3-question grid: accept, keep for later, or decline with a reason; then choose the tasks: the plan also proposes again the tasks that the last sprint did not deliver, and shows `alignment.md` (does every requirement still have its test?). What does not fit goes to the backlog (`/gse-backlog`).",
-            "First sprint: `/gse-reqs` — 2 to 5 requirements with Given / When / Then acceptance criteria, at least one of them a measurable non-functional requirement (sheet « Compare Two Models »: you run it on two models). Your requirements stay from one sprint to the next. In later sprints, run `/gse-reqs` only for a new or changed requirement: GSE-One first looks for an existing requirement on the same feature, and at the approval Gate it proposes to add, modify or replace it — you decide.",
+            "First sprint: `/gse-reqs` — 2 to 5 requirements with Given / When / Then acceptance criteria, at least one of them a measurable non-functional requirement (optional: appendix « Compare Two Models », the same instruction on two models). Your requirements stay from one sprint to the next. In later sprints, run `/gse-reqs` only for a new or changed requirement: GSE-One first looks for an existing requirement on the same feature, and at the approval Gate it proposes to add, modify or replace it — you decide.",
             "Then the rest of the cycle, as on CalcApp: `/gse-design` if a task needs an architecture choice, `/gse-tests` (the test strategy), `/gse-produce` task by task (its branch, its acceptance test first, seen failing, then the code), `/gse-review`, and `/gse-fix` if the review finds HIGH or MEDIUM problems. A short sprint may stop earlier: the first one often delivers only the plan and the requirements.",
             "At every Gate, the 3-question grid: at least one change or one refusal per activity, in the tracking sheet.",
             "`/gse-deliver` closes the sprint: the finished tasks go to `main` (an unfinished task: « Deliver partial », the next `/gse-plan` offers it again); `/gse-compound` writes down its lessons, prepares the folder of the next sprint and writes `alignment.md`, which the next `/gse-plan` shows. Push (`git push --all origin`): your trainer reads your project and can leave advice, which you see when you open a later sprint. Then open the next sprint, at your own pace.",
@@ -250,8 +250,8 @@ SHEETS = {
     },
     "model_comparison": {
         "cycle": "Driving an agent and requirements elicitation",
-        "time": "Day 5 · 09:45 · 60 min, with the plan",
-        "duration": "About an hour, with the plan",
+        "time": "Optional appendix · during your first sprint",
+        "duration": "About 45 minutes",
         "title": "Compare Two Models",
         "goal": "Keep the better version of your requirements, by giving the same instruction to two models.",
         "steps": [
@@ -650,8 +650,11 @@ NOTES = {
 # Sheets that span several sessions (testing) give the number of the session that ends with their check.
 PRACTICE = {
     "discover": 12, "plan": 13, "requirements": 14, "testing": 18, "quality": 19, "delivery": 20,
-    "project_card": 21, "project_start": 22, "sprint": 23, "model_comparison": 24, "deploy_calcapp": 25,
-    "deliver_freeze": 26,  # 27-29 archived on 2026-12-09: shared-blocks/_archive/exercise_sheets_day6_edition2.py
+    "project_card": 21, "project_start": 22, "sprint": 23, "deliver_freeze": 25,
+    # 24 = the day-6 opener of the sheet « sprint » (try_it practice=24, bck_gensem_tryit_sprint_finish)
+    # appendix (optional): 26 = Compare Two Models, 27 = Deploy Your Project (NG, 2026-12-09)
+    "model_comparison": 26, "deploy_calcapp": 27,
+    # former 27-29 archived on 2026-12-09: shared-blocks/_archive/exercise_sheets_day6_edition2.py
 }
 
 # ── « What to remember »: the lessons shown right after the end of each session (NG, planche j34w, 2026-12-02) ──

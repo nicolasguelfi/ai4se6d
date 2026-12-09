@@ -5,6 +5,13 @@ The deployment theory (CCSET16) stays on day 5 in the morning (sequence_deployme
 import blocks
 
 BLOCKS_APPENDIX = [
+    # Appendix — Compare Two Models (PRACTICE-26, optional, during the first sprint) (NG, 2026-12-09)
+    blocks.bck_appendix_models_title,
+    blocks.bck_gensem_tryit_model_comparison,
+    blocks.bck_gensem_sheet_model_comparison_steps,
+    blocks.bck_project_model_grid,
+    blocks.bck_gensem_sheet_model_comparison_check,
+    # Appendix — Deploy Your Project (PRACTICE-27)
     blocks.bck_appendix_deploy_title,
     blocks.bck_gensem_tryit_deploy_calcapp,  # opener: optional, on your own, your project first
     blocks.bck_project_stack_adapt,  # existing projects only: --adapt, prompt, --check (kit 979bc2b)

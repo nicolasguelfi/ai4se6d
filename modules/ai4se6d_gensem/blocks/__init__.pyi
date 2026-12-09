@@ -9,6 +9,7 @@ from streamtex import BlockNotFoundError as BlockNotFoundError
 from streamtex import ProjectBlockRegistry
 
 from . import bck_appendix_deploy_title as bck_appendix_deploy_title
+from . import bck_appendix_models_title as bck_appendix_models_title
 from . import bck_closing_beyond as bck_closing_beyond
 from . import bck_closing_discussion as bck_closing_discussion
 from . import bck_closing_questionnaire as bck_closing_questionnaire
@@ -359,6 +360,7 @@ from . import bck_nfr_title as bck_nfr_title
 from . import bck_nfr_tradeoffs as bck_nfr_tradeoffs
 from . import bck_nfr_versus_functional as bck_nfr_versus_functional
 from . import bck_project_afternoon as bck_project_afternoon
+from . import bck_project_chapter_title as bck_project_chapter_title
 from . import bck_project_commands_file as bck_project_commands_file
 from . import bck_project_day_review as bck_project_day_review
 from . import bck_project_final_review as bck_project_final_review

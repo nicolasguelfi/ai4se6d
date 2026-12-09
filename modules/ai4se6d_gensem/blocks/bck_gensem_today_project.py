@@ -18,8 +18,7 @@ bs = BlockStyles
 
 ROWS = [
     ("1", "Theory", "Update the kit and GSE-One; then deployment: from code to a service (about 30 minutes)"),
-    ("2", "Exercises", "Choose your stack and start from it; then your sprints of 3 points: the plan, the "
-     "requirements on two models"),
+    ("2", "Exercises", "Choose your stack and start from it; then your sprints of 3 points"),
     ("3", "Exercises", "Your sprints go on, at your own pace; deploying is an optional appendix"),
     ("4", "Exercise", "Deliver your sprint, save your day and push"),
     ("5", "Review", "Your day review: each participant, about 7 minutes"),
@@ -36,8 +35,8 @@ _NOTES = [
     ("Sprint", "A short, fixed period of work with a plan at the start and a delivery at the end (Scrum's word, seen "
      "on day 3). Here short sprints on the mini-project framed on day 4 (3 points each), each opened "
      "with the trainer's advice and closed with a delivery."),
-    ("Requirements on two models", "The same /gse-reqs instruction given to two AI models; learners compare the two "
-     "results with a grid and keep the better one (exercise « Compare Two Models »)."),
+    ("Requirements on two models", "Optional appendix « Compare Two Models » (PRACTICE-26): the same /gse-reqs "
+     "instruction given to two AI models, compared with a grid (NG, 2026-12-09)."),
     ("Stacks and appendix", "Every mini-project starts from one of the two course stacks (TypeScript or Python, "
      "SQLite), chosen after a comparison in opencode; an existing project keeps its technology. Deploying is an "
      "optional appendix at the end of the book, for learners who delivered an increment (NG, board d56a, 2026-12-09)."),

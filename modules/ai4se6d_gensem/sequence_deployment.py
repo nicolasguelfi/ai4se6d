@@ -20,6 +20,8 @@ BLOCKS_DEPLOYMENT = [
     # 09:25 — CCSET16 How GSE-One solves it + course set-up (10 min)
     blocks.bck_gse_solution_deployment,
     # 09:35 — the sprint session opens: opener, resume (10 min)
+    # Chapter « Your Mini-Project » (NG, 2026-12-09: « Deployment » stops at the GSE-One solution slide)
+    blocks.bck_project_chapter_title,
     blocks.bck_project_sprint_loop,
     blocks.bck_project_sprint_rule,  # 3 points, deliver, push; advisor tickets (NG, 2026-12-09)
     blocks.bck_gensem_tryit_sprint,  # session opener (NG, j34g « d56=A »)
@@ -30,14 +32,10 @@ BLOCKS_DEPLOYMENT = [
     blocks.bck_project_stack_start_manual,  # the whole terminal path (opencode first, NG 2026-12-09)
     blocks.bck_project_stack_existing,  # existing projects keep their technology
     blocks.bck_project_commands_file,  # every command in order, one Markdown file to download (NG, 2026-12-09)
-    # 09:45 — the plan, then the requirements on two models (PRACTICE-24) (60 min)
+    # 10:00 — the first sprint (PRACTICE-23); requirements on two models = optional appendix (PRACTICE-26)
     blocks.bck_gensem_sheet_sprint_steps,
     blocks.bck_gensem_sheet_sprint_steps2,  # steps 4-7 (split, 2026-12-04)
     blocks.bck_gensem_sheet_sprint_check,
-    blocks.bck_gensem_tryit_model_comparison,  # session opener (NG, j34g « d56=A »)
-    blocks.bck_gensem_sheet_model_comparison_steps,
-    blocks.bck_project_model_grid,
-    blocks.bck_gensem_sheet_model_comparison_check,
     # 10:45 — Break (15 min)
     # 11:00 — Sprints at each learner's pace (PRACTICE-23); deployment = optional appendix (sequence_appendix.py)
     # 12:15 — Lunch

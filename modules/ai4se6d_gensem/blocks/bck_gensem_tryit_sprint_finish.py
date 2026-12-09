@@ -26,4 +26,4 @@ _NOTES = [
 
 
 def build():
-    try_it("sprint", notes=_NOTES, mode="in opencode, on your mini-project", next_line='First: back to your project and open the next sprint (next slide); finish rather than start.', title="Try it: Your Last Sprints", duration="Until the closure, at your own pace", zoom=125)
+    try_it("sprint", notes=_NOTES, mode="in opencode, on your mini-project", next_line='First: back to your project and open the next sprint (next slide); finish rather than start.', title="Try it: Your Last Sprints", practice=24, duration="Until the closure, at your own pace", zoom=104)
