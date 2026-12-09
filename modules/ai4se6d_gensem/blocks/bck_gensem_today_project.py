@@ -17,7 +17,7 @@ class BlockStyles:
 bs = BlockStyles
 
 ROWS = [
-    ("1", "Theory", "Deployment: from code to a service (about 30 minutes)"),
+    ("1", "Theory", "Update the kit and GSE-One; then deployment: from code to a service (about 30 minutes)"),
     ("2", "Exercises", "Choose your stack and start from it; then your sprints of 3 points: the plan, the "
      "requirements on two models"),
     ("3", "Exercises", "Your sprints go on, at your own pace; deploying is an optional appendix"),

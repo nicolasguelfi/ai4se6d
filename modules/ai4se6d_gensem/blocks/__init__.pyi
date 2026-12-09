@@ -371,6 +371,7 @@ from . import bck_project_sprint_rule as bck_project_sprint_rule
 from . import bck_project_stack_choose as bck_project_stack_choose
 from . import bck_project_stack_existing as bck_project_stack_existing
 from . import bck_project_stack_start as bck_project_stack_start
+from . import bck_project_update_day5 as bck_project_update_day5
 from . import bck_quality_continuous_integration as bck_quality_continuous_integration
 from . import bck_quality_coverage_limits as bck_quality_coverage_limits
 from . import bck_quality_green_tests_red_build as bck_quality_green_tests_red_build

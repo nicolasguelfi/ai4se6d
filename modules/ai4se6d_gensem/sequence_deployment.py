@@ -8,6 +8,7 @@ import blocks
 BLOCKS_DEPLOYMENT = [
     # 09:00 — Agenda, laptops closed (5 min) (NG, j34g « d56=A »)
     blocks.bck_gensem_today_project,
+    blocks.bck_project_update_day5,  # kit + GSE-One (kit pin) in each project, one block (NG, board d56a, 2026-12-09)
     # 09:05 — CCSET16 Deployment (theory 20 min)
     blocks.bck_deploy_title,
     blocks.bck_deploy_code_to_service,
