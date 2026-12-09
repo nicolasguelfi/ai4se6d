@@ -148,7 +148,7 @@ jobs:
           failed=0
           for uuid in $uuids; do
             echo "Deploying $uuid..."
-            result=$(curl -s "$COOLIFY_URL/api/v1/deploy?uuid=$uuid" \
+            result=$(curl -s -X POST "$COOLIFY_URL/api/v1/deploy?uuid=$uuid" \
               -H "Authorization: Bearer $COOLIFY_TOKEN" \
               -H "Accept: application/json")
 
