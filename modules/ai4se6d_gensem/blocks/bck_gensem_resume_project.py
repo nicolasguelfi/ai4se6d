@@ -60,8 +60,6 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Back to Your Project", entries=_NOTES,
                                      position="left", width="60vw")
-            st_write(bs.body, "Yesterday you framed it and started it in Full mode. Pick it up where you stopped.",
-                     tag=t.div)
             with st_zoom(130):
                 st_code(s.none, code=_START, language="bash", line_numbers=False)
             st_write(bs.body, "Project outside ", (bs.cmd, "~/ai4se"), "? Once: ",
