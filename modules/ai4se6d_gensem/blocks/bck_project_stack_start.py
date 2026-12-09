@@ -33,7 +33,7 @@ STACKS = [
 ]
 
 _SAVE = 'git add . && git commit -m "chore: start from the course stack" && git push origin main'
-_PROMPT = "Read STACK.md and follow it for every change."
+_PROMPT = 'Read "STACK.md" and follow it for every change.'
 
 _NOTES = [
     ("Trainer action", "Learners do it — on their machine, before their first sprint, about 10 minutes. Check that "
@@ -67,8 +67,9 @@ _NOTES = [
 
 def _install_prompt(stack) -> str:
     _label, name, _folder, check = stack
-    return (f"In {PROJECT}, run {KIT}/tutor stack {name}, then {check}. When every test passes, commit all the "
-            f"files with the message \"chore: start from the course stack\" and push main. Show me the result.")
+    return (f'In "{PROJECT}", run "{KIT}/tutor stack {name}", then "{check}". When every test passes, commit all '
+            f'the files with the message "chore: start from the course stack" and push the branch "main". Show me '
+            "the result.")
 
 
 def _manual_lines(stack) -> str:

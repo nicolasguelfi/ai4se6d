@@ -28,8 +28,8 @@ bs = BlockStyles
 
 _CMD = "\n".join([f"{KIT}/tutor update"] + [f"cd {p} && {KIT}/tutor gse" for p in PROJECTS])
 _OPEN = f"cd {PROJECT} && opencode"
-_PROMPT = (f"Run {KIT}/tutor update. Then run {KIT}/tutor gse in each of these folders: "
-           + ", ".join(PROJECTS) + ". Show me what each command printed.")
+_PROMPT = (f'Run "{KIT}/tutor update". Then run "{KIT}/tutor gse" in each of these folders: '
+           + ", ".join(f'"{p}"' for p in PROJECTS) + ". Show me what each command printed.")
 
 _NOTES = [
     ("Trainer action", "Learners do it — first thing of the day, in a terminal, about 3 minutes. Walk around: each "

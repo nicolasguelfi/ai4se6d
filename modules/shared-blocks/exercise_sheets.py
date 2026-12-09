@@ -233,7 +233,7 @@ SHEETS = {
         "title": "Your Mini-Project in Short Sprints",
         "goal": "Apply the cycle you learned on CalcApp, on your own, in Full mode — in short sprints that may each deliver only some artefacts, with your trainer as advisor.",
         "steps": [
-            "Each sprint is small — 3 complexity points, one to two hours. Once, before your first sprint, type in opencode: « Set my sprint budget to 3 complexity points in .gse/config.yaml. » (the default is 10). `/gse-plan --strategic` opens each sprint: first your trainer's advice (GitHub issues labelled `gse-advisor`) — decide each one with the 3-question grid: accept, keep for later, or decline with a reason; then choose the tasks: the plan also proposes again the tasks that the last sprint did not deliver, and shows `alignment.md` (does every requirement still have its test?). What does not fit goes to the backlog (`/gse-backlog`).",
+            "Each sprint is small — 3 complexity points, one to two hours. Once, before your first sprint, type in opencode: « Set my sprint budget to 3 complexity points in \".gse/config.yaml\". » (the default is 10). `/gse-plan --strategic` opens each sprint: first your trainer's advice (GitHub issues labelled `gse-advisor`) — decide each one with the 3-question grid: accept, keep for later, or decline with a reason; then choose the tasks: the plan also proposes again the tasks that the last sprint did not deliver, and shows `alignment.md` (does every requirement still have its test?). What does not fit goes to the backlog (`/gse-backlog`).",
             "First sprint: `/gse-reqs` — 2 to 5 requirements with Given / When / Then acceptance criteria, at least one of them a measurable non-functional requirement (sheet « Compare Two Models »: you run it on two models). Your requirements stay from one sprint to the next. In later sprints, run `/gse-reqs` only for a new or changed requirement: GSE-One first looks for an existing requirement on the same feature, and at the approval Gate it proposes to add, modify or replace it — you decide.",
             "Then the rest of the cycle, as on CalcApp: `/gse-design` if a task needs an architecture choice, `/gse-tests` (the test strategy), `/gse-produce` task by task (its branch, its acceptance test first, seen failing, then the code), `/gse-review`, and `/gse-fix` if the review finds HIGH or MEDIUM problems. A short sprint may stop earlier: the first one often delivers only the plan and the requirements.",
             "At every Gate, the 3-question grid: at least one change or one refusal per activity, in the tracking sheet.",
@@ -282,24 +282,24 @@ SHEETS = {
         "title2": "Fallback: Deploy CalcApp",  # title of the second slide (slides only)
         "goal": "Your project online at its own address — optional, once you have delivered an increment.",
         "steps": [
-            "In opencode, in your project: « Check that this repository is public on GitHub and that .env is ignored "
+            "In opencode, in your project: « Check that this repository is public on GitHub and that \".env\" is ignored "
             "by git. Show me the proof. » Manual variant, in a second terminal: `cd ~/ai4se/miniproject`, then "
             "`gh repo view --json visibility` says `PUBLIC` and `git check-ignore .env` prints `.env`. The server rules "
             "are in `~/ai4se/ai4se-kit/syllabus/deploy-target.md`: one container, ARM64, 512 MB.",
             "Copy the course file into your project — in a second terminal only, this file never goes through opencode: "
-            "`cp ~/ai4se/calcapp/.env ~/ai4se/miniproject/.env`. Then in opencode: « Push main to origin and show me "
+            "`cp ~/ai4se/calcapp/.env ~/ai4se/miniproject/.env`. Then in opencode: « Push the branch \"main\" to \"origin\" and show me "
             "the result. » (manual variant, in the second terminal: `cd ~/ai4se/miniproject && git push origin main`).",
             "In opencode: `/gse-deploy` (« Training mode detected », no role question). It uses the Dockerfile of your stack, "
-            "as it is. After the first successful deployment, once: « Run ~/ai4se/ai4se-kit/tutor data in this project "
+            "as it is. After the first successful deployment, once: « Run \"~/ai4se/ai4se-kit/tutor data\" in this project "
             "and show me the result. » (manual variant, in the second terminal: `cd ~/ai4se/miniproject && "
             "~/ai4se/ai4se-kit/tutor data`): your app's database is then kept on the server. Open the address 2-3 minutes after each deployment and reload the "
             "page: right after a deployment, the old version still answers.",
-            "It failed? In opencode: `/gse-deploy --logs` first (`--lines 300` for more), fix, « Push main to origin "
+            "It failed? In opencode: `/gse-deploy --logs` first (`--lines 300` for more), fix, « Push the branch \"main\" to \"origin\" "
             "and show me the result. », then `/gse-deploy` again. "
             "It works? Write its address as « Live » in the tracking sheet and in your README.",
             "Your project does not build yet? Learn the path on CalcApp. In a terminal: `/exit` opencode if it is open, "
-            "then `cd ~/ai4se/calcapp && opencode`. In opencode: « On main, rename the git remote origin to starter and "
-            "the remote mine to origin, then push main to origin. Show me the result. » Manual variant, in a second "
+            "then `cd ~/ai4se/calcapp && opencode`. In opencode: « On the branch \"main\", rename the git remote \"origin\" to \"starter\" and "
+            "the remote \"mine\" to \"origin\", then push \"main\" to \"origin\". Show me the result. » Manual variant, in a second "
             "terminal: `cd ~/ai4se/calcapp && git switch main && git remote rename origin starter && git remote rename "
             "mine origin && git push origin main`. The server builds what is on GitHub, not what is on your laptop.",
             "Check the course file in CalcApp (slide « Receive the Course File »), in the second terminal only: "
@@ -333,8 +333,8 @@ SHEETS = {
             "an \"Ethics and compliance\" section: AI in the app? Personal data, licences, secrets — one line each).",
             "When the trainer calls it, `/gse-deliver` of your last sprint, after its `/gse-review`: a HIGH finding stops the merge until you "
             "decide (fix it, or accept the risk as a recorded decision). Choose the merge strategy at the Gate.",
-            "Push the delivery, then mark it as the demo version (a tag, not a commit). In opencode: « Push main with "
-            "its tags to origin, then create the tag demo on main and push it. Show me the result. » Manual variant, in a "
+            "Push the delivery, then mark it as the demo version (a tag, not a commit). In opencode: « Push the branch \"main\" with "
+            "its tags to \"origin\", then create the tag \"demo\" on \"main\" and push it. Show me the result. » Manual variant, in a "
             "second terminal: `cd ~/ai4se/miniproject && git push origin main --tags && git tag demo main && git push origin demo`.",
             "This is the closure. Then the freeze: no more change to the app's code. Your demo and final review follow (slide « Your Demo and Final Review »).",
             "A limit found after the delivery? Say it yourself in the demo; it becomes the first task of the next sprint.",

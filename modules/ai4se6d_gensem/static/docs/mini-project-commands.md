@@ -61,7 +61,7 @@ You are in opencode, in your project.
 
 **O**
 ```
-Read STACK.md and follow it for every change.
+@STACK_PROMPT@
 ```
 
 **Manual variant**, the whole path:
@@ -72,7 +72,7 @@ Read STACK.md and follow it for every change.
 
 3. **O**
 ```
-Read STACK.md and follow it for every change.
+@STACK_PROMPT@
 ```
 
 ### 2b. Existing project — keep your technology
@@ -94,7 +94,7 @@ You are in opencode, in your project.
 
 **O** — once, before your first sprint:
 ```
-Set my sprint budget to 3 complexity points in .gse/config.yaml.
+@BUDGET@
 ```
 
 **Each sprint — O**, in this order:
@@ -113,7 +113,7 @@ Set my sprint budget to 3 complexity points in .gse/config.yaml.
 
 **Then push — O:**
 ```
-Push every branch of this project to origin and show me the result.
+@PUSH_PROMPT@
 ```
 Manual variant — **T**, in a second terminal (opencode stays open in the first one):
 ```
@@ -127,7 +127,7 @@ Then open the next sprint. Go at your own pace.
 ```
 /gse-deliver
 /gse-pause
-Push every branch of this project to origin and show me the result.
+@PUSH_PROMPT@
 ```
 Manual variant of the push — **T**, in a second terminal: `cd @PROJECT@ && git push --all origin`
 
@@ -154,7 +154,7 @@ The last task of your last sprint: hunt the empty shells and write the README. T
 **O**
 ```
 /gse-deliver
-Push main with its tags to origin, then create the tag demo on main and push it. Show me the result.
+Push the branch "main" with its tags to "origin", then create the tag "demo" on "main" and push it. Show me the result.
 ```
 Manual variant of the tags — **T**, in a second terminal:
 ```
@@ -189,7 +189,7 @@ You are in opencode, in your existing project.
 
 **O**
 ```
-Read STACK.md and the Dockerfile. Adapt my project so that this Dockerfile builds and runs it; change a contract value only in the Dockerfile ARG lines. Explain each change.
+@ADAPT_PROMPT@
 ```
 **O** — until it says « met »:
 
@@ -200,7 +200,7 @@ Read STACK.md and the Dockerfile. Adapt my project so that this Dockerfile build
 
 @ADAPT_BLOCKS@
 
-2. **O** — the prompt « Read STACK.md and the Dockerfile… » above.
+2. **O** — the adapt prompt above.
 3. **T** — in the second terminal, until it says « met »:
 
 @CHECK_BLOCKS@
@@ -211,7 +211,7 @@ You are in opencode, in your project.
 
 **O**
 ```
-Check that this repository is public on GitHub and that .env is ignored by git. Show me the proof.
+Check that this repository is public on GitHub and that ".env" is ignored by git. Show me the proof.
 ```
 **T** — the course file, in a second terminal only:
 ```
@@ -219,12 +219,12 @@ cp @CALCAPP@/.env @PROJECT@/.env
 ```
 **O**
 ```
-Push main to origin and show me the result.
+Push the branch "main" to "origin" and show me the result.
 /gse-deploy
 ```
 **O** — once, after the first successful deployment:
 ```
-Run @KIT@/tutor data in this project and show me the result.
+Run "@KIT@/tutor data" in this project and show me the result.
 ```
 - It failed? **O** `/gse-deploy --logs`, fix, push, `/gse-deploy` again.
 - A new version: push, `/gse-deploy`. Open the address 2-3 minutes later and reload the page.

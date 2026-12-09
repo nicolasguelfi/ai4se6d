@@ -16,8 +16,8 @@ class BlockStyles:
     foot = Style.create(s.project.titles.caption + s.italic + s.center_txt, "stack_choose_foot")
 bs = BlockStyles
 
-_GUIDES = " and ".join(f"{STARTERS}/{folder}/STACK.md" for _label, _name, folder, _check in STACKS)
-_PROMPT = (f"Read docs/project.md and the guides of the course stacks: {_GUIDES}. "
+_GUIDES = " and ".join(f'"{STARTERS}/{folder}/STACK.md"' for _label, _name, folder, _check in STACKS)
+_PROMPT = (f'Read "docs/project.md" and the guides of the course stacks: {_GUIDES}. '
            "Which stack fits my project best, and why? Give me the main reason against the other one too.")
 
 _NOTES = [

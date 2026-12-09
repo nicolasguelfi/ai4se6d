@@ -14,9 +14,10 @@ from streamtex import *
 from streamtex.enums import Tags as t, ListTypes as lt
 from custom.styles import Styles as s
 from shared_widgets import st_hover_tooltip
-from blocks.bck_project_stack_start import KIT, PROJECT, STACKS, _install_prompt, _manual_lines
+from blocks.bck_project_stack_start import KIT, PROJECT, STACKS, _PROMPT as _STACK_PROMPT, _install_prompt, _manual_lines
+from blocks.bck_project_sprint_rule import _BUDGET, _PUSH_PROMPT
 from blocks.bck_project_stack_choose import _PROMPT as _CHOOSE
-from blocks.bck_project_stack_existing import _adapt, _check, _requirement
+from blocks.bck_project_stack_existing import _PROMPT as _ADAPT_PROMPT, _adapt, _check, _requirement
 from blocks.bck_project_update_day5 import CALCAPP, _CMD as _UPDATE_MANUAL, _OPEN, _PROMPT as _UPDATE_PROMPT
 
 TEMPLATE = Path(__file__).resolve().parent.parent / "static" / "docs" / "mini-project-commands.md"
@@ -46,11 +47,15 @@ def markdown() -> str:
         "@INSTALL_PROMPTS@": _per_stack(lambda name, label, check: _install_prompt((label, name, None, check))),
         "@INSTALL_MANUAL@": _per_stack(lambda name, label, check: _manual_lines((label, name, None, check))),
         "@REQUIREMENTS@": _per_stack(lambda name, label, _c: _requirement(name, label)),
-        "@ADAPT_PROMPTS@": _per_stack(lambda name, _label, _c: f"Run {_adapt(name)} in this project and show me what it printed."),
-        "@CHECK_PROMPTS@": _per_stack(lambda name, _label, _c: f"Run {_check(name)} and show me the result."),
+        "@ADAPT_PROMPTS@": _per_stack(lambda name, _label, _c: f'Run "{_adapt(name)}" in this project and show me what it printed.'),
+        "@CHECK_PROMPTS@": _per_stack(lambda name, _label, _c: f'Run "{_check(name)}" and show me the result.'),
         "@ADAPT_BLOCKS@": _per_stack(lambda name, _label, _c: _adapt(name)),
         "@CHECK_BLOCKS@": _per_stack(lambda name, _label, _c: _check(name)),
         "@UPDATE_PROMPT@": _UPDATE_PROMPT,
+        "@STACK_PROMPT@": _STACK_PROMPT,
+        "@ADAPT_PROMPT@": _ADAPT_PROMPT,
+        "@PUSH_PROMPT@": _PUSH_PROMPT,
+        "@BUDGET@": _BUDGET,
         "@UPDATE_MANUAL@": _UPDATE_MANUAL,
         "@CHOOSE_PROMPT@": _CHOOSE,
         "@OPEN@": _OPEN,

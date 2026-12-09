@@ -22,10 +22,10 @@ class BlockStyles:
     foot = Style.create(s.project.titles.caption + s.italic + s.center_txt, "sprint_rule_foot")
 bs = BlockStyles
 
-_BUDGET = "Set my sprint budget to 3 complexity points in .gse/config.yaml."
+_BUDGET = 'Set my sprint budget to 3 complexity points in ".gse/config.yaml".'
 _SPRINT = "/gse-plan --strategic"
 _DELIVER = "/gse-deliver"
-_PUSH_PROMPT = "Push every branch of this project to origin and show me the result."
+_PUSH_PROMPT = 'Push every branch of this project to "origin" and show me the result.'
 _PUSH = f"cd {PROJECT} && git push --all origin"
 
 _NOTES = [

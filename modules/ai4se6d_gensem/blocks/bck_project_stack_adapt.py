@@ -48,11 +48,11 @@ def build():
         with st_zoom(88):  # tuned by measure (bottom <= 1000 px)
             where("You are in opencode, in your existing project.")
             step("1. Ask opencode to add the deployment layer of your project's language:")
-            per_stack(STACKS, lambda st_: f"Run {_adapt(st_[1])} in this project and show me what it printed.",
+            per_stack(STACKS, lambda st_: f'Run "{_adapt(st_[1])}" in this project and show me what it printed.',
                       zoom=115)
             step("2. Then type:")
             code(_PROMPT, zoom=115)
             step("3. Then check, until it says « met »:")
-            per_stack(STACKS, lambda st_: f"Run {_check(st_[1])} and show me the result.", zoom=115)
+            per_stack(STACKS, lambda st_: f'Run "{_check(st_[1])}" and show me the result.', zoom=115)
             st_space("v", "2vh")
             st_write(bs.foot, "Prefer the terminal? The next slide gives the whole manual path.", tag=t.div)

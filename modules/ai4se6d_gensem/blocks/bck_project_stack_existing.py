@@ -23,7 +23,7 @@ bs = BlockStyles
 
 def _requirement(name: str, label: str) -> str:
     return (f"The app meets the deployment contract of the {label} course stack: "
-            f"`{KIT}/tutor stack {name} --check` says it is met.")
+            f'"{KIT}/tutor stack {name} --check" says it is met.')
 
 
 def _adapt(name: str) -> str:
@@ -35,8 +35,8 @@ def _check(name: str) -> str:
 
 
 # printed by `tutor stack <name> --adapt` too (kit 979bc2b): one prompt for both stacks
-_PROMPT = ("Read STACK.md and the Dockerfile. Adapt my project so that this Dockerfile builds and runs it; change a "
-           "contract value only in the Dockerfile ARG lines. Explain each change.")
+_PROMPT = ('Read "STACK.md" and the "Dockerfile". Adapt my project so that this "Dockerfile" builds and runs it; '
+           'change a contract value only in the "ARG" lines of the "Dockerfile". Explain each change.')
 
 _NOTES = [
     ("Trainer action", "Learners do it — only the learners who improve a project they already had (the others "
