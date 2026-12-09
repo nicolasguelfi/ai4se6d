@@ -37,9 +37,11 @@ _NOTES = [
     ('Multi-service infrastructure',
      'Several programs that must run together (e.g. a web front-end, an API server, a database server, a message '
      'queue). Too much to deploy and debug in a day and a half: keep one app.'),
-    ('Deployable technology · Dockerfile',
-     'A technology that can run on a server, since day 5 is about deployment. Otherwise, bring your own Dockerfile: '
-     'the recipe file that tells Docker how to build an image of your app (base system, dependencies, start command).'),
+    ('Two course stacks',
+     'Every mini-project uses one of two stacks, both ready to deploy on the course server (NG, 2026-12-09, as in '
+     'the previous edition): TypeScript — Vite + React pages and a small Node server with its API, SQLite in /data; '
+     'Python — FastAPI with its pages and API, SQLite in /data. Each comes as a starter with its Dockerfile (the '
+     'recipe Docker uses to build the image), so the learner needs no deployment skill.'),
     ('Public repository',
      'The course server deploys from GitHub and cannot read a private repository, so the mini-project is public '
      '(gh repo create miniproject --public). Client or employer code: never in a public repository; keep it private, '
@@ -54,7 +56,7 @@ _NOTES = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(91):
+        with st_zoom(86):
             # title and « i » on the same line, Trainer action first (NG, planche j34a, 2026-11-28)
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
@@ -67,7 +69,7 @@ def build():
                 ("Process", ["Judged on the process, not on the size"]),
                 ("Size", ["Short sprints of about 3 complexity points, in Full mode"]),
                 ("One app", ["No multi-service infrastructure: one app"]),
-                ("Technology", ["A deployable technology, or your own Dockerfile"]),
+                ("Technology", ["One of the two course stacks: TypeScript (Vite + React + Node) or Python (FastAPI), with SQLite"]),
                 ("Existing project", ["An existing project? One small change, with ", (bs.cmd, "/gse-go --adopt")]),
                 ("Repository", ["Public, so the course server can deploy it; client or confidential code: not deployed, shown on your laptop"]),
             ]

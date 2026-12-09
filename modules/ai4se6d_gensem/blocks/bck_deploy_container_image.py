@@ -26,6 +26,7 @@ _DOCKERFILE = (
     "RUN npm run test:run && npm run build\n"
     "# stage 2: run\n"
     "FROM nginx:1.28-alpine\n"
+    "COPY docker/nginx.conf.template /etc/nginx/templates/default.conf.template\n"
     "COPY --from=build /app/dist /usr/share/nginx/html\n"
     "EXPOSE 3000\n"
     "HEALTHCHECK CMD wget -q -O /dev/null http://127.0.0.1:3000/"
@@ -50,6 +51,10 @@ _NOTES = [
      "changes."),
     ("RUN npm run test:run && npm run build", "Runs the tests, then builds the app into the dist folder. If a test "
      "fails, the build stops: no image is produced."),
+    ("COPY . .", "Copies the whole project folder into /app, except what .dockerignore lists (.git, node_modules, "
+     ".env…). It is complete as written: nothing to fill in."),
+    ("COPY docker/nginx.conf.template …", "nginx listens on port 80 by default; this file (in CalcApp's docker/ "
+     "folder) makes it listen on $PORT, 3000. Without it the health check on 3000 fails."),
     ("FROM nginx:1.28-alpine", "Second stage: a small image with nginx, a widely used web server. Only the built "
      "files are copied into it (COPY --from=build): no source code and no Node.js in production — smaller and "
      "safer."),
@@ -85,6 +90,7 @@ def build():
                         with l.item(): st_write(bs.body, "Two stages: build with Node, run with a small web server — "
                                                 "no source code, no Node in production")
                 with g.cell():
-                    st_code(s.none, code=_DOCKERFILE, language="dockerfile", line_numbers=False)
+                    with st_zoom(160):  # tuned by measure: the longest line fits the column
+                        st_code(s.none, code=_DOCKERFILE, language="dockerfile", line_numbers=False)
                     st_write(bs.caption, "CalcApp's Dockerfile, simplified — the starter ships it, tested.", tag=t.div)
             st_write(bs.source, cite("merkel-docker2014"), tag=t.div)
