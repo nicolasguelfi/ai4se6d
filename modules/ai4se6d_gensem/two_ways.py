@@ -5,9 +5,9 @@ entière »).
 
 A slide says who it is for (`who`) and its step 0 (`before`: the state step 1 assumes, and how to reach it), or
 that it is information only (`info`); it says where the learner is (`where`), gives numbered steps with copyable prompts or commands (`step`,
-`code`, `per_stack`), then the whole manual path in one full-width block (`manual`), from start to end.
+`code`; alternatives as sub-steps N.a, N.b one below the other: `options`, `per_stack`), then the whole manual path in one full-width block (`manual`), from start to end.
 """
-from streamtex import Style, st_block, st_code, st_grid, st_space, st_write, st_zoom
+from streamtex import Style, st_block, st_code, st_space, st_write, st_zoom
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
 
@@ -25,6 +25,7 @@ class TwoWaysStyles:
     who_label = Style.create(s.bold, "twoways_who_label")
     before = Style.create(s.project.titles.body, "twoways_before")
     not_yet = Style.create(s.bold + s.italic + s.project.colors.highlight, "twoways_not_yet")
+    option = Style.create(s.project.titles.body + s.bold + s.project.colors.accent, "twoways_option")
 ts = TwoWaysStyles
 
 
@@ -61,13 +62,18 @@ def code(text: str, zoom: int = 130, language: str = "text") -> None:
         st_code(s.none, code=text, language=language, line_numbers=False)
 
 
-def per_stack(stacks, render, zoom: int = 120, language: str = "text") -> None:
-    """One column per course stack: its label, then the code render(stack) gives."""
-    with st_grid(cols=" ".join(["1fr"] * len(stacks)), gap="24px") as g:
-        for stack in stacks:
-            with g.cell():
-                st_write(ts.label, stack[0], tag=t.div)
-                code(render(stack), zoom=zoom, language=language)
+def options(number: int, items, zoom: int = 120, language: str = "text") -> None:
+    """Alternatives of step `number`, one below the other: « 1.a <label> » then its code, « 1.b <label> » then its
+    code (NG, 2026-12-10: no side-by-side columns; context goes in « # » comment lines inside the code).
+    items: (label, code) pairs; the learner does the one that fits."""
+    for i, (label, text) in enumerate(items):
+        st_write(ts.option, f"{number}.{chr(ord('a') + i)} {label}", tag=t.div)
+        code(text, zoom=zoom, language=language)
+
+
+def per_stack(stacks, render, number: int, zoom: int = 120, language: str = "text") -> None:
+    """One sub-step per course stack (« 1.a TypeScript stack », « 1.b Python stack »), each with render(stack)."""
+    options(number, [(f"{stack[0]} stack", render(stack)) for stack in stacks], zoom=zoom, language=language)
 
 
 def manual(items, title: str = "Manual variant — in a terminal, the whole path", zoom: int = 100) -> None:
@@ -81,5 +87,5 @@ def manual(items, title: str = "Manual variant — in a terminal, the whole path
             elif kind == "code":
                 code(value, zoom=130, language="bash")
             elif kind == "stacks":
-                stacks, render = value
-                per_stack(stacks, render, zoom=120, language="bash")
+                number, stacks, render = value
+                per_stack(stacks, render, number, zoom=120, language="bash")

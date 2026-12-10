@@ -30,13 +30,13 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Start From Your Stack — Manual Variant",
                                      entries=_NOTES, position="left", width="50vw")
-        with st_zoom(72):  # tuned by measure (bottom <= 1000 px)
+        with st_zoom(65):  # tuned by measure (bottom <= 1000 px)
             who("a new project, for those who prefer the terminal to the prompts of the previous slide.")
             before([("You are in opencode, in your project, and you chose your stack.", "Slide « Choose Your Stack ».")])
             manual([
                 ("say", "1. In opencode, type /exit: you are back in the terminal."),
                 ("say", "2. Run the block of the stack you chose; its last line starts opencode again:"),
-                ("stacks", (STACKS, _manual_lines)),
+                ("stacks", (2, STACKS, _manual_lines)),
                 ("say", "3. In opencode, type:"),
                 ("code", _PROMPT),
                 ("say", "4. Then: slide « Collect and Assess »."),

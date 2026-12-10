@@ -6,7 +6,7 @@ from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
 from shared_widgets import st_hover_tooltip
-from two_ways import before, code, step, who
+from two_ways import before, code, options, step, who
 from blocks.bck_project_stack_start import PROJECT
 from blocks.bck_project_day5_path import START_PRACTICE
 from blocks.bck_project_check_project import CHECK_TITLE
@@ -20,7 +20,7 @@ class BlockStyles:
 bs = BlockStyles
 
 _OPEN_NEW = f"cd {PROJECT} && opencode"
-_OPEN_OWN = "opencode"  # in its folder; « tutor check » already ran « tutor add » there (NG, 2026-12-10)
+_OPEN_OWN = "# first go to its folder: cd followed by its path\n" "opencode"  # « tutor check » already asked for « tutor add » there (NG, 2026-12-10)
 _RESUME = "/gse-resume"
 
 _NOTES = [
@@ -49,20 +49,15 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Back to Your Project", entries=_NOTES,
                                      position="left", width="60vw")
-        with st_zoom(75):  # tuned by measure (bottom <= 1000 px)
+        with st_zoom(69):  # tuned by measure (bottom <= 1000 px)
             who("everyone.")
             before([
                 ("You are in a terminal, and « tutor check » says « All OK. » in your project.",
                  f"Slide « {CHECK_TITLE} »."),
             ])
-            step("1. In the terminal, open your project in opencode — the box of your project:")
-            with st_grid(cols="1fr 1fr", gap="24px") as g:
-                with g.cell():
-                    st_write(bs.label, "Your mini-project of day 4", tag=t.div)
-                    code(_OPEN_NEW, zoom=115, language="bash")
-                with g.cell():
-                    st_write(bs.label, "A project you already had: in its folder", tag=t.div)
-                    code(_OPEN_OWN, zoom=115, language="bash")
+            step("1. Open your project in opencode:")
+            options(1, [("Your mini-project of day 4", _OPEN_NEW), ("A project you already had", _OPEN_OWN)],
+                    zoom=140, language="bash")
             step("2. In opencode, type:")
             code(_RESUME, language="bash")
             step("3. Read the answer: it must say « Full mode ».")

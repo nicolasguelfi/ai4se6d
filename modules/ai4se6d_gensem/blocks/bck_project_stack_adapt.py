@@ -35,26 +35,42 @@ _NOTES = [
 ]
 
 
-def build():
+CHECK_TITLE = "Existing Project: Check the Stack"  # step 3, on its own slide (split, NG 2026-12-10)
+
+
+def render(part: str) -> None:
+    """part « make »: steps 1-2 (adapt, prompt); part « check »: step 3 (check until « met »)."""
+    title = "Existing Project: Adapt to a Stack" if part == "make" else CHECK_TITLE
     with st_block(s.project.containers.page_fill_top):
         with st_zoom(76):
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
-                    st_write(bs.heading, "Existing Project: Adapt to a Stack", tag=t.div, toc_lvl="+1",
-                             label="Adapt an existing project")
+                    st_write(bs.heading, title, tag=t.div, toc_lvl="+1",
+                             label="Adapt an existing project" if part == "make" else "Check the stack")
                 with h.cell():
-                    st_hover_tooltip(title="Trainer notes — Existing Project: Adapt to a Stack", entries=_NOTES,
-                                     position="left", width="60vw")
-        with st_zoom(72):  # tuned by measure (bottom <= 1000 px)
-            who("a project you already had, to deploy it.")
-            before([("You are in opencode, in the project you already had, and an increment is delivered and pushed.",
-                     "Slide « Your Rhythm: Deliver, Then Push ».")])
-            step("1. Ask opencode to add the deployment layer of your project's language:")
-            per_stack(STACKS, lambda st_: f'Run "{_adapt(st_[1])}" in this project and show me what it printed.',
-                      zoom=115)
-            step("2. Then type:")
-            code(_PROMPT, zoom=115)
-            step("3. Then check, until it says « met »:")
-            per_stack(STACKS, lambda st_: f'Run "{_check(st_[1])}" and show me the result.', zoom=115)
-            st_space("v", "2vh")
-            st_write(bs.foot, "Prefer the terminal? The next slide gives the whole manual path.", tag=t.div)
+                    st_hover_tooltip(title=f"Trainer notes — {title}", entries=_NOTES, position="left", width="60vw")
+        if part == "make":
+            with st_zoom(76):  # tuned by measure (bottom <= 1000 px)
+                who("a project you already had, to deploy it.")
+                before([("You are in opencode, in the project you already had, and an increment is delivered and "
+                         "pushed.", "Slide « Your Rhythm: Deliver, Then Push ».")])
+                step("1. Ask opencode to add the deployment layer of your project's language:")
+                per_stack(STACKS, lambda st_: f'Run "{_adapt(st_[1])}" in this project and show me what it printed.',
+                          1, zoom=125)
+                step("2. Then type:")
+                code(_PROMPT, zoom=115)
+                st_space("v", "2vh")
+                st_write(bs.foot, f"Step 3: next slide, « {CHECK_TITLE} ».", tag=t.div)
+        else:
+            with st_zoom(92):  # tuned by measure (bottom <= 1000 px)
+                who("a project you already had, to deploy it.")
+                before([("You are in opencode, and steps 1 and 2 are done.",
+                         "Slide « Existing Project: Adapt to a Stack ».")])
+                step("3. Check, until it says « met »:")
+                per_stack(STACKS, lambda st_: f'Run "{_check(st_[1])}" and show me the result.', 3, zoom=125)
+                st_space("v", "2vh")
+                st_write(bs.foot, "Prefer the terminal? The next two slides give the whole manual path.", tag=t.div)
+
+
+def build():
+    render("make")

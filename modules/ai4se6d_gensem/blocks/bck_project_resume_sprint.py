@@ -6,7 +6,7 @@ from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
 from shared_widgets import st_hover_tooltip
-from two_ways import before, code, step, who
+from two_ways import before, code, options, step, who
 from blocks.bck_project_stack_start import PROJECT
 from blocks.bck_project_check_project import CHECK_TITLE
 from blocks.bck_project_sprint_rule import _SPRINT
@@ -20,7 +20,7 @@ class BlockStyles:
 bs = BlockStyles
 
 _OPEN_NEW = f"cd {PROJECT} && opencode"
-_OPEN_OWN = "opencode"  # in its folder; the kit update and « tutor add » are on « Check Your Project » (NG, 2026-12-10)
+_OPEN_OWN = "# first go to its folder: cd followed by its path\n" "opencode"  # kit update and « tutor add »: « Check Your Project » (NG, 2026-12-10)
 _RESUME = "/gse-resume"
 
 _NOTES = [
@@ -61,14 +61,9 @@ def build():
                      f"Slide « {CHECK_TITLE} »."),
                     ("Your project has had at least its first sprint.",
                      "Day 5, slide « Your Path to the First Sprint », then come back here.")])
-            step("1. In the terminal, open your project in opencode — the box of your project:")
-            with st_grid(cols="1fr 1fr", gap="24px") as g:
-                with g.cell():
-                    st_write(bs.label, "Your mini-project", tag=t.div)
-                    code(_OPEN_NEW, zoom=115, language="bash")
-                with g.cell():
-                    st_write(bs.label, "A project you already had: in its folder", tag=t.div)
-                    code(_OPEN_OWN, zoom=115, language="bash")
+            step("1. Open your project in opencode:")
+            options(1, [("Your mini-project", _OPEN_NEW), ("A project you already had", _OPEN_OWN)],
+                    zoom=140, language="bash")
             step("2. In opencode, type one line at a time — the second line opens your next sprint:")
             code(f"{_RESUME}\n{_SPRINT}", language="bash")
             st_write(bs.foot, "/gse-plan shows your trainer's advice first, then the unfinished tasks of yesterday.", tag=t.div)

@@ -87,11 +87,11 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Start From Your Stack", entries=_NOTES,
                                      position="left", width="60vw")
-        with st_zoom(86):  # tuned by measure (bottom <= 1000 px)
+        with st_zoom(74):  # tuned by measure (bottom <= 1000 px)
             who("a new project.")
             before([("You are in opencode, in your project, and you chose your stack.", "Slide « Choose Your Stack ».")])
             step("1. Ask opencode to install the stack you chose, test it, then save it:")
-            per_stack(STACKS, _install_prompt, zoom=112)
+            per_stack(STACKS, _install_prompt, 1, zoom=125)
             step("2. Then type:")
             code(_PROMPT, zoom=125)
             st_space("v", "2vh")

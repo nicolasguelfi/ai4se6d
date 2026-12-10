@@ -14,8 +14,10 @@ BLOCKS_APPENDIX = [
     # Appendix — Deploy Your Project (PRACTICE-27)
     blocks.bck_appendix_deploy_title,
     blocks.bck_gensem_tryit_deploy_calcapp,  # opener: optional, on your own, your project first
-    blocks.bck_project_stack_adapt,  # existing projects only: --adapt, prompt, --check (kit 979bc2b)
-    blocks.bck_project_stack_adapt_manual,  # its whole terminal path
+    blocks.bck_project_stack_adapt,  # existing projects only: --adapt, prompt (kit 979bc2b)
+    blocks.bck_project_stack_adapt_check,  # step 3: --check (split, NG 2026-12-10)
+    blocks.bck_project_stack_adapt_manual,  # its whole terminal path, steps 1-2
+    blocks.bck_project_stack_adapt_manual_check,  # step 3 (split, NG 2026-12-10)
     blocks.bck_deploy_course_mode,
     blocks.bck_deploy_course_file,
     blocks.bck_deploy_course_file_trainer,  # the trainer's side (split, NG 2026-12-09)

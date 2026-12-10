@@ -8,7 +8,7 @@ from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
 from shared_widgets import st_hover_tooltip
-from two_ways import before, who
+from two_ways import before, options, who
 from blocks.bck_project_stack_start import KIT, STACKS
 from blocks.bck_project_card_ready import READY
 
@@ -71,18 +71,13 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Existing Project: Keep Your Technology",
                                      entries=_NOTES, position="left", width="60vw")
-        with st_zoom(75):  # tuned by measure (bottom <= 1000 px)
+        with st_zoom(69):  # tuned by measure (bottom <= 1000 px)
             who("a project you already had before the course. You keep its technology: you do not install a stack.")
             before([(f"You are in opencode, in your project, and the check of your card said « {READY} ».",
                      "Slide « Is Your Card Ready? ».")])
             st_write(bs.step, "1. Note the requirement of your project's language; you add it at your first "
                      "/gse-reqs, in your first sprint:", tag=t.div)
-            with st_grid(cols="1fr 1fr", gap="24px") as g:
-                for label, name, _folder, _cmd in STACKS:
-                    with g.cell():
-                        st_write(bs.label, label, tag=t.div)
-                        with st_zoom(135):
-                            st_code(s.none, code=_requirement(name, label), language="text", line_numbers=False)
+            options(1, [(label, _requirement(name, label)) for label, name, _folder, _cmd in STACKS], zoom=135)
             st_space("v", "3vh")
             st_write(bs.step, "2. Next: slide « Collect and Assess ».", tag=t.div)
             st_space("v", "2vh")

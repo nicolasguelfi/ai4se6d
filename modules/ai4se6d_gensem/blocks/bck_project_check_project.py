@@ -10,14 +10,14 @@ from streamtex import *
 from streamtex.enums import Tags as t
 from custom.styles import Styles as s
 from shared_widgets import st_hover_tooltip
-from two_ways import before, code, step, who
+from two_ways import before, code, options, step, who
 from blocks.bck_project_stack_start import KIT, PROJECT
 
 CHECK_TITLE = "Check Your Project"
 UPDATE = f"{KIT}/tutor update"
 CHECK = f"{KIT}/tutor check"
 CHECK_NEW = f"cd {PROJECT} && {CHECK}"
-CHECK_OWN = CHECK  # run in the folder of a project the learner already had
+CHECK_OWN = "# first go to its folder: cd followed by its path\n" + CHECK
 
 
 class BlockStyles:
@@ -58,20 +58,15 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title=f"Trainer notes — {CHECK_TITLE}", entries=_NOTES, position="left",
                                      width="55vw")
-        with st_zoom(76):  # tuned by measure (bottom <= 1000 px)
+        with st_zoom(67):  # tuned by measure (bottom <= 1000 px)
             who("everyone, first thing of day 5 and of day 6.")
             before([("You are in a terminal; opencode is not open.",
                      "In opencode, type /exit: you are back in the terminal.")])
             step("1. Update the kit:")
             code(UPDATE, language="bash")
-            step("2. Check your project — the box of your project:")
-            with st_grid(cols="1fr 1fr", gap="24px") as g:
-                with g.cell():
-                    st_write(bs.label, "Your mini-project", tag=t.div)
-                    code(CHECK_NEW, zoom=110, language="bash")
-                with g.cell():
-                    st_write(bs.label, "A project you already had: go to its folder, then", tag=t.div)
-                    code(CHECK_OWN, zoom=110, language="bash")
+            step("2. Check your project:")
+            options(2, [("Your mini-project", CHECK_NEW), ("A project you already had", CHECK_OWN)],
+                    zoom=140, language="bash")
             step("3. « TO DO »: run the fix it gives, then step 2 again. A « LATER » line is checked once the lines "
                  "above it are OK.")
             step("4. The last line says « All OK. »: next slide.")

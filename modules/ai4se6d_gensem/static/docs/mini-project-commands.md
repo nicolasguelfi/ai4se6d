@@ -41,9 +41,9 @@ checked and updated in **0b**.
 ```
 @CHECK_NEW@
 ```
-**T** — a project you already had: go to its folder, then:
+**T** — a project you already had:
 ```
-@CHECK@
+@CHECK_OWN@
 ```
 Each line: « OK » fine; « TO DO » run the fix it gives, then check again; « LATER » is checked once the lines above
 it are OK. Go on when the last line says « All OK. ». It checks git, GitHub (public repository), `.env`, your card,
@@ -58,8 +58,9 @@ pushed.
 ```
 @OPEN@
 ```
-**T** — a project you already had: in its folder:
+**T** — a project you already had:
 ```
+# first go to its folder: cd followed by its path
 opencode
 ```
 **O**
@@ -209,7 +210,7 @@ Manual variant of the push — **T**, in a second terminal: `cd @PROJECT@ && git
 **Before you start:** **0b** says « All OK. » today (run it now); your project has had at least its first sprint
 (otherwise: steps 1 to 6 first).
 
-**T** — your mini-project (a project you already had: in its folder, `opencode`):
+**T** — your mini-project (a project you already had: first go to its folder, then `opencode`):
 ```
 @OPEN@
 ```

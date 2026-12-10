@@ -21,7 +21,7 @@ from blocks.bck_project_stack_choose import _PROMPT as _CHOOSE
 from blocks.bck_project_card_ready import NOT_READY, READY, _CARD_MANUAL, _CARD_PROMPT, _TEST
 from blocks.bck_project_card_finish import _INTENT, _MANUAL as _INTENT_MANUAL, _SPARRING
 from blocks.bck_project_collect_assess import ASSESS, COLLECT
-from blocks.bck_project_check_project import CHECK, CHECK_NEW, UPDATE as _CHECK_UPDATE
+from blocks.bck_project_check_project import CHECK_NEW, CHECK_OWN, UPDATE as _CHECK_UPDATE
 from blocks.bck_project_stack_existing import _PROMPT as _ADAPT_PROMPT, _adapt, _check, _requirement
 from blocks.bck_project_update_day5 import CALCAPP, _CMD as _UPDATE_MANUAL, _OPEN, _PROMPT as _UPDATE_PROMPT, _UPDATE_OPEN
 
@@ -73,7 +73,7 @@ def markdown() -> str:
         "@READY@": READY,
         "@CHECK_UPDATE@": _CHECK_UPDATE,
         "@CHECK_NEW@": CHECK_NEW,
-        "@CHECK@": CHECK,
+        "@CHECK_OWN@": CHECK_OWN,
         "@COLLECT@": COLLECT,
         "@ASSESS@": ASSESS,
         "@UPDATE_OPEN@": _UPDATE_OPEN,
