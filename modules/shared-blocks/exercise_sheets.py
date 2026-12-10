@@ -286,14 +286,13 @@ SHEETS = {
         "title2": "Fallback: Deploy CalcApp",  # title of the second slide (slides only)
         "goal": "Your project online at its own address — optional, once you have delivered an increment.",
         "who": 'Optional: those who want their project online. A project you already had first adapts to a stack (slide « Existing Project: Adapt to a Stack »).',  # NG, board d56b, 2026-12-09: who the sheet is for
-        "before": 'An increment is delivered with `/gse-deliver` and pushed (slide « Your Rhythm: Deliver, Then Push »); a new project uses one of the two course stacks (slide « Start From Your Stack »); the course file is in `~/ai4se/calcapp/.env` (slide « Receive the Course File »).',  # step 0: the state step 1 assumes, and how to reach it
+        "before": 'An increment is delivered with `/gse-deliver` and pushed (slide « Your Rhythm: Deliver, Then Push »); a new project uses one of the two course stacks (slide « Start From Your Stack »); the course file is in your project\'s `.env` (slide « Receive the Course File »).',  # step 0: the state step 1 assumes, and how to reach it
         "steps": [
             "In opencode, in your project: « Check that this repository is public on GitHub and that \".env\" is ignored "
             "by git. Show me the proof. » Manual variant, in a second terminal: `cd ~/ai4se/miniproject`, then "
             "`gh repo view --json visibility` says `PUBLIC` and `git check-ignore .env` prints `.env`. The server rules "
             "are in `~/ai4se/ai4se-kit/syllabus/deploy-target.md`: one container, ARM64, 512 MB.",
-            "Copy the course file into your project — in a second terminal only, this file never goes through opencode: "
-            "`cp ~/ai4se/calcapp/.env ~/ai4se/miniproject/.env`. Then in opencode: « Push the branch \"main\" to \"origin\" and show me "
+            "In opencode: « Push the branch \"main\" to \"origin\" and show me "
             "the result. » (manual variant, in the second terminal: `cd ~/ai4se/miniproject && git push origin main`).",
             "In opencode: `/gse-deploy` (« Training mode detected », no role question). It uses the Dockerfile of your stack, "
             "as it is. After the first successful deployment, once: « Run \"~/ai4se/ai4se-kit/tutor data\" in this project "
@@ -308,7 +307,8 @@ SHEETS = {
             "the remote \"mine\" to \"origin\", then push \"main\" to \"origin\". Show me the result. » Manual variant, in a second "
             "terminal: `cd ~/ai4se/calcapp && git switch main && git remote rename origin starter && git remote rename "
             "mine origin && git push origin main`. The server builds what is on GitHub, not what is on your laptop.",
-            "Check the course file in CalcApp (slide « Receive the Course File »), in the second terminal only: "
+            "Copy the course file into CalcApp, in the second terminal only (this file never goes through opencode): "
+            "`cp ~/ai4se/miniproject/.env ~/ai4se/calcapp/.env`; then "
             "`cd ~/ai4se/calcapp && git status` does not list `.env`, and `grep -c '^DEPLOY_USER=v[0-9][0-9]$' .env` prints 1.",
             "In opencode: `/gse-deploy`. It says « Training mode detected » (no role question: your `.env` is already set), "
             "checks your git state and remote, then builds and starts CalcApp (1-3 min). A warning about uncommitted `.gse/` files only: accept it.",
@@ -621,14 +621,15 @@ NOTES = {
              "only PUBLIC repositories."),
             ("Command — git check-ignore .env", "Prints .env when .gitignore covers it; no output = the course file "
              "would be committed: add .env to .gitignore first."),
-            ("Command — cp ~/ai4se/calcapp/.env .env", "The same course file and the same identifier as CalcApp; the "
-             "address becomes the project name, a dash, the identifier."),
+            ("The course file", "Pasted into the project's .env (slide « Receive the Course File »), never copied from "
+             "CalcApp any more (day 5, 2026-12-10: learners work in their project). The address is the project folder's "
+             "name, a dash, the identifier (v07)."),
             ("Command — ~/ai4se/ai4se-kit/tutor data", "Run once in the project folder, after a first successful /gse-deploy: mounts the learner's own server folder (/srv/ai4se-data/<DEPLOY_USER>) as /data in the app, then redeploys it; what the app writes under /data survives redeployments. Run again: « Already done »."),
             ("Own project — the server rules", "syllabus/deploy-target.md: public repository, one container from a Dockerfile, ARM64, one HTTP port with / answering 200, 512 MB and half a processor, no secret for the app, data under /data. The learner deploys alone; the trainer helps only after the log was read."),
         ],
         "steps2": [
             ("Trainer action", "Learners do it — only when their project does not build yet: CalcApp teaches the path. "
-             "The .env is in CalcApp (slide « Receive the Course File »)."),
+             "Step 6 copies the project's .env into CalcApp: the same course file, the same identifier."),
             ("Command — git remote rename origin starter", "The trainer's starter repository, until now called origin, "
              "is renamed starter."),
             ("Command — git remote rename mine origin", "The learner's own GitHub repository (mine, since day 4) becomes "
@@ -636,7 +637,9 @@ NOTES = {
             ("Command — git push origin main", "Sends main to the learner's repository: the server builds what is on "
              "GitHub."),
             ("DEPLOY_USER", "The variable of .env that names the learner's apps on the server (v07…). /gse-deploy does not "
-             "check it once it is set: the grep check of step 2 is the guard."),
+             "check it once it is set: the grep check of step 6 is the guard."),
+            ("Command — cp ~/ai4se/miniproject/.env ~/ai4se/calcapp/.env", "The course file of the project, copied into "
+             "CalcApp; a project you already had: its own folder instead of ~/ai4se/miniproject."),
             ("Command — /gse-deploy", "Says « Training mode detected » (no role question: .env is already set), checks the git state and the GitHub remote, then builds, starts, "
              "sets HTTPS and waits for the health check."),
             ("Command — /gse-deploy --logs", "The last 100 lines of the app's runtime log; the learner's own visit "

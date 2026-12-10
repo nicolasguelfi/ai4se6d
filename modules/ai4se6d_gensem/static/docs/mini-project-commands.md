@@ -256,13 +256,40 @@ Nothing to type: your README says the app is shown on your laptop.
 
 ### A. Receive the course file — terminal only
 
-**Before you start:** your folder `@CALCAPP@` exists. This file never goes through opencode. Your trainer sends you `env-training.txt` in a private Teams message.
-Copy all its text. **T**, in a second terminal (opencode stays open):
+**Before you start:** your trainer sent you `env-training.txt` in a private Teams message. Ask for it as soon as a
+sprint plans a deployment: without it, `/gse-deploy` asks for your role and offers a paid server (« Solo »): stop
+and ask your trainer. This file never goes through opencode.
+
+Copy all its text; do not save the file in your project's folder. **T**, in a second terminal (opencode stays
+open), go to the folder you deploy:
+
+A.a Your project
 ```
-nano @CALCAPP@/.env
+# a project you already had: cd followed by its path
+cd @PROJECT@
 ```
-Paste. On the line `DEPLOY_USER=`, write v + your number in the tracking sheet (e.g. `DEPLOY_USER=v07`).
-Save: Ctrl+O, Enter, then Ctrl+X. Never commit it.
+A.b CalcApp, to rehearse
+```
+cd @CALCAPP@
+```
+**T** — must print `.env` (nothing printed: run `@KIT@/tutor check` and the fix it gives):
+```
+git check-ignore .env
+```
+**T**
+```
+nano .env
+```
+Paste. On the line `DEPLOY_USER=`, write v + your two-digit number in the tracking sheet, and nothing else:
+`DEPLOY_USER=v07`, not `learner07`. Save: Ctrl+O, Enter, then Ctrl+X. Never commit it.
+
+**T** — the first command prints nothing, the second prints `1`:
+```
+git status --short .env
+grep -c '^DEPLOY_USER=v[0-9][0-9]$' .env
+```
+Wrong identifier already deployed (e.g. `myapp-learner07`)? Fix the line, then `/gse-deploy` creates the right
+app; tell your trainer, who removes the old one.
 
 ### B. A project you already had only — adapt it to a stack first
 
@@ -294,15 +321,11 @@ pushed (step 6).
 ### C. Deploy
 
 **Before you start:** you are in opencode, in your project; a new project uses a course stack (4a), a project you
-already had says « met » (B); the course file is in `@CALCAPP@/.env` (A).
+already had says « met » (B); the course file is in your project's `.env` (A.a).
 
 **O**
 ```
 Check that this repository is public on GitHub and that ".env" is ignored by git. Show me the proof.
-```
-**T** — the course file, in a second terminal only:
-```
-cp @CALCAPP@/.env @PROJECT@/.env
 ```
 **O**
 ```

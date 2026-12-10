@@ -30,6 +30,9 @@ _NOTES = [
      "and reports healthy, unhealthy or timeout; on failure it offers to read the logs (/gse-deploy --logs)."),
     ("The live version is the one you pushed", "Healthy is not the right version: a deployment can still serve an "
      "old build. GSE-One compares what is live with your last commit and reports a mismatch."),
+    ("Without the course file", "Seen on day 5 (2026-12-10): a learner without .env ran /gse-deploy, got the role "
+     "question and the offer of a paid Hetzner server (about 11 EUR a month). Give the course file as soon as a "
+     "sprint plans a deployment; « Solo » means: stop and ask."),
     ("Source", "GSE-One spec, activity /gse-deploy (src/activities/deploy.md): phases 1-6, live-version check."),
 ]
 
@@ -42,12 +45,14 @@ def build():
         solution=[
             ((CMD, "/gse-deploy"), " guides the whole path in one flow, from the server to the live address."),
             "It writes a Dockerfile only if your project has none, picked by project type and shown to you first: "
-            "CalcApp's own Dockerfile is kept.",
+            "your stack's own Dockerfile is kept.",
             ("Its state is a file, ", (CMD, ".gse/deploy.json"), ": the steps already done are skipped on a re-run, "
              "so an interrupted deployment resumes."),
             "After deploying, it checks that the app answers — and that the live version is the one you pushed.",
         ],
-        foot="Concept only — the course set-up for exercise « Deploy CalcApp » comes next.",
+        foot="Deploying your project: when a sprint plans it, once an increment is delivered. Ask your trainer for the "
+             "course file first. Without it, /gse-deploy asks for your role and offers a paid server (« Solo »): stop "
+             "and ask your trainer.",
         notes=_NOTES,
-        zoom=85,
+        zoom=70,  # tuned by measure (bottom <= 1000 px)
     )
