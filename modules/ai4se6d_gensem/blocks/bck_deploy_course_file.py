@@ -1,7 +1,7 @@
 """Slides — Receive the course file: the learner's side in two slides (« Receive the Course File »: copy, go to the
 folder you deploy, check .env is ignored; « Paste the Course File »: nano, DEPLOY_USER=v07, check), then the trainer's
 side. The project's folder first, CalcApp only to rehearse (sub-steps 2.a / 2.b, NG's QCM 2026-12-10); « v07, not
-learner07 »; never save env-training.txt in the project (day-5 incidents relayed by the advisor session, kit cf25faf,
+learner07 »; never save .env.training or env-training.txt in the project (day-5 incidents relayed by the advisor session, kit cf25faf,
 syllabus/hd12-day6-pm.md). NG via ss2-ul-gse, 2026-12-03: « the slides must contain everything: learner AND trainer
 actions »."""
 # @guideline: minimalist-visual + maximize-viewport
@@ -42,10 +42,10 @@ class BlockStyles:
 bs = BlockStyles
 
 _TRAINER = [
-    ["Make ", (bs.cmd, "env-training.txt"), " from ", (bs.cmd, ".env.training"), ", with ",
-     (bs.cmd, "DEPLOY_USER=vXX"), " instead of ", (bs.cmd, "DEPLOY_USER=learnerXX"),
-     " (some mail and chat apps hide files whose name starts with a dot)."],
-    ["Send ", (bs.cmd, "env-training.txt"), " as a private Teams message to each learner whose sprint plans a "
+    ["In ", (bs.cmd, ".env.training"), ", write ", (bs.cmd, "DEPLOY_USER=vXX"), " instead of ",
+     (bs.cmd, "DEPLOY_USER=learnerXX"), " (a copy named ", (bs.cmd, "env-training.txt"),
+     " if an app hides files whose name starts with a dot)."],
+    ["Send the course file as a private Teams message to each learner whose sprint plans a "
      "deployment — never in a group channel, a repository or a slide."],
     ["Walk around: ", (bs.cmd, "git status"), " does not list ", (bs.cmd, ".env"), ", and ", (bs.cmd, "DEPLOY_USER"),
      " is v + two digits (", (bs.cmd, "v07"), ", not ", (bs.cmd, "learner07"), ")."],
@@ -67,11 +67,11 @@ _NOTES = [
      "a deployment, then check step 6 with them."),
     ("Why env-training.txt", "Some mail and chat apps hide or refuse a file whose name starts with a dot; the copy "
      "under a plain name arrives intact. The learners paste its text, so the name does not matter on their side."),
-    ("Not in the project folder", "Seen on day 5 (2026-12-10): a learner saved env-training.txt in the project and "
+    ("Not in the project folder", "Seen on day 5 (2026-12-10): a learner saved the course file in the project and "
      "ignored « env.training* », which does not match the hyphen. Nothing was committed. The starters' .gitignore "
-     "now ignore env-training* (kit); the learner copies the text only."),
+     "now ignore env-training* (kit), but .env.training is NOT ignored in 4 of the 7 public mini-projects (advisor, 2026-12-10): the learner copies the text only, never saves the file there."),
     ("learnerXX", "/gse-deploy --training-init writes DEPLOY_USER=learnerXX; two learners wrote learner01 and "
-     "learner06. The course wants v + two digits: make env-training.txt with vXX, and say « v07, not learner07 »."),
+     "learner06. The course wants v + two digits: send the course file with vXX, and say « v07, not learner07 »."),
     ("Why nano and copy-paste", "On Windows (WSL) the Downloads folder is under /mnt/c/Users/<name>/Downloads, a path "
      "that changes with the machine; pasting into nano works the same on Windows (WSL), Ubuntu and macOS."),
     ("Command — git check-ignore .env", "Prints .env when git ignores it. Nothing printed: ~/ai4se/ai4se-kit/tutor "
@@ -126,10 +126,11 @@ def render(part: str = "learner") -> None:
             _header("Receive the Course File")
             with st_zoom(54):  # tuned by measure (bottom <= 1000 px)
                 who("those whose sprint plans a deployment — once, on day 5 or 6.")
-                before([("Your trainer sent you « env-training.txt » in a private Teams message.",
+                before([("Your trainer sent you the course file (« .env.training » or « env-training.txt ») in a private "
+                         "Teams message.",
                          "Tell your trainer your number in the tracking sheet; they send it.")])
-                step("1. In Teams, open « env-training.txt », select all its text and copy it. Do not save the file "
-                     "in your project's folder.")
+                step("1. In Teams, open the course file, select all its text and copy it. Never save « .env.training » or "
+                     "« env-training.txt » in your project's folder.")
                 step("2. Open a second terminal (this file never goes through opencode) and go to the folder you "
                      "deploy:")
                 options(2, FOLDERS, zoom=170, language="bash")

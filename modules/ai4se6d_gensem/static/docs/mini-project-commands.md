@@ -256,11 +256,11 @@ Nothing to type: your README says the app is shown on your laptop.
 
 ### A. Receive the course file — terminal only
 
-**Before you start:** your trainer sent you `env-training.txt` in a private Teams message. Ask for it as soon as a
+**Before you start:** your trainer sent you the course file (`.env.training` or `env-training.txt`) in a private Teams message. Ask for it as soon as a
 sprint plans a deployment: without it, `/gse-deploy` asks for your role and offers a paid server (« Solo »): stop
 and ask your trainer. This file never goes through opencode.
 
-Copy all its text; do not save the file in your project's folder. **T**, in a second terminal (opencode stays
+Copy all its text; never save `.env.training` or `env-training.txt` in your project's folder. **T**, in a second terminal (opencode stays
 open), go to the folder you deploy:
 
 A.a Your project
