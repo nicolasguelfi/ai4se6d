@@ -532,7 +532,7 @@ NOTES = {
     "project_start": {
         "steps": [
             ("Trainer action", "Learners do it — on their machine, about 45 minutes. Slide 1 (steps 1-3): repository, GSE-One started, Full chosen. Slide 2 (steps 4-7): .gse/ committed, backlog, card shown, save. Collect every repository address (Teams direct message or e-mail); check each repository is public and its .gitignore lists .env."),
-            ("Watch for", ".gse/ listed in .gitignore; extra ideas written into the plan instead of the backlog; a learner who accepts Lightweight or Micro at the mode Gate; a learner who lets /gse-go continue into collect/assess/plan; a folder outside ~/ai4se without tutor add; a card still « reduce »."),
+            ("Watch for", ".gse/ listed in .gitignore; extra ideas written into the plan instead of the backlog; a learner who accepts Lightweight or Micro without saying why: ask them to record the choice as a decision (DEC-NNN) — trying another lifecycle on purpose is allowed; a learner who lets /gse-go continue into collect/assess/plan; a folder outside ~/ai4se without tutor add; a card still « reduce »."),
             ("Full mode", "The complete GSE-One cycle used on CalcApp. For a small project /gse-go proposes Lightweight (plan → requirements → production → delivery); the learner chooses Full at that Gate, to practise the whole cycle on their own project. Check that /gse-status shows Full."),
             (".gse/ folder", "GSE-One's state of the project (config, profile, status, backlog, plan): its memory, and what the trainer reads."),
             ("gse-advisor issues", "GitHub issues the trainer may open with that label; /gse-plan shows them and the learner accepts, defers or declines each one."),
