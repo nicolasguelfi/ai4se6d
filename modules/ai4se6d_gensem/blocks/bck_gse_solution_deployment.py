@@ -49,4 +49,5 @@ def build():
         ],
         foot="Concept only — the course set-up for exercise « Deploy CalcApp » comes next.",
         notes=_NOTES,
+        zoom=85,
     )

@@ -25,11 +25,12 @@ _NOTES = [
 
 def build():
     with st_block(s.project.containers.page_fill_center):
-        st_write(bs.cycle, "Day 5", tag=t.div)
-        with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
-            with h.cell():
-                st_write(bs.title, "Your Mini-Project", tag=t.div, toc_lvl="1", label="Mini-project")
-            with h.cell():
-                st_hover_tooltip(title="Trainer notes — Your Mini-Project", entries=_NOTES, position="left",
-                                 width="50vw")
-        st_write(bs.sub, "Your project, your stack, your pace", tag=t.div)
+        with st_zoom(160):
+            st_write(bs.cycle, "Day 5", tag=t.div)
+            with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
+                with h.cell():
+                    st_write(bs.title, "Your Mini-Project", tag=t.div, toc_lvl="1", label="Mini-project")
+                with h.cell():
+                    st_hover_tooltip(title="Trainer notes — Your Mini-Project", entries=_NOTES, position="left",
+                                    width="50vw")
+            st_write(bs.sub, "Your project, your stack, your pace", tag=t.div)

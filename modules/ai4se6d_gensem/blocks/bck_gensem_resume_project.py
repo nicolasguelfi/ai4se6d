@@ -49,7 +49,7 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Back to Your Project", entries=_NOTES,
                                      position="left", width="60vw")
-        with st_zoom(69):  # tuned by measure (bottom <= 1000 px)
+        with st_zoom(75):  # tuned by measure (bottom <= 1000 px)
             who("everyone.")
             before([
                 ("The kit and GSE-One are updated, and you are in a terminal.", UPDATE_SLIDE + "."),

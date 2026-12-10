@@ -51,7 +51,7 @@ _NOTES = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(62):
+        with st_zoom(90):
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
                     st_write(bs.heading, "Logs: What Really Happened", tag=t.div, toc_lvl="+1",
@@ -61,7 +61,8 @@ def build():
                                      position="left", width="60vw")
             row_grid("18% 26% 52%", header=[(bs.hdr, "Log"), (bs.hdr, "Written"), (bs.hdr, "Tells you")],
                      rows=[[(bs.lbl, name), (bs.txt, when), (bs.txt, what)] for name, when, what in ROWS])
-            with st_list(l_style=bs.body, li_style=bs.body, list_type=lt.unordered) as l:
+            st_space("v", "4vh")
+            with st_list(l_style=bs.body, li_style=bs.body, list_type=lt.unordered, item_gap="4vh") as l:
                 with l.item(): st_write(bs.body, "The app writes to its standard output; the platform collects it")
                 with l.item(): st_write(bs.body, "Read for the first error, not the last line")
                 with l.item(): st_write(bs.body, (bs.label, "Health check"), ": an address the platform calls "
