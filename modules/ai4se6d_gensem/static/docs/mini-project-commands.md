@@ -60,6 +60,19 @@ Label `gse-advisor` and your trainer invited as a collaborator, so that the trai
 @INVITE_MANUAL@
 ```
 
+### Check your project — everyone; again whenever something looks wrong
+
+**O**
+```
+@CHECK_PROMPT@
+```
+**Manual variant — T**, in your project's folder:
+```
+@CHECK@
+```
+Each line: « OK » fine; « TO DO » run the fix it gives, then check again; « LATER » is checked once the lines above
+it are OK. Go on when the last line says « All OK. ».
+
 ## 2. Is your card ready? — everyone
 
 **Before you start:** you are in opencode, in your project, and `/gse-resume` says « Full mode » (step 1).

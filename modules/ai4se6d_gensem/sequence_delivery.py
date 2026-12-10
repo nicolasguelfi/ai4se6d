@@ -40,6 +40,7 @@ BLOCKS_DELIVERY = [
     blocks.bck_project_advisor,  # the trainer as advisor, before the repository is created (NG, j34j « explain=A »)
     blocks.bck_gensem_tryit_project_start,  # session opener
     blocks.bck_gensem_sheet_project_start_steps,
+    blocks.bck_gensem_sheet_project_start_steps1b,  # step 2 alone: step 1 grew with the existing-project case (NG, 2026-12-10)
     blocks.bck_gensem_sheet_project_start_steps2,  # PRACTICE-22, three slides (NG, j34c « e18=couper », then 2026-12-02)
     blocks.bck_gensem_sheet_project_start_steps3,
     blocks.bck_gensem_sheet_project_start_check,

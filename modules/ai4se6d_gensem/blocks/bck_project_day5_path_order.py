@@ -34,7 +34,7 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title=f"Trainer notes — {ORDER_TITLE}", entries=_NOTES, position="left",
                                      width="50vw")
-        with st_zoom(80):  # tuned by measure (bottom <= 1000 px)
+        with st_zoom(76):  # tuned by measure (bottom <= 1000 px)
             info("read it now; nothing to type on this slide. Each slide of the path starts with its step 0.")
             with st_list(l_style=bs.body, li_style=bs.body, list_type=lt.ordered) as l:
                 for title, what in PATH:

@@ -21,6 +21,9 @@ _NOTES = [
      "~/ai4se/miniproject/docs/project.md: in the mini-project it is already there and nothing changes."),
     ("A project you already had", "Its folder does not hold the card: the prompt copies it (cp -n in the manual "
      "variant never overwrites) and commits it, so the check, the stack choice and /gse-reqs can read it."),
+    ("Card never committed", "On day 4 no step committed docs/project.md (/gse-go commits only .gitignore and "
+     "docs/intent.md): the prompt commits it when « git ls-files » does not list it, so it reaches GitHub and the "
+     "trainer reads it. The manual variant commits only when something changed: running it twice does no harm."),
 ]
 
 

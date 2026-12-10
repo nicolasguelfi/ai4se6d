@@ -26,9 +26,12 @@ READY, NOT_READY = "READY", "NOT READY"
 IMPORT_TITLE = "Your Card in Your Project"  # bck_project_card_import (split, NG 2026-12-09)
 
 _CARD_PROMPT = (f'Check that "{CARD}" exists in this project. If it is missing, copy it from "{CARD_SOURCE}". '
-                f'Commit it with the message "docs: add my project card" if it is new, then show me its headings.')
-_CARD_MANUAL = (f"mkdir -p docs && cp -n {CARD_SOURCE} {CARD} && git add {CARD} && "
-                'git commit -m "docs: add my project card"')
+                f'If "git ls-files {CARD}" lists nothing, commit it with the message "docs: add my project card". '
+                "Then show me its headings.")
+# « ; » after cp -n: cp -n fails when the card is already there (macOS), and the commit must still run when the card
+# was never committed on day 4 (NG, 2026-12-10); the commit runs only when something is staged.
+_CARD_MANUAL = (f"mkdir -p docs && cp -n {CARD_SOURCE} {CARD}; git add {CARD} && "
+                f'{{ git diff --cached --quiet -- {CARD} || git commit -m "docs: add my project card"; }}')
 _TEST = (f'Check my project card "{CARD}" against this list, and change nothing: '
          "(1) the first line names the project, and every heading is filled: "
          + ", ".join(f'"{h}"' for h in HEADINGS) + "; "
