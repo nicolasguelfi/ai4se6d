@@ -47,6 +47,19 @@ GitHub repository and GSE-One in Full mode (day 4, Practice 22, steps 1 to 3).
 ```
 It must say « Full mode ». It does not? Day 4, Practice 22, steps 1 to 3, then come back here.
 
+### Invite your trainer — everyone, once
+
+Label `gse-advisor` and your trainer invited as a collaborator, so that the trainer's advice reaches `/gse-plan`:
+
+**O**
+```
+@INVITE_PROMPT@
+```
+**Manual variant — T**, in your project's folder:
+```
+@INVITE_MANUAL@
+```
+
 ## 2. Is your card ready? — everyone
 
 **Before you start:** you are in opencode, in your project, and `/gse-resume` says « Full mode » (step 1).

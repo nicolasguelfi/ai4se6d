@@ -29,6 +29,7 @@ bs = BlockStyles
 PATH = [
     ("Your Commands, in One File", "everyone: download it"),
     ("Back to Your Project", "everyone: /gse-resume"),
+    ("Invite Your Trainer", "everyone, once"),
     ("Your Card in Your Project", "everyone: copied when missing"),
     ("Is Your Card Ready?", "everyone: READY or NOT READY"),
     ("Finish Your Card", "only after NOT READY"),

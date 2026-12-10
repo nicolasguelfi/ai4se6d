@@ -67,4 +67,4 @@ def build():
             code(_RESUME, language="bash")
             step("3. Read the answer: it must say « Full mode ».")
             st_write(bs.foot, f"It does not say « Full mode »? {START_PRACTICE}, then come back here. "
-                     "It says « Full mode »: next slide.", tag=t.div)
+                     "It says « Full mode »: next slide, « Invite Your Trainer ».", tag=t.div)
