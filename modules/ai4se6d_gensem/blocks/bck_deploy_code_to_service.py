@@ -33,7 +33,8 @@ _NOTES = [
     ("Tag", "A git name fixed on one commit (e.g. v1.0, seen on day 4 with the delivery): it says exactly which "
      "version of the code is deployed, and lets you come back to it."),
     ("Build", "The automatic steps that turn source code into something that runs: install the dependencies, run the "
-     "tests, compile. For CalcApp: npm ci, npm run test:run, npm run build."),
+     "tests, compile. TypeScript stack: npm ci, npm run test:run, npm run build; Python stack: uv sync, pytest (no "
+     "compilation)."),
     ("Image", "A frozen package of everything the app needs to run — a minimal operating system, the runtime, the "
      "built app. Built once, it never changes; next slide."),
     ("Container", "One running copy of an image on a server, isolated from the other apps of that server. Several "

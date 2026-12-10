@@ -14,6 +14,7 @@ BLOCKS_DEPLOYMENT = [
     blocks.bck_deploy_title,
     blocks.bck_deploy_code_to_service,
     blocks.bck_deploy_container_image,
+    blocks.bck_deploy_container_python,  # the Python stack's Dockerfile (NG, 2026-12-10)
     blocks.bck_deploy_server,
     blocks.bck_deploy_configuration,
     blocks.bck_deploy_logs,

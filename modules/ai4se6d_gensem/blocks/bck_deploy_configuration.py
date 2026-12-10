@@ -30,7 +30,8 @@ _NOTES = [
      "database address, a key. The code stays the same."),
     ("Environment variable", "A named value given to a program by the system when it starts, outside the code. "
      "Example: PORT=3000; the app reads it (process.env.PORT in Node.js) instead of writing 3000 in the code."),
-    ("PORT", "The usual environment variable that tells a web app on which port to listen (3000 for CalcApp)."),
+    ("PORT", "The usual environment variable that tells a web app on which port to listen (3000 for the TypeScript stack, 8000 for the "
+     "Python stack)."),
     ("API key", "An API (Application Programming Interface) is a service other programs call, e.g. a payment or an "
      "AI model service. Its key is a secret string that identifies you and is billed to you — like the OpenRouter "
      "key of opencode."),

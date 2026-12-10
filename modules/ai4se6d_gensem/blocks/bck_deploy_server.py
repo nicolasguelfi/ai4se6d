@@ -26,7 +26,8 @@ _NOTES = [
     ("Server", "A computer in a data centre, rented by the month, always on and connected. The course uses one "
      "shared server for all learners."),
     ("Port", "A number that tells which program of a machine receives a network request: one machine, many programs, "
-     "one port each. Web browsers use 443 for HTTPS; CalcApp's container listens on 3000."),
+     "one port each. Web browsers use 443 for HTTPS; your container listens on 3000 (TypeScript stack) or 8000 "
+     "(Python stack)."),
     ("Routes the address to it (reverse proxy)", "One program on the server receives every web request on port 443 "
      "and forwards it to the right container according to the domain name asked for. It is called a reverse proxy; "
      "Coolify uses one named Traefik."),
@@ -60,8 +61,8 @@ def build():
             st_space("v", "2vh")
             rows = [
                 ("Server", ["A machine that runs your containers day and night — not your laptop"]),
-                ("Port", ["The container listens on one (CalcApp: ", (bs.cmd, "3000"),
-                          "); the server routes the address to it"]),
+                ("Port", ["Your container listens on one (TypeScript: ", (bs.cmd, "3000"), ", Python: ",
+                          (bs.cmd, "8000"), "); the server routes the address to it"]),
                 ("Domain and HTTPS", ["A name that points to the server, a certificate so the browser trusts it"]),
                 ("Deployment platform", ["Does the chores — fetches your repository, builds the image, runs the "
                                          "container, routes the domain, restarts it when it crashes (the course "
