@@ -70,7 +70,7 @@ _NOTES = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(60):
+        with st_zoom(80):
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
                     st_write(bs.heading, "Image and Container", tag=t.div, toc_lvl="+1",
@@ -80,7 +80,7 @@ def build():
                                      position="left", width="60vw")
             with st_grid(cols="44% 54%", gap="24px") as g:
                 with g.cell():
-                    with st_list(l_style=bs.body, li_style=bs.body, list_type=lt.unordered) as l:
+                    with st_list(l_style=bs.body, li_style=bs.body, list_type=lt.unordered, item_gap="4vh") as l:
                         with l.item(): st_write(bs.body, (bs.label, "Image"), ": a frozen package — system, runtime, "
                                                 "your built app")
                         with l.item(): st_write(bs.body, (bs.label, "Container"), ": one running copy of an image, "

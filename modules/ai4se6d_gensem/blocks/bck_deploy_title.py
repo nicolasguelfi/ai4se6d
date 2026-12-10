@@ -25,10 +25,11 @@ _NOTES = [
 
 def build():
     with st_block(s.project.containers.page_fill_center):
-        st_write(bs.cycle, "Day 5 · morning", tag=t.div)
-        with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
-            with h.cell():
-                st_write(bs.title, "Deployment", tag=t.div, toc_lvl="1", label="Deployment")
-            with h.cell():
-                st_hover_tooltip(title="Trainer notes — Deployment", entries=_NOTES, position="left", width="60vw")
-        st_write(bs.sub, "From code to a service", tag=t.div)
+        with st_zoom(160):
+            st_write(bs.cycle, "Day 5 · morning", tag=t.div)
+            with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
+                with h.cell():
+                    st_write(bs.title, "Deployment", tag=t.div, toc_lvl="1", label="Deployment")
+                with h.cell():
+                    st_hover_tooltip(title="Trainer notes — Deployment", entries=_NOTES, position="left", width="60vw")
+            st_write(bs.sub, "From code to a service", tag=t.div)
