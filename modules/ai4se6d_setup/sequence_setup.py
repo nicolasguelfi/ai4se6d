@@ -19,6 +19,7 @@ BLOCKS = [
     blocks.bck_setup_step_kit,
     blocks.bck_setup_step_gse,
     blocks.bck_setup_step_github,
+    blocks.bck_setup_step_github_login,  # gh auth login (split, NG 2026-12-10)
     blocks.bck_setup_step_git_identity,
     blocks.bck_setup_step_check,
     blocks.bck_setup_step_tutor,
