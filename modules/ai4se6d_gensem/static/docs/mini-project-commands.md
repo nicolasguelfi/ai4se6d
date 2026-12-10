@@ -50,6 +50,14 @@ it are OK. Go on when the last line says « All OK. ». It checks git, GitHub (p
 GSE-One at the course version, the label `gse-advisor` and your trainer as collaborator, and that everything is
 pushed.
 
+**T** — day 5, once: invite your trainer to your repository (your trainer receives an e-mail), then check again:
+```
+@INVITE@
+```
+```
+@CHECK@
+```
+
 ## 1. Back to your project — everyone
 
 **Before you start:** **0b** says « All OK. »; your project is in Full mode (day 4, Practice 22, steps 1 to 3).

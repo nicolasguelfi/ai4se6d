@@ -58,7 +58,7 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title=f"Trainer notes — {CHECK_TITLE}", entries=_NOTES, position="left",
                                      width="55vw")
-        with st_zoom(67):  # tuned by measure (bottom <= 1000 px)
+        with st_zoom(63):  # tuned by measure (bottom <= 1000 px)
             who("everyone, first thing of day 5 and of day 6.")
             before([("You are in a terminal; opencode is not open.",
                      "In opencode, type /exit: you are back in the terminal.")])
@@ -69,4 +69,5 @@ def build():
                     zoom=140, language="bash")
             step("3. « TO DO »: run the fix it gives, then step 2 again. A « LATER » line is checked once the lines "
                  "above it are OK.")
-            step("4. The last line says « All OK. »: next slide.")
+            step("4. Go on when the last line says « All OK. » — on day 5, when only « label gse-advisor » and "
+                 "« trainer » still say « TO DO »: next slide invites your trainer.")

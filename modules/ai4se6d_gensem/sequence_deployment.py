@@ -30,6 +30,7 @@ BLOCKS_DEPLOYMENT = [
     blocks.bck_project_day5_path_order,  # information: the slides in order (split, NG 2026-12-09)
     blocks.bck_project_commands_file,  # every command in order, one Markdown file to download (NG, 2026-12-09)
     blocks.bck_project_check_project,  # daily gate: tutor update + tutor check until « All OK. » (NG, 2026-12-10)
+    blocks.bck_project_invite_trainer,  # the CalcApp block: label + trainer invited, e-mail (NG, 2026-12-10, P1)
     blocks.bck_gensem_resume_project,  # /gse-resume, Full mode (late learners: Practice 22)
     blocks.bck_project_card_import,  # the card in the project (copied when missing)
     blocks.bck_project_card_ready,  # READY / NOT READY check (d56b « carte=test »)
