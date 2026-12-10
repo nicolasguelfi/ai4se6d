@@ -272,9 +272,14 @@ A.b CalcApp, to rehearse
 ```
 cd @CALCAPP@
 ```
-**T** — must print `.env` (nothing printed: run `@KIT@/tutor check` and the fix it gives):
+**T** — make git ignore `.env` and both names of the course file; the check prints the three names:
 ```
-git check-ignore .env
+# adds each name to .gitignore when it is missing
+for f in .env .env.training env-training.txt; do grep -qxF "$f" .gitignore 2>/dev/null || printf '\n%s\n' "$f" >> .gitignore; done
+# check: prints the three names
+git check-ignore .env .env.training env-training.txt
+# says « nothing to commit » when they were already there
+git add .gitignore && git commit -m "chore: ignore .env and the course file"
 ```
 **T**
 ```

@@ -58,6 +58,15 @@ _TRAINER = [
 FOLDERS = [("Your project", "# a project you already had: cd followed by its path\ncd ~/ai4se/miniproject"),
            ("CalcApp, to rehearse", "cd ~/ai4se/calcapp")]
 PASTE_TITLE = "Paste the Course File"
+# step 3, verbatim from the kit's syllabus/hd12-day6-pm.md (kit 022720a, NG 2026-12-10): .env.training was not
+# ignored in 4 of the 7 public mini-projects; idempotent, works without a .gitignore or its final newline
+IGNORE = ("# adds each name to .gitignore when it is missing\n"
+          "for f in .env .env.training env-training.txt; do grep -qxF \"$f\" .gitignore 2>/dev/null "
+          "|| printf '\\n%s\\n' \"$f\" >> .gitignore; done\n"
+          "# check: prints the three names\n"
+          "git check-ignore .env .env.training env-training.txt\n"
+          "# says « nothing to commit » when they were already there\n"
+          "git add .gitignore && git commit -m \"chore: ignore .env and the course file\"")
 _WARNING = ("Never paste this file into opencode or any chat, never commit it: it can change every app on the "
             "server. It is revoked after the course.")
 
@@ -74,8 +83,9 @@ _NOTES = [
      "learner06. The course wants v + two digits: send the course file with vXX, and say « v07, not learner07 »."),
     ("Why nano and copy-paste", "On Windows (WSL) the Downloads folder is under /mnt/c/Users/<name>/Downloads, a path "
      "that changes with the machine; pasting into nano works the same on Windows (WSL), Ubuntu and macOS."),
-    ("Command — git check-ignore .env", "Prints .env when git ignores it. Nothing printed: ~/ai4se/ai4se-kit/tutor "
-     "check gives the fix (« .gitignore lists .env »)."),
+    ("Command — for f in … >> .gitignore", "Adds .env, .env.training and env-training.txt to .gitignore, each "
+     "only when it is missing (grep -qxF: exact whole line); a second run changes nothing. Then git check-ignore "
+     "prints the three names, and the commit records .gitignore (« nothing to commit » when already there)."),
     ("Command — nano .env", "Opens (or creates) the file .env of the current folder in the terminal editor nano. "
      "Ctrl+O writes the file (Enter confirms the name), Ctrl+X quits."),
     ("Command — grep -c '^DEPLOY_USER=v[0-9][0-9]$' .env", "Counts the lines that are exactly DEPLOY_USER= followed "
@@ -118,7 +128,7 @@ def _warning() -> None:
 
 
 def render(part: str = "learner") -> None:
-    """« learner » = steps 0-3 (copy the text, go to the folder you deploy, check .env is ignored); « paste » =
+    """« learner » = steps 0-3 (copy the text, go to the folder you deploy, make git ignore .env and the course file); « paste » =
     steps 4-6 (nano, the identifier, the check) on the next slide; « trainer » = the trainer's actions, one coloured
     column (split 2026-12-09 and 2026-12-10, NG: « deux slides si la compression est trop grande »)."""
     with st_block(s.project.containers.page_fill_top):
@@ -134,17 +144,17 @@ def render(part: str = "learner") -> None:
                 step("2. Open a second terminal (this file never goes through opencode) and go to the folder you "
                      "deploy:")
                 options(2, FOLDERS, zoom=170, language="bash")
-                step("3. Check that git ignores « .env » — it must print « .env »:")
-                code("git check-ignore .env", zoom=170, language="bash")
-                step("   Nothing printed? Run « ~/ai4se/ai4se-kit/tutor check » and the fix it gives, then step 3 "
-                     "again. Then: next slide.")
+                step("3. Make git ignore « .env » and both names of the course file — the check prints the three "
+                     "names:")
+                code(IGNORE, zoom=125, language="bash")
+                step("   Then: next slide.")
             return
         if part == "paste":
             _header(PASTE_TITLE)
             with st_zoom(54):  # tuned by measure (bottom <= 1000 px)
                 who("those whose sprint plans a deployment — once, on day 5 or 6.")
                 before([("You are in the second terminal, in the folder of step 2, and « git check-ignore .env » "
-                         "prints « .env ».", "Slide « Receive the Course File ».")])
+                         "prints « .env ».", "Slide « Receive the Course File », step 3.")])
                 step("4. Open the file:")
                 code("nano .env", zoom=170, language="bash")
                 step("5. Paste. On the line « DEPLOY_USER= », write v + your two-digit number in the tracking sheet, "
