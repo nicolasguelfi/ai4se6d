@@ -22,7 +22,7 @@ _CODE_ZOOM = 118  # st_code font_size is not applied by Pygments: zoom instead
 # One box per environment, always Windows, Ubuntu, macOS last (NG, 2026-11-24: learners copy the wrong lines)
 _GH_WIN_UBUNTU = "# Windows (WSL) | Ubuntu\nsudo apt install gh"
 _GH_MACOS = "# macOS\nbrew install gh"
-_GH_LOGIN = "# then, every system:\ngh auth login           # GitHub.com, HTTPS, browser"
+_GH_LOGIN = "# then, every system: GitHub.com, HTTPS, browser\ngh auth login"
 
 _NOTES = [
     ("Trainer action",

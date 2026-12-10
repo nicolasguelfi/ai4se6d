@@ -19,7 +19,8 @@ _GSE = (
     "cd ~/ai4se/calcapp && git switch -c chore/gse-one main\n"
     "curl -fsSL https://raw.githubusercontent.com/nicolasguelfi/gensem/main/install.sh \\\n"
     "  | GSE_PLATFORM=opencode sh\n"
-    "cp ~/ai4se/ai4se-kit/syllabus/tracking-sheet.md docs/tracking.md   # your tracking sheet, days 3-4\n"
+    "# your tracking sheet, days 3-4\n"
+    "cp ~/ai4se/ai4se-kit/syllabus/tracking-sheet.md docs/tracking.md\n"
     "git add . && git commit -m \"chore: install GSE-One\"\n"
     "git switch main && git merge --no-ff --no-edit chore/gse-one"
 )

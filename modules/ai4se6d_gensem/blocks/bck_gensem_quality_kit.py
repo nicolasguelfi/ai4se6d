@@ -20,14 +20,19 @@ class BlockStyles:
 bs = BlockStyles
 
 _CHECK = (
-    "cd ~/ai4se/calcapp           # stay on your branch: ci.yml is on every branch since day 2\n"
-    "ls .github/workflows        # ci.yml: continuous integration (CI)\n"
-    "npm run test:coverage       # the tests, then the coverage table"
+    "# stay on your branch: ci.yml is on every branch since day 2\n"
+    "cd ~/ai4se/calcapp\n"
+    "# ci.yml: continuous integration (CI)\n"
+    "ls .github/workflows\n"
+    "# the tests, then the coverage table\n"
+    "npm run test:coverage"
 )
 
 _RUNS = (
-    "gh run list --limit 5                              # your last 5 CI runs on GitHub\n"
-    "echo \"$(gh repo view --json url -q .url)/actions\"  # the link to their page on GitHub"
+    "# your last 5 CI runs on GitHub\n"
+    "gh run list --limit 5\n"
+    "# the link to their page on GitHub\n"
+    "echo \"$(gh repo view --json url -q .url)/actions\""
 )
 
 _ASK = ("In my project ~/ai4se/calcapp, check that it has a continuous-integration workflow for GitHub and a "
@@ -97,12 +102,12 @@ def build():
         with st_zoom(80):  # content, tuned by measure (bottom <= 1000 px); the title keeps its own zoom
             st_write(bs.body, "You merged it on day 2: every push already runs lint, tests with coverage and the "
                      "build on GitHub. Check it:", tag=t.div)
-            with st_zoom(165):
+            with st_zoom(105):
                 st_code(s.none, code=_CHECK, language="bash", line_numbers=False)
             st_ask_opencode(_ASK, zoom=87)
             st_write(bs.body, "CI (continuous integration): after each push, GitHub runs your lint, tests and build on "
                      "its own servers; each push = one run, green ✓ or red ✗. See your runs:", tag=t.div)
-            with st_zoom(165):
+            with st_zoom(105):
                 st_code(s.none, code=_RUNS, language="bash", line_numbers=False)
             st_write(bs.body, "Open the link it prints: Cmd+click (macOS), Ctrl+click (Windows WSL, Ubuntu).", tag=t.div)
             st_write(bs.foot, "You read the results later this morning (exercise « Measure Your CalcApp »).", tag=t.div)

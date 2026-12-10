@@ -16,11 +16,12 @@ class BlockStyles:
     source = s.project.citation + s.large + s.center_txt
 bs = BlockStyles
 
-_CODE_ZOOM = 95  # code readable in the room; tuned by measure so the slide fills one screen (NG, 2026-11-24)
+_CODE_ZOOM = 75  # code readable in the room; tuned by measure so the slide fills one screen (NG, 2026-11-24)
 
 
 _STAT = """\
-git diff j2-start --stat    # how many lines did you change today?"""
+# how many lines did you change today?
+git diff j2-start --stat"""
 
 _NOTES = [
     ("Trainer action",

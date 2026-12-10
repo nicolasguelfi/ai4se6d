@@ -18,7 +18,7 @@ class BlockStyles:
     done_label = Style.create(s.bold + s.project.colors.success, "ship_release_done")
 bs = BlockStyles
 
-_CODE_ZOOM = 112  # code readable in the room; tuned by measure so the slide fills one screen (NG, 2026-11-24)
+_CODE_ZOOM = 80  # code readable in the room; tuned by measure so the slide fills one screen (NG, 2026-11-24)
 
 # Text left-aligned (NG, 2026-11-23: same recipes as the intro module)
 _left = Style("text-align:left;", "ship_release_left")
@@ -81,10 +81,13 @@ _NOTES = [
 
 _SHIP = """\
 git switch mywork
-git merge fix/review          # + any finished feat/ branch not merged yet
-npm run test:run              # all green? if not, fix before tagging
+# + any finished feat/ branch not merged yet
+git merge fix/review
+# all green? if not, fix before tagging
+npm run test:run
 git tag v0.1
-git switch -C main mywork     # main = your v0.1 (it held only the starter)
+# main = your v0.1 (it held only the starter)
+git switch -C main mywork
 git log --oneline --graph --decorate -10"""
 
 

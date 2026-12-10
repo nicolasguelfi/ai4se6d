@@ -21,15 +21,19 @@ class BlockStyles:
     skip = Style.create(s.project.titles.body + s.bold + s.project.colors.highlight + s.center_txt, "phase_skip")
 bs = BlockStyles
 
-_CODE_ZOOM = 112  # one line per command; tuned by measure (bottom <= 1000 px at 1920x1080)
+_CODE_ZOOM = 74  # one line per command; tuned by measure (bottom <= 1000 px at 1920x1080)
 
 _RESTART = """\
-cd ~/ai4se && test ! -e calcapp || mv calcapp calcapp-day2      # your old CalcApp, kept aside
+# your old CalcApp, kept aside
+cd ~/ai4se && test ! -e calcapp || mv calcapp calcapp-day2
 git clone https://github.com/nicolasguelfi/calcapp-starter calcapp
-cd calcapp && git switch -C main p3-start && git tag v0.1      # « have diverged »: expected
-git merge --no-edit origin/main      # README.md conflicts: keep the tag's (next line)
+# « have diverged »: expected
+cd calcapp && git switch -C main p3-start && git tag v0.1
+# README.md conflicts: the line after it keeps the tag's
+git merge --no-edit origin/main
 git checkout --ours README.md && git add README.md && git commit --no-edit
-npm ci && npm run test:run           # every test green"""
+# every test green
+npm ci && npm run test:run"""
 
 _NOTES = [
     ("Trainer action",

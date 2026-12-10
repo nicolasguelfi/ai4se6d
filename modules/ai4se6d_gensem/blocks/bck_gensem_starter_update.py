@@ -21,11 +21,14 @@ class BlockStyles:
 bs = BlockStyles
 
 _CMD = (
-    "~/ai4se/ai4se-kit/tutor update   # it prints a fix: line for GSE-One? run that line\n"
-    "~/ai4se/ai4se-kit/tutor          # in a second terminal: your tutor window\n"
+    "# it prints a fix: line for GSE-One? run that line\n"
+    "~/ai4se/ai4se-kit/tutor update\n"
+    "# in a second terminal: your tutor window\n"
+    "~/ai4se/ai4se-kit/tutor\n"
     "cd ~/ai4se/calcapp && git switch main\n"
     "git fetch origin\n"
-    "git merge --no-edit origin/main ||       # conflict on README.md? the next line keeps yours\n"
+    "# conflict on README.md? the line after it keeps yours\n"
+    "git merge --no-edit origin/main ||\n"
     "  { git checkout --ours README.md && git add README.md && git commit --no-edit; }\n"
     "npm ci && npm run test:run"
 )
@@ -105,7 +108,7 @@ def build():
                                      position="left", width="50vw")
             st_write(bs.body, "First your tutor, then the starter's fix (tests on Node 26, coverage counted once) "
                      "merged into your main:", tag=t.div)
-            with st_zoom(150):
+            with st_zoom(112):
                 st_code(s.none, code=_CMD, language="bash", line_numbers=False)
             st_ask_opencode(_ASK, zoom=87)
             st_write(bs.body, "Done when every test passes. After Phase 2 the merge prints « Already up to date »: "

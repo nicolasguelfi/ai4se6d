@@ -17,14 +17,15 @@ class BlockStyles:
     done_label = Style.create(s.bold + s.project.colors.success, "setup_done_label")
 bs = BlockStyles
 
-_CODE_ZOOM = 118  # st_code font_size is not applied by Pygments: zoom instead
+_CODE_ZOOM = 110  # st_code font_size is not applied by Pygments: zoom instead
 # nvm = the installer recommended on nodejs.org/en/download (v0.41.0 checked 2026-11-09).
 # One box per environment, always Windows, Ubuntu, macOS last (NG, 2026-11-24: learners copy the wrong lines)
 _WIN_UBUNTU = (
     "# Windows (WSL) | Ubuntu — nvm\n"
     "sudo apt-get install -y libatomic1\n"
     "curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.41.0/install.sh | bash\n"
-    '. "$HOME/.nvm/nvm.sh"          # load nvm in this terminal\n'
+    "# load nvm in this terminal\n"
+    '. "$HOME/.nvm/nvm.sh"\n'
     "nvm install --lts"
 )
 _MACOS = "# macOS\nbrew install node"

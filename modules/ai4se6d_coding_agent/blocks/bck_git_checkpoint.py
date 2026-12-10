@@ -14,14 +14,15 @@ class BlockStyles:
     quote = Style.create(s.project.titles.subtitle + s.center_txt, "gitcp_quote")
 bs = BlockStyles
 
-_CODE_ZOOM = 132  # code readable in the room; tuned by measure so the slide fills one screen (NG, 2026-11-24)
+_CODE_ZOOM = 105  # code readable in the room; tuned by measure so the slide fills one screen (NG, 2026-11-24)
 
 _CHECKPOINT = """\
 git add -A && git commit -m "chore: checkpoint before refactor"
 # ... let the agent work ...
-git diff          # happy? test and commit.   not happy?
-git restore --staged --worktree .   # back to the checkpoint:
-#   every change since is lost (never-added files stay)"""
+# happy? test and commit.   not happy?
+git diff
+# back to the checkpoint: every change since is lost (never-added files stay)
+git restore --staged --worktree ."""
 
 
 _NOTES = [

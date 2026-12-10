@@ -12,15 +12,21 @@ class BlockStyles:
     tip = Style.create(s.project.titles.body_accent + s.center_txt, "gitcmd_tip")  # neutral: a tip, not an order
 bs = BlockStyles
 
-_CODE_ZOOM = 107  # code readable in the room; tuned by measure so the slide fills one screen (NG, 2026-11-24)
+_CODE_ZOOM = 60  # code readable in the room; tuned by measure so the slide fills one screen (NG, 2026-11-24)
 
 _COMMANDS = """\
-git status                  # what changed? run it all the time
-git diff                    # the exact lines: your review tool
-git add src/App.tsx         # one file, e.g.: stage what you reviewed
-git commit -m "feat: ..."   # snapshot with a message
-git log --oneline           # the timeline
-git restore src/App.tsx     # throw an unwanted change away"""
+# what changed? run it all the time
+git status
+# the exact lines: your review tool
+git diff
+# one file, e.g.: stage what you reviewed
+git add src/App.tsx
+# snapshot with a message
+git commit -m "feat: ..."
+# the timeline
+git log --oneline
+# throw an unwanted change away
+git restore src/App.tsx"""
 
 
 _NOTES = [

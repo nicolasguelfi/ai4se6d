@@ -15,14 +15,18 @@ bs = BlockStyles
 
 _CMD = (
     "cd ~/ai4se/calcapp && git switch main\n"
+    "# old calcapp kept as calcapp-day2\n"
     "r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner 2>/dev/null) \\\n"
-    "  && gh repo rename calcapp-day2 -R \"$r\" --yes   # old calcapp kept as calcapp-day2\n"
+    "  && gh repo rename calcapp-day2 -R \"$r\" --yes\n"
     "gh repo create calcapp --public --source=. --remote=mine\n"
-    "r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner)    # your-login/calcapp\n"
+    "# your-login/calcapp\n"
+    "r=$(gh repo view calcapp --json nameWithOwner -q .nameWithOwner)\n"
     "gh repo set-default \"$r\" && gh label create gse-advisor --color 5319E7\n"
-    "gh api -X PUT \"repos/$r/collaborators/nicolasguelfi\"     # invites the trainer\n"
+    "# invites the trainer\n"
+    "gh api -X PUT \"repos/$r/collaborators/nicolasguelfi\"\n"
     "git push mine --all && git push mine --tags\n"
-    "gh repo view calcapp --json url -q .url      # your repository address"
+    "# your repository address\n"
+    "gh repo view calcapp --json url -q .url"
 )
 
 
@@ -94,7 +98,7 @@ def build():
                                      position="left", width="50vw")
             st_write(bs.body, "Your own repository, which the trainer can follow. Copy these lines, one after the other:",
                      tag=t.div)
-            with st_zoom(128):
+            with st_zoom(94):
                 st_code(s.none, code=_CMD, language="bash", line_numbers=False)
             st_write(bs.body, "Done when the last line prints your address, https://github.com/your-login/calcapp. "
                      "Push again before each break and every evening.", tag=t.div)

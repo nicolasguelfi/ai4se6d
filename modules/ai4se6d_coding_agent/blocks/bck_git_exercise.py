@@ -15,20 +15,23 @@ class BlockStyles:
     timer = Style.create(s.project.titles.stat + s.center_txt, "git_ex_timer")
 bs = BlockStyles
 
-_CODE_ZOOM = 102  # code readable in the room; tuned by measure so the slide fills one screen (NG, 2026-11-24)
+_CODE_ZOOM = 83  # code readable in the room; tuned by measure so the slide fills one screen (NG, 2026-11-24)
 
 _STEPS = """\
-~/ai4se/ai4se-kit/tutor update   # first: today's notes; then reopen the tutor window
+# first: today's notes; then reopen the tutor window
+~/ai4se/ai4se-kit/tutor update
 cd ~/ai4se
 git clone https://github.com/nicolasguelfi/calcapp-starter calcapp
 cd calcapp && git checkout -b mywork j2-start && git merge origin/main && npm ci
-npm run test:run            # all green?
+# all green?
+npm run test:run
 git switch -c feat/hello
 # change one line of README.md, then:
 git status && git diff
 git add README.md && git commit -m "docs: say hello"
 # break a file in src/ on purpose, look at git diff, then:
-BROKEN=src/App.tsx          # the file you broke
+# the file you broke
+BROKEN=src/App.tsx
 git restore "$BROKEN" && npm run test:run"""
 
 

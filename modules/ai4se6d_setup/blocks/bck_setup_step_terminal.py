@@ -19,7 +19,7 @@ class BlockStyles:
     done_label = Style.create(s.bold + s.project.colors.success, "setup_done_label")
 bs = BlockStyles
 
-_CODE_ZOOM = 190  # st_code font_size is not applied by Pygments: zoom instead
+_CODE_ZOOM = 152  # st_code font_size is not applied by Pygments: zoom instead
 # Always Windows, Ubuntu, macOS last (NG, 2026-11-24)
 _OS = [
     ("Windows", "Ubuntu (WSL) app or the VM (see your VM access sheet). Not PowerShell."),
@@ -51,7 +51,7 @@ _NOTES = [
      "A $ in front of a name means « the value of this variable », not the name itself: echo SHELL prints the word "
      "SHELL, echo $SHELL prints its content."),
     ("Symbol — # then type this",
-     "Everything after # is a comment: the shell ignores it. Pasting the whole line is harmless; only echo $SHELL "
+     "Everything after # is a comment: the shell ignores it. Pasting both lines is harmless; only echo $SHELL "
      "runs."),
     ("Key — Ctrl + Alt + T / Cmd + Space",
      "Ubuntu: Ctrl + Alt + T opens a new terminal window. macOS: Cmd + Space opens Spotlight search; type Terminal and "
@@ -85,7 +85,7 @@ def build():
                     pass  # right margin
         st_space("v", "3vh")
         with st_zoom(_CODE_ZOOM):
-            st_code(s.none, code="echo $SHELL      # then type this", language="bash", line_numbers=False)
+            st_code(s.none, code="# then type this\necho $SHELL", language="bash", line_numbers=False)
         st_space("v", "3vh")
         with st_zoom(120), st_block(bs.done_box):
             st_write(bs.body, (bs.done_label, "Done when: "), "it ends in ", (bs.cmd, "bash"), " or ", (bs.cmd, "zsh"), ".")
