@@ -13,7 +13,6 @@ from exercise_sheets import PRACTICE, SHEETS
 # the day-4 practices that leave the state this path starts from (single source: exercise_sheets.py)
 CARD_PRACTICE = f"Day 4, Practice {PRACTICE['project_card']} « {SHEETS['project_card']['title']} »"
 START_PRACTICE = f"Day 4, Practice {PRACTICE['project_start']} « {SHEETS['project_start']['title']} », steps 1 to 3"
-UPDATE_SLIDE = "Slide « Update the Kit and GSE-One », start of today"
 ORDER_TITLE = "Your Path: the Slides in Order"  # bck_project_day5_path_order (split, NG 2026-12-09)
 
 
@@ -28,9 +27,8 @@ bs = BlockStyles
 # (slide title, who / what) — the titles of the next slides, in order
 PATH = [
     ("Your Commands, in One File", "everyone: download it"),
-    ("Back to Your Project", "everyone: /gse-resume"),
-    ("Invite Your Trainer", "everyone, once"),
     ("Check Your Project", "everyone: until « All OK. »"),
+    ("Back to Your Project", "everyone: /gse-resume"),
     ("Your Card in Your Project", "everyone: copied when missing"),
     ("Is Your Card Ready?", "everyone: READY or NOT READY"),
     ("Finish Your Card", "only after NOT READY"),
@@ -42,7 +40,7 @@ PATH = [
 
 _NOTES = [
     ("Trainer action", "Read it with the room — nothing to type. Ask who is missing a precondition: those learners "
-     "go to the practice named in step 0 first (day 4 slides), the others start « Back to Your Project »."),
+     "go to the practice named in step 0 first (day 4 slides), the others start « Check Your Project »."),
     ("Why this slide", "Day 4 and day 5 are a week apart; some learners missed day 4 or did not finish Practice 22. "
      "Every slide of the path starts with its own step 0, so a learner who joins late knows what to do."),
     ("Day 4 state", "Practice 21: ~/ai4se/miniproject/docs/project.md (the card). Practice 22: GitHub repository, "
@@ -65,7 +63,6 @@ def build():
             who("everyone, a new project or a project you already had.")
             st_space("v", "1vh")
             before([
-                ("The kit and GSE-One are updated.", UPDATE_SLIDE + "."),
                 ("Your project card « docs/project.md » exists.", CARD_PRACTICE + "."),
                 ("Your project has its GitHub repository and GSE-One in Full mode.", START_PRACTICE + "."),
             ])

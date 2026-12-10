@@ -41,7 +41,7 @@ _NOTES = [
     ("Read-only", "The trainer clones your repository into a private folder to read it, and a tool summarises every "
      "project on one page (plan, requirements, decisions, deployment); nothing is ever written back. A private "
      "repository is public; the learner invites nicolasguelfi as a collaborator and creates the label gse-advisor on "
-     "day 5 (slide « Invite Your Trainer »): only a collaborator can label an issue."),
+     "day 5 (slide « Check Your Project »): only a collaborator can label an issue."),
     ("Issue", "A ticket on GitHub (Issues tab of the repository): a title, a text, a discussion. The label gse-advisor "
      "tells GSE-One it is advice from an advisor."),
     ("Command — /gse-plan", "Opens a sprint. Its first step lists the open gse-advisor issues not yet handled and asks "

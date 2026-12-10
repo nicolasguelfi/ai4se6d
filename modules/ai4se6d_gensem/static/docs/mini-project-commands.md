@@ -21,57 +21,52 @@ says @PROJECT@.
 ```
 @UPDATE_PROMPT@
 ```
-Each project says « already at … » or shows a commit « chore: GSE-One … ». Then **O** `/exit`.
+CalcApp says « already at … » or shows a commit « chore: GSE-One … ». Then **O** `/exit`. Your own project is
+checked and updated in **0b**.
 
 **Manual variant — T**, the whole step:
 ```
 @UPDATE_MANUAL@
 ```
 
+### 0b. Check your project — everyone, first thing of day 5 and of day 6, before opencode
+
+**Before you start:** you are in a terminal; opencode is not open (in opencode, type `/exit`).
+
+**T** — update the kit:
+```
+@CHECK_UPDATE@
+```
+**T** — your mini-project:
+```
+@CHECK_NEW@
+```
+**T** — a project you already had: go to its folder, then:
+```
+@CHECK@
+```
+Each line: « OK » fine; « TO DO » run the fix it gives, then check again; « LATER » is checked once the lines above
+it are OK. Go on when the last line says « All OK. ». It checks git, GitHub (public repository), `.env`, your card,
+GSE-One at the course version, the label `gse-advisor` and your trainer as collaborator, and that everything is
+pushed.
+
 ## 1. Back to your project — everyone
 
-**Before you start:** step 0 done; your card `docs/project.md` exists (day 4, Practice 21); your project has its
-GitHub repository and GSE-One in Full mode (day 4, Practice 22, steps 1 to 3).
+**Before you start:** **0b** says « All OK. »; your project is in Full mode (day 4, Practice 22, steps 1 to 3).
 
 **T** — your mini-project of day 4:
 ```
 @OPEN@
 ```
-**T** — a project you already had: go to its folder, then:
+**T** — a project you already had: in its folder:
 ```
-@KIT@/tutor add "$PWD" && opencode
+opencode
 ```
 **O**
 ```
 /gse-resume
 ```
 It must say « Full mode ». It does not? Day 4, Practice 22, steps 1 to 3, then come back here.
-
-### Invite your trainer — everyone, once
-
-Label `gse-advisor` and your trainer invited as a collaborator, so that the trainer's advice reaches `/gse-plan`:
-
-**O**
-```
-@INVITE_PROMPT@
-```
-**Manual variant — T**, in your project's folder:
-```
-@INVITE_MANUAL@
-```
-
-### Check your project — everyone; again whenever something looks wrong
-
-**O**
-```
-@CHECK_PROMPT@
-```
-**Manual variant — T**, in your project's folder:
-```
-@CHECK@
-```
-Each line: « OK » fine; « TO DO » run the fix it gives, then check again; « LATER » is checked once the lines above
-it are OK. Go on when the last line says « All OK. ».
 
 ## 2. Is your card ready? — everyone
 
@@ -211,19 +206,13 @@ Manual variant of the push — **T**, in a second terminal: `cd @PROJECT@ && git
 
 ## 8. Day 6, first thing in the morning — everyone
 
-**Before you start:** you are in a terminal, opencode is not open yet; your project has had at least its first
-sprint (otherwise: steps 1 to 6 first).
+**Before you start:** **0b** says « All OK. » today (run it now); your project has had at least its first sprint
+(otherwise: steps 1 to 6 first).
 
-**T** — your mini-project (a project you already had: go to its folder, then `@KIT@/tutor add "$PWD" && opencode`):
+**T** — your mini-project (a project you already had: in its folder, `opencode`):
 ```
 @OPEN@
 ```
-**O**
-```
-@DAY6_UPDATE_PROMPT@
-```
-Manual variant — **T**, in a second terminal: `@KIT@/tutor update`
-
 **O**, one line at a time:
 ```
 /gse-resume

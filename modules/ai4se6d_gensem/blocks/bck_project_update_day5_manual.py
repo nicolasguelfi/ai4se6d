@@ -17,7 +17,7 @@ bs = BlockStyles
 _TITLE = "Update the Kit and GSE-One — Manual Variant"
 _NOTES = [
     ("Trainer action", "Learners do it — only those who prefer the terminal to the prompt of the previous slide. "
-     "The same commands as the prompt: tutor update, then tutor gse in each project folder."),
+     "The same commands as the prompt: tutor update, then tutor gse in CalcApp."),
 ]
 
 
@@ -36,5 +36,5 @@ def build():
                      "In opencode, type /exit: you are back in the terminal.")])
             manual([("say", "1. Run this block, one line at a time:"),
                     ("code", _CMD),
-                    ("say", "2. Each project says « already at … » or shows a commit « chore: GSE-One … »; a folder "
-                            "you do not have yet is reported missing. Then go on with the theory.")])
+                    ("say", "2. CalcApp says « already at … » or shows a commit « chore: GSE-One … ». Your own project "
+                            "is checked and updated on « Check Your Project ». Then go on with the theory.")])

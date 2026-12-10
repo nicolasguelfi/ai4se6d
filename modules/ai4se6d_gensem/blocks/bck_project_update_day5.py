@@ -15,8 +15,9 @@ from two_ways import before, code, step, who
 from blocks.bck_project_stack_start import KIT, PROJECT
 
 CALCAPP = "~/ai4se/calcapp"
-# every project folder that receives the course version of GSE-One, in this order
-PROJECTS = [CALCAPP, PROJECT]
+# CalcApp only: the learner's own project gets the course version of GSE-One on « Check Your Project » (tutor check,
+# fix « tutor gse »), after its git repository is checked (NG, 2026-12-10: tutor gse failed in a folder without git)
+PROJECTS = [CALCAPP]
 
 
 class BlockStyles:
@@ -29,7 +30,7 @@ bs = BlockStyles
 _CMD = "\n".join([f"{KIT}/tutor update"] + [f"cd {p} && {KIT}/tutor gse" for p in PROJECTS])
 _OPEN = f"cd {PROJECT} && opencode"
 _UPDATE_OPEN = f"cd {CALCAPP} && opencode"  # CalcApp exists for everyone since day 2; the mini-project may not (d56b)
-_PROMPT = (f'Run "{KIT}/tutor update". Then run "{KIT}/tutor gse" in each of these folders: '
+_PROMPT = (f'Run "{KIT}/tutor update". Then run "{KIT}/tutor gse" in the folder '
            + ", ".join(f'"{p}"' for p in PROJECTS) + ". Show me what each command printed.")
 
 _NOTES = [
@@ -44,11 +45,10 @@ _NOTES = [
     ("opencode", "opencode reads the GSE-One files when it starts: that is why step 3 ends with /exit; the slide "
      "« Back to Your Project » starts it again after the theory. Opencode first: the prompt makes the agent run the "
      "same commands as the manual variant."),
-    ("Both projects", "CalcApp (days 3-4) and the mini-project (days 4-6) get the same version, so the commands "
-     "learned on CalcApp behave the same on the mini-project."),
-    ("No mini-project folder", "A learner absent on day 4 has no ~/ai4se/miniproject: tutor gse says the folder is "
-     "missing, which is expected. Practice 22 (slide « Your Path to the First Sprint », step 0) installs GSE-One "
-     "there. opencode is started in CalcApp for that reason: that folder exists for everyone."),
+    ("Your own project", "Not updated here: « Check Your Project » (start of the mini-project) runs tutor check in "
+     "it, which checks git first, then asks for « tutor gse » when GSE-One is not at the course version. So tutor "
+     "gse never runs in a folder that is not a git repository (NG, 2026-12-10). opencode is started in CalcApp: "
+     "that folder exists for everyone."),
 ]
 
 
@@ -70,8 +70,8 @@ def build():
             code(_UPDATE_OPEN, language="bash")
             step("2. In opencode, type:")
             code(_PROMPT)
-            step("3. Each project says « already at … » or shows a commit « chore: GSE-One … »; a folder you do not "
-                 "have yet is reported missing (slide « Your Path to the First Sprint » says what to do). Then type "
-                 "/exit: opencode reads GSE-One again at its next start.")
+            step("3. CalcApp says « already at … » or shows a commit « chore: GSE-One … ». Your own project is "
+                 "checked and updated later, on « Check Your Project ». Then type /exit: opencode reads GSE-One "
+                 "again at its next start.")
             st_space("v", "2vh")
             st_write(bs.foot, "Prefer the terminal? The next slide gives the whole manual path.", tag=t.div)

@@ -21,9 +21,7 @@ from blocks.bck_project_stack_choose import _PROMPT as _CHOOSE
 from blocks.bck_project_card_ready import NOT_READY, READY, _CARD_MANUAL, _CARD_PROMPT, _TEST
 from blocks.bck_project_card_finish import _INTENT, _MANUAL as _INTENT_MANUAL, _SPARRING
 from blocks.bck_project_collect_assess import ASSESS, COLLECT
-from blocks.bck_project_invite_trainer import _INVITE_MANUAL, _INVITE_PROMPT
-from blocks.bck_project_check_project import CHECK, _CHECK_PROMPT
-from blocks.bck_project_resume_sprint import _UPDATE_PROMPT as _DAY6_UPDATE_PROMPT
+from blocks.bck_project_check_project import CHECK, CHECK_NEW, UPDATE as _CHECK_UPDATE
 from blocks.bck_project_stack_existing import _PROMPT as _ADAPT_PROMPT, _adapt, _check, _requirement
 from blocks.bck_project_update_day5 import CALCAPP, _CMD as _UPDATE_MANUAL, _OPEN, _PROMPT as _UPDATE_PROMPT, _UPDATE_OPEN
 
@@ -58,7 +56,6 @@ def markdown() -> str:
         "@CHECK_PROMPTS@": _per_stack(lambda name, _label, _c: f'Run "{_check(name)}" and show me the result.'),
         "@ADAPT_BLOCKS@": _per_stack(lambda name, _label, _c: _adapt(name)),
         "@CHECK_BLOCKS@": _per_stack(lambda name, _label, _c: _check(name)),
-        "@DAY6_UPDATE_PROMPT@": _DAY6_UPDATE_PROMPT,
         "@UPDATE_PROMPT@": _UPDATE_PROMPT,
         "@STACK_PROMPT@": _STACK_PROMPT,
         "@ADAPT_PROMPT@": _ADAPT_PROMPT,
@@ -74,9 +71,8 @@ def markdown() -> str:
         "@INTENT_MANUAL@": _INTENT_MANUAL,
         "@NOT_READY@": NOT_READY,  # before @READY@: « NOT READY » holds « READY »
         "@READY@": READY,
-        "@INVITE_PROMPT@": _INVITE_PROMPT,
-        "@INVITE_MANUAL@": _INVITE_MANUAL,
-        "@CHECK_PROMPT@": _CHECK_PROMPT,
+        "@CHECK_UPDATE@": _CHECK_UPDATE,
+        "@CHECK_NEW@": CHECK_NEW,
         "@CHECK@": CHECK,
         "@COLLECT@": COLLECT,
         "@ASSESS@": ASSESS,
