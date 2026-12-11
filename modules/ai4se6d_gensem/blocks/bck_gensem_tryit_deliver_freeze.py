@@ -9,8 +9,8 @@ bs = BlockStyles
 
 _NOTES = [
     ("Trainer action", "Read and comment — 30 seconds: the duration, the mode and the goal; the session starts now. "
-     "Learners deliver with /gse-deliver, tag the demo version and push: this is the closure (15:00); after it, no more change to the code."),
-    ("Timing", "The last half hour before 15:00: README, delivery, tag demo, push. At 15:00 the closure: the demos and final reviews start."),
+     "Learners deliver with /gse-deliver, tag the demo version and push; after it, no more change to the code. Then they hand in their sessions: the closure (15:00)."),
+    ("Timing", "From 14:30, about 20 minutes: delivery, tag demo, push. 14:50: hand in the sessions (PRACTICE-26). At 15:00 the closure: the demos and final reviews start."),
     ("Deliver", "/gse-deliver merges the sprint's reviewed task branches into main. In Full mode the review "
      "(/gse-review) comes first: a HIGH finding must be fixed or accepted at a Gate before the merge."),
     ("Release tag · demo tag", "/gse-deliver tags main with a version number (a release tag, e.g. v0.1.0). The "

@@ -1,4 +1,4 @@
-"""Slide — The comparison grid of PRACTICE-26 (optional appendix): two models, the same /gse-reqs (edition 2)."""
+"""Slide — The comparison grid of PRACTICE-27 (optional appendix): two models, the same /gse-reqs (edition 2)."""
 # @guideline: minimalist-visual + maximize-viewport
 from streamtex import *
 from streamtex.enums import Tags as t

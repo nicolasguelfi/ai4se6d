@@ -328,8 +328,8 @@ SHEETS = {
     # ── Day 6 ───────────────────────────────────────────────────────────────
     "deliver_freeze": {
         "cycle": "Code review, living documentation, delivery",
-        "time": "Day 6 · before the closure · 30 min",
-        "duration": "About 30 minutes",
+        "time": "Day 6 · 14:30 · 20 min",
+        "duration": "About 20 minutes",
         "title": "Deliver, Then Freeze",
         "goal": "A version you can present, honest about its limits.",
         "who": 'Everyone.',  # NG, board d56b, 2026-12-09: who the sheet is for
@@ -344,7 +344,7 @@ SHEETS = {
             "Push the delivery, then mark it as the demo version (a tag, not a commit). In opencode: « Push the branch \"main\" with "
             "its tags to \"origin\", then create the tag \"demo\" on \"main\" and push it. Show me the result. » Manual variant, in a "
             "second terminal: `cd ~/ai4se/miniproject && git push origin main --tags && git tag demo main && git push origin demo`.",
-            "This is the closure. Then the freeze: no more change to the app's code. Your demo and final review follow (slide « Your Demo and Final Review »).",
+            "Then the freeze: no more change to the app's code. Next: hand in your sessions (sheet « Hand In Your Sessions »); that is the closure. Your demo and final review follow (slide « Your Demo and Final Review »).",
             "A limit found after the delivery? Say it yourself in the demo; it becomes the first task of the next sprint.",
         ],
         "done_when": "The tag `demo` is on GitHub, on the delivered commit, and its README shows the project card and the known limits.",
@@ -354,6 +354,37 @@ SHEETS = {
         "debrief": "How many empty shells did you find? Which limit would you rather say yourself than have a visitor find? "
                    "After the course: the delivered sprint is closed; `/gse-task` (or `/gse-plan`) opens the next one — "
                    "new task branches, a new `/gse-deliver`.",
+    },
+    "hand_in_sessions": {
+        # verbatim from ss2-ul-gse (kit 1eec655, tutor sessions), mirrored in kit syllabus/hd11 (NG, 2026-12-11)
+        "cycle": "Reproducibility, data protection",
+        "time": "Day 6 · 14:50 · 10 min",
+        "duration": "About 10 minutes",
+        "title": "Hand In Your Sessions",
+        "goal": "Your trainer receives the opencode sessions of your mini-project, password-protected, to study how "
+                "GSE-One and the agent worked with you.",
+        "who": "Everyone, once the tag « demo » is pushed.",  # no backticks: the opener shows it as plain text
+        "before": "The tag `demo` is on GitHub (sheet « Deliver, Then Freeze »); the trainer has given the room's zip "
+                  "password; if your project never deployed on the course server, the course file your trainer sent "
+                  "you is at hand (you will paste only its `COOLIFY_API_TOKEN=` line).",
+        "steps": [
+            "Open a plain terminal — not opencode, not the tutor window: the password you type must never land in a "
+            "session. Run `~/ai4se/ai4se-kit/tutor update`.",
+            "`cd ~/ai4se/miniproject` (your mini-project's folder, the one with the `.env`).",
+            "`~/ai4se/ai4se-kit/tutor sessions`. It lists the opencode sessions of this project, sub-agent sessions "
+            "included. Read the list, then type `yes`.",
+            "Type the room's password twice (nothing shows while you type).",
+            "Only if it asks « Course key: »: paste the `COOLIFY_API_TOKEN=…` line of the course file (nothing shows; "
+            "it is not saved).",
+            "Read the end. It must say « Received: the server stored exactly your file. » It also says how many times "
+            "the course key appears in your sessions: if it is not 0, tell your trainer.",
+        ],
+        "done_when": "The command printed « Received: the server stored exactly your file. »",
+        "if_stuck": "« zip not found » (Ubuntu/WSL): `sudo apt-get install -y zip`, then step 3 again. The sending "
+                    "failed: your zip is kept in `~/ai4se/sessions-export/`; in the same folder, "
+                    "`~/ai4se/ai4se-kit/tutor sessions --send` sends it again. « no opencode session found »: you are "
+                    "not in your mini-project's folder. Then raise your hand.",
+        "debrief": "What will your trainer see in your sessions that your code alone does not show?",
     },
 }
 
@@ -558,7 +589,7 @@ NOTES = {
     },
     "deliver_freeze": {
         "steps": [
-            ("Trainer action", "Learners do it — on their mini-project, the last half hour before the closure (15:00). Walk around: at 15:00 everyone has the tag demo on GitHub, then stops changing code; the demos start."),
+            ("Trainer action", "Learners do it — on their mini-project, about 20 minutes from 14:30. Walk around: at 14:50 everyone has the tag demo on GitHub, then stops changing code and hands in the sessions (next sheet); the demos start at 15:00."),
             ("Empty shells", "Parts that look done but do nothing: a button without action, a function raising NotImplemented, a TODO or FIXME left by the agent."),
             ("Command — git grep -n -E \"NotImplemented|TODO|FIXME\"", "Searches the tracked files for any of the three words (-E: the | means « or »; -n: line numbers). Each hit is a candidate empty shell."),
             ("Review before delivery", "In Full mode /gse-deliver refuses to merge before /gse-review: the review (several reviewers plus a devil's advocate that checks the agent's own work) lists findings by severity."),
@@ -568,8 +599,30 @@ NOTES = {
             ("Freeze", "From the closure (15:00) no more change to the app's code. A late change is the classic way to break a demo."),
         ],
         "check": [
-            ("Trainer action", "Read and comment — at 15:00 read « Done when » aloud; the debrief question comes back in the final reviews."),
+            ("Trainer action", "Read and comment — at 14:50 read « Done when » aloud; the debrief question comes back in the final reviews. Then « Hand In Your Sessions »."),
             ("Sprint freeze", "After /gse-deliver the sprint is closed: GSE-One will not add tasks to it; /gse-task or /gse-plan opens the next one."),
+        ],
+    },
+    "hand_in_sessions": {
+        "steps": [
+            ("Trainer action", "Learners do it — after the tag demo is pushed, before 15:00. Say the zip password "
+             "aloud (16 characters or more, used nowhere else). Send the course file in private (Teams) to learners "
+             "whose project never deployed on the course server. Walk around: everyone reads « Received »."),
+            ("Command — ~/ai4se/ai4se-kit/tutor sessions", "Lists the opencode sessions of the project folder (and "
+             "their sub-agent sessions), asks yes, exports each one with opencode's own command (never its database, "
+             "which holds the model key), zips them with the room password into ~/ai4se/sessions-export/, then sends "
+             "the zip. Commits nothing."),
+            ("Course key", "The COOLIFY_API_TOKEN of the project's .env, the one used to deploy, also authenticates "
+             "the sending; it is never printed or saved elsewhere."),
+            ("Command — ~/ai4se/ai4se-kit/tutor sessions --send", "Sends the newest zip again, if the sending "
+             "failed."),
+            ("Why not in opencode", "The password would be typed into a session, the very data being handed in; and "
+             "the command needs keyboard answers the agent cannot give."),
+            ("Source", "ai4se-kit tutor sessions (kit 1eec655, ss2-ul-gse, 2026-12-11)."),
+        ],
+        "check": [
+            ("Trainer action", "Read « Done when » aloud at 14:58; anyone without « Received » keeps the zip and sends "
+             "it later with --send."),
         ],
     },
     "sprint": {
@@ -663,8 +716,10 @@ PRACTICE = {
     "discover": 12, "plan": 13, "requirements": 14, "testing": 18, "quality": 19, "delivery": 20,
     "project_card": 21, "project_start": 22, "sprint": 23, "deliver_freeze": 25,
     # 24 = the day-6 opener of the sheet « sprint » (try_it practice=24, bck_gensem_tryit_sprint_finish)
-    # appendix (optional): 26 = Compare Two Models, 27 = Deploy Your Project (NG, 2026-12-09)
-    "model_comparison": 26, "deploy_calcapp": 27,
+    # 26 = Hand In Your Sessions, the closure at 15:00 (NG, 2026-12-11: « practice 26 », via ss2-ul-gse)
+    "hand_in_sessions": 26,
+    # appendix (optional): 27 = Compare Two Models, 28 = Deploy Your Project (renumbered on 2026-12-11)
+    "model_comparison": 27, "deploy_calcapp": 28,
     # former 27-29 archived on 2026-12-09: shared-blocks/_archive/exercise_sheets_day6_edition2.py
 }
 

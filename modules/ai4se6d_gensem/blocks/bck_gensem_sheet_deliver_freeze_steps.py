@@ -9,4 +9,4 @@ bs = BlockStyles
 
 
 def build():
-    exercise_sheet("deliver_freeze", part="steps")
+    exercise_sheet("deliver_freeze", part="steps", zoom=54)  # tuned by measure (bottom <= 1000 px)

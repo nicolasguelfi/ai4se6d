@@ -1,4 +1,4 @@
-"""Slide — title of the optional appendix « Compare Two Models » (PRACTICE-26), at the end of the book (NG,
+"""Slide — title of the optional appendix « Compare Two Models » (PRACTICE-27), at the end of the book (NG,
 2026-12-09: « toute la practice 24 devrait être en appendix »)."""
 # @guideline: minimalist-visual + maximize-viewport
 from streamtex import *

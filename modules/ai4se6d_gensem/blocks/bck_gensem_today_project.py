@@ -35,7 +35,7 @@ _NOTES = [
     ("Sprint", "A short, fixed period of work with a plan at the start and a delivery at the end (Scrum's word, seen "
      "on day 3). Here short sprints on the mini-project framed on day 4 (3 points each), each opened "
      "with the trainer's advice and closed with a delivery."),
-    ("Requirements on two models", "Optional appendix « Compare Two Models » (PRACTICE-26): the same /gse-reqs "
+    ("Requirements on two models", "Optional appendix « Compare Two Models » (PRACTICE-27): the same /gse-reqs "
      "instruction given to two AI models, compared with a grid (NG, 2026-12-09)."),
     ("Stacks and appendix", "Every mini-project starts from one of the two course stacks (TypeScript or Python, "
      "SQLite), chosen after a comparison in opencode; an existing project keeps its technology. Deploying is an "

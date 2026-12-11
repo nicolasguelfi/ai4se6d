@@ -1,5 +1,6 @@
 """Slide sequence — day 6 morning and early afternoon (09:00-15:00): the last sprints at each learner's pace, the
-last task (empty shells, README), then the closure at 15:00: deliver, tag demo, push (PRACTICE-26).
+last task (empty shells, README), the final demo slides, deliver, tag demo, push (PRACTICE-25), then the closure at
+15:00: hand in the sessions (PRACTICE-26, NG 2026-12-11).
 Changed by NG on 2026-12-09: the project audit (PRACTICE-27) leaves the sequence; it becomes one line of the README
 and one point of the final review.
 
@@ -15,13 +16,17 @@ BLOCKS_FINISH = [
     blocks.bck_project_resume_sprint,  # /gse-resume, next sprint (NG, j34g « d56=A »)
     # 09:15 — Sprints of 3 points + push (PRACTICE-23), advisor tickets first; break 10:30; lunch 12:45-13:45
     blocks.bck_project_finish_line,
-    # about 14:00 — the last task of the last sprint: empty shells, README project card (PRACTICE-26, step 1)
+    # about 14:00 — the last task of the last sprint: empty shells, README project card (PRACTICE-25, step 1)
     blocks.bck_project_readme_card,
     # then the final demo slides with opencode, in the GSE-One session (NG, 2026-12-11)
     blocks.bck_project_demo_prepare,
     blocks.bck_project_demo_numbers,  # part 4, numbers checked in a terminal, commit
-    # 14:30-15:00 — PRACTICE-26 Deliver, tag demo, push = the closure at 15:00; then the freeze
+    # 14:30-14:50 — PRACTICE-25 Deliver, tag demo, push; then the freeze
     blocks.bck_gensem_tryit_deliver_freeze,  # session opener (NG, j34g « d56=A »)
     blocks.bck_gensem_sheet_deliver_freeze_steps,
     blocks.bck_gensem_sheet_deliver_freeze_check,
+    # 14:50-15:00 — PRACTICE-26 Hand in your sessions (tutor sessions) = the closure at 15:00 (NG, 2026-12-11)
+    blocks.bck_gensem_tryit_hand_in_sessions,
+    blocks.bck_gensem_sheet_hand_in_sessions_steps,
+    blocks.bck_gensem_sheet_hand_in_sessions_check,
 ]

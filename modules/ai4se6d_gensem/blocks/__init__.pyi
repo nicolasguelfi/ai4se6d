@@ -417,6 +417,9 @@ from . import bck_practice18_start as bck_practice18_start
 from . import bck_gensem_sheet_testing_produce as bck_gensem_sheet_testing_produce
 from . import bck_gensem_sheet_testing_review as bck_gensem_sheet_testing_review
 from . import bck_gensem_sheet_testing_strategy2 as bck_gensem_sheet_testing_strategy2
+from . import bck_gensem_sheet_hand_in_sessions_check as bck_gensem_sheet_hand_in_sessions_check
+from . import bck_gensem_sheet_hand_in_sessions_steps as bck_gensem_sheet_hand_in_sessions_steps
+from . import bck_gensem_tryit_hand_in_sessions as bck_gensem_tryit_hand_in_sessions
 registry: ProjectBlockRegistry
 __all__: list[str]
 
