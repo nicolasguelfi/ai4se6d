@@ -17,6 +17,9 @@ BLOCKS_FINISH = [
     blocks.bck_project_finish_line,
     # about 14:00 — the last task of the last sprint: empty shells, README project card (PRACTICE-26, step 1)
     blocks.bck_project_readme_card,
+    # then the final demo slides with opencode, in the GSE-One session (NG, 2026-12-11)
+    blocks.bck_project_demo_prepare,
+    blocks.bck_project_demo_numbers,  # part 4, numbers checked in a terminal, commit
     # 14:30-15:00 — PRACTICE-26 Deliver, tag demo, push = the closure at 15:00; then the freeze
     blocks.bck_gensem_tryit_deliver_freeze,  # session opener (NG, j34g « d56=A »)
     blocks.bck_gensem_sheet_deliver_freeze_steps,

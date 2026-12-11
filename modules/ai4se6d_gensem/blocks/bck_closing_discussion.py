@@ -1,5 +1,6 @@
 """Slide — Day 6: open discussion on the training, 15 minutes, before the questionnaire (NG, 2026-12-09: « ensuite
-discussion générale pendant un quart d'heure sur la formation »)."""
+discussion générale pendant un quart d'heure sur la formation »).
+Changed by NG on 2026-12-11: the ethics and Monday-morning points of the final review become two questions here."""
 # @guideline: minimalist-visual + maximize-viewport
 from streamtex import *
 from streamtex.enums import Tags as t, ListTypes as lt
@@ -19,6 +20,8 @@ _QUESTIONS = [
     "What was too fast, or too slow?",
     "What would you remove, and what would you add?",
     "GSE-One: what would you change in it?",
+    "Ethics and rules in your project: AI in your app? Personal data, licences, secrets?",
+    "Monday morning: the first thing you will do differently at work?",
     "Who in your company should follow this training?",
 ]
 
@@ -40,7 +43,7 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Open Discussion: The Training", entries=_NOTES,
                                      position="left", width="50vw")
-        with st_zoom(115):  # tuned by measure (bottom <= 1000 px)
+        with st_zoom(99):  # tuned by measure (bottom <= 1000 px)
             with st_list(l_style=bs.body, li_style=bs.body, list_type=lt.unordered) as l:
                 for q in _QUESTIONS:
                     with l.item():

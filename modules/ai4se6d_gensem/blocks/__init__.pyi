@@ -363,6 +363,8 @@ from . import bck_project_afternoon as bck_project_afternoon
 from . import bck_project_chapter_title as bck_project_chapter_title
 from . import bck_project_commands_file as bck_project_commands_file
 from . import bck_project_day_review as bck_project_day_review
+from . import bck_project_demo_numbers as bck_project_demo_numbers
+from . import bck_project_demo_prepare as bck_project_demo_prepare
 from . import bck_project_final_review as bck_project_final_review
 from . import bck_project_finish_line as bck_project_finish_line
 from . import bck_project_lightweight_loop as bck_project_lightweight_loop

@@ -234,7 +234,51 @@ Then your sprints (step 6).
 **Before you start:** your last sprint is open in opencode (step 8); its other tasks are finished or in the
 backlog.
 
-The last task of your last sprint: hunt the empty shells and write the README. Then:
+The last task of your last sprint: hunt the empty shells and write the README. Then your final demo
+slides, and only then the delivery.
+
+### Your final demo slides — 7 minutes: 1 min intro, 2 min delivered, 2 min numbers, 2 min GSE-One
+
+**O**
+```
+Add a doc task to this sprint: write my final demo slides in docs/demo/slides.md, in Markdown, one slide per part, slides separated by a line ---, from this project's GSE-One files (.gse/, docs/) and its code. 7 minutes in all:
+1. Intro (1 min): the domain, the user, the goals of the product.
+2. Delivered (2 min): three tables. Features: requirement id, name, delivered or in the backlog. Qualities: non-functional requirement id, quality, target, met or not. Artefacts: code, tests, specification and design documents, with their path.
+3. Numbers (2 min): lines of code, tests and docs, counted with git ls-files and wc -l; the test coverage table (TypeScript: install @vitest/coverage-v8 at the version of vitest, then npx vitest run --coverage; Python: uv run --with pytest-cov pytest --cov=app --cov-report=term-missing, then delete .coverage). Put the commands you ran and their output in a last slide « Appendix »; invent no number.
+4. GSE-One (2 min): two empty lists, « Strengths » and « Weaknesses ». I write them myself.
+Show me the file, then commit it with the files the coverage tool changed.
+```
+Then write part 4 yourself in `docs/demo/slides.md`: 3 strengths and 3 weaknesses of GSE-One, each with a moment
+you lived.
+
+Check the numbers (the manual variant of part 3) — **T**, in a second terminal, in your project's folder
+(`cd @PROJECT@`):
+```
+# lines of code, tests and docs, in the files git keeps
+echo "code:  $(git ls-files -- src server app | xargs cat | wc -l)"
+echo "tests: $(git ls-files -- tests | xargs cat | wc -l)"
+echo "docs:  $(git ls-files -- docs README.md | xargs cat | wc -l)"
+```
+TypeScript stack:
+```
+# installs the coverage tool at the version of vitest
+npm install -D "@vitest/coverage-v8@$(node -p "require('vitest/package.json').version")"
+npx vitest run --coverage --coverage.include="src/**" --coverage.include="server/**"
+git add package.json package-lock.json && git commit -m "test: add the coverage tool"
+```
+Python stack:
+```
+uv run --with pytest-cov pytest --cov=app --cov-report=term-missing
+# removes the coverage data file
+rm -f .coverage
+```
+Compare with part 3 and « Appendix », correct the file where the numbers differ, read it in the Markdown preview
+(Ctrl+Shift+V; macOS: Cmd+Shift+V), then save:
+```
+git add docs/demo/slides.md && git commit -m "docs: final demo slides"
+```
+
+### The delivery
 
 **O**
 ```

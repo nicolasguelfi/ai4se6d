@@ -37,14 +37,14 @@ _NOTES = [
      "delivered is a bug shown in the demo."),
     ("Gate · finding · refusal", "A Gate: a question where GSE-One stops and the learner decides. A finding: a "
      "problem GSE-One reports (e.g. in the review before delivery). A refusal: an agent proposal the learner "
-     "said no to. These are the « GSE moments » of the final demo."),
+     "said no to. They are the lived moments of the GSE-One opinion in the final demo slides."),
     ("Source", "GSE-One spec §3.1 (/gse:status), §3.4 and §12.3 (backlog)."),
 ]
 
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(68):
+        with st_zoom(58):  # tuned by measure: the title on one line
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
                     st_write(bs.heading, "Before the Closure: Finish, Do Not Start", tag=t.div, toc_lvl="+1",
@@ -63,8 +63,7 @@ def build():
                                        "project card (sheet «\u00a0Deliver, Then Freeze\u00a0»)"]),
                 ("Status", [(bs.cmd, "/gse-status"), ": what is left? Move what will not make it to the backlog"]),
                 ("Tests green", ["Every task's tests green before the delivery"]),
-                ("Demo moments", ["Note the moments you will show in your demo: a Gate you changed, a finding, "
-                                  "a refusal"]),
+                ("Demo slides", ["Note what helped you and what was in your way with GSE-One"]),
             ]
             row_grid("6% 26% 68%", rows=[[(bs.num, str(i)), (bs.title, title), (bs.body, *desc)]
                                          for i, (title, desc) in enumerate(rows, 1)])
