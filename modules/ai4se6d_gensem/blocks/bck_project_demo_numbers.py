@@ -1,5 +1,6 @@
-"""Slide — after « Prepare Your Final Demo »: part 4 written by the learner, the numbers of part 3 checked in a
-terminal (sizes, test coverage per course stack — the manual variant of the prompt), then the commit (NG, 2026-12-11, QCM 3A: prompt first, the whole manual variant next).
+"""Slide — the manual variant of « Finish Your Demo Slides » (bck_project_demo_finish): part 4 written in the editor,
+the numbers of part 3 checked in a terminal (sizes, test coverage per course stack), then the commit (NG, 2026-12-11:
+« tout doit toujours être proposé en deux modes: commandes terminal, prompt dans opencode gse »).
 Every command tested in zsh -f on copies of both course starters (2026-12-11): sizes 171/58/28 (ts) and 171/36/29
 (py); coverage table printed; .coverage removed; package.json + package-lock.json committed (ts)."""
 # @guideline: maximize-viewport
@@ -8,9 +9,10 @@ from streamtex.enums import Tags as t
 from custom.styles import Styles as s
 from shared_widgets import st_hover_tooltip
 from two_ways import before, code, options, step, who
-from blocks.bck_project_demo_prepare import DEMO_TITLE, SLIDES_FILE
+from blocks.bck_project_demo_prepare import SLIDES_FILE
+from blocks.bck_project_demo_finish import FINISH_TITLE
 
-NUMBERS_TITLE = "Finish Your Demo Slides"
+NUMBERS_TITLE = "Demo Slides: Manual Variant"
 SIZES = ("# a project you already had: cd followed by its path\n"
          "cd ~/ai4se/miniproject\n"
          "# lines of code, tests and docs, in the files git keeps\n"
@@ -33,9 +35,8 @@ class BlockStyles:
 bs = BlockStyles
 
 _NOTES = [
-    ("Trainer action", "Learners do it — about 10 minutes, after the prompt of the previous slide. Part 4 is the "
-     "learner's own words. Steps 2 and 3 are the manual variant of the numbers: they check what the agent wrote. "
-     "Then « Deliver, Then Freeze »."),
+    ("Trainer action", "Learners do it — the manual variant of the previous slide, in a terminal and an editor: the "
+     "same result, every command written out. Then « Deliver, Then Freeze »."),
     ("Save", "Commits the learner's part 4 and corrections. « nothing to commit »: the file was already saved."),
     ("Command — git ls-files … | xargs cat | wc -l", "Counts the lines of the files git keeps in those folders: "
      "src, server (TypeScript stack) or app (Python stack) for the code; tests; docs and README.md. A folder that "
@@ -60,15 +61,14 @@ def build():
         with st_zoom(80):
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
-                    st_write(bs.heading, NUMBERS_TITLE, tag=t.div, toc_lvl="+1", label="Finish your demo slides")
+                    st_write(bs.heading, NUMBERS_TITLE, tag=t.div, toc_lvl="+1", label="Finish your demo slides, manual variant")
                 with h.cell():
                     st_hover_tooltip(title=f"Trainer notes — {NUMBERS_TITLE}", entries=_NOTES, position="left",
                                      width="60vw")
-        with st_zoom(51):  # tuned by measure (bottom <= 1000 px)
-            who(f"everyone, after « {DEMO_TITLE} ».")
-            before([(f"opencode wrote {SLIDES_FILE}.", f"Slide « {DEMO_TITLE} ».")])
-            step(f"1. Write part 4 yourself in {SLIDES_FILE}: 3 strengths and 3 weaknesses of GSE-One, each with a "
-                 "moment you lived.")
+        with st_zoom(52):  # tuned by measure (bottom <= 1000 px)
+            who(f"everyone who does « {FINISH_TITLE} » by hand.")
+            before([(f"opencode wrote {SLIDES_FILE}.", "Slide « Prepare Your Final Demo ».")])
+            step(f"1. In your editor, write part 4 of {SLIDES_FILE}: 3 strengths, 3 weaknesses, each with a moment.")
             step("2. In a terminal, in your project's folder, check the lines of code, tests and docs:")
             code(SIZES, zoom=120, language="bash")
             step("3. Check the test coverage:")

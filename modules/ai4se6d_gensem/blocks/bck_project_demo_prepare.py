@@ -2,7 +2,7 @@
 opencode in the GSE-One session, in docs/demo/slides.md (NG, 2026-12-11: « ils faut qu'ils utilisent opencode et la
 session gse pour préparer les slides finaux »; 1' intro, 2' delivered — features, qualities, artefacts —, 2' numbers —
 size, test coverage —, 2' personal opinion on GSE-One; QCM 1A 2A 3A 4 5A). Part 4, the check of the numbers in a
-terminal and the commit: next slide (bck_project_demo_numbers). Coverage commands tested on both course starters (2026-12-11)."""
+terminal and the commit: next slides (bck_project_demo_finish in opencode, bck_project_demo_numbers in a terminal). Coverage commands tested on both course starters (2026-12-11)."""
 # @guideline: maximize-viewport
 from streamtex import *
 from streamtex.enums import Tags as t

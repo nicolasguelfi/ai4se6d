@@ -248,11 +248,17 @@ Add a doc task to this sprint: write my final demo slides in docs/demo/slides.md
 4. GSE-One (2 min): two empty lists, « Strengths » and « Weaknesses ». I write them myself.
 Show me the file, then commit it with the files the coverage tool changed.
 ```
-Then write part 4 yourself in `docs/demo/slides.md`: 3 strengths and 3 weaknesses of GSE-One, each with a moment
-you lived.
+Then part 4 with your own words, and the check of the numbers — **O**, one prompt at a time:
+```
+Help me write part 4 « GSE-One » of docs/demo/slides.md: ask me one question at a time for 3 strengths and 3 weaknesses of GSE-One, each with a moment I lived in this project. Write my answers in my own words; change nothing else in the file.
+```
+```
+Check the numbers of part 3 of docs/demo/slides.md: run again the commands of its « Appendix » slide, show me their raw output next to the numbers of part 3, and correct part 3 and « Appendix » where they differ. Then commit docs/demo/slides.md with the message « docs: final demo slides ».
+```
+Read the file in the Markdown preview (Ctrl+Shift+V; macOS: Cmd+Shift+V).
 
-Check the numbers (the manual variant of part 3) — **T**, in a second terminal, in your project's folder
-(`cd @PROJECT@`):
+Manual variant — write part 4 in your editor, then check the numbers — **T**, in a second terminal, in your
+project's folder (`cd @PROJECT@`):
 ```
 # lines of code, tests and docs, in the files git keeps
 echo "code:  $(git ls-files -- src server app | xargs cat | wc -l)"

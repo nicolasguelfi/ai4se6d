@@ -20,7 +20,8 @@ BLOCKS_FINISH = [
     blocks.bck_project_readme_card,
     # then the final demo slides with opencode, in the GSE-One session (NG, 2026-12-11)
     blocks.bck_project_demo_prepare,
-    blocks.bck_project_demo_numbers,  # part 4, numbers checked in a terminal, commit
+    blocks.bck_project_demo_finish,  # part 4 and the check of the numbers, in opencode
+    blocks.bck_project_demo_numbers,  # the same in an editor and a terminal (manual variant)
     # 14:30-14:50 — PRACTICE-25 Deliver, tag demo, push; then the freeze
     blocks.bck_gensem_tryit_deliver_freeze,  # session opener (NG, j34g « d56=A »)
     blocks.bck_gensem_sheet_deliver_freeze_steps,
