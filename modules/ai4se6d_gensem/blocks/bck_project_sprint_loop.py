@@ -53,6 +53,10 @@ _NOTES = [
     ("Command — /gse-produce", "Produces the tasks one by one, each on its own git branch, its acceptance test first."),
     ("Command — /gse-review", "The agent reviews what was produced, from several points of view (code, security, "
      "tests, its own possible mistakes), and lists findings by severity: HIGH, MEDIUM, LOW."),
+    ("Short sprints, long reviews", "The full review runs seven agents (six reviewers, then the devil's advocate), "
+     "each in a fresh context: with 3-point sprints its cost is almost fixed. --devil-only still challenges the "
+     "agent's work, and /gse-deliver accepts it. While a review runs: the learner reads git diff and compares their "
+     "own findings, or tests the app against the acceptance criteria."),
     ("(Fix) — /gse-fix", "In brackets because it is inserted only when the review finds HIGH or MEDIUM problems."),
     ("Command — /gse-deliver", "Merges the reviewed tasks into main, tags the version and closes the sprint."),
     ("Command — /gse-compound", "Capitalisation: the sprint's lessons are written down so that the next sprint "
@@ -71,7 +75,7 @@ _NOTES = [
 
 def build():
     with st_block(s.project.containers.page_fill_top):
-        with st_zoom(80):  # tuned by measure (bottom <= 1000 px)
+        with st_zoom(80):
             with st_grid(cols="95% 5%", cell_styles=s.project.containers.grid_cell_centered) as h:
                 with h.cell():
                     st_write(bs.heading, "Your Sprint, in Full Mode", tag=t.div, toc_lvl="+1",
@@ -79,20 +83,27 @@ def build():
                 with h.cell():
                     st_hover_tooltip(title="Trainer notes — Your Sprint, in Full Mode", entries=_NOTES,
                                      position="left", width="60vw")
-            info("how each sprint runs. You start your first sprint on the next slide.")
-            for row in (STEPS[:5], STEPS[5:]):
-                with st_grid(cols=f"repeat({len(row)}, 1fr)", gap="10px",
-                             cell_styles=s.project.containers.table_normal_cell) as g:
-                    for step, cmd in row:
-                        with g.cell():
-                            st_write(bs.step, step, tag=t.div)
-                            st_write(bs.cmd, cmd, tag=t.div)
-                st_space("v", "1vh")
-            with st_list(l_style=bs.body, li_style=bs.body, list_type=lt.unordered) as l:
-                with l.item(): st_write(bs.body, "The same cycle as CalcApp; design and fix only when needed")
-                with l.item(): st_write(bs.body, "Short sprints of 3 points: a sprint may deliver only some "
-                                        "artefacts, for example the plan and the requirements")
-                with l.item(): st_write(bs.body, "Every extra idea goes to ", (bs.inline, "/gse-backlog"),
-                                        "; the 3-question grid at every Gate; push after each delivery")
-                with l.item(): st_write(bs.body, (bs.label, "Your pace"), ": no common step to reach; the day "
-                                        "ends with your review, and on day 6 with the closure and your demo")
+        with st_zoom(61):  # tuned by measure (bottom <= 1000 px)
+                info("how each sprint runs. You start your first sprint on the next slide.")
+                for row in (STEPS[:5], STEPS[5:]):
+                    with st_grid(cols=f"repeat({len(row)}, 1fr)", gap="10px",
+                                 cell_styles=s.project.containers.table_normal_cell) as g:
+                        for step, cmd in row:
+                            with g.cell():
+                                st_write(bs.step, step, tag=t.div)
+                                st_write(bs.cmd, cmd, tag=t.div)
+                    st_space("v", "1vh")
+                with st_list(l_style=bs.body, li_style=bs.body, list_type=lt.unordered) as l:
+                    with l.item(): st_write(bs.body, "The same cycle as CalcApp; design and fix only when needed")
+                    with l.item(): st_write(bs.body, "Short sprints of 3 points: a sprint may deliver only some "
+                                            "artefacts, for example the plan and the requirements")
+                    with l.item(): st_write(bs.body, "Every extra idea goes to ", (bs.inline, "/gse-backlog"),
+                                            "; the 3-question grid at every Gate; push after each delivery")
+                    with l.item(): st_write(bs.body, (bs.label, "Short sprints, long reviews"), ": two sprints out "
+                                            "of three, ask only for the devil's advocate review — « For this sprint, "
+                                            "run only the devil's advocate review, not the full review. The full review "
+                                            "comes back every third sprint. » (", (bs.inline, "/gse-review --devil-only"),
+                                            "); every third sprint, the full review (", (bs.inline, "/gse-review"),
+                                            "). The agent does not remember this rhythm: count your sprints.")
+                    with l.item(): st_write(bs.body, (bs.label, "Your pace"), ": no common step to reach; the day "
+                                            "ends with your review, and on day 6 with the closure and your demo")
