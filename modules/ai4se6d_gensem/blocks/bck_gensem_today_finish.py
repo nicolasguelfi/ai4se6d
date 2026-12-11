@@ -19,9 +19,11 @@ bs = BlockStyles
 ROWS = [
     ("1", "Exercise", "Your last sprints, at your own pace: 3 points, deliver, push"),
     ("2", "Exercise", "The last task: empty shells and README"),
-    ("3", "Closure", "Deliver, tag the demo version, push: after it, no more change"),
-    ("4", "Review", "Your demo and final review: each participant, about 11 minutes"),
-    ("5", "Closing", "Open discussion on the training (15 minutes), then the questionnaire (15 minutes)"),
+    ("3", "Exercise", "Your final demo slides, with opencode in your GSE-One session"),
+    ("4", "Exercise", "Deliver, tag the demo version, push: after it, no more change"),
+    ("5", "Closure", "Hand in your sessions, in a plain terminal"),
+    ("6", "Review", "Your demo and final review: each participant, about 11 minutes"),
+    ("7", "Closing", "Open discussion on the training (15 minutes), then the questionnaire (15 minutes)"),
 ]
 
 _NOTES = [
@@ -29,7 +31,7 @@ _NOTES = [
      "learners run their last sprints at their own pace until the closure at 15:00; then they show it and look back. "
      "The message: today, finishing beats starting."),
     ("Sprint", "A short period of work (3 complexity points) opened with /gse-plan and closed with a delivery; "
-     "the learners run several since day 5, in Full mode. The last one ends at the closure (15:00) with the final delivery."),
+     "the learners run several since day 5, in Full mode. The last one ends with the final delivery (14:30), before the closure (15:00)."),
     ("Empty shells", "Parts of the app that look finished but do nothing: a button without action, a function that "
      "only raises NotImplemented, a TODO left by the agent. Coding agents produce them often; the learners hunt "
      "them before the delivery."),
@@ -39,13 +41,20 @@ _NOTES = [
      "CalcApp)."),
     ("Tag the demo version", "A git tag is a fixed name on one commit, like the restart tags of CalcApp this week. The "
      "learners put the tag demo on the delivered commit, so the afternoon demo runs exactly that version."),
-    ("Code freeze", "From the closure (15:00), no more change to the app's code: the demos start. A late "
+    ("Final demo slides", "About 14:00, 30 minutes: opencode in the GSE-One session writes docs/demo/slides.md "
+     "(intro, delivered, numbers, GSE-One opinion); the learner writes the opinion and checks the numbers (slides « "
+     "Prepare Your Final Demo », « Finish Your Demo Slides »)."),
+    ("Hand in the sessions", "14:50, 10 minutes, PRACTICE-26: tutor sessions, in a plain terminal, zips the opencode "
+     "sessions with the room's password and sends them to the trainer; it must say « Received ». This is the "
+     "closure (15:00)."),
+    ("Code freeze", "From the delivery (14:30), no more change to the app's code: the demos start. A late "
      "change is the classic way to break a demo."),
     ("EU AI Act", "The European Union's regulation on artificial intelligence (2024), seen on day 1: risk levels "
      "and transparency. With licences, secrets and personal data, it is one line of the README and one point of "
      "the final review."),
-    ("Demo and final review", "From 15:00, in plenary, 8 participants, about 11 minutes each (6 min demo, 4 min "
-     "review, 1 min to change screens); keep / change / drop and the Monday-morning plan are points of the review."),
+    ("Demo and final review", "From 15:00, in plenary, 8 participants, about 11 minutes each (7 min of slides, about "
+     "3 min of live app, 1 min to change screens); ethics and the Monday-morning plan are questions of the open "
+     "discussion."),
     ("Closing", "16:30 open discussion on the training (15 min), 16:45 the evaluation questionnaire (15 min), then "
      "certificates and resources."),
 ]

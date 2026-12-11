@@ -291,6 +291,22 @@ cd @PROJECT@ && git push origin main --tags && git tag demo main && git push ori
 ```
 From now on, no change to the code: your demo runs this version.
 
+### Hand in your sessions — terminal only, never in opencode
+
+**T**, a plain terminal (the password must never land in a session):
+```
+~/ai4se/ai4se-kit/tutor update
+```
+```
+cd @PROJECT@ && ~/ai4se/ai4se-kit/tutor sessions
+```
+Type `yes`, then the room's password twice. Only if it asks « Course key: », paste the `COOLIFY_API_TOKEN=…` line
+of the course file. The end must say « Received: the server stored exactly your file. »
+If the sending failed, in the same folder:
+```
+~/ai4se/ai4se-kit/tutor sessions --send
+```
+
 ---
 
 ## Appendix — put your project online (optional)
